@@ -40,7 +40,7 @@ const variants: Record<
   mentoring: {
     heading: "Let\u2019s Work Together 🤝🏽",
     description:
-      "Prepping for interviews, getting unstuck, or getting your team shipping with AI agents? Book a call, or get in touch about talks.",
+      "Prepping for interviews, feeling stuck, or trying to get more out of AI agents? Book a call, or reach out about a talk 🎤",
     primaryLabel: "Book a Session",
     primaryHref: "https://cal.com/francescoronel/mentoring",
     secondaryLabel: "Get in Touch",

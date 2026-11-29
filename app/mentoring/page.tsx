@@ -13,7 +13,7 @@ import { GoogleAdsTag, googleAdsTagEnabled } from "@/components/layout/google-ad
 export const metadata: Metadata = buildMetadata({
   title: "Work With Me",
   description:
-    "Work with Frances Coronel: affordable career and AI coaching for women in software engineering, especially early in their careers, plus talks and panels.",
+    "Work with Frances Coronel: career and AI coaching for women in software engineering, especially early in their careers, plus talks and panels.",
   path: "/mentoring",
   ogImage: "/images/og/mentoring.jpg",
 });
@@ -64,7 +64,7 @@ const offers: Offer[] = [
     title: "AI Workflow Coaching",
     audience: "Engineers, PMs and designers",
     description:
-      "Bring your real setup and we get coding agents doing real work for you: prompts, configs, MCP servers, reviews and the habits that make agents worth trusting.",
+      "Bring your setup and we'll get coding agents doing real work for you: prompts, configs, MCP servers, reviews, and the habits that make them worth trusting.",
     price: "Same as a career call: $30 or $65",
     href: "https://cal.com/francescoronel/mentoring-hour",
     cta: "Book a call",
@@ -75,7 +75,7 @@ const offers: Offer[] = [
     audience: "Conferences, companies, communities and podcasts",
     description:
       "Talks on adopting agentic AI and on growing a career in tech, like my GitHub Universe talk on how a shared AI config became Slack's internal tool platform.",
-    price: "Ask about rates. Community events welcome",
+    price: "Rates depend on the event",
     href: "/speaking",
     cta: "See past talks",
   },
@@ -84,7 +84,7 @@ const offers: Offer[] = [
 const helpTopics = [
   { emoji: "🎤", text: "Ace the interview: mock hiring manager interviews, your \"tell me about yourself\", and STAR stories with real numbers" },
   { emoji: "📝", text: "Stand out on paper: resume and LinkedIn reviews that lead with impact, not responsibilities" },
-  { emoji: "🎯", text: "Land your next role: job search strategy after a layoff, tiered applications, and referrals that actually convert" },
+  { emoji: "🎯", text: "Land your next role: job search strategy after a layoff, and referrals that actually work" },
   { emoji: "📈", text: "Get unstuck and promoted: switching teams, building your case, and finding advocates" },
   { emoji: "🤖", text: "Stay relevant with AI: what to learn now that agents write the code, and how to show impact with them" },
   { emoji: "🦾", text: "Advocate for yourself: avoiding glue work and practical strategies for women and underrepresented engineers" },
@@ -152,7 +152,7 @@ export default function MentoringPage() {
       <PageHeader
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
-        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. My coaching is built for women in software engineering, especially early in your career: interviews, promotions, job searches, and getting real work done with AI coding agents. Real talk from a Latina engineer who has been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
+        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in 💬 I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. Real talk from a Latina engineer with ${YEARS_OF_EXPERIENCE}+ years in industry who works on AI dev tools every day 👩🏽‍💻`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"

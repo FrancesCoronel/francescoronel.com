@@ -27,7 +27,7 @@ const defaultCards: CtaCard[] = [
   },
   {
     label: "Work With Me",
-    description: "Affordable coaching for women in tech",
+    description: "Coaching for women in tech",
     href: "/mentoring",
     image: "/images/assets/mentoring-cta.webp",
   },
