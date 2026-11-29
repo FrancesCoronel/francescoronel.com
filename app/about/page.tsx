@@ -249,7 +249,7 @@ export default function AboutPage() {
       <PageHeader
         label="Engineer, Writer & Speaker"
         heading="About 👩🏽‍💻"
-        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help whole companies build with AI agents, engineers and everyone else, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
+        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help engineers and everyone else build with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
         aside={
           <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 dark:bg-navy-700 dark:ring-navy-600 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Image
@@ -390,12 +390,12 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2014", icon: "✍🏽", href: "/posts" },
+              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
               { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
               { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
               { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2014", icon: "💬", href: "/mentoring" },
+              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
             ].map(({ stat, label, sublabel, icon, href }) => (
               <Link
                 key={label}

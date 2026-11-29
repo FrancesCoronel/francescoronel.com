@@ -61,7 +61,7 @@ const variants: Record<
   follow: {
     heading: "Stay in the Loop \u270D\uD83C\uDFFD",
     description:
-      "I share what I\u2019m learning about bringing AI agents to whole companies, for engineers and everyone else. Follow along for more.",
+      "I share what I\u2019m learning about building with AI agents. Follow along for more.",
     primaryLabel: "Follow on LinkedIn",
     primaryHref: "https://www.linkedin.com/in/francescoronel",
     secondaryLabel: "Read the Essays",

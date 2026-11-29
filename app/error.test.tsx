@@ -20,7 +20,7 @@ describe("Error boundary page", () => {
     render(<ErrorPage error={error} reset={reset} />);
 
     expect(screen.getByText("Something went wrong")).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Unexpected Error");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("That Didn't Load");
     expect(consoleError).toHaveBeenCalledWith(error);
     expect(reportError).toHaveBeenCalledWith(error);
 

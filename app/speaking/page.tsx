@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
   description:
-    "Frances Coronel has spoken at 100+ events on topics ranging from diversity in tech to TypeScript, Progressive Web Apps, and community building.",
+    "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
   ogImage: "/images/og/speaking.jpg",
 });
@@ -89,7 +89,7 @@ export default function SpeakingPage() {
 
   const stats = [
     { value: `${roundDown(speakingPosts.length)}+`, label: "events since 2015" },
-    { value: `${YEARS_OF_EXPERIENCE}+`, label: "years building software" },
+    { value: `${YEARS_OF_EXPERIENCE}+`, label: "years in industry" },
     { value: `${roundDown(new Set(speakingPosts.flatMap((p) => p.organizations)).size)}+`, label: "organizations have hosted me" },
   ];
 

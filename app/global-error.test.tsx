@@ -20,8 +20,8 @@ describe("Global error page", () => {
     render(<GlobalError error={error} reset={reset} />, { container: document });
 
     expect(document.documentElement.getAttribute("lang")).toBe("en");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Unexpected Error");
-    expect(screen.getByText(/An error occurred while loading this page/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("That Didn't Load");
+    expect(screen.getByText(/Something broke on my end/)).toBeTruthy();
     expect(consoleError).toHaveBeenCalledWith(error);
     expect(reportError).toHaveBeenCalledWith(error);
 
