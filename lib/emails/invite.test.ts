@@ -27,15 +27,15 @@ const invite = (() => {
 describe("inviteNotificationEmail", () => {
   it("summarizes the ask in the subject and lists every filled field", () => {
     const email = inviteNotificationEmail(invite, { ref: "home", receivedAt: new Date("2026-12-01T10:00:00Z") });
-    expect(email.subject).toBe("🎟️ Judge invite: Cal Hacks 12 (March 14 to 15, 2027, Berkeley)");
+    expect(email.subject).toBe("🎟️ Judge invite: Cal Hacks 12 (March 14 to 15, 2027, Berkeley, Not sure yet)");
     expect(email.text).toContain("Audience: College");
-    expect(email.text).toContain("Travel or honorarium: Not sure yet");
+    expect(email.text).toContain("Speaker fee and travel: Not sure yet");
     expect(email.text).toContain("Came from: home");
     expect(email.html).toContain("We&#39;d love you on the AI track.");
   });
 
   it("falls back to the format without a city, and skips blank fields", () => {
-    const email = inviteNotificationEmail({ ...invite, city: "", format: "virtual", notes: "" }, { receivedAt: new Date() });
+    const email = inviteNotificationEmail({ ...invite, city: "", format: "virtual", notes: "", travel: "" }, { receivedAt: new Date() });
     expect(email.subject).toContain(", Virtual)");
     expect(email.text).not.toContain("Anything else?");
     expect(email.text).toContain("Came from: direct");

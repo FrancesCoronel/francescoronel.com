@@ -29,7 +29,7 @@ const EMPTY: Values = {
   email: "",
   organization: "",
   eventName: "",
-  askType: "judge",
+  askType: "talk",
   dates: "",
   format: "in-person",
   city: "",
@@ -385,7 +385,7 @@ export function InviteForm() {
 
       <fieldset>
         <legend className={labelClass}>{LABELS.travel}</legend>
-        <p className={hintClass}>For travel costs or a speaker fee. Not sure is a fine answer.</p>
+        <p className={hintClass}>What your event covers for speakers. Not sure is a fine answer.</p>
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
           {TRAVEL_OPTIONS.map((opt) => (
             <label key={opt.value} className="flex cursor-pointer items-center gap-2 text-sm text-ink">

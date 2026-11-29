@@ -39,9 +39,9 @@ afterEach(() => {
 });
 
 describe("InviteForm", () => {
-  it("defaults to judging in person and hides the honeypot", () => {
+  it("defaults to an in-person talk and hides the honeypot", () => {
     render(<InviteForm />);
-    expect(screen.getByRole("radio", { name: "Judge" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Talk or keynote" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "In person" })).toBeChecked();
     expect(document.querySelector('input[name="website"]')?.closest("div")).toHaveClass("hidden");
   });

@@ -98,6 +98,6 @@ test("sending an event invite logs it with where the visitor came from", async (
   await form.getByRole("button", { name: "Send my invite" }).click();
   await expect(form.getByRole("heading", { name: /Invite sent/ })).toBeVisible();
   await expect.poll(() => events(page, "invite_submit")).toEqual([
-    { status: "success", ask_type: "judge", format: "in-person", audience: "unknown", ref: "footer" },
+    { status: "success", ask_type: "talk", format: "in-person", audience: "unknown", ref: "footer" },
   ]);
 });

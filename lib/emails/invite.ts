@@ -66,7 +66,8 @@ function inviteRows(invite: Invite): [string, string][] {
 export function inviteNotificationEmail(invite: Invite, meta: { ref?: string; receivedAt: Date }) {
   const ask = labelFor(ASK_TYPES, invite.askType);
   const where = invite.city || labelFor(FORMATS, invite.format);
-  const subject = `🎟️ ${ask} invite: ${invite.eventName} (${invite.dates}, ${where})`.slice(0, 200);
+  const covers = invite.travel ? `, ${labelFor(TRAVEL_OPTIONS, invite.travel)}` : "";
+  const subject = `🎟️ ${ask} invite: ${invite.eventName} (${invite.dates}, ${where}${covers})`.slice(0, 200);
   const rows = inviteRows(invite);
   const metaRows: [string, string][] = [
     ["Came from", meta.ref || "direct"],

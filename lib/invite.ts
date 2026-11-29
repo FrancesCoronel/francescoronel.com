@@ -5,10 +5,11 @@
  */
 
 export const ASK_TYPES = [
-  { value: "judge", label: "Judge" },
+  { value: "talk", label: "Talk or keynote" },
   { value: "workshop", label: "Workshop" },
-  { value: "talk", label: "Talk" },
   { value: "panel", label: "Panel or fireside chat" },
+  { value: "podcast", label: "Podcast" },
+  { value: "judge", label: "Judge" },
   { value: "mentor", label: "Mentor" },
   { value: "other", label: "Other" },
 ] as const;
@@ -20,14 +21,18 @@ export const FORMATS = [
 ] as const;
 
 export const AUDIENCES = [
-  { value: "high-school", label: "High school" },
+  { value: "conference", label: "Industry conference" },
+  { value: "company", label: "Engineering team or company" },
+  { value: "professional", label: "Professional community" },
   { value: "college", label: "College" },
-  { value: "professional", label: "Professional" },
+  { value: "high-school", label: "High school" },
 ] as const;
 
 export const TRAVEL_OPTIONS = [
-  { value: "covered", label: "Covered" },
-  { value: "not-covered", label: "Not covered" },
+  { value: "fee-and-travel", label: "Speaker fee and travel" },
+  { value: "travel", label: "Travel only" },
+  { value: "fee", label: "Speaker fee only" },
+  { value: "none", label: "Neither" },
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
@@ -78,7 +83,7 @@ export const LABELS: Record<InviteField, string> = {
   city: "City",
   audience: "Audience",
   audienceSize: "Expected audience size",
-  travel: "Travel or honorarium",
+  travel: "Speaker fee and travel",
   eventUrl: "Event link",
   notes: "Anything else?",
 };
