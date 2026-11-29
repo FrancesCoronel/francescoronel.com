@@ -27,8 +27,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "test:e2e:components": "playwright test e2e/components.spec.ts",
-    "test:e2e:visual": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-desktop",
-    "test:e2e:visual:mobile": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-mobile",
+    "test:e2e:visual": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-desktop --project=visual-mobile",
+    "test:e2e:theme": "playwright test e2e/theme.spec.ts e2e/table-of-contents.spec.ts e2e/a11y-dark.spec.ts",
     "test:e2e:smoke": "playwright test e2e/smoke.spec.ts",
     "test:e2e:search": "playwright test e2e/search.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
@@ -56,6 +56,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@chromatic-com/storybook": "^5.6.0",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "^10.6.8",
