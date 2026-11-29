@@ -10,6 +10,16 @@ import { PageHeader } from "@/components/ui/page-header";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
+import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  EVENT_FORMAT_NOTE,
+  organizerTestimonialSlugs,
+  pastJudging,
+  proofOrgSlugs,
+  speakingOffers,
+} from "@/lib/speaking";
 
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
@@ -37,20 +47,19 @@ const featuredTalks = [
   { org: "Tech Intersections", orgSlug: "tech-intersections", talk: "Leveling Up on LinkedIn for Software Engineers", postSlug: "leveling-up-on-linkedin-for-software-engineers", image: "", topics: ["LinkedIn", "Career"] },
 ];
 
+const DARK_SECTION =
+  "border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950";
+const LIGHT_SECTION = "bg-horchata-50 py-16 md:py-20 dark:bg-navy-900";
+
+const roundDown = (n: number) => (n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10);
+
 export default function SpeakingPage() {
   const speakingPosts = getBlogPostsByCategory("speaking");
   const organizations = getOrganizations();
-  const speakingKeywords = ["speak", "talk", "present", "panel", "workshop", "keynote", "fireside", "audience", "session", "stage"];
-  const speakingTestimonials = getTestimonials()
-    .filter((t) => {
-      const text = (t.quote + " " + t.role).toLowerCase();
-      return speakingKeywords.some((kw) => text.includes(kw));
-    })
-    .slice(0, 3);
-  const displayTestimonials =
-    speakingTestimonials.length >= 3
-      ? speakingTestimonials
-      : getTestimonials().slice(0, 3);
+  const testimonials = getTestimonials();
+  const organizerTestimonials = organizerTestimonialSlugs
+    .map((slug) => testimonials.find((t) => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => t != null);
 
   const posts = speakingPosts.map((p) => ({
     slug: p.slug,
@@ -71,13 +80,23 @@ export default function SpeakingPage() {
     return { ...ft, logo: org?.logo || "", orgUrl: org?.url || "" };
   });
 
+  const proofOrgs = proofOrgSlugs
+    .map((slug) => organizations.find((o) => o.slug === slug))
+    .filter((o): o is NonNullable<typeof o> => o != null);
+
+  const stats = [
+    { value: `${roundDown(speakingPosts.length)}+`, label: "events since 2015" },
+    { value: `${YEARS_OF_EXPERIENCE}+`, label: "years building software" },
+    { value: `${roundDown(new Set(speakingPosts.flatMap((p) => p.organizations)).size)}+`, label: "organizations have hosted me" },
+  ];
+
   return (
     <>
       {/* Hero */}
       <PageHeader
         label="Events"
         heading="Speaking 🎤"
-        description={`Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I speak about how companies adopt agentic AI across the whole software lifecycle, and about growing into technical leadership.`}
+        description="I give talks and run hands-on workshops about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
           <Image
             src="/images/assets/speaking-microphone.png"
@@ -89,13 +108,111 @@ export default function SpeakingPage() {
             fetchPriority="high"
           />
         }
-      />
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="#invite" size="lg">
+            Invite me to your event <span aria-hidden="true">&rarr;</span>
+          </ButtonLink>
+          <ButtonLink href="#past-events" variant="secondary" size="lg">
+            See past events
+          </ButtonLink>
+        </div>
+      </PageHeader>
 
       {/* Upcoming Events */}
       <UpcomingEvents events={upcomingEvents} />
 
+      {/* Invite me: what I offer */}
+      <section id="invite" aria-labelledby="invite-heading" className={`scroll-mt-20 ${DARK_SECTION}`}>
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <SectionHeader
+            id="invite-heading"
+            label="Invite Me"
+            title={<>Invite Me to Speak, Teach or Join a Panel <span className="whitespace-nowrap">🙌🏽</span></>}
+          />
+          <p className="mt-4 max-w-2xl text-base text-ink-muted sm:text-lg">
+            Developer conferences first, then engineering teams, podcasts and community events. Tell me about yours and I&apos;ll reply within a week.
+          </p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {speakingOffers.map((offer, i) => (
+              <li key={offer.id} className={i === 0 ? "sm:col-span-2" : undefined}>
+                <Card
+                  className={`flex h-full flex-col gap-3 p-6 ${i === 0 ? "border-horchata-400 dark:border-accent-light/60" : ""}`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className={i === 0 ? "text-5xl" : "text-3xl"} aria-hidden="true">
+                      {offer.emoji}
+                    </span>
+                    {offer.highlight && <Badge size="md">{offer.highlight}</Badge>}
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
+                    {offer.kind}
+                  </p>
+                  <h3 className={`font-bold text-ink ${i === 0 ? "text-2xl" : "text-lg"}`}>{offer.title}</h3>
+                  <p className="text-sm text-ink-muted">{offer.description}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-base font-medium text-ink">
+              <span aria-hidden="true">📍 </span>
+              {EVENT_FORMAT_NOTE}
+            </p>
+            <ButtonLink href="/contact" size="lg" className="shrink-0">
+              Send an invite <span aria-hidden="true">&rarr;</span>
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof */}
+      <section aria-labelledby="proof-heading" className={LIGHT_SECTION}>
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <SectionHeader id="proof-heading" label="Track Record" title="Why Organizers Say Yes ✨" />
+          <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+            {stats.map((s) => (
+              <Card key={s.label} className="flex flex-col-reverse px-6 py-5">
+                <dt className="text-sm text-ink-muted">{s.label}</dt>
+                <dd className="text-3xl font-bold text-ink">{s.value}</dd>
+              </Card>
+            ))}
+          </dl>
+
+          <div className="mt-12">
+            <div>
+              <h3 className="text-lg font-bold text-ink">I&apos;ve spoken at 🎤</h3>
+              <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+                {proofOrgs.map((org) => (
+                  <li key={org.slug}>
+                    <Link
+                      href={`/organizations/${org.slug}`}
+                      className="flex h-full flex-col items-center gap-2 rounded-xl border border-line bg-surface-raised p-3 text-center text-xs font-medium text-ink-muted transition-colors hover:border-horchata-400 hover:text-ink dark:hover:border-navy-500"
+                    >
+                      <OrgLogo
+                        src={org.logo}
+                        orgUrl={org.url}
+                        name={org.name}
+                        decorative
+                        size={32}
+                        className="h-8 w-8 object-contain"
+                        avatarClassName="h-8 w-8 text-sm"
+                      />
+                      {org.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <TestimonialsPreview testimonials={organizerTestimonials} heading="What People Say 💬" />
+
       {/* Featured Talks Grid */}
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+      <section className={LIGHT_SECTION}>
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader label="Highlights" title="Featured Talks 🎤" size="sm" />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -143,11 +260,29 @@ export default function SpeakingPage() {
               );
             })}
           </div>
+
+          <h3 className="mt-12 text-lg font-bold text-ink">Past judging 🧑🏽‍⚖️</h3>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pastJudging.map((role) => (
+              <li key={role.event}>
+                <Link
+                  href={`/posts/${role.postSlug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
+                >
+                  <span className="text-xs font-medium text-ink-muted">{role.years}</span>
+                  <span className="mt-0.5 text-sm font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-300">
+                    {role.event}
+                  </span>
+                  <span className="mt-1 text-sm text-ink-muted">{role.detail}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Past Events */}
-      <section className="py-16 md:py-20">
+      <section id="past-events" className={`scroll-mt-20 ${DARK_SECTION}`}>
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
             Archive
@@ -160,9 +295,6 @@ export default function SpeakingPage() {
           </div>
         </div>
       </section>
-
-      {/* Testimonials */}
-      <TestimonialsPreview testimonials={displayTestimonials} heading="What Attendees Say" />
 
       <ConnectCTA variant="speaking" />
     </>
