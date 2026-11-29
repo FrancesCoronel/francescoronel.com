@@ -27,10 +27,10 @@ const defaultCards: CtaCard[] = [
     image: "/images/assets/speaking-microphone.png",
   },
   {
-    label: "Work",
-    description: "Browse my projects and work",
-    href: "/work",
-    image: "/images/assets/rocket-illustration.webp",
+    label: "Work With Me",
+    description: "Coaching for women in tech",
+    href: "/mentoring",
+    image: "/images/assets/mentoring-cta.webp",
   },
   {
     label: "Newsletter",
