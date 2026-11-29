@@ -86,7 +86,7 @@ export default function SpeakingPage() {
 
   const stats = [
     { value: `${roundDown(speakingPosts.length)}+`, label: "events since 2015" },
-    { value: `${YEARS_OF_EXPERIENCE}+`, label: "years building software" },
+    { value: `${YEARS_OF_EXPERIENCE}+`, label: "years in industry" },
     { value: `${roundDown(new Set(speakingPosts.flatMap((p) => p.organizations)).size)}+`, label: "organizations have hosted me" },
   ];
 

@@ -4,7 +4,7 @@
 
 ## About
 
-Frances Coronel (she/her) is a Senior Software Engineer on the Agentic SDLC team at Slack (Salesforce). She brings AI agents into every step of how software gets built, from idea to production: helping engineers work through semi-autonomous coding agents, and helping PMs, designers, and other non-engineers confidently build and automate with the same tools. She has 9+ years of experience in software engineering, including a stint as an Engineering Manager on Slack Lists.
+Frances Coronel (she/her) is a Senior Software Engineer on the Agentic SDLC team at Slack (Salesforce). She brings AI agents into every step of how software gets built, from idea to production: helping engineers work through semi-autonomous coding agents, and helping PMs, designers, and other non-engineers confidently build and automate with the same tools. She has worked full-time as a software engineer since 2017, including a stint as an Engineering Manager on Slack Lists.
 
 Her thesis: AI is fertilizer. Agents make codebases grow faster than teams can maintain them, so companies need "orchard engineering," pairing every growth loop with a pruning loop so code stays healthy at agent scale.
 
