@@ -40,7 +40,7 @@ export default function ContactPage() {
       <PageHeader
         label="Let's Work Together"
         heading="Contact 📨"
-        description="I'm available for talks, team workshops, AI coaching, career coaching and press. Let's connect."
+        description="I'm available for talks, panels, AI coaching, career coaching and press. Let's connect."
         aside={
           <Image
             src="/images/assets/heart-chat-bubble.webp"

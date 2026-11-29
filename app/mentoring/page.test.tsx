@@ -26,7 +26,7 @@ const testimonial = (slug: string, role: string, quote: string): Testimonial => 
 describe("app/mentoring/page", () => {
   it("lists the offers beyond 1:1 calls with their prices", () => {
     const html = renderToStaticMarkup(<MentoringPage />);
-    for (const text of ["AI Workflow Coaching", "Team Workshops", "AI Dev Tools Advising", "Talks &amp; Panels", "From $150 per hour", "From $2,500"]) {
+    for (const text of ["AI Workflow Coaching", "Talks &amp; Panels", "Same as a career call: $30 or $65"]) {
       expect(html).toContain(text);
     }
   });

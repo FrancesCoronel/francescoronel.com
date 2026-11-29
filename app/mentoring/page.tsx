@@ -13,7 +13,7 @@ import { GoogleAdsTag, googleAdsTagEnabled } from "@/components/layout/google-ad
 export const metadata: Metadata = buildMetadata({
   title: "Work With Me",
   description:
-    "Work with Frances Coronel: career coaching for early and mid-career engineers, 1:1 coaching on working with AI coding agents, team workshops, AI dev tools advising and talks.",
+    "Work with Frances Coronel: affordable career coaching for early and mid-career engineers, 1:1 coaching on working with AI coding agents, and talks.",
   path: "/mentoring",
   ogImage: "/images/og/mentoring.jpg",
 });
@@ -57,45 +57,25 @@ type Offer = {
   cta: string;
 };
 
-// Offers beyond the bookable calls start with a conversation on the contact page.
+// AI coaching books through the same cal.com calls, so it shares their prices.
 const offers: Offer[] = [
   {
     emoji: "🤖",
     title: "AI Workflow Coaching",
     audience: "Engineers, PMs and designers",
     description:
-      "One hour on your real setup. We get coding agents doing real work for you: prompts, configs, MCP servers, reviews and the habits that make agents worth trusting.",
-    price: "From $150 per hour",
-    href: "/contact",
-    cta: "Ask about AI coaching",
-  },
-  {
-    emoji: "🛠️",
-    title: "Team Workshops",
-    audience: "Engineering teams, or mixed teams of engineers, PMs and designers",
-    description:
-      "A hands-on workshop on working with coding agents across the whole software lifecycle, from idea to production, built from what I do every day on Slack's Agentic SDLC team.",
-    price: "From $2,500",
-    href: "/contact",
-    cta: "Plan a workshop",
-  },
-  {
-    emoji: "🧭",
-    title: "AI Dev Tools Advising",
-    audience: "Companies rolling out coding agents",
-    description:
-      "Help choosing, configuring and rolling out AI developer tools so they get used, not just bought: shared configs, internal catalogs, enablement days and cost controls.",
-    price: "Custom",
-    href: "/contact",
-    cta: "Start a conversation",
+      "Bring your real setup and we get coding agents doing real work for you: prompts, configs, MCP servers, reviews and the habits that make agents worth trusting.",
+    price: "Same as a career call: $30 or $65",
+    href: "https://cal.com/francescoronel/mentoring-hour",
+    cta: "Book a call",
   },
   {
     emoji: "🎤",
     title: "Talks & Panels",
-    audience: "Conferences, companies and podcasts",
+    audience: "Conferences, companies, communities and podcasts",
     description:
       "Talks on adopting agentic AI and on growing a career in tech, like my GitHub Universe talk on how a shared AI config became Slack's internal tool platform.",
-    price: "Speaking fee plus travel",
+    price: "Ask about rates. Community events welcome",
     href: "/speaking",
     cta: "See past talks",
   },
@@ -170,7 +150,7 @@ export default function MentoringPage() {
     <>
       {/* Hero */}
       <PageHeader
-        label="Coaching, Workshops & Talks"
+        label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
         description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. I coach engineers through interviews, promotions and job searches, and I help people and teams get real work done with AI coding agents. Real talk from someone who's been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
         aside={
@@ -250,6 +230,7 @@ export default function MentoringPage() {
               <Link
                 key={offer.title}
                 href={offer.href}
+                {...(offer.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow hover:shadow-lg"
               >
                 <span className="text-3xl leading-none" aria-hidden="true">{offer.emoji}</span>
