@@ -6,7 +6,7 @@
  * - Image fields (logo, image, ...) in content/*.json
  *
  * Local paths (/images/...) must exist in public/. Remote URLs (Vercel Blob,
- * Webflow CDN, ...) must answer 200 with an image, retried twice so one slow
+ * Webflow CDN, ...) must answer 200 with an image content type, retried twice so one slow
  * host doesn't fail the run.
  *
  * Usage: node scripts/check-images.js
@@ -25,6 +25,10 @@ const IMAGE_URL = /(?:https?:\/\/[^\s"')<>\[\]]+|\/images\/[^\s"')<>\[\]]+)\.(?:
 const KNOWN_BROKEN = new Set([
   // A "!" before a link reads as an image
   "/blog/impact-leadership-communication-program#and-compare-those-to-the-videos-taken-from-day-2-of-training-what-a-difference",
+  "https://francescoronel.com/2017/10/22/pwa-roadshow/",
+  "https://ifttt.com/",
+  // WordPress staging URL that now answers with an HTML page
+  "https://atomic-temporary-176054289.wpcomstaging.com/0dd3cd0e-17f6-41a9-ac04-6164ce5cc519",
   // Squarespace removed these; no copy found
   "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57d6f14d59cc683d257687ef/1473704279091/?format=1500w",
   "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57894c6920099eb5a807d43b/1468615801024/?format=1500w",
@@ -67,7 +71,9 @@ async function loads(url) {
         signal: AbortSignal.timeout(15_000),
       });
       await res.body?.cancel();
-      if (res.ok) return true;
+      // A 200 HTML page (a CDN's fallback or error page) doesn't render as an image
+      const type = res.headers.get("content-type") || "";
+      if (res.ok) return type.startsWith("image/") ? true : `not an image (${type || "no content type"})`;
       if (res.status === 404 || res.status === 410) return `HTTP ${res.status}`;
       if (attempt === 2) return `HTTP ${res.status}`;
     } catch (err) {
