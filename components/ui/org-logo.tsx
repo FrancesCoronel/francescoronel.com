@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { LogoImage } from "@/components/ui/logo-image";
 
 export function getClearbitLogoUrl(url?: string | null): string | null {
   if (!url) return null;
@@ -72,7 +72,7 @@ export function OrgLogo({
   const imgSrc = state === "original" ? resolvedSrc! : clearbitUrl!;
 
   return (
-    <Image
+    <LogoImage
       src={imgSrc}
       alt={decorative ? "" : name}
       width={size}
