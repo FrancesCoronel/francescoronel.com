@@ -132,7 +132,7 @@ export default function DesignSystemPage() {
               href="https://69c087c8a9b267e23aa27530-wqalrhjovn.chromatic.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-800 dark:bg-horchata-500 dark:text-navy-900 dark:hover:bg-horchata-400"
+              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                 <path fillRule="evenodd" clipRule="evenodd" d="M16.34.99l-.09 2.12a.19.19 0 00.31.16l1.13-.87.87.71a.19.19 0 00.31-.16l-.09-1.83L19.74 1A1.18 1.18 0 0120.93 2l.07.46V22a1.19 1.19 0 01-1 1.17l-15.28.82A1.18 1.18 0 013.5 22.8V1.2A1.18 1.18 0 014.62.01L16.34.99zM13.7 9.12c0 .6 4.05.31 4.6-.11 0-4.4-2.37-6.71-6.69-6.71-4.33 0-6.75 2.35-6.75 5.86 0 6.09 8.21 6.2 8.21 9.52 0 1.05-.49 1.65-1.6 1.65-1.49 0-2.08-.76-2.03-3.32 0-.45-4.71-.6-4.82 0-.24 5.15 2.85 6.64 6.9 6.64 3.95 0 7.02-2.1 7.02-5.91 0-6.53-8.32-6.35-8.32-9.58 0-1.31.98-1.49 1.65-1.49.73 0 1.83.17 1.83 3.45z" />
