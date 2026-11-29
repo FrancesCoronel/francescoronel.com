@@ -108,6 +108,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Short link for slides and email signatures
+      { source: "/invite", destination: "/speaking?ref=invite-link#invite", permanent: false },
+
       // ── Unified /posts namespace ───────────────────────────
       // More specific blog post exceptions must come BEFORE the wildcard catch-all
 
