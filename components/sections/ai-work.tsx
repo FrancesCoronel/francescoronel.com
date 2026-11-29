@@ -21,8 +21,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "I bring AI agents into every step of how Slack builds software, from idea to production, and help engineers, PMs and designers use them with confidence.",
     href: "/experience/senior-software-engineer-agentic-sdlc",
-    image: "/images/speaking/github-universe-2026-slack-crew.jpeg",
-    imageAlt: "Frances with Slack teammates at GitHub Universe 2026",
+    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/68f85f9155ba41e516d09a66_dreamforce.jpeg",
+    imageAlt: "Frances on stage at Dreamforce presenting Build Employee Agents with Salesforce and Slack",
   },
   {
     kind: "Talk",
@@ -48,8 +48,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-app-home-dashboard-L0iWoXt9jVqIprnhHfUeMpDy1V3EKa.png",
-    imageAlt: "The Madrina app home dashboard in Slack",
+    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-coach-hd-0M8KOxX8XPZrev80y0lmVxccS53wtr.png",
+    imageAlt: "Madrina in Slack answering \"What should I do this week to strengthen my Staff case?\"",
   },
 ];
 
