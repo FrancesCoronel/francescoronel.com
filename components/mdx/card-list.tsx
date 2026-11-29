@@ -65,7 +65,8 @@ export function CardList({ children, label = "item" }: { children: ReactNode; la
 
   if (items.length === 0) return <>{children}</>;
 
-  const textOf = (i: number) => refs.current[i]?.querySelector("[data-card-text]")?.textContent?.trim() ?? "";
+  // Every card is mounted by the time its button is clicked
+  const textOf = (i: number) => String(refs.current[i]?.querySelector("[data-card-text]")?.textContent).trim();
 
   const copy = async (i: number) => {
     if (await copyText(textOf(i))) {
