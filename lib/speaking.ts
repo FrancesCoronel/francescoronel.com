@@ -29,12 +29,12 @@ export const speakingOffers: SpeakingOffer[] = [
     highlight: "GitHub Universe 2026",
   },
   {
-    id: "mcp-workshop",
+    id: "mcp-101",
     emoji: "🛠️",
-    kind: "Workshop",
-    title: "Build your first MCP server in 30 minutes",
+    kind: "Talk",
+    title: "MCP 101: giving AI assistants real tools",
     description:
-      "A hands-on session for developer conferences, engineering teams and hackathons. Everyone leaves with a working MCP server their AI assistant can call.",
+      "An intro to the Model Context Protocol for developer conferences and engineering teams. What MCP is, when it helps, and how to build and roll out servers your whole team can use.",
   },
   {
     id: "panels",
