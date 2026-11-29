@@ -9,6 +9,7 @@ import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
+import { PressSection } from "@/components/sections/press-section";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -73,6 +74,7 @@ export default function SpeakingPage() {
   }));
 
   const { categoryImages } = getCategoryMaps();
+  const pressPosts = getBlogPostsByCategory("press");
 
   // Get logos for featured talk orgs (match by slug first, then name)
   const featuredWithLogos = featuredTalks.map((ft) => {
@@ -308,6 +310,9 @@ export default function SpeakingPage() {
               </li>
             ))}
           </ul>
+
+          {/* Press sits inside Featured Talks so the light/dark sections keep alternating */}
+          <PressSection posts={pressPosts.slice(0, 3)} total={pressPosts.length} categoryImages={categoryImages} bare />
         </div>
       </section>
 
