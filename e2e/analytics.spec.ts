@@ -84,3 +84,20 @@ test("project pages under /posts don't count as reads", async ({ page }) => {
   }
   expect(await events(page, "post_read")).toEqual([]);
 });
+
+test("sending an event invite logs it with where the visitor came from", async ({ page }) => {
+  // Answer for the API so the test never sends email
+  await page.route("**/api/invite", (route) => route.fulfill({ status: 200, json: { success: true } }));
+  await page.goto("/speaking?ref=footer#invite-form");
+  const form = page.locator("#invite-form");
+  await form.getByLabel(/^Your name/).fill("Ada Lovelace");
+  await form.getByLabel(/^Email/).fill("ada@example.com");
+  await form.getByLabel(/^Organization/).fill("Cal Hacks");
+  await form.getByLabel(/^Event name/).fill("Cal Hacks 12");
+  await form.getByLabel(/^Event date/).fill("March 14, 2027");
+  await form.getByRole("button", { name: "Send my invite" }).click();
+  await expect(form.getByRole("heading", { name: /Invite sent/ })).toBeVisible();
+  await expect.poll(() => events(page, "invite_submit")).toEqual([
+    { status: "success", ask_type: "judge", format: "in-person", audience: "unknown", ref: "footer" },
+  ]);
+});
