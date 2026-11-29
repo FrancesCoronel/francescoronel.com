@@ -39,7 +39,7 @@ describe("app/mentoring/page", () => {
   it("summarises session totals from the mentoring data", () => {
     const html = renderToStaticMarkup(<MentoringPage />);
     expect(html).toContain("Work With Me 🤝🏽");
-    expect(html).toContain("561+ coaching sessions and 260+ hours in 💬");
+    expect(html).toContain("561+ sessions and 260+ hours of coaching so far.");
   });
 
   it("renders both pricing tiers and flags the featured one", () => {

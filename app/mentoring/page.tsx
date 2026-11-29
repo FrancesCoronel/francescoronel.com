@@ -84,7 +84,7 @@ const offers: Offer[] = [
 const helpTopics = [
   { emoji: "🎤", text: "Ace the interview: mock hiring manager interviews, your \"tell me about yourself\", and STAR stories with real numbers" },
   { emoji: "📝", text: "Stand out on paper: resume and LinkedIn reviews that lead with impact, not responsibilities" },
-  { emoji: "🎯", text: "Land your next role: job search strategy after a layoff, and referrals that actually work" },
+  { emoji: "🎯", text: "Land your next role: job search strategy after a layoff, and referrals that work" },
   { emoji: "📈", text: "Get unstuck and promoted: switching teams, building your case, and finding advocates" },
   { emoji: "🤖", text: "Stay relevant with AI: what to learn now that agents write the code, and how to show impact with them" },
   { emoji: "🦾", text: "Advocate for yourself: avoiding glue work and practical strategies for women and underrepresented engineers" },
@@ -152,7 +152,7 @@ export default function MentoringPage() {
       <PageHeader
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
-        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in 💬 I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. Real talk from a Latina engineer with ${YEARS_OF_EXPERIENCE}+ years in industry who works on AI dev tools every day 👩🏽‍💻`}
+        description={`${totalSessions}+ sessions and ${hoursDisplay}+ hours of coaching so far. I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. You get honest, practical advice from a Latina engineer with ${YEARS_OF_EXPERIENCE}+ years in industry who builds AI developer tools every day.`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
