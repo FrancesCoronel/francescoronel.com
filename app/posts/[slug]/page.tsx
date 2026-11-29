@@ -458,7 +458,7 @@ export default async function PostPage({ params }: PageProps) {
 
   // Related posts scored by shared categories (3pts), tags (2pts), orgs (2pts), recency (1pt)
   const postDate = new Date(post.date).getTime();
-  const relatedPosts = allPosts
+  let relatedPosts = allPosts
     .filter((p) => p.slug !== post.slug && p.postType === "post")
     .map((p) => {
       const sharedCategories = p.categories.filter((c) => post.categories.includes(c)).length;
@@ -474,6 +474,18 @@ export default async function PostPage({ params }: PageProps) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(({ post: p }) => p);
+
+  // A post with no tags or organizations only matches on category and date,
+  // which for old posts means other old posts on unrelated topics. Show the
+  // newest essays with a featured image instead.
+  const hasTopics = post.tags.length > 0 || post.organizations.length > 0;
+  const showEssays = !hasTopics && !post.categories.includes("essays");
+  if (showEssays) {
+    relatedPosts = allPosts
+      .filter((p) => p.slug !== post.slug && p.postType === "post" && p.categories.includes("essays") && p.featuredImage)
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, 3);
+  }
 
   let imgSrc = post.featuredImage ?? null;
   if (imgSrc?.startsWith("//")) imgSrc = `https:${imgSrc}`;
@@ -700,7 +712,12 @@ export default async function PostPage({ params }: PageProps) {
       {relatedPosts.length > 0 && (
         <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
           <div className="mx-auto max-w-[var(--container-max)] px-6">
-            <SectionHeader label="Keep Reading" title="Related Posts" size="md" className="mb-8" />
+            <SectionHeader
+              label="Keep Reading"
+              title={showEssays ? "Latest Essays ✍🏽" : "Related Posts"}
+              size="md"
+              className="mb-8"
+            />
             <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((p) => (
                 <BlogCard key={p.slug} post={p} categoryImages={categoryImages} basePath="/posts" />
