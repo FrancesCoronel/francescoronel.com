@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
@@ -20,6 +19,7 @@ import {
   BreadcrumbJsonLd,
   OrganizationJsonLd,
 } from "@/components/layout/json-ld";
+import { LogoImage } from "@/components/ui/logo-image";
 
 const DARK_SECTION = "border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950";
 const LIGHT_SECTION = "bg-white py-16 md:py-20 dark:bg-navy-900";
@@ -101,7 +101,7 @@ export default async function OrganizationDetailPage({
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <div className="flex items-start gap-4 sm:gap-6">
             {org.logo ? (
-              <Image
+              <LogoImage
                 src={org.logo}
                 alt={org.name}
                 width={96}

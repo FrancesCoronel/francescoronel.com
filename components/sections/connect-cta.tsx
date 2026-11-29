@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { buttonClasses } from "@/components/ui/button";
+import { inviteHref } from "@/lib/speaking";
 
-type CTAVariant = "default" | "speaking" | "mentoring" | "follow" | "hire" | "contact" | "projects";
+type CTAVariant = "default" | "speaking" | "invite" | "mentoring" | "follow" | "hire" | "contact" | "projects";
 
 const variants: Record<
   CTAVariant,
@@ -30,11 +31,21 @@ const variants: Record<
   speaking: {
     heading: "Want Me to Speak? 🎤",
     description:
-      "I\u2019ve spoken at 100+ events on diversity in tech, TypeScript, career growth, and more. Let\u2019s make your next event memorable.",
-    primaryLabel: "Book Me to Speak",
-    primaryHref: "/contact",
+      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Let\u2019s make your next event memorable.",
+    primaryLabel: "Invite Me",
+    primaryHref: inviteHref("speaking-cta"),
     secondaryLabel: "Follow on LinkedIn",
     secondaryHref: "https://www.linkedin.com/in/francescoronel",
+    image: "/images/assets/speaking-microphone.png",
+  },
+  invite: {
+    heading: "Want Me at Your Event? 🎤",
+    description:
+      "I give talks, run workshops and join panels and podcasts about building with AI agents and growing in tech.",
+    primaryLabel: "Invite Me",
+    primaryHref: inviteHref("post"),
+    secondaryLabel: "See Past Events",
+    secondaryHref: "/speaking#past-events",
     image: "/images/assets/speaking-microphone.png",
   },
   mentoring: {
@@ -63,8 +74,8 @@ const variants: Record<
       `${YEARS_OF_EXPERIENCE}+ years of software engineering experience, from startups to enterprise. Open to talks, panels, and coaching.`,
     primaryLabel: "Get in Touch",
     primaryHref: "/contact",
-    secondaryLabel: "Book Me to Speak",
-    secondaryHref: "/speaking",
+    secondaryLabel: "Invite Me to Speak",
+    secondaryHref: inviteHref("hire-cta"),
     image: "/images/assets/calendar-connect.webp",
   },
   projects: {

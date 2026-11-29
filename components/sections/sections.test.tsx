@@ -22,7 +22,7 @@ describe("ActionCards", () => {
   it("renders the four default cards linking to the main pages", () => {
     render(<ActionCards />);
     const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking", "/mentoring", "/#newsletter"]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/mentoring", "/#newsletter"]);
     expect(screen.queryByText("Book a 1:1 session with me")).not.toBeInTheDocument();
   });
 
@@ -134,8 +134,15 @@ describe("ConnectCTA", () => {
     expect(secondary).toHaveAttribute("target", "_blank");
   });
 
+  it("points the invite variant at the invite section and past events", () => {
+    render(<ConnectCTA variant="invite" />);
+    expect(screen.getByRole("link", { name: /Invite Me/ })).toHaveAttribute("href", "/speaking?ref=post#invite");
+    expect(screen.getByRole("link", { name: /See Past Events/ })).toHaveAttribute("href", "/speaking#past-events");
+  });
+
   it.each([
     ["speaking", "Want Me to Speak? 🎤"],
+    ["invite", "Want Me at Your Event? 🎤"],
     ["follow", "Stay in the Loop ✍🏽"],
     ["hire", "Let’s Work Together 💼"],
     ["contact", "Let's Connect 📨"],
@@ -305,5 +312,30 @@ describe("TimelineSection", () => {
       <TimelineSection id="edu" label="School" heading="Education" items={items} dark />
     );
     expect(container.querySelector("section")).toHaveClass("bg-horchata-100");
+  });
+});
+
+describe("TimelineSection collapse", () => {
+  const items = getExperiences().map((e) => ({
+    title: e.title,
+    subtitle: e.company,
+    logo: e.companyLogo,
+    slug: e.slug,
+    startDate: e.startDate,
+    endDate: e.endDate,
+    description: e.description,
+    linkPrefix: "/experience",
+  }));
+
+  it("hides items after collapseAfter behind a button", () => {
+    render(<TimelineSection id="work" label="Career" heading="Experience 💼" items={items} collapseAfter={2} noun="roles" />);
+    expect(screen.getByRole("button", { name: new RegExp(`Show ${items.length - 2} earlier roles`) })).toBeInTheDocument();
+    expect(screen.getByText(items[0].title).closest("[hidden]")).toBeNull();
+    expect(screen.getAllByText(items[items.length - 1].title)[0].closest("[hidden]")).not.toBeNull();
+  });
+
+  it("shows everything when there are few items", () => {
+    render(<TimelineSection id="work" label="Career" heading="Experience 💼" items={items.slice(0, 2)} collapseAfter={5} />);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

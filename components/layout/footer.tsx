@@ -1,4 +1,5 @@
 import React from "react";
+import { inviteHref } from "@/lib/speaking";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 
@@ -76,6 +77,7 @@ const footerNav = [
     links: [
       { href: "/essays", label: "Essays" },
       { href: "/speaking", label: "Speaking" },
+      { href: inviteHref("footer"), label: "Invite Me" },
       { href: "/work", label: "Work" },
       { href: "/about", label: "About" },
       { href: "/posts", label: "All Posts" },
@@ -152,8 +154,10 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Newsletter — full-width section with label+description left, form right */}
-        <div className="mt-12 border-t border-horchata-200 pt-8 dark:border-navy-700 sm:mt-16 lg:mt-20 lg:flex lg:items-center lg:justify-between">
+        {/* Newsletter — full-width section with label+description left, form right.
+            Hidden on pages that already show the big newsletter section (#newsletter),
+            so a page never asks for an email twice. */}
+        <div className="[body:has(#newsletter)_&]:hidden mt-12 border-t border-horchata-200 pt-8 dark:border-navy-700 sm:mt-16 lg:mt-20 lg:flex lg:items-center lg:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-navy-900 dark:text-horchata-100">
               Subscribe to my newsletter
