@@ -104,6 +104,25 @@ jobs:
       performance-min: 0.85
       urls: ${{ matrix.urls }}
 
+  # One result for all web-quality shards, under the check name the main
+  # branch ruleset requires ("web-quality / web-quality"), so changing the
+  # shards never needs a ruleset change. Passes when every shard passed, or
+  # when they were skipped on a docs-only PR.
+  web-quality-result:
+    name: web-quality / web-quality
+    needs: web-quality
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every shard passed
+        env:
+          RESULT: ${{ needs.web-quality.result }}
+        run: |
+          case "$RESULT" in
+            success|skipped) echo "web-quality: $RESULT" ;;
+            *) echo "::error::A web-quality shard ended with $RESULT"; exit 1 ;;
+          esac
+
   e2e:
     needs: changes
     if: needs.changes.outputs.site == 'true'
