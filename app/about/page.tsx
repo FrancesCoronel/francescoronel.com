@@ -162,10 +162,11 @@ const bioVariants = [
           &ldquo;AI Is Fertilizer. Now We Have to Learn to Prune.&rdquo;
         </p>
         <p>
-          With {YEARS_OF_EXPERIENCE}+ years of experience in frontend engineering, Frances specializes
-          in React and TypeScript, bridging design and development to deliver
-          elegant, user-centered solutions at scale. Her work on Slack&apos;s settings
-          redesign drove a 5x increase in user engagement.
+          With {YEARS_OF_EXPERIENCE}+ years in industry, Frances started as a product
+          engineer, shipping features used by millions of people at Slack, before moving
+          into developer experience and AI tooling. She led Tidepool Day, a full day of
+          AI tooling for 350+ people, and spoke at GitHub Universe about how a shared AI
+          config became Slack&apos;s internal tool platform.
         </p>
         <p>
           A proud Peruvian-American, Frances is also a speaker, mentor, and
@@ -368,8 +369,8 @@ export default function AboutPage() {
               { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
               { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from mentees, peers & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Mentoring sessions", sublabel: "logged on Cal.com & Calendly", icon: "💬", href: "/mentoring" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2014", icon: "💬", href: "/mentoring" },
             ].map(({ stat, label, sublabel, icon, href }) => (
               <Link
                 key={label}
