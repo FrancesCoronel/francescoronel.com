@@ -135,6 +135,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
 | `app/globals.css` | Tailwind v4 theme tokens (colors, fonts, spacing) |
+| `e2e/page-weight.spec.ts` | Page weight budgets (JS, CSS, fonts, images, total) for key pages at phone size. Raise a budget in the same PR when a page has to grow |
 | `lighthouserc.json` | Config for `npm run lighthouse` and `lighthouse.yml` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0 |
 
 ## Where Things Live 🗂️
