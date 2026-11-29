@@ -657,7 +657,7 @@ export default async function PostPage({ params }: PageProps) {
               </p>
               <p className="mt-1 text-base font-bold text-navy-900 dark:text-white">Frances Coronel</p>
               <p className="mt-1 text-sm text-navy-600 dark:text-white/60">
-                Senior Software Engineer at Slack. Speaker, mentor, and proud Peruvian-American. 👩🏽‍💻
+                Senior Software Engineer on Slack&apos;s Agentic SDLC team. Writer and speaker on AI adoption, and proud Peruvian-American. 👩🏽‍💻
               </p>
             </div>
             <svg

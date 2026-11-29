@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
   description:
-    "Frances Coronel has spoken at 100+ events on topics ranging from diversity in tech to TypeScript, Progressive Web Apps, and community building.",
+    "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
   ogImage: "/images/og/speaking.jpg",
 });

@@ -6,7 +6,7 @@ import { Marquee } from "@/components/ui/marquee";
 const credentials = [
   { text: "Agentic SDLC @ Slack", emoji: "👩🏽‍💻", href: "/experience/senior-software-engineer-agentic-sdlc" },
   { text: "Tech Speaker", emoji: "🎤", href: "/speaking" },
-  { text: "Former Engineering Manager @ Slack", emoji: "🧭", href: "/experience/engineering-manager-lists" },
+  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭", href: "/experience/senior-software-engineer-agentic-sdlc" },
   { text: "Cornell Tech Alum", emoji: "🎓", href: "/education/cornell-tech" },
   { text: "Aspen Institute Fellow", emoji: "💡", href: "/awards/ricardo-salinas-scholar" },
   { text: "40 Under 40 Latino Leaders", emoji: "🏆", href: "/awards/latinos-40-under-40" },

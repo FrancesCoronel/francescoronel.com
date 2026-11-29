@@ -123,7 +123,7 @@ export function Footer() {
               Hi, I&apos;m Frances! 👋🏽
             </Link>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-navy-600 dark:text-white/70">
-              Senior Software Engineer on Slack’s Agentic SDLC team. I help whole companies build with AI agents, engineers and everyone else. 🚀
+              Senior Software Engineer on Slack’s Agentic SDLC team. I help engineers and everyone else build with AI agents. 🚀
             </p>
           </div>
 
@@ -161,7 +161,7 @@ export function Footer() {
               Subscribe to my newsletter
             </h3>
             <p className="mt-1 text-sm text-navy-600 dark:text-white/60">
-              Notes on bringing AI agents to whole companies, plus new essays and talks. No spam.
+              Notes on building with AI agents, plus new essays and talks. No spam.
             </p>
           </div>
           <div className="mt-4 lg:mt-0">
