@@ -276,9 +276,10 @@ input, textarea, select {
   animation: marquee 30s linear infinite;
 }
 
-/* Smooth scroll */
+/* Smooth scroll; anchor jumps stop below the sticky header instead of under it */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 /* Respect the OS "reduce motion" setting: stop the marquee and jump-scroll instead of gliding */

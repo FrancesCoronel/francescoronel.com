@@ -41,6 +41,7 @@
     "@vercel/blob": "^2.9.0",
     "@vercel/speed-insights": "^2.1.0",
     "clsx": "^2.1.1",
+    "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "next": "16.4.6",
     "next-mdx-remote": "^6.0.0",
