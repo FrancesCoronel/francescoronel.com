@@ -76,9 +76,12 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* Featured Essays */}
+      {/* AI work: dark */}
+      <AiWork />
+
+      {/* Featured Essays: light */}
       {featuredEssays.length > 0 && (
-        <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+        <section className="py-16 md:py-20">
           <div className="mx-auto max-w-[var(--container-max)] px-6">
             <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -108,9 +111,6 @@ export default async function HomePage() {
         </section>
       )}
 
-
-      {/* AI work: light */}
-      <AiWork sectionClassName="py-16 md:py-20" />
 
       {/* Newsletter */}
       <NewsletterCTA />
