@@ -161,7 +161,7 @@ export function InviteForm() {
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-surface-raised px-8 py-12 text-center">
         <Image src="/images/assets/memoji-wave.png" alt="" width={72} height={72} className="h-18 w-18 object-contain" aria-hidden="true" />
         <h3 ref={successRef} tabIndex={-1} className="text-2xl font-bold text-ink focus:outline-none">
-          Invite sent! 🎉
+          Invite sent 🎉
         </h3>
         <p className="max-w-md text-base text-ink-muted">
           Thank you for thinking of me. Check your inbox for a confirmation, and I&apos;ll be in touch within a week.
@@ -189,7 +189,7 @@ export function InviteForm() {
       className="space-y-6"
       aria-describedby="invite-required-note"
       toolname="invite_frances"
-      tooldescription="Invite Frances Coronel to judge a hackathon, run a workshop, give a talk, join a panel or mentor at an event. The person must review and submit it."
+      tooldescription="Invite Frances Coronel to give a talk, join a panel or podcast, mentor or judge at an event. The person must review and submit it."
     >
       {/* Honeypot: hidden from people and screen readers, bots fill it */}
       <div className="hidden" aria-hidden="true">

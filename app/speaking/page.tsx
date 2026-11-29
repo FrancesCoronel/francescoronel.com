@@ -97,7 +97,7 @@ export default function SpeakingPage() {
       <PageHeader
         label="Events"
         heading="Speaking 🎤"
-        description="I give talks and run hands-on workshops about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
+        description="I give talks and join panels about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
           <Image
             src="/images/assets/speaking-microphone.png"

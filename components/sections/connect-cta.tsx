@@ -31,7 +31,7 @@ const variants: Record<
   speaking: {
     heading: "Want Me to Speak? 🎤",
     description:
-      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Let\u2019s make your next event memorable.",
+      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Tell me about your event 🎤",
     primaryLabel: "Invite Me",
     primaryHref: inviteHref("speaking-cta"),
     secondaryLabel: "Follow on LinkedIn",
@@ -41,7 +41,7 @@ const variants: Record<
   invite: {
     heading: "Want Me at Your Event? 🎤",
     description:
-      "I give talks, run workshops and join panels and podcasts about building with AI agents and growing in tech.",
+      "I give talks and join panels and podcasts about building with AI agents and growing in tech.",
     primaryLabel: "Invite Me",
     primaryHref: inviteHref("post"),
     secondaryLabel: "See Past Events",

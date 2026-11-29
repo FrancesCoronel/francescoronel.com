@@ -76,7 +76,7 @@ describe("InviteForm", () => {
     expect(typeof body.startedAt).toBe("number");
 
     await act(async () => resolve(jsonResponse(200, { success: true })));
-    expect(screen.getByRole("heading", { name: "Invite sent! 🎉" })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Invite sent 🎉" })).toHaveFocus();
     expect(trackEvent).toHaveBeenLastCalledWith("invite_submit", {
       status: "success",
       ask_type: "workshop",
