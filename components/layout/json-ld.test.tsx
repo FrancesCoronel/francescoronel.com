@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/lib/metadata";
-import { BlogPostJsonLd, BreadcrumbJsonLd, PersonJsonLd, WebSiteJsonLd } from "./json-ld";
+import { BlogPostJsonLd, BreadcrumbJsonLd, OrganizationJsonLd, PersonJsonLd, WebSiteJsonLd } from "./json-ld";
 
 function readJsonLd(element: ReactElement) {
   const html = renderToStaticMarkup(element);
@@ -23,6 +23,7 @@ describe("PersonJsonLd", () => {
       worksFor: { name: "Slack", parentOrganization: { name: "Salesforce" } },
     });
     expect(data.alumniOf.map((a: { name: string }) => a.name)).toEqual(["Cornell Tech", "Hampton University"]);
+    expect(data.memberOf.map((m: { name: string }) => m.name)).toEqual(["Techqueria", "Latinas in Tech"]);
     expect(data.sameAs).toEqual(
       expect.arrayContaining([
         "https://github.com/FrancesCoronel",
@@ -100,5 +101,36 @@ describe("WebSiteJsonLd", () => {
       author: { "@type": "Person", name: "Frances Coronel" },
       description: siteConfig.description,
     });
+  });
+});
+
+describe("OrganizationJsonLd", () => {
+  it("describes an organization with absolute logo, website and page", () => {
+    const data = readJsonLd(
+      <OrganizationJsonLd
+        org={{ name: "Acme", slug: "acme", logo: "/images/organizations/acme.png", url: "https://acme.test", type: "education", description: "A school." }}
+      />,
+    );
+    expect(data).toEqual({
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "@id": "https://francescoronel.com/organizations/acme#organization",
+      name: "Acme",
+      description: "A school.",
+      url: "https://acme.test",
+      sameAs: ["https://acme.test"],
+      logo: "https://francescoronel.com/images/organizations/acme.png",
+      mainEntityOfPage: { "@type": "WebPage", "@id": "https://francescoronel.com/organizations/acme" },
+    });
+  });
+
+  it("omits missing fields and keeps remote logos as they are", () => {
+    const data = readJsonLd(
+      <OrganizationJsonLd org={{ name: "Bare", slug: "bare", logo: "https://cdn.test/b.svg", url: "", type: "community", description: "" }} />,
+    );
+    expect(data["@type"]).toBe("Organization");
+    expect(data.logo).toBe("https://cdn.test/b.svg");
+    expect(data).not.toHaveProperty("url");
+    expect(data).not.toHaveProperty("description");
   });
 });

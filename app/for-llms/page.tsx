@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import {
   getAllBlogPosts,
   getExperiences,
-  getOrganizations,
+  getOrganizationsByActivity,
   getSkills,
-  EXCLUDED_FROM_FEATURED_ORGS,
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 
@@ -18,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
 export default function ForLlmsPage() {
   const recentPosts = getAllBlogPosts().slice(0, 20);
   const experiences = getExperiences();
-  const organizations = getOrganizations();
+  const organizations = getOrganizationsByActivity();
   const skills = getSkills();
 
   return (
@@ -115,22 +114,21 @@ export default function ForLlmsPage() {
 
       <section>
         <h2>Associated Organizations</h2>
+        <p>
+          Every organization Frances has worked with, studied at, spoken for or
+          been part of, most active first. Also available as JSON at{" "}
+          <a href={`${siteConfig.siteUrl}/organizations.json`}>
+            {siteConfig.siteUrl}/organizations.json
+          </a>
+          .
+        </p>
         <ul>
-          {organizations
-            .filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug))
-            .slice(0, 20)
-            .map((org) => (
-              <li key={org.slug}>
-                {org.url ? <a href={org.url}>{org.name}</a> : org.name}
-              </li>
-            ))}
-          {organizations.filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug)).length > 20 && (
-            <li>
-              <a href={`${siteConfig.siteUrl}/organizations`}>
-                ...and {organizations.filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug)).length - 20} more
-              </a>
+          {organizations.map((org) => (
+            <li key={org.slug}>
+              <a href={`${siteConfig.siteUrl}/organizations/${org.slug}`}>{org.name}</a>
+              {org.description ? `: ${org.description}` : ""}
             </li>
-          )}
+          ))}
         </ul>
       </section>
 
