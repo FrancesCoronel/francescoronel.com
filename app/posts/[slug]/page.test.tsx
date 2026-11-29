@@ -91,6 +91,20 @@ describe("app/posts/[slug]/page", () => {
     expect(result).toContainEqual({ slug: "wordpress-website" });
   });
 
+  it("ends event recaps with an invite and other posts with the follow CTA", async () => {
+    servePost({ ...basePost, slug: "synthetic-event", categories: ["events"] });
+    expect(await render("synthetic-event")).toContain("Want Me at Your Event?");
+    servePost(basePost);
+    const html = await render(basePost.slug);
+    expect(html).toContain("Stay in the Loop");
+    expect(html).not.toContain("Want Me at Your Event?");
+  });
+
+  it("ends speaking projects with an invite too", async () => {
+    servePost({ ...baseProject, categories: ["speaking"] });
+    expect(await render(baseProject.slug)).toContain("Want Me at Your Event?");
+  });
+
   describe("generateMetadata", () => {
     it("returns an empty object for an unknown slug", async () => {
       expect(await generateMetadata(params("nope"))).toEqual({});

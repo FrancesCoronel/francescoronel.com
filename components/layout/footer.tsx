@@ -1,4 +1,5 @@
 import React from "react";
+import { inviteHref } from "@/lib/speaking";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 
@@ -76,6 +77,7 @@ const footerNav = [
     links: [
       { href: "/essays", label: "Essays" },
       { href: "/speaking", label: "Speaking" },
+      { href: inviteHref("footer"), label: "Invite Me" },
       { href: "/work", label: "Work" },
       { href: "/about", label: "About" },
       { href: "/posts", label: "All Posts" },

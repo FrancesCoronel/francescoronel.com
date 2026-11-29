@@ -94,6 +94,9 @@ export default async function PostPage({ params }: PageProps) {
 
   const { categoryImages } = getCategoryMaps();
 
+  // Event recaps end with an invite, since organizers often land on them
+  const isEventPost = post.categories.some((c) => c === "speaking" || c === "events");
+
   // ── Project layout ─────────────────────────────────────────
   if (post.postType === "project") {
     const repoData = post.github ? await getRepoData(post.github) : null;
@@ -425,7 +428,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
 
         <NewsletterCTA />
-        <ConnectCTA variant="hire" />
+        <ConnectCTA variant={isEventPost ? "invite" : "hire"} />
       </>
     );
   }
@@ -706,7 +709,7 @@ export default async function PostPage({ params }: PageProps) {
         </section>
       )}
 
-      <ConnectCTA variant="follow" />
+      <ConnectCTA variant={isEventPost ? "invite" : "follow"} />
     </>
   );
 }

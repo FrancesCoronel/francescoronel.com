@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { inviteHref } from "@/lib/speaking";
 
 interface CtaCard {
   label: string;
@@ -21,8 +22,8 @@ const defaultCards: CtaCard[] = [
   },
   {
     label: "Speaking",
-    description: "Book me for your next event",
-    href: "/speaking",
+    description: "Invite me to judge or speak",
+    href: inviteHref("home"),
     image: "/images/assets/speaking-microphone.png",
   },
   {
