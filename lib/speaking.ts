@@ -20,13 +20,13 @@ export interface SpeakingOffer {
 
 export const speakingOffers: SpeakingOffer[] = [
   {
-    id: "hackathon-judge",
-    emoji: "🧑🏽‍⚖️",
-    kind: "Judging",
-    title: "Hackathon judge",
+    id: "shared-ai-config-talk",
+    emoji: "🎤",
+    kind: "Talk",
+    title: "How a shared AI config became Slack's internal tool platform",
     description:
-      "College and high school hackathons. I give real product feedback on AI and agent projects, and every team hears what's working and what to try next.",
-    highlight: "Easiest yes",
+      "My GitHub Universe 2026 talk. A personal AI setup I shared in one Slack channel grew into the front door to AI tooling for everyone at Slack. Here's how it happened, and how your team can grow one too.",
+    highlight: "GitHub Universe 2026",
   },
   {
     id: "mcp-workshop",
@@ -34,15 +34,15 @@ export const speakingOffers: SpeakingOffer[] = [
     kind: "Workshop",
     title: "Build your first MCP server in 30 minutes",
     description:
-      "A hands-on opener for your hackathon. Everyone leaves with a working MCP server their AI assistant can call, ready to build on that weekend.",
+      "A hands-on session for developer conferences, engineering teams and hackathons. Everyone leaves with a working MCP server their AI assistant can call.",
   },
   {
-    id: "shared-ai-config-talk",
-    emoji: "🎤",
-    kind: "Talk",
-    title: "How a shared AI config became Slack's internal tool platform",
+    id: "panels",
+    emoji: "🎙️",
+    kind: "Panels and podcasts",
+    title: "Panels, fireside chats and podcasts",
     description:
-      "My GitHub Universe 2026 talk. A personal AI setup I shared in one Slack channel grew into the front door to AI tooling for everyone at Slack. Here's how, and how your team can grow one too.",
+      "AI adoption at work, building with agents as an engineer or not, and hiring and career growth in the AI era.",
   },
   {
     id: "first-gen-latina-talk",
@@ -50,20 +50,20 @@ export const speakingOffers: SpeakingOffer[] = [
     kind: "Talk",
     title: "Navigating tech as a first-gen Latina engineer",
     description:
-      "For high school, college and HSI audiences. Finding your people, landing your first role, speaking up on a team and growing into leadership, with lots of time for questions.",
+      "For student, HSI and community audiences. Finding your people, landing your first role, speaking up on a team and growing into leadership, with lots of time for questions.",
   },
   {
-    id: "panels",
-    emoji: "🗣️",
-    kind: "Panels",
-    title: "Panels and fireside chats",
+    id: "hackathon-judge",
+    emoji: "🧑🏽‍⚖️",
+    kind: "Judging",
+    title: "Hackathon judge",
     description:
-      "AI adoption at work, building with agents as an engineer or not, and hiring and career growth in the AI era.",
+      "For hackathons built around AI and agents. Every team gets real product feedback on what's working and what to try next.",
   },
 ];
 
 export const EVENT_FORMAT_NOTE =
-  "I prioritize in-person events in the Bay Area and travel for the right fit. Virtual is case by case.";
+  "I prioritize conferences and in-person events, in the Bay Area or anywhere that covers travel. Podcasts and virtual events are case by case.";
 
 export interface JudgingRole {
   event: string;

@@ -96,7 +96,7 @@ export default function SpeakingPage() {
       <PageHeader
         label="Events"
         heading="Speaking 🎤"
-        description="I judge hackathons, run hands-on workshops and give talks about building with AI agents and growing as a Latina in tech. I'm based in the Bay Area and I love showing up for students. 🙌🏽"
+        description="I give talks and run hands-on workshops about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
           <Image
             src="/images/assets/speaking-microphone.png"
@@ -128,10 +128,10 @@ export default function SpeakingPage() {
           <SectionHeader
             id="invite-heading"
             label="Invite Me"
-            title={<>Invite Me to Judge, Speak or Run a Workshop <span className="whitespace-nowrap">🙌🏽</span></>}
+            title={<>Invite Me to Speak, Teach or Join a Panel <span className="whitespace-nowrap">🙌🏽</span></>}
           />
           <p className="mt-4 max-w-2xl text-base text-ink-muted sm:text-lg">
-            Hackathon judging is the easiest yes. Tell me about your event and I&apos;ll reply within a week.
+            Developer conferences first, then engineering teams, podcasts and community events. Tell me about yours and I&apos;ll reply within a week.
           </p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {speakingOffers.map((offer, i) => (
