@@ -682,7 +682,7 @@ export default async function PostPage({ params }: PageProps) {
 
       {headings.length >= 3 && (
         <aside className="hidden xl:block">
-          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto [scrollbar-width:thin]">
             <TableOfContents headings={headings} />
           </div>
         </aside>

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/metadata";
+import type { Organization } from "@/lib/types";
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -30,6 +31,18 @@ export function PersonJsonLd() {
         "@type": "CollegeOrUniversity",
         name: "Hampton University",
         url: "https://www.hamptonu.edu",
+      },
+    ],
+    memberOf: [
+      {
+        "@type": "Organization",
+        name: "Techqueria",
+        url: "https://techqueria.org",
+      },
+      {
+        "@type": "Organization",
+        name: "Latinas in Tech",
+        url: "https://latinasintech.org",
       },
     ],
     knowsAbout: [
@@ -163,6 +176,40 @@ export function WebSiteJsonLd() {
       name: siteConfig.author,
     },
     description: siteConfig.description,
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+const ORG_SCHEMA_TYPES: Record<Organization["type"], string> = {
+  employer: "Organization",
+  community: "Organization",
+  conference: "Organization",
+  media: "NewsMediaOrganization",
+  education: "EducationalOrganization",
+};
+
+/** Absolute URL for a site-relative path, unchanged when already absolute */
+function absoluteUrl(path: string): string {
+  return path.startsWith("http") ? path : `${siteConfig.siteUrl}${path}`;
+}
+
+export function OrganizationJsonLd({ org }: { org: Organization }) {
+  const pageUrl = `${siteConfig.siteUrl}/organizations/${org.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ORG_SCHEMA_TYPES[org.type],
+    "@id": `${pageUrl}#organization`,
+    name: org.name,
+    ...(org.description && { description: org.description }),
+    ...(org.url && { url: org.url, sameAs: [org.url] }),
+    ...(org.logo && { logo: absoluteUrl(org.logo) }),
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
   };
 
   return (
