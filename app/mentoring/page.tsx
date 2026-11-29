@@ -13,7 +13,7 @@ import { GoogleAdsTag, googleAdsTagEnabled } from "@/components/layout/google-ad
 export const metadata: Metadata = buildMetadata({
   title: "Work With Me",
   description:
-    "Work with Frances Coronel: affordable career coaching for early and mid-career engineers, 1:1 coaching on working with AI coding agents, and talks.",
+    "Work with Frances Coronel: affordable career and AI coaching for women in software engineering, especially early in their careers, plus talks and panels.",
   path: "/mentoring",
   ogImage: "/images/og/mentoring.jpg",
 });
@@ -152,7 +152,7 @@ export default function MentoringPage() {
       <PageHeader
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
-        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. I coach engineers through interviews, promotions and job searches, and I help people and teams get real work done with AI coding agents. Real talk from someone who's been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
+        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. My coaching is built for women in software engineering, especially early in your career: interviews, promotions, job searches, and getting real work done with AI coding agents. Real talk and fair prices from a Latina engineer who has been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
