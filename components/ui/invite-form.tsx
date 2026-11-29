@@ -126,7 +126,7 @@ export function InviteForm() {
       const res = await fetch("/api/invite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot, startedAt: startedAt.current, ref }),
+        body: JSON.stringify({ ...values, website: honeypot, fillMs: Date.now() - startedAt.current, ref }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {

@@ -73,7 +73,7 @@ describe("InviteForm", () => {
     expect(url).toBe("/api/invite");
     const body = JSON.parse(init.body as string);
     expect(body).toMatchObject({ name: "Ada Lovelace", askType: "workshop", format: "in-person", website: "", ref: "home" });
-    expect(typeof body.startedAt).toBe("number");
+    expect(typeof body.fillMs).toBe("number");
 
     await act(async () => resolve(jsonResponse(200, { success: true })));
     expect(screen.getByRole("heading", { name: "Invite sent 🎉" })).toHaveFocus();

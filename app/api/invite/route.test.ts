@@ -25,7 +25,7 @@ function inviteRequest(body: unknown, ip = `10.1.0.${++ipCounter}`) {
   });
 }
 
-const filled = (extra: Record<string, unknown> = {}) => ({ ...valid, startedAt: Date.now() - MIN_FILL_MS - 1, ...extra });
+const filled = (extra: Record<string, unknown> = {}) => ({ ...valid, fillMs: MIN_FILL_MS + 1, ...extra });
 
 function resend(status = 200, json: unknown = {}) {
   return { ok: status < 300, status, json: async () => json } as Response;
@@ -71,7 +71,7 @@ describe("POST /api/invite", () => {
   it("silently drops bots that fill the honeypot or post too fast", async () => {
     const fetchMock = vi.fn(async () => resend());
     vi.stubGlobal("fetch", fetchMock);
-    for (const body of [filled({ website: "spam.example" }), { ...valid, startedAt: Date.now() }, valid]) {
+    for (const body of [filled({ website: "spam.example" }), { ...valid, fillMs: 500 }, valid]) {
       const res = await POST(inviteRequest(body));
       expect(res.status).toBe(200);
     }

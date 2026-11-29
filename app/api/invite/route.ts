@@ -42,8 +42,9 @@ export async function POST(request: Request) {
 
   // Spam traps: a hidden field only bots fill, and a form sent faster than a
   // person could type it. Bots get a normal success so they don't adapt.
-  const startedAt = Number(body?.startedAt);
-  const tooFast = !Number.isFinite(startedAt) || Date.now() - startedAt < MIN_FILL_MS;
+  // Measured in the browser so a skewed device clock can't drop a real invite.
+  const fillMs = Number(body?.fillMs);
+  const tooFast = !Number.isFinite(fillMs) || fillMs < MIN_FILL_MS;
   if ((typeof body?.website === "string" && body.website !== "") || tooFast) {
     return NextResponse.json({ success: true });
   }
