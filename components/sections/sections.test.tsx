@@ -22,7 +22,7 @@ describe("ActionCards", () => {
   it("renders the four default cards linking to the main pages", () => {
     render(<ActionCards />);
     const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/work", "/#newsletter"]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/mentoring", "/#newsletter"]);
     expect(screen.queryByText("Book a 1:1 session with me")).not.toBeInTheDocument();
   });
 
@@ -158,7 +158,7 @@ describe("CredentialsMarquee", () => {
     const slack = screen.getAllByRole("link", { name: "Agentic SDLC @ Slack" });
     expect(slack).toHaveLength(2);
     expect(slack[0]).toHaveAttribute("href", "/experience/senior-software-engineer-agentic-sdlc");
-    expect(screen.getAllByRole("link")).toHaveLength(20);
+    expect(screen.getAllByRole("link")).toHaveLength(16);
   });
 });
 
