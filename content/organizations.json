@@ -11,7 +11,7 @@
     "name": "Tech Queens",
     "slug": "tech-queens",
     "logo": "/images/organizations/tech-queens.jpg",
-    "url": "https://anchor.fm/tech-queens",
+    "url": "https://creators.spotify.com/pod/profile/tech-queens/",
     "type": "community",
     "description": "Tech Queens is the first and only podcast that focuses solely on the stories and advice shared by women of color in tech."
   },
@@ -139,7 +139,7 @@
     "name": "Ghent School",
     "slug": "ghent-school",
     "logo": "/images/organizations/ghent-school.png",
-    "url": "https://www.npsk12.com/ghent",
+    "url": "https://gs.npsk12.com/",
     "type": "community",
     "description": "Ghent School is a public school located in Norfolk, VA. It's where I went for elementary and middle school. Ghent School's mission is to develop students who are highly motivated, mature, and self-confident."
   },
@@ -163,9 +163,9 @@
     "name": "ABC7 News",
     "slug": "abc7-news",
     "logo": "/images/organizations/abc7-news.png",
-    "url": "https://abc7.com/",
+    "url": "https://abc7news.com/",
     "type": "community",
-    "description": "KABC-TV (channel 7) is a television station in Los Angeles, California, United States, serving as the West Coast flagship of the ABC network. Owned and operated by the network's ABC Owned Television Stations division, the station maintains studios in the Grand Central Business Centre of Glendale, an"
+    "description": "ABC7 News is the Bay Area's ABC station. It featured me in its Latino Heritage Month series in 2019."
   },
   {
     "name": "Goldman Sachs",
@@ -435,7 +435,7 @@
     "name": "Unidos US",
     "slug": "unidos-us",
     "logo": "/images/organizations/unidos-us.png",
-    "url": "https://www.unidosus.org/",
+    "url": "https://unidosus.org/",
     "type": "community",
     "description": "The largest national Hispanic civil rights and advocacy organization in the United States."
   },
@@ -443,7 +443,7 @@
     "name": "LTX Fest",
     "slug": "ltx-fest",
     "logo": "/images/organizations/ltx-fest.png",
-    "url": "https://ltxfest.com/",
+    "url": "",
     "type": "conference",
     "description": "A celebration of Latinx culture, innovation, and community."
   },
@@ -451,7 +451,7 @@
     "name": "Coro Northern California",
     "slug": "coro-northern-california",
     "logo": "/images/organizations/coro-northern-california.svg",
-    "url": "https://coronorcal.org/",
+    "url": "https://coroca.org/",
     "type": "community",
     "description": "Leadership development organization for civic engagement in Northern California."
   },
@@ -459,9 +459,9 @@
     "name": "Women Who Code",
     "slug": "women-who-code",
     "logo": "/images/organizations/women-who-code.png",
-    "url": "https://www.womenwhocode.com/",
+    "url": "",
     "type": "community",
-    "description": "Global nonprofit dedicated to inspiring women to excel in technology careers."
+    "description": "Global nonprofit that inspired women to excel in tech careers. I took part in its events and newsletter before it closed in 2024."
   },
   {
     "name": "SMASH",
