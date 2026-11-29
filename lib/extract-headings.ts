@@ -6,13 +6,15 @@ export interface Heading {
 
 /**
  * Slugifies a heading text to match the IDs produced by rehype-slug + github-slugger.
- * Algorithm: lowercase → remove non-word/non-space/non-hyphen chars → replace each space with a hyphen
- * (github-slugger keeps runs, so "A & B" becomes "a--b").
+ * Algorithm: lowercase → remove everything but letters, marks, numbers, underscores, spaces and hyphens
+ * → replace each space with a hyphen (github-slugger keeps runs, so "A & B" becomes "a--b").
+ * Unicode-aware like github-slugger: "Sueño" keeps its ñ, and an emoji's variation selector (U+FE0F,
+ * a mark) stays in the id, so "Andrew ❤️" becomes "andrew-\uFE0F" on both sides.
  */
 function slugify(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\s-]/gu, "")
     .replace(/ /g, "-");
 }
 

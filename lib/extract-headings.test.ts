@@ -27,6 +27,15 @@ describe("extractHeadings", () => {
     ]);
   });
 
+  it("matches rehype-slug for accented letters and emoji with a variation selector", () => {
+    const content = ["## Sueño & Luna", "## Andrew \u2764\uFE0F", "## Proudest of 🏆"].join("\n");
+    expect(extractHeadings(content).map((h) => h.id)).toEqual([
+      "sueño--luna",
+      "andrew-\uFE0F",
+      "proudest-of-",
+    ]);
+  });
+
   it("adds numeric suffixes to duplicate headings", () => {
     const content = ["## Notes", "## Notes", "### Notes"].join("\n");
     expect(extractHeadings(content).map((h) => h.id)).toEqual(["notes", "notes-1", "notes-2"]);
