@@ -104,11 +104,10 @@
   /* Accent — brick red, the one accent hue (links, labels, primary buttons) */
   --color-accent: #9e2b25;      /* = horchata-700; 6.9:1 on horchata-50, 7.4:1 under white text */
   --color-accent-dark: #7a1e1a; /* = horchata-800, hover */
-  /* Brick tint for dark mode — horchata-600+ all fail AA on navy surfaces.
-     #f0b0a8 hits 5.1:1 on navy-700, 6.1:1 on navy-800, 7.3:1 on navy-900, 8.9:1 on navy-950;
-     navy-950 text on it is 8.9:1, so it also works as the dark mode button fill */
+  /* Brick tint for teal sections in light mode (the newsletter block): 7.3:1 on navy-900,
+     and navy-950 text on it is 8.9:1. Dark mode swaps it for a true brick red in .dark below. */
   --color-accent-light: #f0b0a8;
-  --color-accent-pale: #f5c4bd; /* dark mode button hover */
+  --color-accent-pale: #f5c4bd; /* button hover */
 
   /* Semantic colors — they flip with the theme (values in :root and .dark below),
      so components can use bg-surface / text-ink / border-line without a dark: pair */
@@ -200,8 +199,10 @@
    Light mode keeps the teal charcoal + linen ramps above. In dark mode the
    navy steps used for surfaces and borders (300-950) and the linen steps used
    for text (100-500) are remapped here, so every dark: class and semantic
-   token follows without touching components. The brick red accent is unchanged:
-   accent-light #f0b0a8 is 10.4:1 on the page and 9.6:1 on cards. */
+   token follows without touching components.
+   Accent: accent-light becomes a true brick red for text (#e5534b: 5.1:1 on the
+   page, 4.7:1 on cards). Buttons use a deeper brick fill with white text
+   (#c2362e: 5.4:1, hover #a8302a: 6.7:1), and the fill is 3.5:1 against the page. */
 .dark {
   --color-navy-300: #8a8f98;
   --color-navy-400: #6b7079;
@@ -216,6 +217,8 @@
   --color-horchata-300: #b8bcc3; /* secondary text */
   --color-horchata-400: #c9cdd3; /* links */
   --color-horchata-500: #9a9fa8;
+  --color-accent-light: #e5534b; /* links, section labels */
+  --color-accent-pale: #ee6a62;
 
   --surface: var(--color-navy-900);
   --surface-muted: var(--color-navy-950);
@@ -224,9 +227,9 @@
   --ink-muted: var(--color-horchata-300);
   --line: var(--color-navy-700);
   --brand: var(--color-accent-light);
-  --brand-fill: var(--color-accent-light);
-  --brand-fill-hover: var(--color-accent-pale);
-  --on-brand: var(--color-navy-950);
+  --brand-fill: #c2362e;
+  --brand-fill-hover: #a8302a;
+  --on-brand: #ffffff;
   --success: #9fd4ae;
   --success-soft: #1f3d2c;
   --info: #a3cfde;
@@ -234,7 +237,7 @@
   --warning: #efc685;
   --warning-soft: #45361a;
   --danger: var(--color-accent-light);
-  --danger-soft: #4a2421;
+  --danger-soft: #2e1514;
 }
 
 body {

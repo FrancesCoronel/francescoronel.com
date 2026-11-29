@@ -72,7 +72,7 @@ export function Nav() {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="rounded-full bg-horchata-700 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale"
+              className="rounded-full bg-horchata-700 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
             >
               Contact
             </Link>
@@ -141,7 +141,7 @@ export function Nav() {
             </div>
             <Link
               href="/contact"
-              className="block rounded-full bg-horchata-700 py-2 text-center text-sm font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale"
+              className="block rounded-full bg-horchata-700 py-2 text-center text-sm font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
               onClick={() => setMobileOpen(false)}
             >
               Contact

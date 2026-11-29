@@ -55,6 +55,8 @@ const darkModeColors = [
   { name: "horchata-300", hex: "#b8bcc3" },
   { name: "horchata-400", hex: "#c9cdd3" },
   { name: "horchata-500", hex: "#9a9fa8" },
+  { name: "accent-light", hex: "#e5534b" },
+  { name: "brand-fill", hex: "#c2362e" },
 ];
 
 // Semantic colors flip with the theme, so each swatch is drawn with the live token
@@ -65,9 +67,9 @@ const semanticColors = [
   { name: "ink", swatch: "bg-ink", light: "navy-900", dark: "#f4f5f6", usage: "Headings and body text" },
   { name: "ink-muted", swatch: "bg-ink-muted", light: "navy-600", dark: "#b8bcc3", usage: "Secondary text" },
   { name: "line", swatch: "bg-line", light: "horchata-200", dark: "graphite #26282c", usage: "Borders and dividers" },
-  { name: "brand", swatch: "bg-brand", light: "accent #9e2b25", dark: "accent-light #f0b0a8", usage: "Links and section labels" },
-  { name: "brand-fill", swatch: "bg-brand-fill", light: "accent #9e2b25", dark: "accent-light #f0b0a8", usage: "Primary buttons" },
-  { name: "on-brand", swatch: "bg-on-brand", light: "white", dark: "graphite #08090a", usage: "Text on primary buttons" },
+  { name: "brand", swatch: "bg-brand", light: "accent #9e2b25", dark: "accent-light #e5534b", usage: "Links and section labels" },
+  { name: "brand-fill", swatch: "bg-brand-fill", light: "accent #9e2b25", dark: "#c2362e", usage: "Primary buttons" },
+  { name: "on-brand", swatch: "bg-on-brand", light: "white", dark: "white", usage: "Text on primary buttons" },
 ];
 
 // Status colors: a text color plus a -soft background, each flipping with the theme.
@@ -76,7 +78,7 @@ const statusColors = [
   { name: "success", pill: "bg-success-soft text-success", light: "#2e6b45 on #e2efe4", dark: "#9fd4ae on #1f3d2c", usage: "Active, tips, open source" },
   { name: "info", pill: "bg-info-soft text-info", light: "#2d5f73 on #dfecf1", dark: "#a3cfde on #1c3a45", usage: "Notes, hackathons" },
   { name: "warning", pill: "bg-warning-soft text-warning", light: "#8a5410 on #f7ead2", dark: "#efc685 on #45361a", usage: "Cautions, podcasts" },
-  { name: "danger", pill: "bg-danger-soft text-danger", light: "#9e2b25 on #f8e3e0", dark: "#f0b0a8 on #4a2421", usage: "Errors, required fields" },
+  { name: "danger", pill: "bg-danger-soft text-danger", light: "#9e2b25 on #f8e3e0", dark: "#e5534b on #2e1514", usage: "Errors, required fields" },
 ];
 
 const typographyScale = [
@@ -172,7 +174,7 @@ export default function DesignSystemPage() {
           <p className="mt-2 text-sm text-navy-600 dark:text-white/70">
             Linen neutrals (50 to 500) for warm backgrounds and borders, then
             one brick red hue (600 to 950) for the accent. The accent is
-            horchata-700 (#9e2b25) in light mode and accent-light (#f0b0a8) in
+            horchata-700 (#9e2b25) in light mode and accent-light (#e5534b) in
             dark mode.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
@@ -189,7 +191,7 @@ export default function DesignSystemPage() {
             A cool near-black with neutral grays. In dark mode these values
             replace the navy steps used for surfaces and borders and the linen
             steps used for text, so every <code>dark:</code> class follows.
-            The brick red accent stays the same.
+            The accent becomes a brighter brick red for text, and buttons use a deeper brick with white text.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
             {darkModeColors.map((c) => (

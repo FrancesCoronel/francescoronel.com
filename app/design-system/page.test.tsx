@@ -15,7 +15,7 @@ describe("app/design-system/page", () => {
     expect(html).toContain('style="background-color:#b8352d"');
     expect(html).toContain(">horchata-600</p>");
     expect(html).toContain('style="background-color:#0f1012"');
-    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(35);
+    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(37);
   });
 
   it("renders a live swatch for every semantic token", () => {
