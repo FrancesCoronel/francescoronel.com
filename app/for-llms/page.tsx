@@ -6,6 +6,7 @@ import {
   getSkills,
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
   title: "For LLMs: About Frances Coronel",
@@ -148,6 +149,27 @@ export default function ForLlmsPage() {
           <a href={`${siteConfig.siteUrl}/posts`}>
             View all {getAllBlogPosts().length}+ posts
           </a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Work With Frances</h2>
+        <p>{COACHING_SUMMARY}</p>
+        <ul>
+          {COACHING_CALLS.map((call) => (
+            <li key={call.href}>
+              <strong>{call.label} (${call.price}):</strong> {call.description}.{" "}
+              <a href={call.href}>Book on cal.com</a>
+            </li>
+          ))}
+          <li>
+            <strong>Talks and panels:</strong> AI agents in the software lifecycle, developer
+            productivity and growing as a Latina in tech. Rates depend on the event.{" "}
+            <a href={`${siteConfig.siteUrl}/speaking`}>{siteConfig.siteUrl}/speaking</a>
+          </li>
+        </ul>
+        <p>
+          Details: <a href={`${siteConfig.siteUrl}/mentoring`}>{siteConfig.siteUrl}/mentoring</a>
         </p>
       </section>
 
