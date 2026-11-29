@@ -1,21 +1,21 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
-  EXCLUDED_FROM_FEATURED_ORGS,
   getAllBlogPosts,
   getExperiences,
   getOrganizations,
+  getOrganizationsByActivity,
   getSkills,
 } from "@/lib/content";
 import ForLlmsPage, { metadata } from "./page";
 
 vi.mock("@/lib/content", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/content")>();
-  return { ...actual, getOrganizations: vi.fn(actual.getOrganizations) };
+  return { ...actual, getOrganizationsByActivity: vi.fn(actual.getOrganizationsByActivity) };
 });
 
 afterEach(() => {
-  vi.mocked(getOrganizations).mockReset();
+  vi.mocked(getOrganizationsByActivity).mockReset();
 });
 
 describe("app/for-llms/page", () => {
@@ -37,23 +37,24 @@ describe("app/for-llms/page", () => {
     expect(html).toContain(`<p>${getSkills().map((s) => s.name).join(", ")}</p>`);
   });
 
-  it("caps featured organizations at 20, skipping excluded ones and linking when a url exists", () => {
+  it("lists every organization, most active first, with its page and description", () => {
     const html = renderToStaticMarkup(<ForLlmsPage />);
-    const featured = getOrganizations().filter((o) => !EXCLUDED_FROM_FEATURED_ORGS.has(o.slug));
-    expect(html).toContain(`...and ${featured.length - 20} more`);
-    expect(html).toContain("<li>Elpha</li>");
-    const linked = featured.find((o) => o.url)!;
-    expect(html).toContain(`<a href="${linked.url}">${linked.name}</a>`);
-    expect(html).not.toContain(">Accenture</a></li>");
+    const orgs = getOrganizations();
+    for (const org of orgs) {
+      expect(html).toContain(`href="https://francescoronel.com/organizations/${org.slug}"`);
+    }
+    const plain = orgs.find((o) => o.description && !/[&'"<>]/.test(o.description + o.name))!;
+    expect(html).toContain(`${plain.name}</a>: ${plain.description}`);
+    expect(html.indexOf("/organizations/slack\"")).toBeLessThan(html.indexOf("/organizations/ghent-school\""));
+    expect(html).toContain('href="https://francescoronel.com/organizations.json"');
   });
 
-  it("omits the 'more' link when there are 20 or fewer organizations", () => {
-    vi.mocked(getOrganizations).mockReturnValue([
+  it("lists an organization with no description by name only", () => {
+    vi.mocked(getOrganizationsByActivity).mockReturnValue([
       { name: "Only Org", slug: "only-org", logo: "", url: "", type: "community", description: "" },
     ]);
     const html = renderToStaticMarkup(<ForLlmsPage />);
-    expect(html).toContain("<li>Only Org</li>");
-    expect(html).not.toContain(" more</a>");
+    expect(html).toContain('<li><a href="https://francescoronel.com/organizations/only-org">Only Org</a></li>');
   });
 
   it("links the 20 most recent posts and the full archive", () => {

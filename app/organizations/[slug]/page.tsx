@@ -18,6 +18,7 @@ import { ExpandableGrid } from "@/components/ui/expandable-grid";
 import { siteConfig } from "@/lib/metadata";
 import {
   BreadcrumbJsonLd,
+  OrganizationJsonLd,
 } from "@/components/layout/json-ld";
 
 const DARK_SECTION = "border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950";
@@ -83,6 +84,7 @@ export default async function OrganizationDetailPage({
 
   return (
     <>
+      <OrganizationJsonLd org={org} />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: siteConfig.siteUrl },
