@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -8,6 +9,9 @@ export type AiWorkItem = {
   title: string;
   description: string;
   href: string;
+  image: string;
+  /** Describes the photo for screen readers */
+  imageAlt: string;
 };
 
 export const AI_WORK_ITEMS: AiWorkItem[] = [
@@ -17,6 +21,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "I bring AI agents into every step of how Slack builds software, from idea to production, and help engineers, PMs and designers use them with confidence.",
     href: "/experience/senior-software-engineer-agentic-sdlc",
+    image: "/images/speaking/github-universe-2026-slack-crew.jpeg",
+    imageAlt: "Frances with Slack teammates at GitHub Universe 2026",
   },
   {
     kind: "Talk",
@@ -24,6 +30,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "How a Claude Code setup I shared in a public channel grew into the front door to AI tooling for everyone at Slack.",
     href: "/posts/github-universe-2026-ship-and-tell",
+    image: "/images/speaking/github-universe-2026-config-slide.jpeg",
+    imageAlt: 'Frances on stage at GitHub Universe 2026 next to a slide that reads "My Claude Code config was a mess."',
   },
   {
     kind: "Event",
@@ -31,6 +39,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "I led a full day of keynotes and lightning talks on AI tooling for 350+ people at Salesforce Tower.",
     href: "/posts/tidepool-day-2026",
+    image: "/images/blog/tidepool-day-2026.jpeg",
+    imageAlt: "Tidepool Day at Salesforce Tower",
   },
   {
     kind: "Build",
@@ -38,6 +48,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
+    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-app-home-dashboard-L0iWoXt9jVqIprnhHfUeMpDy1V3EKa.png",
+    imageAlt: "The Madrina app home dashboard in Slack",
   },
 ];
 
@@ -69,7 +81,17 @@ export function AiWork({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {items.map((item) => (
-            <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col p-5">
+            <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/9] w-full bg-surface-muted">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
               <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 {item.kind}
               </p>
@@ -77,6 +99,7 @@ export function AiWork({
                 {item.title}
               </h3>
               <p className="mt-2 flex-1 text-sm text-ink-muted">{item.description}</p>
+              </div>
             </Card>
           ))}
         </div>

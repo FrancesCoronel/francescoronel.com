@@ -7,7 +7,10 @@ describe("AiWork", () => {
   it("renders a labelled section with every card", () => {
     const html = renderToStaticMarkup(<AiWork />);
     expect(html).toContain("Building With AI Agents");
-    for (const item of AI_WORK_ITEMS) expect(html).toContain(`href="${item.href}"`);
+    for (const item of AI_WORK_ITEMS) {
+      expect(html).toContain(`href="${item.href}"`);
+      expect(html).toContain(`alt="${item.imageAlt.replace(/"/g, "&quot;")}"`);
+    }
   });
 
   it("links only to posts and roles that exist", () => {
