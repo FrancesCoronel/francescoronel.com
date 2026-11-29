@@ -502,5 +502,101 @@
     "url": "https://www.notion.so",
     "type": "community",
     "description": "Notion's Latinx ERG, Gente, co-hosted an event with Latinx in Tech that I spoke at in 2023."
+  },
+  {
+    "name": "Anthropic",
+    "slug": "anthropic",
+    "logo": "/images/organizations/anthropic.svg",
+    "url": "https://www.anthropic.com/",
+    "type": "community",
+    "description": "AI company I've partnered with through Slack on AI enablement events like Tidepool Day, and whose Code with Claude hackathon I attended."
+  },
+  {
+    "name": "Springboard",
+    "slug": "springboard",
+    "logo": "/images/organizations/springboard.png",
+    "url": "https://www.springboard.com/",
+    "type": "employer",
+    "description": "Online bootcamp where I mentored software engineering students."
+  },
+  {
+    "name": "General Assembly",
+    "slug": "general-assembly",
+    "logo": "/images/organizations/general-assembly.jpg",
+    "url": "https://generalassemb.ly/",
+    "type": "employer",
+    "description": "Coding school where I taught web development courses in San Francisco."
+  },
+  {
+    "name": "Thinkful",
+    "slug": "thinkful",
+    "logo": "/images/organizations/thinkful.png",
+    "url": "https://www.thinkful.com/",
+    "type": "employer",
+    "description": "Online bootcamp, now part of Chegg Skills, where I mentored web development students."
+  },
+  {
+    "name": "Deep Atlas",
+    "slug": "deep-atlas",
+    "logo": "/images/organizations/deep-atlas.svg",
+    "url": "https://www.deepatlas.ai/",
+    "type": "education",
+    "description": "AI and machine learning bootcamp in San Francisco where I completed the Machine Learning Intensive in 2026."
+  },
+  {
+    "name": "ELC (Engineering Leadership Community)",
+    "slug": "elc",
+    "logo": "/images/organizations/elc.png",
+    "url": "https://sfelc.com/",
+    "type": "education",
+    "description": "Community for engineering leaders where I joined a peer group program run with UC Berkeley's Fung Institute."
+  },
+  {
+    "name": "Hack Reactor",
+    "slug": "hack-reactor",
+    "logo": "/images/organizations/hack-reactor.png",
+    "url": "https://www.hackreactor.com/",
+    "type": "education",
+    "description": "Coding bootcamp where I spoke to students in its Telegraph Track in 2019."
+  },
+  {
+    "name": "Latinas in Tech",
+    "slug": "latinas-in-tech",
+    "logo": "/images/organizations/latinas-in-tech.png",
+    "url": "https://latinasintech.org/",
+    "type": "community",
+    "description": "Nonprofit connecting Latina women in tech, where I've been a member, volunteer and speaker since 2018."
+  },
+  {
+    "name": "MakerSquare",
+    "slug": "makersquare",
+    "logo": "",
+    "url": "",
+    "type": "education",
+    "description": "Coding bootcamp, later acquired by Hack Reactor, that I interviewed while researching bootcamps."
+  },
+  {
+    "name": "Make School",
+    "slug": "make-school",
+    "logo": "",
+    "url": "",
+    "type": "education",
+    "description": "Bay Area computer science college whose students I featured on my Tech Queens podcast."
+  },
+  {
+    "name": "Code.org",
+    "slug": "code-org",
+    "logo": "/images/organizations/code-org.svg",
+    "url": "https://code.org/",
+    "type": "community",
+    "description": "Nonprofit behind the Hour of Code, where I volunteered in local schools as a technical volunteer."
+  },
+  {
+    "name": "Kent Hack Enough",
+    "slug": "kent-hack-enough",
+    "logo": "/images/organizations/kent-hack-enough.png",
+    "url": "https://khe.io/",
+    "type": "conference",
+    "description": "Kent State's hackathon, where my team's Leap Motion hack won an award in 2016."
   }
 ]

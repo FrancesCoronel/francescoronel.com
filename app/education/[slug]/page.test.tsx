@@ -16,7 +16,11 @@ vi.mock("@/lib/content", async (importOriginal) => {
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
-const elcWithoutLogo = () => ({ ...getEducation().find((e) => e.slug === "elc-peer-group-2025")!, logo: "" });
+const elcWithoutLogo = () => ({
+  ...getEducation().find((e) => e.slug === "elc-peer-group-2025")!,
+  institution: "Unlisted Leadership Program",
+  logo: "",
+});
 
 afterEach(() => {
   vi.mocked(getEducationBySlug).mockReset();
@@ -67,10 +71,10 @@ describe("app/education/[slug]/page", () => {
     const html = renderToStaticMarkup(await EducationPage(params("elc-peer-group-2025")));
     expect(html).toContain("Peer Group Program — Engineering Leadership");
     expect(html).toContain(
-      '<span class="rounded-full bg-horchata-100 px-3 py-1 text-sm font-medium text-navy-700 dark:bg-navy-800 dark:text-horchata-300">ELC (Engineering Leadership Community)</span>',
+      '<span class="rounded-full bg-horchata-100 px-3 py-1 text-sm font-medium text-navy-700 dark:bg-navy-800 dark:text-horchata-300">Unlisted Leadership Program</span>',
     );
     expect(html).not.toContain("Honors &amp; Activities");
-    expect(html).not.toContain('alt="ELC (Engineering Leadership Community)"');
+    expect(html).not.toContain('alt="Unlisted Leadership Program"');
   });
 
   it("links programs back to the Programs section on About", async () => {

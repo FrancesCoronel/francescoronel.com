@@ -12,6 +12,7 @@ vi.mock("@/lib/content", async (importOriginal) => {
     ...actual,
     getTestimonials: vi.fn(actual.getTestimonials),
     getEducation: vi.fn(actual.getEducation),
+    getExperiences: vi.fn(actual.getExperiences),
     getAwards: vi.fn(actual.getAwards),
   };
 });
@@ -108,6 +109,41 @@ describe("app/about/page", () => {
     expect(html).toContain('href="/education/known-degree"');
     expect(html).toContain("Mystery Academy");
     expect(html).toContain("Diploma");
+  });
+
+  it("links experience to organizations only when the company is known", () => {
+    vi.mocked(content.getExperiences).mockReturnValue([
+      {
+        title: "Engineer",
+        slug: "known-role",
+        company: "Slack",
+        companyLogo: "",
+        companyUrl: "",
+        location: "",
+        startDate: "2020-01-01",
+        endDate: null,
+        description: "",
+        highlights: [],
+        skills: [],
+      },
+      {
+        title: "Consultant",
+        slug: "mystery-role",
+        company: "Mystery Co",
+        companyLogo: "",
+        companyUrl: "",
+        location: "",
+        startDate: "2010-01-01",
+        endDate: "2011-01-01",
+        description: "",
+        highlights: [],
+        skills: [],
+      },
+    ]);
+    const html = render();
+    expect(html).toContain('href="/organizations/slack"');
+    expect(html).toContain("Mystery Co");
+    expect(html).not.toContain('href="/organizations/mystery-co"');
   });
 
   it("falls back to the first testimonials when none are featured", () => {

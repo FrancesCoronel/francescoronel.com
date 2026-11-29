@@ -1,6 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import OrganizationsPage, { metadata } from "./page";
+
+vi.mock("@/lib/content", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/content")>();
+  return {
+    ...actual,
+    getOrganizations: () => [
+      ...actual.getOrganizations(),
+      { name: "Unreferenced Org", slug: "unreferenced-org", logo: "", url: "", type: "community" as const, description: "" },
+    ],
+  };
+});
 
 describe("app/organizations/page", () => {
   it("exports metadata for the organizations index", () => {
@@ -15,8 +26,8 @@ describe("app/organizations/page", () => {
     expect(html).toContain('href="/organizations/slack"');
     // Cornell Tech is matched via education and projects
     expect(html).toContain('href="/organizations/cornell-tech"');
-    // Leland has no associated content at all
-    expect(html).not.toContain('href="/organizations/leland"');
+    // An org with no associated content at all is hidden
+    expect(html).not.toContain('href="/organizations/unreferenced-org"');
   });
 
   it("orders organizations by total references, most first", () => {
