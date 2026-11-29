@@ -307,3 +307,28 @@ describe("TimelineSection", () => {
     expect(container.querySelector("section")).toHaveClass("bg-horchata-100");
   });
 });
+
+describe("TimelineSection collapse", () => {
+  const items = getExperiences().map((e) => ({
+    title: e.title,
+    subtitle: e.company,
+    logo: e.companyLogo,
+    slug: e.slug,
+    startDate: e.startDate,
+    endDate: e.endDate,
+    description: e.description,
+    linkPrefix: "/experience",
+  }));
+
+  it("hides items after collapseAfter behind a button", () => {
+    render(<TimelineSection id="work" label="Career" heading="Experience 💼" items={items} collapseAfter={2} noun="roles" />);
+    expect(screen.getByRole("button", { name: new RegExp(`Show ${items.length - 2} earlier roles`) })).toBeInTheDocument();
+    expect(screen.getByText(items[0].title).closest("[hidden]")).toBeNull();
+    expect(screen.getAllByText(items[items.length - 1].title)[0].closest("[hidden]")).not.toBeNull();
+  });
+
+  it("shows everything when there are few items", () => {
+    render(<TimelineSection id="work" label="Career" heading="Experience 💼" items={items.slice(0, 2)} collapseAfter={5} />);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
