@@ -29,6 +29,7 @@ import { TestimonialsPreview } from "@/components/sections/testimonials-preview"
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { buttonClasses } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SectionJumpNav } from "@/components/ui/section-jump-nav";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
@@ -272,8 +273,21 @@ export default function AboutPage() {
         </a>
       </PageHeader>
 
+      <SectionJumpNav
+        links={[
+          { id: "bio", label: "Bio" },
+          { id: "experience", label: "Experience" },
+          { id: "education", label: "Education" },
+          { id: "awards", label: "Awards" },
+          { id: "skills", label: "Skills" },
+          { id: "testimonials", label: "Testimonials" },
+        ]}
+      />
+
       {/* Bio */}
-      <BioSection variants={bioVariants} />
+      <div id="bio" className="scroll-mt-32">
+        <BioSection variants={bioVariants} />
+      </div>
 
       {/* Experience Timeline */}
       <TimelineSection
@@ -281,6 +295,8 @@ export default function AboutPage() {
         label="Career"
         heading="Experience 💼"
         items={experienceItems}
+        collapseAfter={5}
+        noun="roles"
       />
 
       {/* Education Timeline */}
@@ -292,7 +308,7 @@ export default function AboutPage() {
         dark
       >
         {programItems.length > 0 && (
-          <div id="programs" className="mt-16 scroll-mt-20">
+          <div id="programs" className="mt-16 scroll-mt-32">
             <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
               Programs
             </p>
@@ -313,12 +329,12 @@ export default function AboutPage() {
       <MemojiSection />
 
       {/* Awards */}
-      <div id="awards">
+      <div id="awards" className="scroll-mt-32">
         <AwardsSection awards={awards} blogPostMap={awardBlogPosts} />
       </div>
 
       {/* Skills */}
-      <section className="py-16 md:py-20">
+      <section id="skills" className="scroll-mt-32 py-16 md:py-20">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
             Expertise
@@ -354,7 +370,9 @@ export default function AboutPage() {
       <OrganizationsPreview organizations={organizations} />
 
       {/* Testimonials */}
-      <TestimonialsPreview testimonials={displayTestimonials} sectionClassName="border-y border-horchata-200 bg-horchata-50 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-900" />
+      <div id="testimonials" className="scroll-mt-32">
+        <TestimonialsPreview testimonials={displayTestimonials} sectionClassName="border-y border-horchata-200 bg-horchata-50 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-900" />
+      </div>
 
       {/* Stats */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
