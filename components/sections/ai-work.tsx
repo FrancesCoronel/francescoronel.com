@@ -67,13 +67,13 @@ export function AiWork({
             Talks &amp; events →
           </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           {items.map((item) => (
             <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col p-5">
               <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 {item.kind}
               </p>
-              <h3 className="mt-2 font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
+              <h3 className="mt-2 text-xl font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
                 {item.title}
               </h3>
               <p className="mt-2 flex-1 text-sm text-ink-muted">{item.description}</p>
