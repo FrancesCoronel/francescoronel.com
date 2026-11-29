@@ -105,6 +105,24 @@ describe("TableOfContents", () => {
     expect(current()).toHaveLength(0);
   });
 
+  it("batches scroll events into one update per animation frame", () => {
+    const pending: FrameRequestCallback[] = [];
+    const raf = vi.fn((cb: FrameRequestCallback) => pending.push(cb));
+    vi.stubGlobal("requestAnimationFrame", raf);
+    render(<TableOfContents headings={headings} />);
+
+    tops = { intro: 100, details: 2000 };
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(raf).toHaveBeenCalledTimes(1);
+    expect(current()).toHaveLength(0);
+
+    act(() => pending.shift()!(0));
+    expect(current().map((a) => a.textContent)).toEqual(["Intro"]);
+  });
+
   it("smooth-scrolls to a heading on click and marks it current", () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
