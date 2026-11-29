@@ -72,15 +72,16 @@ describe("app/speaking/page", () => {
     expect(html).toContain(`Past Events 📅 <span class="text-base font-normal text-navy-600 dark:text-white/60 sm:text-lg">(${count})</span>`);
   });
 
-  it("leads with an invite section of offer cards, hackathon judging first", () => {
+  it("leads with an invite section of offer cards, the featured talk first", () => {
     const html = renderToStaticMarkup(<SpeakingPage />);
     expect(html).toContain('href="#invite"');
     expect(html).toContain('id="invite"');
-    expect(html).toContain("Invite Me to Judge, Speak or Run a Workshop");
+    expect(html).toContain("Invite Me to Speak, Teach or Join a Panel");
     const titles = speakingOffers.map((o) => html.indexOf(o.title.replace(/'/g, "&#x27;")));
     expect(titles.every((i) => i > 0)).toBe(true);
     expect(titles[0]).toBe(Math.min(...titles));
-    expect(html).toContain("Easiest yes");
+    expect(html).toContain("GitHub Universe 2026");
+    expect(html).not.toContain("Easiest yes");
     expect(html).toContain(EVENT_FORMAT_NOTE);
   });
 

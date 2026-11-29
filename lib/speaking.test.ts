@@ -10,8 +10,9 @@ describe("lib/speaking", () => {
     expect(inviteHref("a b")).toBe("/speaking?ref=a%20b#invite");
   });
 
-  it("leads with hackathon judging", () => {
-    expect(speakingOffers[0].id).toBe("hackathon-judge");
+  it("leads with the featured talk and keeps judging last", () => {
+    expect(speakingOffers[0].id).toBe("shared-ai-config-talk");
+    expect(speakingOffers.at(-1)?.id).toBe("hackathon-judge");
     expect(new Set(speakingOffers.map((o) => o.id)).size).toBe(speakingOffers.length);
   });
 

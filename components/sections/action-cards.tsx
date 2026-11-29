@@ -22,7 +22,7 @@ const defaultCards: CtaCard[] = [
   },
   {
     label: "Speaking",
-    description: "Invite me to judge or speak",
+    description: "Invite me to speak",
     href: inviteHref("home"),
     image: "/images/assets/speaking-microphone.png",
   },
