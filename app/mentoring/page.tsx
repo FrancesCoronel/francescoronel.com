@@ -152,7 +152,7 @@ export default function MentoringPage() {
       <PageHeader
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
-        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. My coaching is built for women in software engineering, especially early in your career: interviews, promotions, job searches, and getting real work done with AI coding agents. Real talk and fair prices from a Latina engineer who has been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
+        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. My coaching is built for women in software engineering, especially early in your career: interviews, promotions, job searches, and getting real work done with AI coding agents. Real talk from a Latina engineer who has been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
