@@ -554,7 +554,7 @@
   {
     "name": "Hack Reactor",
     "slug": "hack-reactor",
-    "logo": "",
+    "logo": "/images/organizations/hack-reactor.png",
     "url": "https://www.hackreactor.com/",
     "type": "education",
     "description": "Coding bootcamp where I spoke to students in its Telegraph Track in 2019."
@@ -562,7 +562,7 @@
   {
     "name": "Latinas in Tech",
     "slug": "latinas-in-tech",
-    "logo": "",
+    "logo": "/images/organizations/latinas-in-tech.png",
     "url": "https://latinasintech.org/",
     "type": "community",
     "description": "Nonprofit connecting Latina women in tech, where I've been a member, volunteer and speaker since 2018."
@@ -586,7 +586,7 @@
   {
     "name": "Code.org",
     "slug": "code-org",
-    "logo": "",
+    "logo": "/images/organizations/code-org.svg",
     "url": "https://code.org/",
     "type": "community",
     "description": "Nonprofit behind the Hour of Code, where I volunteered in local schools as a technical volunteer."
