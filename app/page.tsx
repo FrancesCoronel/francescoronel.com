@@ -3,13 +3,13 @@ import { Hero } from "@/components/sections/hero";
 import { CredentialsMarquee } from "@/components/sections/credentials-marquee";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
+import { AiWork } from "@/components/sections/ai-work";
 import { BlogCard } from "@/components/ui/blog-card";
 import { Timeline } from "@/components/ui/timeline";
 import {
   getAllBlogPosts,
   getBlogPostsByCategory,
   getExperiences,
-  getEducation,
   getCategoryMaps,
   getOrganizationByName,
   getProjects,
@@ -24,7 +24,6 @@ import mentoringData from "@/content/mentoring-sessions.json";
 import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
-import { LogoImage } from "@/components/ui/logo-image";
 
 export const metadata: Metadata = buildMetadata({
   path: "/",
@@ -55,10 +54,6 @@ export default async function HomePage() {
     if (t.includes("curriculum")) return false;
     return true;
   }).slice(0, 3);
-  const education = getEducation().filter(
-    (edu) =>
-      edu.degree.includes("Bachelor") || edu.degree.includes("Master")
-  );
   const { categoryImages } = getCategoryMaps();
 
   const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
@@ -114,6 +109,9 @@ export default async function HomePage() {
       )}
 
 
+      {/* AI work: light */}
+      <AiWork sectionClassName="py-16 md:py-20" />
+
       {/* Newsletter */}
       <NewsletterCTA />
 
@@ -134,7 +132,7 @@ export default async function HomePage() {
           };
         });
         return (
-          <section className="py-16 md:py-20">
+          <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
             <div className="mx-auto max-w-[var(--container-max)] px-6">
               <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -155,65 +153,6 @@ export default async function HomePage() {
           </section>
         );
       })()}
-
-      {/* Education — dark */}
-      {education.length > 0 && (
-        <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
-          <div className="mx-auto max-w-[var(--container-max)] px-6">
-            <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-                  Education
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-navy-900 dark:text-horchata-100 sm:text-3xl">Degrees 🎓</h2>
-              </div>
-              <Link
-                href="/about#education"
-                className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
-              >
-                View all degrees →
-              </Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {education.map((edu) => (
-                <Link
-                  key={edu.slug}
-                  href={`/education/${edu.slug}`}
-                  className="group flex cursor-pointer flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-3 transition-all hover:border-horchata-400 hover:shadow-lg sm:flex-row sm:items-start sm:gap-5 sm:p-6 dark:hover:border-navy-500"
-                >
-                  {edu.logo && (
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-horchata-50 sm:h-14 sm:w-14 dark:bg-navy-700">
-                      <LogoImage
-                        src={edu.logo}
-                        alt={edu.institution}
-                        width={56}
-                        height={56}
-                        className="h-9 w-9 rounded-lg object-contain sm:h-11 sm:w-11"
-                      />
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold leading-snug text-navy-900 group-hover:text-horchata-700 sm:text-lg dark:text-horchata-100 dark:group-hover:text-horchata-300">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-xs text-navy-600 sm:text-sm dark:text-white/70">
-                      {edu.institution}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-navy-600 dark:text-horchata-400">
-                      {formatDateRange(edu.startDate, edu.endDate)}
-                    </p>
-                    {edu.description && (
-                      <p className="mt-2 hidden text-sm text-navy-600 sm:block dark:text-horchata-400">
-                        {edu.description}
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Featured Projects */}
       {featuredProjects.length > 0 && (
