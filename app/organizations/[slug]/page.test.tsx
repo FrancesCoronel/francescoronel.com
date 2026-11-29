@@ -57,7 +57,7 @@ describe("app/organizations/[slug]/page", () => {
       const org = content.getOrganizationBySlug("builtin")!;
       vi.mocked(content.getContentByOrganization).mockReturnValueOnce({
         ...content.getContentByOrganization("builtin")!,
-        org: { ...org, description: "" },
+        org: { ...org, description: "", logo: "" },
       });
       const meta = await generateMetadata(params("builtin"));
       expect(meta.description).toBe(
