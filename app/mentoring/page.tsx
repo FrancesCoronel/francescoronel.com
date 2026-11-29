@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata } from "@/lib/metadata";
 import { CalEmbed } from "@/components/ui/cal-embed";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
@@ -152,7 +152,7 @@ export default function MentoringPage() {
       <PageHeader
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
-        description={`${totalSessions}+ sessions and ${hoursDisplay}+ hours of coaching so far. I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. You get honest, practical advice from a Latina engineer with ${YEARS_OF_EXPERIENCE}+ years in industry who builds AI developer tools every day.`}
+        description={`${totalSessions}+ sessions and ${hoursDisplay}+ hours of coaching so far. I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. You get honest, practical advice from a Latina engineer who has been coding since 2012 and builds AI developer tools every day.`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
