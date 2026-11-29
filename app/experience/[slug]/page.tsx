@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -13,6 +12,7 @@ import {
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 import { formatDateRange } from "@/lib/utils";
+import { LogoImage } from "@/components/ui/logo-image";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -59,7 +59,7 @@ export default async function ExperiencePage({ params }: PageProps) {
           <div className="flex items-start gap-4 sm:gap-6">
             {exp.companyLogo && (
               <div className="flex-shrink-0 overflow-hidden rounded-xl border border-horchata-200 bg-white p-2 shadow-sm dark:border-navy-700 dark:bg-navy-800">
-                <Image
+                <LogoImage
                   src={exp.companyLogo}
                   alt={exp.company}
                   width={72}

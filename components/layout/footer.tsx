@@ -1,4 +1,5 @@
 import React from "react";
+import { inviteHref } from "@/lib/speaking";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 
@@ -76,9 +77,11 @@ const footerNav = [
     links: [
       { href: "/essays", label: "Essays" },
       { href: "/speaking", label: "Speaking" },
+      { href: inviteHref("footer"), label: "Invite Me" },
       { href: "/work", label: "Work" },
       { href: "/about", label: "About" },
       { href: "/posts", label: "All Posts" },
+      { href: "/mentoring", label: "Work With Me" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -88,7 +91,6 @@ const footerNav = [
       { href: "/categories", label: "Categories" },
       { href: "/design-system", label: "Design System" },
       { href: "/giving", label: "Giving" },
-      { href: "/mentoring", label: "Mentoring" },
       { href: "/organizations", label: "Organizations" },
       { href: "/tags", label: "Tags" },
       { href: "/testimonials", label: "Testimonials" },
@@ -121,7 +123,7 @@ export function Footer() {
               Hi, I&apos;m Frances! 👋🏽
             </Link>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-navy-600 dark:text-white/70">
-              Senior Software Engineer on Slack’s Agentic SDLC team. I help whole companies build with AI agents, engineers and everyone else. 🚀
+              Senior Software Engineer on Slack’s Agentic SDLC team. I help engineers and everyone else build with AI agents. 🚀
             </p>
           </div>
 
@@ -152,14 +154,16 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Newsletter — full-width section with label+description left, form right */}
-        <div className="mt-12 border-t border-horchata-200 pt-8 dark:border-navy-700 sm:mt-16 lg:mt-20 lg:flex lg:items-center lg:justify-between">
+        {/* Newsletter — full-width section with label+description left, form right.
+            Hidden on pages that already show the big newsletter section (#newsletter),
+            so a page never asks for an email twice. */}
+        <div className="[body:has(#newsletter)_&]:hidden mt-12 border-t border-horchata-200 pt-8 dark:border-navy-700 sm:mt-16 lg:mt-20 lg:flex lg:items-center lg:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-navy-900 dark:text-horchata-100">
               Subscribe to my newsletter
             </h3>
             <p className="mt-1 text-sm text-navy-600 dark:text-white/60">
-              Notes on bringing AI agents to whole companies, plus new essays and talks. No spam.
+              Notes on building with AI agents, plus new essays and talks. No spam.
             </p>
           </div>
           <div className="mt-4 lg:mt-0">

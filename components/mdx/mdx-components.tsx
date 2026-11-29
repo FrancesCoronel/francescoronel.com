@@ -20,6 +20,7 @@ import { LinkPreview as LinkPreviewRSC } from "@/components/ui/link-preview";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const LinkPreview = LinkPreviewRSC as any as (props: { url: string }) => React.ReactElement;
 import type { MDXComponents } from "mdx/types";
+import { CardList } from "./card-list";
 
 
 function extractYouTubeId(url: string): string | null {
@@ -260,6 +261,7 @@ function MdxParagraph({
 }
 
 export const mdxComponents: MDXComponents = {
+  CardList,
   img: MdxImage,
   a: MdxLink,
   p: MdxParagraph,

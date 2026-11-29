@@ -22,7 +22,7 @@ describe("app/tags/page", () => {
     const html = renderToStaticMarkup(<TagsPage />);
     expect(html).toContain("Tags 🏷️");
     expect(html).toContain('href="/tags/ai"');
-    expect(html).not.toContain('href="/tags/personal-life"');
+    expect(html).not.toContain('href="/tags/latest-updates"');
   });
 
   it("sorts by count descending and treats a missing count as zero", () => {

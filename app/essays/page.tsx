@@ -11,7 +11,7 @@ import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 export const metadata: Metadata = buildMetadata({
   title: "Essays",
   description:
-    "Essays by Frances Coronel on how companies adopt agentic AI across the whole software lifecycle, engineering leadership, and building a career with intention.",
+    "Essays by Frances Coronel on how teams adopt agentic AI across the software lifecycle, and on building a career in tech with intention.",
   path: "/essays",
   ogImage: "/images/og/blog.jpg",
 });
