@@ -34,6 +34,7 @@ import nailedItEpisodes from "@/content/nailed-it-episodes.json";
 import nailedItContestants from "@/content/nailed-it-contestants.json";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
+import { LogoImage } from "@/components/ui/logo-image";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -93,6 +94,9 @@ export default async function PostPage({ params }: PageProps) {
     .filter((org): org is NonNullable<typeof org> => org != null);
 
   const { categoryImages } = getCategoryMaps();
+
+  // Event recaps end with an invite, since organizers often land on them
+  const isEventPost = post.categories.some((c) => c === "speaking" || c === "events");
 
   // ── Project layout ─────────────────────────────────────────
   if (post.postType === "project") {
@@ -399,7 +403,7 @@ export default async function PostPage({ params }: PageProps) {
                     className="group mt-3 flex items-center gap-3 text-sm font-medium text-navy-700 transition-colors hover:text-horchata-700 dark:text-horchata-200 dark:hover:text-horchata-400"
                   >
                     {orgData?.logo && (
-                      <Image
+                      <LogoImage
                         src={orgData.logo}
                         alt=""
                         width={32}
@@ -425,7 +429,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
 
         <NewsletterCTA />
-        <ConnectCTA variant="hire" />
+        <ConnectCTA variant={isEventPost ? "invite" : "hire"} />
       </>
     );
   }
@@ -616,7 +620,7 @@ export default async function PostPage({ params }: PageProps) {
                     className="flex items-center gap-2 rounded-lg bg-horchata-50 px-3 py-2 text-sm font-medium text-navy-700 transition-colors hover:bg-horchata-100 dark:bg-navy-800 dark:text-white/70 dark:hover:bg-navy-700"
                   >
                     {isOptimizable ? (
-                      <Image
+                      <LogoImage
                         src={logoSrc}
                         alt=""
                         width={32}
@@ -706,7 +710,7 @@ export default async function PostPage({ params }: PageProps) {
         </section>
       )}
 
-      <ConnectCTA variant="follow" />
+      <ConnectCTA variant={isEventPost ? "invite" : "follow"} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getBlogPostsByCategory, getOrganizations, getTestimonials } from "@/lib/content";
 import type { Organization, Testimonial } from "@/lib/types";
+import { EVENT_FORMAT_NOTE, pastJudging, speakingOffers } from "@/lib/speaking";
 import SpeakingPage, { metadata } from "./page";
 
 vi.mock("@/lib/content", async (importOriginal) => {
@@ -71,28 +72,41 @@ describe("app/speaking/page", () => {
     expect(html).toContain(`Past Events 📅 <span class="text-base font-normal text-navy-600 dark:text-white/60 sm:text-lg">(${count})</span>`);
   });
 
-  it("shows speaking-related testimonials when there are at least three", () => {
-    vi.mocked(getTestimonials).mockReturnValue([
-      testimonial("one", "Great talk"),
-      testimonial("two", "Wonderful panel"),
-      testimonial("plain", "Nice person"),
-      testimonial("three", "Excellent keynote"),
-    ]);
+  it("leads with an invite section of offer cards, the featured talk first", () => {
     const html = renderToStaticMarkup(<SpeakingPage />);
-    expect(html).toContain("What Attendees Say");
-    for (const slug of ["one", "two", "three"]) expect(html).toContain(`href="/testimonials/${slug}"`);
-    expect(html).not.toContain('href="/testimonials/plain"');
+    expect(html).toContain('href="#invite"');
+    expect(html).toContain('id="invite"');
+    expect(html).toContain("Invite Me to Speak, Teach or Join a Panel");
+    const titles = speakingOffers.map((o) => html.indexOf(o.title.replace(/'/g, "&#x27;")));
+    expect(titles.every((i) => i > 0)).toBe(true);
+    expect(titles[0]).toBe(Math.min(...titles));
+    expect(html).toContain("GitHub Universe 2026");
+    expect(html).not.toContain("Easiest yes");
+    expect(html).toContain(EVENT_FORMAT_NOTE);
   });
 
-  it("falls back to the first three testimonials otherwise", () => {
+  it("backs it up with stats and logos, and keeps past judging with the highlights", () => {
+    const html = renderToStaticMarkup(<SpeakingPage />);
+    expect(html).toContain("Why Organizers Say Yes");
+    expect(html).toContain('href="/organizations/github"');
+    const orgs = new Set(getBlogPostsByCategory("speaking").flatMap((p) => p.organizations)).size;
+    expect(html).toContain(`${orgs >= 100 ? Math.floor(orgs / 100) * 100 : Math.floor(orgs / 10) * 10}+`);
+    const highlights = html.indexOf("Featured Talks");
+    expect(html.indexOf("Past judging")).toBeGreaterThan(highlights);
+    for (const role of pastJudging) {
+      expect(html.indexOf(`href="/posts/${role.postSlug}"`)).toBeGreaterThan(highlights);
+    }
+  });
+
+  it("shows the hand-picked testimonials and skips any that are missing", () => {
     vi.mocked(getTestimonials).mockReturnValue([
-      testimonial("a", "Kind"),
-      testimonial("b", "Helpful"),
-      testimonial("c", "Great talk"),
-      testimonial("d", "Smart"),
+      testimonial("esteban-ordonez", "Great teacher"),
+      testimonial("someone-else", "Nice person"),
+      testimonial("jeunee-simon", "Powerhouse"),
     ]);
     const html = renderToStaticMarkup(<SpeakingPage />);
-    for (const slug of ["a", "b", "c"]) expect(html).toContain(`href="/testimonials/${slug}"`);
-    expect(html).not.toContain('href="/testimonials/d"');
+    expect(html).toContain('href="/testimonials/esteban-ordonez"');
+    expect(html).toContain('href="/testimonials/jeunee-simon"');
+    expect(html).not.toContain('href="/testimonials/someone-else"');
   });
 });

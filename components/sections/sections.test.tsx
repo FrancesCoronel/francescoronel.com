@@ -23,7 +23,7 @@ describe("ActionCards", () => {
   it("renders the four default cards linking to the main pages", () => {
     render(<ActionCards />);
     const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking", "/work", "/#newsletter"]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/work", "/#newsletter"]);
     expect(screen.queryByText("Book a 1:1 session with me")).not.toBeInTheDocument();
   });
 
@@ -135,8 +135,15 @@ describe("ConnectCTA", () => {
     expect(secondary).toHaveAttribute("target", "_blank");
   });
 
+  it("points the invite variant at the invite section and past events", () => {
+    render(<ConnectCTA variant="invite" />);
+    expect(screen.getByRole("link", { name: /Invite Me/ })).toHaveAttribute("href", "/speaking?ref=post#invite");
+    expect(screen.getByRole("link", { name: /See Past Events/ })).toHaveAttribute("href", "/speaking#past-events");
+  });
+
   it.each([
     ["speaking", "Want Me to Speak? 🎤"],
+    ["invite", "Want Me at Your Event? 🎤"],
     ["follow", "Stay in the Loop ✍🏽"],
     ["hire", "Let’s Work Together 💼"],
     ["contact", "Let's Connect 📨"],
