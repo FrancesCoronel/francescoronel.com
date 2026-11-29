@@ -31,7 +31,7 @@ const variants: Record<
   speaking: {
     heading: "Want Me to Speak? 🎤",
     description:
-      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Tell me about your event 🎤",
+      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Tell me about your event.",
     primaryLabel: "Invite Me",
     primaryHref: inviteHref("speaking-cta"),
     secondaryLabel: "Follow on LinkedIn",

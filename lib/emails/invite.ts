@@ -111,14 +111,14 @@ export function inviteAutoReplyEmail(invite: Pick<Invite, "name" | "eventName">)
   const subject = `Got your invite for ${eventName} 🙌🏽`;
   const lines = [
     `Hi ${name},`,
-    `Thank you for inviting me to ${eventName} 🙌🏽 I read every invite myself, and I'll get back to you within a week.`,
+    `Thank you for inviting me to ${eventName}. I read every invite myself, and I'll get back to you within a week.`,
     "If anything changes or you want to add details, just reply to this email.",
     "Talk soon,\nFrances 👋🏽",
   ];
   const text = lines.join("\n\n");
   const html = layout(
     "Invite received",
-    "Thank you for the invite 🙌🏽",
+    "Thank you for the invite.",
     lines
       .map(
         (line) =>
