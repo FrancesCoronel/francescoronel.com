@@ -10,6 +10,7 @@ import {
   getTestimonials,
   getAllBlogPosts,
   getBlogPostsByCategory,
+  getCategoryMaps,
   getTagHref,
   EXCLUDED_FROM_FEATURED_ORGS,
 } from "@/lib/content";
@@ -24,6 +25,7 @@ import { LanguagesSection } from "@/components/sections/languages-section";
 import { MemojiSection } from "@/components/sections/memoji-section";
 import { SkillIcon, getSkillUrl, getSkillEmoji, hasSkillIcon } from "@/components/ui/skill-icon";
 import { AwardsSection } from "@/components/sections/awards-section";
+import { PressSection } from "@/components/sections/press-section";
 import { OrganizationsPreview } from "@/components/sections/organizations-preview";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { ConnectCTA } from "@/components/sections/connect-cta";
@@ -186,6 +188,8 @@ export default function AboutPage() {
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const allPostsCount = roundDown(getAllBlogPosts().length);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
+  const pressPosts = getBlogPostsByCategory("press");
+  const { categoryImages } = getCategoryMaps();
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
@@ -316,6 +320,9 @@ export default function AboutPage() {
       <div id="awards">
         <AwardsSection awards={awards} blogPostMap={awardBlogPosts} />
       </div>
+
+      {/* Press */}
+      <PressSection posts={pressPosts.slice(0, 6)} total={pressPosts.length} categoryImages={categoryImages} />
 
       {/* Skills */}
       <section className="py-16 md:py-20">

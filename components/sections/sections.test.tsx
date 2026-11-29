@@ -13,6 +13,7 @@ import { LanguagesSection } from "./languages-section";
 import { MemojiSection } from "./memoji-section";
 import { NewsletterCTA } from "./newsletter-cta";
 import { OrganizationsPreview } from "./organizations-preview";
+import { PressSection } from "./press-section";
 import { TestimonialsPreview } from "./testimonials-preview";
 import { TimelineSection } from "./timeline-section";
 
@@ -305,5 +306,39 @@ describe("TimelineSection", () => {
       <TimelineSection id="edu" label="School" heading="Education" items={items} dark />
     );
     expect(container.querySelector("section")).toHaveClass("bg-horchata-100");
+  });
+});
+
+describe("PressSection", () => {
+  const post = {
+    slug: "featured-somewhere",
+    title: "Featured Somewhere",
+    date: "2026-01-01",
+    excerpt: "A feature.",
+    featuredImage: "",
+    categories: ["press"],
+    tags: [],
+    organizations: [],
+    skills: [],
+    readingTime: "1 min read",
+  } as unknown as Parameters<typeof PressSection>[0]["posts"][number];
+
+  it("renders nothing without press posts", () => {
+    const { container } = render(<PressSection posts={[]} total={0} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("renders its own section with the posts and a link to the Press category", () => {
+    const { container } = render(<PressSection posts={[post]} total={30} />);
+    expect(container.querySelector("section")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /In the Press/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View all 30 →" })).toHaveAttribute("href", "/categories/press");
+    expect(screen.getByRole("link", { name: "Featured Somewhere" })).toHaveAttribute("href", "/posts/featured-somewhere");
+  });
+
+  it("renders without a section when bare", () => {
+    const { container } = render(<PressSection posts={[post]} total={1} bare />);
+    expect(container.querySelector("section")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View all 1 →" })).toBeInTheDocument();
   });
 });
