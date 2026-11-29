@@ -75,7 +75,7 @@
 @theme {
   /* Colors — teal/charcoal + linen/raspberry palette (Frances Coronel Design System) */
 
-  /* navy-* → teal-charcoal ramp (dark bg = navy-900 = #253137) */
+  /* navy-* → teal-charcoal ramp (light mode text; remapped to graphite in .dark below) */
   --color-navy-50: #f1f4f5;
   --color-navy-100: #e1e7ea;
   --color-navy-200: #c3d0d5;
@@ -196,7 +196,27 @@
   --foreground: var(--ink);
 }
 
+/* Dark mode palette: graphite, a cool near-black with neutral grays.
+   Light mode keeps the teal charcoal + linen ramps above. In dark mode the
+   navy steps used for surfaces and borders (300-950) and the linen steps used
+   for text (100-500) are remapped here, so every dark: class and semantic
+   token follows without touching components. The brick red accent is unchanged:
+   accent-light #f0b0a8 is 10.4:1 on the page and 9.6:1 on cards. */
 .dark {
+  --color-navy-300: #8a8f98;
+  --color-navy-400: #6b7079;
+  --color-navy-500: #4b4f56;
+  --color-navy-600: #34373c;
+  --color-navy-700: #26282c; /* borders */
+  --color-navy-800: #18191c; /* cards */
+  --color-navy-900: #0f1012; /* page */
+  --color-navy-950: #08090a; /* alternating sections, text on accent buttons */
+  --color-horchata-100: #f4f5f6; /* headings and body text */
+  --color-horchata-200: #e2e4e7;
+  --color-horchata-300: #b8bcc3; /* secondary text */
+  --color-horchata-400: #c9cdd3; /* links */
+  --color-horchata-500: #9a9fa8;
+
   --surface: var(--color-navy-900);
   --surface-muted: var(--color-navy-950);
   --surface-raised: var(--color-navy-800);
