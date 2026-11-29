@@ -22,4 +22,11 @@ describe("LogoImage", () => {
     expect(dark.className).toBe("h-16 hidden dark:inline-block");
     expect(dark.getAttribute("src")).toContain("github-dark.png");
   });
+
+  it("passes a static import through without a dark variant", () => {
+    const { container } = render(
+      <LogoImage src={{ src: "/images/organizations/github.png", width: 64, height: 64 }} alt="GitHub" />,
+    );
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+  });
 });
