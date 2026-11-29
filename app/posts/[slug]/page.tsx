@@ -606,16 +606,17 @@ export default async function PostPage({ params }: PageProps) {
             </p>
             <div className="flex flex-wrap gap-3">
               {organizations.map((org) => {
-                let logoSrc = org.logo;
-                if (logoSrc.startsWith("//")) logoSrc = `https:${logoSrc}`;
-                const isOptimizable = canOptimize(logoSrc);
+                // Some orgs (e.g. anthropic, notion) have no logo yet: show the name alone
+                let logoSrc: string | undefined = org.logo;
+                if (logoSrc?.startsWith("//")) logoSrc = `https:${logoSrc}`;
+                const isOptimizable = logoSrc ? canOptimize(logoSrc) : false;
                 return (
                   <Link
                     key={org.slug}
                     href={`/organizations/${org.slug}`}
                     className="flex items-center gap-2 rounded-lg bg-horchata-50 px-3 py-2 text-sm font-medium text-navy-700 transition-colors hover:bg-horchata-100 dark:bg-navy-800 dark:text-white/70 dark:hover:bg-navy-700"
                   >
-                    {isOptimizable ? (
+                    {!logoSrc ? null : isOptimizable ? (
                       <Image
                         src={logoSrc}
                         alt=""
