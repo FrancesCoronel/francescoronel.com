@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
@@ -10,9 +11,9 @@ import { MentoringSessionsFeed } from "@/components/ui/mentoring-sessions-feed";
 import { GoogleAdsTag, googleAdsTagEnabled } from "@/components/layout/google-ads-tag";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mentoring",
+  title: "Work With Me",
   description:
-    "Book a mentoring call with Frances Coronel: career guidance, technical interviews, resume reviews, and more for current and aspiring software engineers.",
+    "Work with Frances Coronel: career coaching for early and mid-career engineers, 1:1 coaching on working with AI coding agents, team workshops, AI dev tools advising and talks.",
   path: "/mentoring",
   ogImage: "/images/og/mentoring.jpg",
 });
@@ -26,6 +27,7 @@ type PricingTier = {
   featured: boolean;
 };
 
+// Prices here must match the cal.com event types they link to.
 const pricingTiers: PricingTier[] = [
   {
     price: "$30",
@@ -38,53 +40,107 @@ const pricingTiers: PricingTier[] = [
   {
     price: "$65",
     label: "1-Hour Call",
-    description: "Deep dive on career strategy, interview prep, or portfolio review",
+    description: "Deep dive on career strategy, a mock interview, or a resume and LinkedIn review",
     href: "https://cal.com/francescoronel/mentoring-hour",
     cta: "Book a call",
     featured: false,
   },
 ];
 
+type Offer = {
+  emoji: string;
+  title: string;
+  audience: string;
+  description: string;
+  price: string;
+  href: string;
+  cta: string;
+};
+
+// Offers beyond the bookable calls start with a conversation on the contact page.
+const offers: Offer[] = [
+  {
+    emoji: "🤖",
+    title: "AI Workflow Coaching",
+    audience: "Engineers, PMs and designers",
+    description:
+      "One hour on your real setup. We get coding agents doing real work for you: prompts, configs, MCP servers, reviews and the habits that make agents worth trusting.",
+    price: "From $150 per hour",
+    href: "/contact",
+    cta: "Ask about AI coaching",
+  },
+  {
+    emoji: "🛠️",
+    title: "Team Workshops",
+    audience: "Engineering teams, or mixed teams of engineers, PMs and designers",
+    description:
+      "A hands-on workshop on working with coding agents across the whole software lifecycle, from idea to production, built from what I do every day on Slack's Agentic SDLC team.",
+    price: "From $2,500",
+    href: "/contact",
+    cta: "Plan a workshop",
+  },
+  {
+    emoji: "🧭",
+    title: "AI Dev Tools Advising",
+    audience: "Companies rolling out coding agents",
+    description:
+      "Help choosing, configuring and rolling out AI developer tools so they get used, not just bought: shared configs, internal catalogs, enablement days and cost controls.",
+    price: "Custom",
+    href: "/contact",
+    cta: "Start a conversation",
+  },
+  {
+    emoji: "🎤",
+    title: "Talks & Panels",
+    audience: "Conferences, companies and podcasts",
+    description:
+      "Talks on adopting agentic AI and on growing a career in tech, like my GitHub Universe talk on how a shared AI config became Slack's internal tool platform.",
+    price: "Speaking fee plus travel",
+    href: "/speaking",
+    cta: "See past talks",
+  },
+];
+
 const helpTopics = [
-  { emoji: "🎯", text: "Land your next role: job search strategy, resume reviews, and referral outreach that actually converts" },
-  { emoji: "🎤", text: "Ace the interview: behavioral and technical mock interviews with actionable feedback" },
-  { emoji: "💰", text: "Negotiate confidently: know your market value and make the ask" },
-  { emoji: "📈", text: "Get promoted: build your case, document your impact, and navigate the cycle" },
-  { emoji: "🦾", text: "Advocate for yourself: practical strategies for women and underrepresented engineers" },
-  { emoji: "📝", text: "Stand out on paper: LinkedIn, resume, and portfolio that open doors" },
-  { emoji: "🌐", text: "Break into open source: find projects, ship your first PR, and build in public" },
+  { emoji: "🎤", text: "Ace the interview: mock hiring manager interviews, your \"tell me about yourself\", and STAR stories with real numbers" },
+  { emoji: "📝", text: "Stand out on paper: resume and LinkedIn reviews that lead with impact, not responsibilities" },
+  { emoji: "🎯", text: "Land your next role: job search strategy after a layoff, tiered applications, and referrals that actually convert" },
+  { emoji: "📈", text: "Get unstuck and promoted: switching teams, building your case, and finding advocates" },
+  { emoji: "🤖", text: "Stay relevant with AI: what to learn now that agents write the code, and how to show impact with them" },
+  { emoji: "🦾", text: "Advocate for yourself: avoiding glue work and practical strategies for women and underrepresented engineers" },
+  { emoji: "🔄", text: "Pivot into tech: bootcamp-to-career transitions and non-traditional paths" },
   { emoji: "🎙️", text: "Get on stage: pitch, prep, and deliver a conference talk" },
-  { emoji: "🔄", text: "Pivot into tech: bootcamp-to-career transitions and non-traditional path navigation" },
+  { emoji: "💰", text: "Negotiate confidently: know your market value and make the ask" },
 ];
 
 const expertiseAreas = [
   {
+    title: "Working With AI Agents 🤖",
+    topics: [
+      "Coding agents across the whole software lifecycle",
+      "Shared AI configs, skills and MCP servers for teams",
+      "Bringing PMs, designers and other non-engineers along",
+      "Reviewing agent work without becoming the bottleneck",
+      "Keeping codebases healthy at agent scale",
+    ],
+  },
+  {
     title: "Software Engineering Careers 💻",
     topics: [
-      "Resume optimization and portfolio reviews",
+      "Behavioral and hiring manager interview prep",
+      "Resume and LinkedIn reviews",
       "Promotion planning and self-advocacy",
-      "Avoiding 'glue work' and staying on the technical track",
+      "Avoiding glue work and staying on the technical track",
       "Bootcamp to career transitions",
-      "Getting started with open source",
     ],
   },
   {
-    title: "Diversity & Inclusion 🌎",
+    title: "Latinas & Community in Tech 🌎",
     topics: [
-      "Recruiting underrepresented groups in tech",
+      "Navigating tech as a Latina or first-gen engineer",
       "Building and scaling Latinx ERGs",
-      "ERG launch strategies and resources",
       "Community building in the tech industry",
-    ],
-  },
-  {
-    title: "Technical Skills 🛠️",
-    topics: [
-      "TypeScript and React best practices",
-      "Progressive Web Apps (PWAs)",
-      "Static site generators and modern web tooling",
-      "Web performance optimization",
-      "Accessibility (a11y) and internationalization (i18n)",
+      "Finding mentors, sponsors and peers through Latina Dev",
     ],
   },
 ];
@@ -114,9 +170,9 @@ export default function MentoringPage() {
     <>
       {/* Hero */}
       <PageHeader
-        label="1-on-1 Coaching"
-        heading="Mentoring 💬"
-        description={`${totalSessions}+ sessions and ${hoursDisplay}+ hours in. I help software engineers land roles, get promoted, negotiate better offers, and build careers they're proud of. Real talk from someone who's been in the industry for ${YEARS_OF_EXPERIENCE}+ years.`}
+        label="Coaching, Workshops & Talks"
+        heading="Work With Me 🤝🏽"
+        description={`${totalSessions}+ coaching sessions and ${hoursDisplay}+ hours in. I coach engineers through interviews, promotions and job searches, and I help people and teams get real work done with AI coding agents. Real talk from someone who's been in the industry for ${YEARS_OF_EXPERIENCE}+ years and works on AI dev tools every day.`}
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
@@ -144,10 +200,10 @@ export default function MentoringPage() {
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-center text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-            Coaching
+            Career Coaching
           </p>
           <h2 className="mt-1 text-center text-2xl font-bold text-navy-900 dark:text-horchata-100">
-            Pricing 💸
+            Book a Call 💸
           </h2>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 max-w-2xl mx-auto">
@@ -185,6 +241,30 @@ export default function MentoringPage() {
               </a>
             ))}
           </div>
+
+          <div className="mt-16 text-center">
+            <SectionHeader label="Beyond 1:1 Calls" title="More Ways to Work Together 🤝🏽" size="md" />
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {offers.map((offer) => (
+              <Link
+                key={offer.title}
+                href={offer.href}
+                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow hover:shadow-lg"
+              >
+                <span className="text-3xl leading-none" aria-hidden="true">{offer.emoji}</span>
+                <h3 className="mt-4 text-lg font-bold text-ink">{offer.title}</h3>
+                <p className="mt-1 text-xs font-medium uppercase tracking-wide text-horchata-700 dark:text-accent-light">
+                  {offer.audience}
+                </p>
+                <p className="mt-3 flex-1 text-sm text-ink-muted">{offer.description}</p>
+                <p className="mt-4 text-sm font-bold text-ink">{offer.price}</p>
+                <span className="mt-3 text-sm font-medium text-horchata-800 group-hover:text-horchata-700 dark:text-horchata-400 dark:group-hover:text-horchata-200">
+                  {offer.cta} →
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -215,9 +295,9 @@ export default function MentoringPage() {
           <div className="flex items-center gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-                Mentoring
+                Career Coaching
               </p>
-              <h2 className="mt-1 text-xl font-bold text-navy-900 dark:text-horchata-100 sm:text-3xl">How I Can Help 🚀</h2>
+              <h2 className="mt-1 text-xl font-bold text-navy-900 dark:text-horchata-100 sm:text-3xl">What We Can Work On 🚀</h2>
             </div>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

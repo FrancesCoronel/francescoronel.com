@@ -20,7 +20,7 @@ const variants: Record<
   default: {
     heading: "Let\u2019s Connect \uD83D\uDC4B\uD83C\uDFFD",
     description:
-      "Want me to speak at your event, compare notes on bringing AI agents to your company, or just say hello? I\u2019d love to hear from you.",
+      "Want me to speak at your event, run a workshop on coding agents for your team, or just say hello? I\u2019d love to hear from you.",
     primaryLabel: "Get in Touch",
     primaryHref: "/contact",
     secondaryLabel: "Read the Essays",
@@ -38,9 +38,9 @@ const variants: Record<
     image: "/images/assets/speaking-microphone.png",
   },
   mentoring: {
-    heading: "Level Up Your Career 💬",
+    heading: "Let\u2019s Work Together 🤝🏽",
     description:
-      "Whether you\u2019re prepping for interviews, navigating a career transition, or leveling up as an engineer \u2014 I\u2019m here to help.",
+      "Prepping for interviews, getting unstuck, or getting your team shipping with AI agents? Book a call, or get in touch about workshops and advising.",
     primaryLabel: "Book a Session",
     primaryHref: "https://cal.com/francescoronel/mentoring",
     secondaryLabel: "Get in Touch",
@@ -60,7 +60,7 @@ const variants: Record<
   hire: {
     heading: "Let\u2019s Work Together \uD83D\uDCBC",
     description:
-      `${YEARS_OF_EXPERIENCE}+ years of software engineering experience, from startups to enterprise. Open to speaking, advising, and collaboration opportunities.`,
+      `${YEARS_OF_EXPERIENCE}+ years of software engineering experience, from startups to enterprise. Open to talks, workshops, and AI dev tools advising.`,
     primaryLabel: "Get in Touch",
     primaryHref: "/contact",
     secondaryLabel: "Book Me to Speak",

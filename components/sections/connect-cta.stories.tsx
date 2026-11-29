@@ -26,7 +26,7 @@ export const Speaking: Story = {
   },
 };
 
-/** Mentoring variant — "Level Up Your Career" with mentoring + contact buttons. */
+/** Mentoring variant — "Let’s Work Together" with mentoring + contact buttons. */
 export const Mentoring: Story = {
   args: {
     variant: "mentoring",
