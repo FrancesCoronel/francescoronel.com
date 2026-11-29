@@ -136,5 +136,5 @@ export function validateInvite(input: unknown): { ok: true; invite: Invite } | {
 
 /** First word of a name, capped, for the friendly greeting */
 export function firstName(name: string) {
-  return name.trim().split(/\s+/)[0]?.slice(0, 40) ?? "";
+  return name.trim().replace(/\s[\s\S]*$/, "").slice(0, 40);
 }

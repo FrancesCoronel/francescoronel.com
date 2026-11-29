@@ -110,6 +110,23 @@ describe("POST /api/invite", () => {
     expect(captureMessage).toHaveBeenCalledWith(expect.stringContaining("bad from"), "error");
   });
 
+  it("reports an unknown cause when Resend's error body isn't JSON", async () => {
+    const bad = { ok: false, status: 500, json: async () => Promise.reject(new Error("html")) } as unknown as Response;
+    vi.stubGlobal("fetch", vi.fn(async () => bad));
+    expect((await POST(inviteRequest(filled()))).status).toBe(502);
+    expect(captureMessage).toHaveBeenCalledWith(expect.stringContaining("(500): unknown"), "error");
+  });
+
+  it("escapes form text in the Slack ping and ignores Slack failures", async () => {
+    vi.stubEnv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/x");
+    const fetchMock = vi.fn().mockResolvedValueOnce(resend()).mockResolvedValueOnce(resend()).mockRejectedValueOnce(new Error("down"));
+    vi.stubGlobal("fetch", fetchMock);
+    const res = await POST(inviteRequest(filled({ eventName: "<!channel> & co" })));
+    expect(res.status).toBe(200);
+    const slack = JSON.parse((fetchMock.mock.calls[2] as unknown as [string, RequestInit])[1].body as string);
+    expect(slack.text).toContain("*&lt;!channel&gt; &amp; co*");
+  });
+
   it("still succeeds when only the auto-reply fails", async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(resend()).mockResolvedValueOnce(resend(500));
     vi.stubGlobal("fetch", fetchMock);

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { InviteForm } from "./invite-form";
@@ -99,6 +99,35 @@ describe("InviteForm", () => {
     expect(trackEvent).toHaveBeenLastCalledWith("invite_submit", expect.objectContaining({ status: "invalid" }));
   });
 
+  it("clears a field's error once it's edited", async () => {
+    const user = userEvent.setup();
+    render(<InviteForm />);
+    await user.click(screen.getByRole("button", { name: "Send my invite" }));
+    expect(screen.getByText("Please add your name.")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveFocus());
+    await user.type(screen.getByLabelText(/^Your name/), "A");
+    expect(screen.queryByText("Please add your name.")).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/^Your name/)).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("sends the honeypot and a direct ref when there's no ref, and copes with a non-JSON reply", async () => {
+    window.history.replaceState(null, "", "/speaking");
+    const fetchMock = stubFetch(() => Promise.resolve({ ok: false, status: 500, json: () => Promise.reject(new Error("html")) }));
+    const user = userEvent.setup();
+    render(<InviteForm />);
+    await fillRequired(user);
+    const trap = document.querySelector<HTMLInputElement>('input[name="website"]')!;
+    await act(async () => {
+      trap.focus();
+    });
+    await user.type(trap, "bot");
+    await user.click(screen.getByRole("button", { name: "Send my invite" }));
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toMatchObject({ website: "bot", ref: "direct" });
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(trackEvent).toHaveBeenLastCalledWith("invite_submit", expect.objectContaining({ status: "error", ref: "direct" }));
+  });
+
   it.each([
     [429, "rate_limited", /wait a few minutes/],
     [502, "error", /didn't send/],
@@ -113,13 +142,15 @@ describe("InviteForm", () => {
     expect(screen.getByRole("button", { name: "Send my invite" })).toBeEnabled();
   });
 
-  it("shows an error when the network fails", async () => {
+  it("shows an error when the network fails, and moves focus to it", async () => {
     stubFetch(() => Promise.reject(new Error("offline")));
     const user = userEvent.setup();
     render(<InviteForm />);
     await fillRequired(user);
     await user.click(screen.getByRole("button", { name: "Send my invite" }));
-    expect((await screen.findByRole("alert")).textContent).toMatch(/hello@francescoronel.com/);
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/hello@francescoronel.com/);
+    await waitFor(() => expect(alert).toHaveFocus());
     expect(trackEvent).toHaveBeenLastCalledWith("invite_submit", expect.objectContaining({ status: "error" }));
   });
 });

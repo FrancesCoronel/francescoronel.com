@@ -61,6 +61,13 @@ describe("validateInvite", () => {
     expect(result.errors.notes).toBe("Please keep this under 3000 characters.");
   });
 
+  it("keeps http links and rejects other protocols", () => {
+    const http = validateInvite({ ...validInvite, eventUrl: "http://calhacks.io/2027" });
+    expect(http.ok && http.invite.eventUrl).toBe("http://calhacks.io/2027");
+    const ftp = validateInvite({ ...validInvite, eventUrl: "ftp://calhacks.io" });
+    expect(!ftp.ok && ftp.errors.eventUrl).toBe("That link doesn't look right. Please check it.");
+  });
+
   it("ignores non-string values", () => {
     const result = validateInvite({ ...validInvite, name: 42 });
     expect(result.ok).toBe(false);
