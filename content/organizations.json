@@ -502,5 +502,12 @@
     "url": "https://www.notion.so",
     "type": "employer",
     "description": "Notion is an all-in-one workspace for notes, tasks, wikis, and databases."
+  },
+  {
+    "name": "Anthropic",
+    "slug": "anthropic",
+    "url": "https://www.anthropic.com",
+    "type": "community",
+    "description": "Anthropic is an AI safety and research company that builds Claude. In 2026 I partnered with their team on Tidepool Day, Claude Code enablement at Slack and the Code with Claude conference."
   }
 ]
