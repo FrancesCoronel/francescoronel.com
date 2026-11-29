@@ -19,17 +19,18 @@ const KB = 1024;
 type Budget = { script: number; css: number; font: number; image: number; total: number };
 
 // What every page shares (Next.js runtime, layout, nav, Latina Essential), with
-// per-page room for images. Measured 2026-11-29: scripts 232-242 KB, CSS 16 KB,
-// fonts 96-127 KB, images 43-158 KB, totals 458-615 KB.
+// per-page room for images. Measured on the CI runner 2026-11-29: scripts
+// 232-242 KB, CSS 16 KB, fonts 96-127 KB, images 18-342 KB, totals 439-798 KB.
+// Measure in CI, not locally: a local run loaded about half the image bytes.
 const shared = { script: 290 * KB, css: 24 * KB, font: 160 * KB };
 
 const PAGES: Record<string, Budget> = {
-  "/": { ...shared, image: 120 * KB, total: 560 * KB },
+  "/": { ...shared, image: 240 * KB, total: 700 * KB },
   "/about": { ...shared, image: 120 * KB, total: 640 * KB },
-  "/posts": { ...shared, image: 220 * KB, total: 740 * KB },
+  "/posts": { ...shared, image: 410 * KB, total: 960 * KB },
   "/posts/i-think-im-becoming-a-cracked-engineer": { ...shared, image: 160 * KB, total: 620 * KB },
   "/mentoring": { ...shared, image: 80 * KB, total: 570 * KB },
-  "/organizations": { ...shared, image: 100 * KB, total: 620 * KB },
+  "/organizations": { ...shared, image: 120 * KB, total: 660 * KB },
 };
 
 type Kind = keyof Omit<Budget, "total">;
