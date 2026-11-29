@@ -13,6 +13,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Docs-only PRs (Markdown outside content/, .claude/, PR and issue
+  # templates) can't change the site, so they skip the build-heavy checks
+  # below: coverage, web-quality and e2e. Everything else runs them all.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      site: ${{ steps.files.outputs.site }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then echo "site=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' > files.txt
+          if grep -qvE '^(\.claude/|\.github/(ISSUE_TEMPLATE/|PULL_REQUEST_TEMPLATE\.md|CONTRIBUTING\.md)|[^/]+\.md$|LICENSE)' files.txt; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only docs changed, so the site checks are skipped."
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          fi
+
   ci:
     uses: FrancesCoronel/workflows/.github/workflows/ci-node.yml@v1
     with:
@@ -24,6 +49,8 @@ jobs:
   # run in their own workflow; their browser coverage doesn't merge cleanly
   # with the unit project's, so it isn't counted here.
   coverage:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     uses: FrancesCoronel/workflows/.github/workflows/coverage.yml@v1
     with:
       min: 100
@@ -41,6 +68,8 @@ jobs:
   # about 5 minutes. Add a new page to the shard with the fewest.
   web-quality:
     name: web-quality (${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -76,6 +105,8 @@ jobs:
       urls: ${{ matrix.urls }}
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     uses: ./.github/workflows/e2e.yml
     permissions:
       contents: read
