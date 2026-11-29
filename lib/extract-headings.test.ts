@@ -42,4 +42,13 @@ describe("extractHeadings", () => {
   it("returns an empty list when there are no headings", () => {
     expect(extractHeadings("Just a paragraph.")).toEqual([]);
   });
+
+  it("keeps emoji variation selectors and accented letters in ids, like rehype-slug", () => {
+    const content = ["## Things I built 🛠️", "### On the road ✈️", "## Café con leche"].join("\n");
+    expect(extractHeadings(content).map((h) => h.id)).toEqual([
+      "things-i-built-\uFE0F",
+      "on-the-road-\uFE0F",
+      "café-con-leche",
+    ]);
+  });
 });
