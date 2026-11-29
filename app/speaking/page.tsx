@@ -7,12 +7,13 @@ import { OrgLogo } from "@/components/ui/org-logo";
 import { UpcomingEvents } from "@/components/ui/upcoming-events";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
-import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { InviteForm } from "@/components/ui/invite-form";
+import { TestimonialCard } from "@/components/ui/testimonial-card";
 import {
   EVENT_FORMAT_NOTE,
   organizerTestimonialSlugs,
@@ -96,7 +97,7 @@ export default function SpeakingPage() {
       <PageHeader
         label="Events"
         heading="Speaking 🎤"
-        description="I give talks and run hands-on workshops about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
+        description="I give talks and join panels about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
           <Image
             src="/images/assets/speaking-microphone.png"
@@ -159,15 +160,28 @@ export default function SpeakingPage() {
               <span aria-hidden="true">📍 </span>
               {EVENT_FORMAT_NOTE}
             </p>
-            <ButtonLink href="/contact" size="lg" className="shrink-0">
+            <ButtonLink href="#invite-form" size="lg" className="shrink-0">
               Send an invite <span aria-hidden="true">&rarr;</span>
             </ButtonLink>
           </div>
         </div>
       </section>
 
+      {/* Invite form */}
+      <section id="invite-form" aria-labelledby="invite-form-heading" className={`scroll-mt-20 ${LIGHT_SECTION}`}>
+        <div className="mx-auto max-w-3xl px-6">
+          <SectionHeader id="invite-form-heading" label="Let's Do This" title="Send an Invite 💌" />
+          <p className="mt-4 text-base text-ink-muted sm:text-lg">
+            Share a few details and I&apos;ll get back to you within a week. The more you tell me about your event, the faster I can say yes.
+          </p>
+          <div className="mt-10">
+            <InviteForm />
+          </div>
+        </div>
+      </section>
+
       {/* Proof */}
-      <section aria-labelledby="proof-heading" className={LIGHT_SECTION}>
+      <section aria-labelledby="proof-heading" className={DARK_SECTION}>
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader id="proof-heading" label="Track Record" title="Why Organizers Say Yes ✨" />
           <dl className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -205,11 +219,27 @@ export default function SpeakingPage() {
               </ul>
             </div>
           </div>
+
+          {organizerTestimonials.length > 0 && (
+            <div className="mt-12">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <h3 className="text-lg font-bold text-ink">What people say 💬</h3>
+                <Link
+                  href="/testimonials"
+                  className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
+                >
+                  See all testimonials →
+                </Link>
+              </div>
+              <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {organizerTestimonials.map((t) => (
+                  <TestimonialCard key={t.slug} testimonial={t} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
-
-      {/* Testimonials */}
-      <TestimonialsPreview testimonials={organizerTestimonials} heading="What People Say 💬" />
 
       {/* Featured Talks Grid */}
       <section className={LIGHT_SECTION}>
