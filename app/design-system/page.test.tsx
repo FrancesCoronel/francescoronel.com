@@ -8,13 +8,14 @@ describe("app/design-system/page", () => {
     expect(metadata.alternates?.canonical).toBe("https://francescoronel.com/design-system");
   });
 
-  it("renders a swatch for every navy and horchata color", () => {
+  it("renders a swatch for every navy, horchata and dark mode color", () => {
     const html = renderToStaticMarkup(<DesignSystemPage />);
     expect(html).toContain('style="background-color:#253137"');
     expect(html).toContain(">navy-900</p>");
     expect(html).toContain('style="background-color:#b8352d"');
     expect(html).toContain(">horchata-600</p>");
-    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(22);
+    expect(html).toContain('style="background-color:#0f1012"');
+    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(37);
   });
 
   it("renders a live swatch for every semantic token", () => {
