@@ -88,7 +88,7 @@ export default function SpeakingPage() {
   const stats = [
     { value: `${roundDown(speakingPosts.length)}+`, label: "events since 2015" },
     { value: `${YEARS_OF_EXPERIENCE}+`, label: "years building software" },
-    { value: "2017", label: "judging hackathons since" },
+    { value: `${roundDown(new Set(speakingPosts.flatMap((p) => p.organizations)).size)}+`, label: "organizations have hosted me" },
   ];
 
   return (
@@ -193,10 +193,10 @@ export default function SpeakingPage() {
             ))}
           </dl>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          <div className="mt-12">
             <div>
               <h3 className="text-lg font-bold text-ink">I&apos;ve spoken at 🎤</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
                 {proofOrgs.map((org) => (
                   <li key={org.slug}>
                     <Link
@@ -213,27 +213,6 @@ export default function SpeakingPage() {
                         avatarClassName="h-8 w-8 text-sm"
                       />
                       {org.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-ink">Past judging 🧑🏽‍⚖️</h3>
-              <ul className="mt-4 space-y-3">
-                {pastJudging.map((role) => (
-                  <li key={role.event}>
-                    <Link
-                      href={`/posts/${role.postSlug}`}
-                      className="group flex items-baseline justify-between gap-4 rounded-xl border border-line bg-surface-raised px-4 py-3 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
-                    >
-                      <span>
-                        <span className="block text-base font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-300">
-                          {role.event}
-                        </span>
-                        <span className="block text-sm text-ink-muted">{role.detail}</span>
-                      </span>
-                      <span className="shrink-0 text-sm text-ink-muted">{role.years}</span>
                     </Link>
                   </li>
                 ))}
@@ -311,6 +290,24 @@ export default function SpeakingPage() {
               );
             })}
           </div>
+
+          <h3 className="mt-12 text-lg font-bold text-ink">Past judging 🧑🏽‍⚖️</h3>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pastJudging.map((role) => (
+              <li key={role.event}>
+                <Link
+                  href={`/posts/${role.postSlug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
+                >
+                  <span className="text-xs font-medium text-ink-muted">{role.years}</span>
+                  <span className="mt-0.5 text-sm font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-300">
+                    {role.event}
+                  </span>
+                  <span className="mt-1 text-sm text-ink-muted">{role.detail}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

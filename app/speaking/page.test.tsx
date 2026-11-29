@@ -84,13 +84,17 @@ describe("app/speaking/page", () => {
     expect(html).toContain(EVENT_FORMAT_NOTE);
   });
 
-  it("backs it up with past judging that links to each post", () => {
+  it("backs it up with stats and logos, and keeps past judging with the highlights", () => {
     const html = renderToStaticMarkup(<SpeakingPage />);
     expect(html).toContain("Why Organizers Say Yes");
-    for (const role of pastJudging) {
-      expect(html).toContain(`href="/posts/${role.postSlug}"`);
-    }
     expect(html).toContain('href="/organizations/github"');
+    const orgs = new Set(getBlogPostsByCategory("speaking").flatMap((p) => p.organizations)).size;
+    expect(html).toContain(`${orgs >= 100 ? Math.floor(orgs / 100) * 100 : Math.floor(orgs / 10) * 10}+`);
+    const highlights = html.indexOf("Featured Talks");
+    expect(html.indexOf("Past judging")).toBeGreaterThan(highlights);
+    for (const role of pastJudging) {
+      expect(html.indexOf(`href="/posts/${role.postSlug}"`)).toBeGreaterThan(highlights);
+    }
   });
 
   it("shows the hand-picked testimonials and skips any that are missing", () => {
