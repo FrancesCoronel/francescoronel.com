@@ -373,6 +373,12 @@ const nextConfig: NextConfig = {
       { source: "/posts/interview-devleague", destination: "/posts/interview-with-devleague", permanent: true },
       { source: "/posts/interview-hack-reactor", destination: "/posts/interview-with-hack-reactor", permanent: true },
       { source: "/posts/interview-maker-square", destination: "/posts/interview-with-makersquare", permanent: true },
+      // Old Hugo URL whose 💻 got cut to three bytes; 746 visitors hit it in Aug to Nov 2026
+      { source: "/posts/my-experience-with-makersquare-%f0%9f%92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-%F0%9F%92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-%f0%9f%92%bb", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-f0-9f-92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare", destination: "/posts/interview-with-makersquare", permanent: true },
       { source: "/posts/interview-coding-dojo", destination: "/posts/interview-with-coding-dojo", permanent: true },
       // Retired category slugs
       { source: "/categories/tech-queens-podcast", destination: "/categories/podcast", permanent: true },

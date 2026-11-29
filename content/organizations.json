@@ -226,7 +226,7 @@
   {
     "name": "CodeNewbie",
     "slug": "codenewbie",
-    "logo": "/images/organizations/codenewbie.jpg",
+    "logo": "/images/organizations/codenewbie.png",
     "url": "https://www.codenewbie.org/",
     "type": "community",
     "description": "Community for people learning to code. I was on the CodeLand 2019 program committee and a podcast guest."
@@ -386,7 +386,7 @@
   {
     "name": "AAAI",
     "slug": "aaai",
-    "logo": "/images/organizations/aaai-logo.jpg",
+    "logo": "/images/organizations/aaai-logo.png",
     "url": "https://aaai.org/about-aaai/",
     "type": "conference",
     "description": "The leading association for AI research. I attended its 2015 conference as a student."
@@ -490,7 +490,7 @@
   {
     "name": "Leland",
     "slug": "leland",
-    "logo": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/logos/leland.svg",
+    "logo": "/images/organizations/leland.svg",
     "url": "https://www.joinleland.com",
     "type": "community",
     "description": "Coaching platform where I hosted an AMA on software engineering interviews in 2026."
@@ -522,7 +522,7 @@
   {
     "name": "General Assembly",
     "slug": "general-assembly",
-    "logo": "/images/organizations/general-assembly.jpg",
+    "logo": "/images/organizations/general-assembly.png",
     "url": "https://generalassemb.ly/",
     "type": "employer",
     "description": "Coding school where I taught web development courses in San Francisco."

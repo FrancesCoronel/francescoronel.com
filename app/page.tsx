@@ -24,6 +24,7 @@ import mentoringData from "@/content/mentoring-sessions.json";
 import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
+import { LogoImage } from "@/components/ui/logo-image";
 
 export const metadata: Metadata = buildMetadata({
   path: "/",
@@ -182,7 +183,7 @@ export default async function HomePage() {
                 >
                   {edu.logo && (
                     <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-horchata-50 sm:h-14 sm:w-14 dark:bg-navy-700">
-                      <Image
+                      <LogoImage
                         src={edu.logo}
                         alt={edu.institution}
                         width={56}

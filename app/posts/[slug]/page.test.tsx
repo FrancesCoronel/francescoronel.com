@@ -137,7 +137,9 @@ describe("app/posts/[slug]/page", () => {
     });
 
     it("uses the default image for a blog post without a featured image", async () => {
-      const meta = await generateMetadata(params("techquerias-job-board"));
+      const post = content.getPost("techquerias-job-board")!;
+      vi.mocked(content.getPost).mockReturnValueOnce({ ...post, featuredImage: "" });
+      const meta = await generateMetadata(params(post.slug));
       expect(meta.openGraph?.images).toEqual([
         expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
       ]);
