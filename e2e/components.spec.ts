@@ -142,9 +142,10 @@ test("newsletter — shows validation on empty submit", async ({ page }) => {
 // Submitting for real, with /api/newsletter faked so no email is sent and no
 // Resend quota is used. newsletter-live.spec.ts covers the real signup weekly.
 
-async function submitFooterSignup(page: Page, email = "reader@example.com") {
+// The home page shows the big newsletter section, which hides the footer form
+async function submitHomeSignup(page: Page, email = "reader@example.com") {
   await page.goto("/");
-  const input = page.locator("#newsletter-email-footer");
+  const input = page.locator("#newsletter-email-dark");
   await input.scrollIntoViewIfNeeded();
   await input.fill(email);
   await page.locator("form").filter({ has: input }).getByRole("button", { name: "Subscribe" }).click();
@@ -157,10 +158,10 @@ test("newsletter — signing up sends the email and asks to confirm", async ({ p
     await route.fulfill({ json: { success: true } });
   });
 
-  await submitFooterSignup(page);
+  await submitHomeSignup(page);
 
   await expect(page.getByText("Almost there! Check your inbox to confirm.")).toBeVisible();
-  await expect(page.locator("#newsletter-email-footer")).toHaveCount(0);
+  await expect(page.locator("#newsletter-email-dark")).toHaveCount(0);
   expect(sent).toEqual({ email: "reader@example.com" });
 });
 
@@ -169,16 +170,16 @@ test("newsletter — shows the error the server sends back", async ({ page }) =>
     route.fulfill({ status: 400, json: { error: "Please enter a valid email address." } }),
   );
 
-  await submitFooterSignup(page);
+  await submitHomeSignup(page);
 
   await expect(page.getByText("Please enter a valid email address.")).toBeVisible();
-  await expect(page.locator("#newsletter-email-footer")).toHaveValue("reader@example.com");
+  await expect(page.locator("#newsletter-email-dark")).toHaveValue("reader@example.com");
 });
 
 test("newsletter — says something went wrong when the request fails", async ({ page }) => {
   await page.route("**/api/newsletter", (route) => route.abort());
 
-  await submitFooterSignup(page);
+  await submitHomeSignup(page);
 
   await expect(page.getByText("Something went wrong. Please try again.")).toBeVisible();
 });
