@@ -37,7 +37,14 @@ export function SectionJumpNav({ links }: { links: JumpLink[] }) {
   useEffect(() => {
     const list = listRef.current;
     // Nothing to do when every pill already fits (wide screens)
-    if (!list || !active || list.scrollWidth <= list.clientWidth) return;
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+    // Back above the first section: return the row to its start
+    if (!active) {
+      if (list.scrollLeft > 0) list.scrollTo({ left: 0, behavior });
+      return;
+    }
     const pill = Array.from(list.querySelectorAll("a")).find((a) => a.getAttribute("href") === `#${active}`);
     if (!pill) return;
     const listBox = list.getBoundingClientRect();
@@ -47,8 +54,7 @@ export function SectionJumpNav({ links }: { links: JumpLink[] }) {
     if (pillBox.left < listBox.left + pad) delta = pillBox.left - listBox.left - pad;
     else if (pillBox.right > listBox.right - pad) delta = pillBox.right - listBox.right + pad;
     if (delta === 0) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    list.scrollBy({ left: delta, behavior: reduce ? "auto" : "smooth" });
+    list.scrollBy({ left: delta, behavior });
   }, [active]);
 
   return (
