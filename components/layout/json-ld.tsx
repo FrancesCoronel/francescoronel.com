@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/metadata";
+import { HEADSHOT, siteConfig } from "@/lib/metadata";
 import type { Organization } from "@/lib/types";
 import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 import { speakingOffers } from "@/lib/speaking";
@@ -11,7 +11,7 @@ export function PersonJsonLd() {
     givenName: "Frances",
     familyName: "Coronel",
     url: siteConfig.siteUrl,
-    image: `${siteConfig.siteUrl}/images/headshot.png`,
+    image: `${siteConfig.siteUrl}${HEADSHOT.src}`,
     jobTitle: "Senior Software Engineer, Agentic SDLC",
     worksFor: {
       "@type": "Organization",

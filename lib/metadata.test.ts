@@ -1,9 +1,24 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildMetadata, siteConfig, YEARS_OF_EXPERIENCE } from "./metadata";
+import { buildMetadata, HEADSHOT, siteConfig, YEARS_OF_EXPERIENCE } from "./metadata";
 
 describe("siteConfig", () => {
   it("computes years of experience from 2017", () => {
     expect(YEARS_OF_EXPERIENCE).toBe(new Date().getFullYear() - 2017);
+  });
+
+  it("points the site-wide headshot at a file that exists", () => {
+    expect(existsSync(path.join(process.cwd(), "public", HEADSHOT.src))).toBe(true);
+  });
+
+  it("ships share cards at the size the metadata declares", () => {
+    for (const name of ["home", "mentoring"]) {
+      const buf = readFileSync(path.join(process.cwd(), "public/images/og", `${name}.jpg`));
+      // JPEG SOF0 marker holds height then width
+      const sof = buf.indexOf(Buffer.from([0xff, 0xc0]));
+      expect([buf.readUInt16BE(sof + 7), buf.readUInt16BE(sof + 5)]).toEqual([1200, 630]);
+    }
   });
 });
 

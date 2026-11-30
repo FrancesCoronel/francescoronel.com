@@ -19,7 +19,7 @@ import { getRepoData } from "@/lib/github";
 import { formatDate, formatDateRange, canOptimize, formatSlugLabel } from "@/lib/utils";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
-import { buildMetadata, siteConfig } from "@/lib/metadata";
+import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/layout/json-ld";
 import { PrevNextNav } from "@/components/ui/prev-next-nav";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -658,8 +658,8 @@ export default async function PostPage({ params }: PageProps) {
             className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
           >
             <Image
-              src="/images/assets/frances-slack.jpg"
-              alt="Frances Coronel"
+              src={HEADSHOT.src}
+              alt={HEADSHOT.alt}
               width={64}
               height={64}
               className="h-16 w-16 flex-shrink-0 rounded-full object-cover ring-2 ring-horchata-400"
