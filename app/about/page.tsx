@@ -283,6 +283,8 @@ export default function AboutPage() {
           { id: "bio", label: "Bio" },
           { id: "experience", label: "Experience" },
           { id: "education", label: "Education" },
+          { id: "languages", label: "Languages" },
+          { id: "memoji", label: "Memoji" },
           { id: "awards", label: "Awards" },
           { id: "skills", label: "Skills" },
           { id: "testimonials", label: "Testimonials" },
