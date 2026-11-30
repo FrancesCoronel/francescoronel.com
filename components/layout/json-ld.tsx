@@ -51,7 +51,7 @@ export function PersonJsonLd() {
       "AI Adoption",
       "AI Agents",
       "Developer Experience",
-      "Engineering Leadership",
+      "Developer Productivity",
       "Software Engineering",
       "TypeScript",
       "React",

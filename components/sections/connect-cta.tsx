@@ -31,7 +31,7 @@ const variants: Record<
   speaking: {
     heading: "Want Me to Speak? 🎤",
     description:
-      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Let\u2019s make your next event memorable.",
+      "I\u2019ve spoken at 100+ events on AI agents, developer productivity, career growth and Latinas in tech. Tell me about your event.",
     primaryLabel: "Invite Me",
     primaryHref: inviteHref("speaking-cta"),
     secondaryLabel: "Follow on LinkedIn",
@@ -41,7 +41,7 @@ const variants: Record<
   invite: {
     heading: "Want Me at Your Event? 🎤",
     description:
-      "I give talks, run workshops and join panels and podcasts about building with AI agents and growing in tech.",
+      "I give talks and join panels and podcasts about building with AI agents and growing in tech.",
     primaryLabel: "Invite Me",
     primaryHref: inviteHref("post"),
     secondaryLabel: "See Past Events",
@@ -61,7 +61,7 @@ const variants: Record<
   follow: {
     heading: "Stay in the Loop \u270D\uD83C\uDFFD",
     description:
-      "I share what I\u2019m learning about bringing AI agents to whole companies, for engineers and everyone else. Follow along for more.",
+      "I share what I\u2019m learning about building with AI agents. Follow along for more.",
     primaryLabel: "Follow on LinkedIn",
     primaryHref: "https://www.linkedin.com/in/francescoronel",
     secondaryLabel: "Read the Essays",

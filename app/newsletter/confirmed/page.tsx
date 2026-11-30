@@ -58,7 +58,7 @@ const whatToExpect = [
   {
     emoji: "✍🏽",
     title: "New posts",
-    text: "Essays and posts on engineering, careers, mentoring and building community, sent when they're published.",
+    text: "Essays on building with AI agents, plus what I'm learning about engineering and careers, sent when they're published.",
   },
   {
     emoji: "📭",

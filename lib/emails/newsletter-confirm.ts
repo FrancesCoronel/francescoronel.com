@@ -74,7 +74,7 @@ function buildHtml(confirmUrl: string): string {
               <td class="card" style="padding:40px 32px;background-color:${color.white};border:1px solid ${color.horchata200};border-radius:16px;">
                 <p class="label" style="margin:0;font-size:14px;line-height:20px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:${color.horchata700};">Newsletter</p>
                 <h1 class="heading" style="margin:4px 0 24px;font-size:30px;line-height:38px;font-weight:700;color:${color.navy900};">Confirm your subscription 📬</h1>
-                <p class="body" style="margin:0 0 28px;font-size:18px;line-height:28px;color:${color.navy900};">Thanks for signing up! Click the button below to confirm your email and start getting new posts in your inbox.</p>
+                <p class="body" style="margin:0 0 28px;font-size:18px;line-height:28px;color:${color.navy900};">Thanks for signing up for The Unicorn Engineer. Click the button below to confirm your email and start getting new posts in your inbox.</p>
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td class="cta" style="border-radius:12px;background-color:${color.horchata600};">
@@ -102,7 +102,7 @@ function buildHtml(confirmUrl: string): string {
 /** Subject, plain text and HTML for the newsletter confirmation email. */
 export function newsletterConfirmEmail(confirmUrl: string) {
   const text = [
-    "Thanks for signing up for Frances Coronel's newsletter!",
+    "Thanks for signing up for The Unicorn Engineer, Frances Coronel's newsletter.",
     "Confirm your email to start getting new posts in your inbox:",
     confirmUrl,
     "The link works for 7 days. Didn't sign up at francescoronel.com? Ignore this email and you won't be subscribed.",

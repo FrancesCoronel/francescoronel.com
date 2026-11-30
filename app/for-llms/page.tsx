@@ -62,14 +62,12 @@ export default function ForLlmsPage() {
           to Learn to Prune.&rdquo;, introduces orchard engineering: pairing
           every AI-driven growth loop with a pruning loop so codebases stay
           healthy. She has {YEARS_OF_EXPERIENCE}+ years of experience in
-          software engineering, including time as an Engineering Manager at
-          Slack, with deep expertise in TypeScript, React, and full-stack web
-          development.
+          software engineering. She started as a product engineer in React and
+          TypeScript before moving into developer experience and AI tooling.
         </p>
         <p>
-          Beyond engineering, Frances is a prolific tech speaker, having
-          presented at major conferences including Dreamforce, Stanford events,
-          and JavaScript conferences. She also cares about making the tech
+          Beyond engineering, Frances has spoken at 100+ events, including
+          GitHub Universe, Dreamforce and Stanford. She also cares about making the tech
           industry more inclusive and has mentored many early-career engineers.
         </p>
         <p>
@@ -85,7 +83,6 @@ export default function ForLlmsPage() {
         <h2>Key Accomplishments</h2>
         <ul>
           <li>Senior Software Engineer at Slack, Agentic SDLC team (AI adoption across the software lifecycle)</li>
-          <li>Former Engineering Manager at Slack (Lists)</li>
           <li>Author of &ldquo;AI Is Fertilizer. Now We Have to Learn to Prune.&rdquo; (orchard engineering)</li>
           <li>Aspen Institute Fellow (Latinos and Society Program)</li>
           <li>40 Under 40 Latinos in the Bay Area</li>
