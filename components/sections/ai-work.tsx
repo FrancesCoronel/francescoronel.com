@@ -88,6 +88,7 @@ export function AiWork({
                   alt={item.imageAlt}
                   fill
                   sizes="(min-width: 640px) 50vw, 100vw"
+                  quality={70}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>

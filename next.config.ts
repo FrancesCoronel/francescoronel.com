@@ -72,7 +72,7 @@ const nextConfig: NextConfig = {
     // AVIF first, WebP fallback. Quality 90 keeps photos visually lossless; next/image
     // never upscales, and srcset serves 2x sizes so retina screens stay sharp.
     formats: ["image/avif", "image/webp"],
-    qualities: [90],
+    qualities: [70, 90],
     remotePatterns: [
       // Webflow CDN (current image hosting)
       { protocol: "https", hostname: "cdn.prod.website-files.com" },
