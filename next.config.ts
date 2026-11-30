@@ -111,6 +111,10 @@ const nextConfig: NextConfig = {
       // Short link for slides and email signatures
       { source: "/invite", destination: "/speaking?ref=invite-link#invite", permanent: false },
 
+      // Old headshot files, kept working for profiles and caches that still point at them
+      { source: "/images/headshot.png", destination: "/images/frances-coronel-headshot-square.jpg", permanent: true },
+      { source: "/images/assets/frances-headshot.png", destination: "/images/frances-coronel-headshot-square.jpg", permanent: true },
+
       // ── Unified /posts namespace ───────────────────────────
       // More specific blog post exceptions must come BEFORE the wildcard catch-all
 
