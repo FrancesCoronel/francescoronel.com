@@ -1,5 +1,7 @@
 import { siteConfig } from "@/lib/metadata";
 import type { Organization } from "@/lib/types";
+import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
+import { speakingOffers } from "@/lib/speaking";
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -50,11 +52,42 @@ export function PersonJsonLd() {
       "AI Adoption",
       "AI Agents",
       "Developer Experience",
-      "Engineering Leadership",
+      "Developer Productivity",
       "Software Engineering",
       "TypeScript",
       "React",
       "Public Speaking",
+    ],
+    makesOffer: [
+      ...COACHING_CALLS.map((call) => ({
+        "@type": "Offer",
+        name: call.label,
+        description: call.description,
+        price: call.price,
+        priceCurrency: "USD",
+        url: `${siteConfig.siteUrl}/mentoring`,
+        itemOffered: {
+          "@type": "Service",
+          name: `Career and AI coaching (${call.minutes} minutes)`,
+          description: COACHING_SUMMARY,
+          serviceType: "Career coaching",
+        },
+      })),
+      // Talks and panels: no fixed price, so no price fields
+      ...speakingOffers
+        .filter((offer) => offer.kind !== "Judging")
+        .map((offer) => ({
+          "@type": "Offer",
+          name: offer.title,
+          description: offer.description,
+          url: `${siteConfig.siteUrl}/speaking#invite-form`,
+          itemOffered: {
+            "@type": "Service",
+            name: offer.title,
+            description: offer.description,
+            serviceType: "Public speaking",
+          },
+        })),
     ],
     nationality: {
       "@type": "Country",

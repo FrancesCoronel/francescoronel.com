@@ -11,7 +11,7 @@ export function NewsletterCTA() {
           🦄 The Unicorn Engineer ✨
         </h2>
         <p className="mt-3 text-sm text-white/60 sm:text-base">
-          Notes from the orchard 🌳: what I&apos;m learning about bringing AI agents to whole companies, for engineers and everyone else. One email when there&apos;s something worth reading.
+          Notes from the orchard 🌳: what I&apos;m learning about building with AI agents, at work and beyond. One email when there&apos;s something worth reading.
         </p>
 
         <div className="mt-6">

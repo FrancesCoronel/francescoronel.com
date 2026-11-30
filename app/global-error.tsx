@@ -22,10 +22,10 @@ export default function GlobalError({
           Something went wrong
         </p>
         <h1 className="mt-2 text-3xl font-bold text-navy-900">
-          Unexpected Error
+          That Didn&apos;t Load
         </h1>
         <p className="mt-3 max-w-sm text-navy-600">
-          An error occurred while loading this page. Please try again.
+          Something broke on my end. Try again, and if it keeps happening, let me know.
         </p>
         <button
           onClick={reset}

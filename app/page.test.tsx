@@ -4,7 +4,7 @@ import HomePage, { metadata } from "./page";
 import * as content from "@/lib/content";
 import { getMultipleRepoStars } from "@/lib/github";
 import { YEARS_OF_EXPERIENCE } from "@/lib/metadata";
-import type { Education, Project, WorkExperience } from "@/lib/types";
+import type { Project, WorkExperience } from "@/lib/types";
 
 vi.mock("@/lib/github", () => ({
   getMultipleRepoStars: vi.fn(async (repos: Record<string, string>) =>
@@ -19,7 +19,6 @@ vi.mock("@/lib/content", async (importOriginal) => {
     getAllBlogPosts: vi.fn(actual.getAllBlogPosts),
     getBlogPostsByCategory: vi.fn(actual.getBlogPostsByCategory),
     getExperiences: vi.fn(actual.getExperiences),
-    getEducation: vi.fn(actual.getEducation),
     getProjects: vi.fn(actual.getProjects),
     getAwards: vi.fn(actual.getAwards),
     getTestimonials: vi.fn(actual.getTestimonials),
@@ -44,20 +43,6 @@ const experience = (title: string, company: string, extra: Partial<WorkExperienc
   description: "",
   highlights: [],
   skills: [],
-  ...extra,
-});
-
-const education = (degree: string, extra: Partial<Education> = {}): Education => ({
-  institution: "Test U",
-  slug: degree.toLowerCase().replace(/\s+/g, "-"),
-  degree,
-  field: "",
-  logo: "",
-  url: "",
-  startDate: "2010-01-01",
-  endDate: "2014-01-01",
-  description: "",
-  honors: [],
   ...extra,
 });
 
@@ -88,8 +73,8 @@ describe("app/page (home)", () => {
     expect(html).toContain('href="/posts/ai-is-fertilizer-learn-to-prune"');
     expect(html).toContain('href="/essays"');
     expect(html).toContain("Experience 💼");
-    expect(html).toContain("Degrees 🎓");
-    expect(html).toContain('href="/education/');
+    expect(html).toContain("Building With AI Agents 🤖");
+    expect(html).not.toContain("Degrees 🎓");
     expect(html).toContain("Featured Projects ⭐");
     const latinaDev = content.getProjects().find((p) => p.slug === "latina-dev")!;
     expect(html).toContain(`aria-label="${latinaDev.title}"`);
@@ -123,20 +108,6 @@ describe("app/page (home)", () => {
     expect(html).toContain('href="/experience/builder"');
   });
 
-  it("shows only bachelor and master degrees with optional logo and description", async () => {
-    vi.mocked(content.getEducation).mockReturnValue([
-      education("Bachelor of Science", { logo: "/bs.png", description: "Undergrad years" }),
-      education("Master of Science"),
-      education("Certificate in Things"),
-    ]);
-    const html = await render();
-    expect(html).toContain('href="/education/bachelor-of-science"');
-    expect(html).toContain('href="/education/master-of-science"');
-    expect(html).not.toContain("Certificate in Things");
-    expect(html).toContain("Undergrad years");
-    expect(html.match(/alt="Test U"/g)).toHaveLength(1);
-  });
-
   it("renders featured projects without logo, stars or active status", async () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({ "latina-dev": 0 });
     vi.mocked(content.getProjects).mockReturnValue([
@@ -157,7 +128,6 @@ describe("app/page (home)", () => {
     const posts = content.getAllBlogPosts();
     vi.mocked(content.getAllBlogPosts).mockReturnValue([]);
     vi.mocked(content.getExperiences).mockReturnValue([]);
-    vi.mocked(content.getEducation).mockReturnValue([]);
     vi.mocked(content.getProjects).mockReturnValue([]);
     vi.mocked(content.getBlogPostsByCategory).mockReturnValue(posts.slice(0, 15));
     vi.mocked(content.getAwards).mockReturnValue(Array(1500).fill(content.getAwards()[0]));
@@ -165,7 +135,6 @@ describe("app/page (home)", () => {
     const html = await render();
     expect(html).not.toContain("AI is fertilizer. I help teams learn to prune.");
     expect(html).not.toContain("View all positions");
-    expect(html).not.toContain("Degrees 🎓");
     expect(html).not.toContain("Featured Projects");
     expect(html).toContain("Impact at a Glance 📊");
     expect(html).toMatch(/>0\+<\/p><p[^>]*>Blog posts/);

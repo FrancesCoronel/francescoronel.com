@@ -36,7 +36,7 @@ describe("Nav", () => {
     const links = within(desktopNav()).getAllByRole("link");
     expect(links.map((l) => l.textContent)).toEqual(LINKS);
     expect(links.map((l) => l.getAttribute("href"))).toEqual(["/posts", "/speaking", "/work", "/about"]);
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: "Work With Me" })).toHaveAttribute("href", "/mentoring");
     expect(screen.getAllByRole("button", { name: "Search" })).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Switch to dark mode" })).toBeInTheDocument();
   });
@@ -82,7 +82,7 @@ describe("Nav", () => {
     expect(screen.getAllByRole("list")).toHaveLength(1);
 
     await user.click(toggle);
-    const mobileContact = screen.getAllByRole("link", { name: "Contact" })[1];
+    const mobileContact = screen.getAllByRole("link", { name: "Work With Me" })[1];
     await user.click(mobileContact);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 

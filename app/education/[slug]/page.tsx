@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -10,6 +9,7 @@ import {
 } from "@/lib/content";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { formatDateRange } from "@/lib/utils";
+import { LogoImage } from "@/components/ui/logo-image";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +56,7 @@ export default async function EducationPage({ params }: PageProps) {
 
           <div className="flex items-center gap-3 sm:gap-5">
             {edu.logo && (
-              <Image
+              <LogoImage
                 src={edu.logo}
                 alt={edu.institution}
                 width={72}
