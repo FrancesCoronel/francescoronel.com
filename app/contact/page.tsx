@@ -87,7 +87,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left: CTA copy */}
-            <div className="flex flex-col justify-center">
+            <div className="flex flex-col">
               <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 Let&apos;s Work Together
               </p>
