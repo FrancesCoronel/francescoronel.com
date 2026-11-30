@@ -25,7 +25,8 @@ type Budget = { script: number; css: number; font: number; image: number; total:
 const shared = { script: 290 * KB, css: 24 * KB, font: 160 * KB };
 
 const PAGES: Record<string, Budget> = {
-  "/": { ...shared, image: 240 * KB, total: 700 * KB },
+  // The AI work cards put a 16:9 photo above the fold on phones: CI measured 380 KB of images, 777 KB total
+  "/": { ...shared, image: 460 * KB, total: 930 * KB },
   "/about": { ...shared, image: 120 * KB, total: 640 * KB },
   "/posts": { ...shared, image: 410 * KB, total: 960 * KB },
   "/posts/i-think-im-becoming-a-cracked-engineer": { ...shared, image: 160 * KB, total: 620 * KB },
