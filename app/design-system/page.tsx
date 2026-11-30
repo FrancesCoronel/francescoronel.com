@@ -47,6 +47,14 @@ const horchatColors = [
   { name: "horchata-950", hex: "#38090a" },
 ];
 
+// Named aliases for the accent (keep in sync with @theme and .dark in app/globals.css)
+const accentColors = [
+  { name: "accent", hex: "#9e2b25" },
+  { name: "accent-dark", hex: "#7a1e1a" },
+  { name: "accent-light", hex: "#e5534b" },
+  { name: "accent-pale", hex: "#ee6a62" },
+];
+
 // Dark mode remaps these steps to graphite (keep in sync with .dark in app/globals.css)
 const darkModeColors = [
   { name: "navy-300", hex: "#8a8f98" },
@@ -187,6 +195,18 @@ export default function DesignSystemPage() {
           <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
             {horchatColors.map((c) => (
               <ColorSwatch key={c.name} name={c.name} hex={c.hex} />
+            ))}
+          </div>
+
+          <h3 className={subheading}>Accent Aliases</h3>
+          <p className={note}>
+            Shorter names for the brick red: accent (horchata-700) with
+            accent-dark for hover in light mode, accent-light with
+            accent-pale for hover in dark mode.
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {accentColors.map((c) => (
+              <ColorSwatch key={`accent-${c.name}`} name={c.name} hex={c.hex} />
             ))}
           </div>
 

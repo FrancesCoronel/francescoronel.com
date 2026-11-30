@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import DesignSystemPage, { metadata } from "./page";
@@ -15,7 +16,7 @@ describe("app/design-system/page", () => {
     expect(html).toContain('style="background-color:#b8352d"');
     expect(html).toContain(">horchata-600</p>");
     expect(html).toContain('style="background-color:#0f1012"');
-    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(37);
+    expect(html.match(/class="h-16 w-full rounded-lg"/g)).toHaveLength(41);
   });
 
   it("renders a live swatch for every semantic token", () => {
@@ -57,5 +58,16 @@ describe("app/design-system/page", () => {
 
   it("no longer documents the Cabin fallback font", () => {
     expect(renderToStaticMarkup(<DesignSystemPage />)).not.toContain("Cabin");
+  });
+
+  // Fails when a color is added to @theme in app/globals.css without a swatch here
+  it("documents every color token in the @theme block", () => {
+    const css = readFileSync("app/globals.css", "utf8");
+    const start = css.indexOf("@theme");
+    const theme = css.slice(start, css.indexOf("\n}", start));
+    const tokens = [...theme.matchAll(/--color-([a-z0-9-]+):/g)].map((m) => m[1]);
+    expect(tokens.length).toBeGreaterThan(40);
+    const html = renderToStaticMarkup(<DesignSystemPage />);
+    expect(tokens.filter((t) => !html.includes(t))).toEqual([]);
   });
 });
