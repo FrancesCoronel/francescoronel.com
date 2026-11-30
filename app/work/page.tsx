@@ -5,6 +5,7 @@ import { getBlogPostsByCategory, getCategoryMaps, getProjects } from "@/lib/cont
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
+import { AiWork } from "@/components/sections/ai-work";
 import { PostsListClient } from "@/components/ui/posts-list-client";
 import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -23,7 +24,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 export const metadata: Metadata = buildMetadata({
   title: "Work",
   description:
-    "Side projects, open-source tools, hackathon builds, and work projects from Frances Coronel.",
+    "AI developer tooling, open-source directories, hackathon builds and product work from Frances Coronel.",
   path: "/work",
 });
 
@@ -52,7 +53,7 @@ export default async function ProjectsPage() {
       <PageHeader
         label="Built & Shipped"
         heading="Work 🛠️"
-        description="Side projects, open-source directories, hackathon builds, and notable work projects I've shipped over the years."
+        description="What I build now with AI agents, plus the open-source directories, hackathon projects and product work I've shipped over the years."
         aside={
           <Image
             src="/images/assets/rocket-illustration.webp"
@@ -90,6 +91,8 @@ export default async function ProjectsPage() {
           </div>
         </div>
       )}
+
+      <AiWork />
 
       {/* Featured projects grid */}
       <section className="py-16 md:py-20">

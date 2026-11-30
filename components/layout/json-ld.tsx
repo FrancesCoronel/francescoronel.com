@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/metadata";
 import type { Organization } from "@/lib/types";
+import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -56,6 +57,20 @@ export function PersonJsonLd() {
       "React",
       "Public Speaking",
     ],
+    makesOffer: COACHING_CALLS.map((call) => ({
+      "@type": "Offer",
+      name: call.label,
+      description: call.description,
+      price: call.price,
+      priceCurrency: "USD",
+      url: `${siteConfig.siteUrl}/mentoring`,
+      itemOffered: {
+        "@type": "Service",
+        name: `Career and AI coaching (${call.minutes} minutes)`,
+        description: COACHING_SUMMARY,
+        serviceType: "Career coaching",
+      },
+    })),
     nationality: {
       "@type": "Country",
       name: "Peru",
