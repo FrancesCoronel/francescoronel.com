@@ -77,4 +77,16 @@ describe("BlogCard", () => {
     expect(screen.getByText("Tech")).toBeInTheDocument();
     expect(container.querySelectorAll("img")).toHaveLength(0);
   });
+
+  it("leaves out hidden categories and keeps the rest", () => {
+    render(<BlogCard post={{ ...post, categories: ["essays", "career"] }} hideCategories={["essays"]} />);
+    expect(screen.queryByText("Essays")).toBeNull();
+    expect(screen.getByText("Career")).toBeInTheDocument();
+  });
+
+  it("drops the badge row when every category is hidden", () => {
+    const { container } = render(<BlogCard post={{ ...post, categories: ["essays"] }} hideCategories={["essays"]} />);
+    expect(screen.queryByText("Essays")).toBeNull();
+    expect(container.querySelector(".rounded-full")).toBeNull();
+  });
 });

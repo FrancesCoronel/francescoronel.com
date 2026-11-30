@@ -32,6 +32,7 @@
     "test:e2e:smoke": "playwright test e2e/smoke.spec.ts",
     "test:e2e:search": "playwright test e2e/search.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
+    "test:e2e:agents": "playwright test e2e/agent-indexing.spec.ts --project=chromium",
     "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium"
   },
   "dependencies": {

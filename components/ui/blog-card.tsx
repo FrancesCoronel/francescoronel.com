@@ -8,9 +8,14 @@ interface BlogCardProps {
   categoryImages?: Record<string, string>;
   hideReadingTime?: boolean;
   basePath?: string;
+  /** Category slugs to leave off the card, e.g. the one a section is already named after. */
+  hideCategories?: string[];
 }
 
-export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/blog" }: BlogCardProps) {
+export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/blog", hideCategories }: BlogCardProps) {
+  const categories = hideCategories?.length
+    ? post.categories.filter((cat) => !hideCategories.includes(cat))
+    : post.categories;
   return (
     <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow hover:shadow-lg">
       <Link
@@ -59,9 +64,9 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
         <p className="line-clamp-2 text-sm text-navy-600 dark:text-white/70">
           {post.excerpt}
         </p>
-        {post.categories.length > 0 && (
+        {categories.length > 0 && (
           <div className="mt-auto flex flex-wrap gap-2 pt-3">
-            {post.categories.map((cat) => (
+            {categories.map((cat) => (
               <span
                 key={cat}
                 className="flex items-center gap-1.5 rounded-full bg-horchata-100 px-3 py-1 text-xs font-medium text-horchata-800 dark:bg-navy-700 dark:text-white/70"
