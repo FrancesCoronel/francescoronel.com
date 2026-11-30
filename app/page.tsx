@@ -4,6 +4,7 @@ import { CredentialsMarquee } from "@/components/sections/credentials-marquee";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 import { AiWork } from "@/components/sections/ai-work";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { BlogCard } from "@/components/ui/blog-card";
 import { Timeline } from "@/components/ui/timeline";
 import {
@@ -12,18 +13,13 @@ import {
   getExperiences,
   getCategoryMaps,
   getOrganizationByName,
-  getProjects,
   getAwards,
   getTestimonials,
 } from "@/lib/content";
-import { formatDateRange } from "@/lib/utils";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import Link from "next/link";
-import Image from "next/image";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
-import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = buildMetadata({
   path: "/",
@@ -55,16 +51,6 @@ export default async function HomePage() {
     return true;
   }).slice(0, 3);
   const { categoryImages } = getCategoryMaps();
-
-  const FEATURED_SLUGS = ["latina-dev", "madrina-career-coach-for-women-engineers", "apprenticeships-me"];
-  const allProjects = getProjects();
-  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(Boolean) as typeof allProjects;
-
-  // Fetch GitHub stars for featured projects
-  const featuredProjectRepos = Object.fromEntries(
-    featuredProjects.filter((p) => p.github).map((p) => [p.slug, p.github as string])
-  );
-  const featuredProjectStars = await getMultipleRepoStars(featuredProjectRepos);
 
   return (
     <>
@@ -154,69 +140,8 @@ export default async function HomePage() {
         );
       })()}
 
-      {/* Featured Projects */}
-      {featuredProjects.length > 0 && (
-        <section className="py-16 md:py-20">
-          <div className="mx-auto max-w-[var(--container-max)] px-6">
-            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <SectionHeader label="Pinned" title="Featured Projects ⭐" />
-              </div>
-              <Link
-                href="/projects"
-                className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
-              >
-                All projects →
-              </Link>
-            </div>
-            <div className="overflow-hidden">
-              {featuredProjects.map((project) => {
-                const stars = featuredProjectStars[project.slug];
-                return (
-                  <div key={project.slug} className="group relative flex items-start gap-4 border-b border-horchata-200 py-5 last:border-b-0 sm:gap-6 sm:py-8 dark:border-navy-700">
-                    <div className="absolute -inset-x-4 inset-y-2 z-0 rounded-2xl border border-horchata-300 bg-white opacity-0 shadow-sm transition group-hover:opacity-100 dark:border-navy-600 dark:bg-navy-800" />
-                    <Link href={`/posts/${project.slug}`} className="absolute inset-0 z-20" aria-label={project.title} />
-                    <div className="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-navy-900/5 shadow-navy-900/10 sm:h-12 sm:w-12 dark:bg-navy-700 dark:ring-white/10">
-                      {project.logo ? (
-                        <Image src={project.logo} alt={project.title} width={32} height={32} className="h-8 w-8 rounded-full object-contain" />
-                      ) : (
-                        <span className="text-xl">{project.emoji ?? "🛠️"}</span>
-                      )}
-                    </div>
-                    <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <h3 className="truncate text-base font-semibold tracking-tight text-navy-800 dark:text-horchata-100">
-                          {project.title}
-                        </h3>
-                        {project.status === "active" && (
-                          <Badge tone="success" className="shrink-0">
-                            Active
-                          </Badge>
-                        )}
-                      </div>
-                      <p className="mt-1.5 text-sm text-navy-600 dark:text-white/60">{project.tagline}</p>
-                      <div className="mt-2 flex flex-col gap-1 text-xs text-navy-600 sm:flex-row sm:items-center sm:gap-3 dark:text-white/60">
-                        <span>{formatDateRange(project.startDate, project.endDate)}</span>
-                        {stars != null && stars > 0 && (
-                          <span className="flex items-center gap-1">
-                            <svg className="h-3 w-3 fill-current text-horchata-500" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                            {stars.toLocaleString()}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="relative z-10 flex-shrink-0 self-center">
-                      <svg className="h-5 w-5 text-navy-300 transition-colors group-hover:text-horchata-700 dark:text-navy-600 dark:group-hover:text-horchata-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Featured Projects: light */}
+      <FeaturedProjects />
 
       {/* Stats */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
