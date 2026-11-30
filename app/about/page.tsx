@@ -16,7 +16,7 @@ import {
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
 import { Timeline } from "@/components/ui/timeline";
@@ -253,8 +253,8 @@ export default function AboutPage() {
         aside={
           <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 dark:bg-navy-700 dark:ring-navy-600 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Image
-              src="/images/assets/frances-slack.jpg"
-              alt="Frances Coronel"
+              src={HEADSHOT.src}
+              alt={HEADSHOT.alt}
               width={384}
               height={384}
               className="h-full w-full object-cover"

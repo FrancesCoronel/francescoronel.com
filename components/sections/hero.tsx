@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HEADSHOT } from "@/lib/metadata";
 import { ActionCards } from "./action-cards";
 
 const descriptors = [
@@ -67,8 +68,8 @@ export function Hero() {
           <div className="relative flex-shrink-0">
             <div className="relative h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80 xl:h-96 xl:w-96">
               <Image
-                src="/images/assets/frances-slack.jpg"
-                alt="Frances Coronel"
+                src={HEADSHOT.src}
+                alt={HEADSHOT.alt}
                 width={384}
                 height={384}
                 className="h-full w-full rounded-full object-cover ring-4 ring-horchata-200 drop-shadow-lg dark:ring-navy-600"

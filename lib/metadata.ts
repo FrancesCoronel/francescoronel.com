@@ -15,6 +15,14 @@ export const siteConfig = {
   },
 };
 
+/** Frances's headshot, one photo everywhere (hero, About, post author box, JSON-LD). Square crop of the speaker kit portrait. */
+export const HEADSHOT = {
+  src: "/images/frances-coronel-headshot-square.jpg",
+  alt: "Frances Coronel",
+  width: 768,
+  height: 768,
+};
+
 const defaultOgImage = {
   url: `${siteConfig.siteUrl}/images/og/home.jpg`,
   width: 1200,

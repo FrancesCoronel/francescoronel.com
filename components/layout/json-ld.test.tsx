@@ -22,6 +22,7 @@ describe("PersonJsonLd", () => {
       "@type": "Person",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
+      image: "https://francescoronel.com/images/frances-coronel-headshot-square.jpg",
       jobTitle: "Senior Software Engineer, Agentic SDLC",
       worksFor: { name: "Slack", parentOrganization: { name: "Salesforce" } },
     });
