@@ -8,17 +8,34 @@ import { SectionHeader } from "@/components/ui/section-header";
 export const metadata: Metadata = buildMetadata({
   title: "Uses",
   description:
-    "Tools, software, MCP servers, plugins, and coding setup that Frances Coronel uses daily.",
+    "Apps, terminal setup, dotfiles, MCP servers, plugins, and Claude Code configuration that Frances Coronel uses daily.",
   path: "/uses",
 });
 
 const REPO_BASE =
   "https://github.com/FrancesCoronel/francescoronel.com/blob/main/content/claude-config";
 
-const tools = [
+const DOTFILES_URL = "https://github.com/FrancesCoronel/dotfiles";
+
+type Tool = {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  icon?: string;
+};
+
+const tools: { category: string; items: Tool[] }[] = [
   {
     category: "Development",
     items: [
+      {
+        name: "Zed",
+        description:
+          "Fast, native code editor with AI built in. It replaced VS Code as my everyday editor",
+        url: "https://zed.dev",
+        image: "/images/tools/zed.png",
+      },
       {
         name: "Warp",
         description:
@@ -32,20 +49,6 @@ const tools = [
           "Command-line interface for GitHub: PRs, issues, actions, and code review without leaving the terminal",
         url: "https://cli.github.com",
         image: "/images/tools/github.png",
-      },
-      {
-        name: "GitHub Desktop",
-        description:
-          "Visual Git client for managing branches, diffs, and commits with a clean GUI",
-        url: "https://desktop.github.com",
-        image: "/images/tools/github.png",
-      },
-      {
-        name: "KeyCastr",
-        description:
-          "Open-source keystroke visualizer that displays key presses on screen for screen recordings, demos, and talks",
-        url: "https://github.com/keycastr/keycastr",
-        image: "/images/tools/keycastr.png",
       },
       {
         name: "1Password",
@@ -67,6 +70,13 @@ const tools = [
         image: "/images/tools/slack.png",
       },
       {
+        name: "Beeper",
+        description:
+          "One inbox for every chat app, so WhatsApp, iMessage, LinkedIn and the rest live in one place",
+        url: "https://www.beeper.com",
+        image: "/images/tools/beeper.png",
+      },
+      {
         name: "Wispr Flow",
         description:
           "AI voice dictation. Speak naturally and it transcribes directly into any text field with smart punctuation and formatting",
@@ -81,18 +91,11 @@ const tools = [
         image: "/images/tools/otter.png",
       },
       {
-        name: "Grammarly",
+        name: "Resend",
         description:
-          "AI writing assistant with grammar, clarity, tone, and style suggestions across every text field and browser tab",
-        url: "https://grammarly.com",
-        image: "/images/tools/grammarly.png",
-      },
-      {
-        name: "Buttondown",
-        description:
-          "Newsletter platform powering my email list. Simple, powerful, and privacy-respecting with great APIs and subscriber management",
-        url: "https://buttondown.com/refer/francescoronel",
-        icon: "📬",
+          "Email API behind my newsletter: double opt-in signups, subscriber segments, and broadcasts drafted from each new post",
+        url: "https://resend.com",
+        image: "/images/tools/resend.png",
       },
     ],
   },
@@ -131,6 +134,20 @@ const tools = [
         image: "/images/tools/claude.png",
       },
       {
+        name: "Obsidian",
+        description:
+          "Local Markdown notes that link together into a personal knowledge base",
+        url: "https://obsidian.md",
+        image: "/images/tools/obsidian.jpg",
+      },
+      {
+        name: "Todoist",
+        description:
+          "Task manager for everything outside of work tickets, from errands to talk prep",
+        url: "https://todoist.com",
+        image: "/images/tools/todoist.png",
+      },
+      {
         name: "Reclaim.ai",
         description:
           "AI-powered calendar management that auto-schedules habits, tasks, and focus time around meetings",
@@ -140,23 +157,9 @@ const tools = [
       {
         name: "Raycast",
         description:
-          "Blazing fast launcher replacing Spotlight, with extensions for clipboard history, snippets, window management, and app switching",
+          "Blazing fast launcher on Cmd+Space in place of Spotlight, with extensions for clipboard history, snippets, window management, and app switching",
         url: "https://raycast.com/?via=frances",
         image: "/images/tools/raycast.png",
-      },
-      {
-        name: "Rocket",
-        description:
-          "System-wide emoji picker. Type a colon anywhere to search and insert emoji without leaving the keyboard",
-        url: "https://matthewpalmer.net/rocket/",
-        image: "/images/tools/rocket.png",
-      },
-      {
-        name: "Flux",
-        description:
-          "Adjusts display color temperature based on time of day, with warmer tones at night to reduce eye strain",
-        url: "https://justgetflux.com",
-        image: "/images/tools/flux.png",
       },
       {
         name: "BetterSnapTool",
@@ -178,6 +181,13 @@ const tools = [
           "Automatic wallpaper changer that pulls stunning photos from Unsplash and refreshes your desktop on a schedule",
         url: "https://apps.apple.com/us/app/irvue/id1039633667",
         image: "/images/tools/irvue.png",
+      },
+      {
+        name: "Aerial",
+        description:
+          "Screensaver that plays Apple TV aerial footage, with a different view on each monitor",
+        url: "https://aerialscreensaver.github.io",
+        icon: "🌎",
       },
       {
         name: "CleanMyMac",
@@ -211,25 +221,11 @@ const tools = [
         image: "/images/tools/figma.png",
       },
       {
-        name: "Canva",
-        description:
-          "Design tool for presentations, social graphics, and quick visual assets",
-        url: "https://canva.com",
-        image: "/images/tools/canva.png",
-      },
-      {
         name: "Gamma",
         description:
           "AI-powered presentation tool that generates polished slide decks, documents, and webpages from a prompt",
         url: "https://gamma.app/signup?r=sju5yt6zzlxq9ms",
         image: "/images/tools/gamma.jpg",
-      },
-      {
-        name: "Gifox",
-        description:
-          "Lightweight screen recorder for capturing GIFs, perfect for PR demos and bug reports",
-        url: "https://gifox.app",
-        image: "/images/tools/gifox.jpg",
       },
       {
         name: "Screen Studio",
@@ -239,6 +235,51 @@ const tools = [
         image: "/images/tools/screen-studio.png",
       },
     ],
+  },
+];
+
+const shellSetup: Tool[] = [
+  {
+    name: "Homebrew",
+    description:
+      "Installs every app and command-line tool on this page, so a new Mac is one bootstrap script away",
+    url: "https://brew.sh",
+    image: "/images/tools/homebrew.png",
+  },
+  {
+    name: "Zsh + Oh My Zsh",
+    description:
+      "My shell, with autosuggestions and syntax highlighting turned on",
+    url: "https://ohmyz.sh",
+    icon: "🐚",
+  },
+  {
+    name: "Starship",
+    description:
+      "Fast prompt in powerline segments showing the folder, git branch and status, language versions, and how long the last command took",
+    url: "https://starship.rs",
+    image: "/images/tools/starship.png",
+  },
+  {
+    name: "eza",
+    description:
+      "A friendlier ls, with icons and folders listed first",
+    url: "https://eza.rocks",
+    image: "/images/tools/eza.png",
+  },
+  {
+    name: "WakaTime",
+    description:
+      "Tracks time spent coding across editors and the terminal",
+    url: "https://wakatime.com",
+    image: "/images/tools/wakatime.png",
+  },
+  {
+    name: "MesloLGS Nerd Font",
+    description:
+      "Terminal font with the icons Starship and eza need, alongside Hack and Roboto Mono",
+    url: "https://github.com/ryanoasis/nerd-fonts",
+    icon: "🔤",
   },
 ];
 
@@ -389,6 +430,48 @@ const hooks = [
   },
 ];
 
+function ToolCard({ item }: { item: Tool }) {
+  return (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+    >
+      {item.image ? (
+        <Image
+          src={item.image}
+          alt={item.name}
+          width={32}
+          height={32}
+          className="mt-0.5 h-8 w-8 flex-shrink-0 rounded-lg object-contain"
+        />
+      ) : (
+        <span className="mt-0.5 text-2xl">{item.icon}</span>
+      )}
+      <div className="flex-1">
+        <p className="font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
+          {item.name}
+        </p>
+        <p className="mt-1 text-sm text-navy-600 dark:text-white/70">
+          {item.description}
+        </p>
+      </div>
+      <svg
+        className="mt-1 h-4 w-4 flex-shrink-0 text-horchata-400 group-hover:text-horchata-700 dark:text-navy-500 dark:group-hover:text-horchata-300"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M7 17L17 7M17 7H7M17 7v10" />
+      </svg>
+    </a>
+  );
+}
+
 export default function UsesPage() {
   return (
     <>
@@ -402,8 +485,8 @@ export default function UsesPage() {
             What I Use 🛠️
           </h1>
           <p className="mt-4 max-w-2xl text-base text-navy-600 dark:text-white/70 sm:text-lg">
-            Tools, software, MCP servers, plugins, and Claude Code configuration
-            that power my daily development workflow.
+            Apps, terminal setup, MCP servers, plugins, and Claude Code
+            configuration that power my daily development workflow.
           </p>
         </div>
       </section>
@@ -411,12 +494,7 @@ export default function UsesPage() {
       {/* Tools by Category */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
-          <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-            Software
-          </p>
-          <h2 className="mt-1 text-xl font-bold text-navy-900 dark:text-horchata-100 sm:text-3xl">
-            Tools & Apps
-          </h2>
+          <SectionHeader label="Software" title="Tools & Apps 🧰" />
           <div className="mt-10 space-y-12">
             {tools.map((group) => (
               <div key={group.category}>
@@ -425,49 +503,35 @@ export default function UsesPage() {
                 </h3>
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {group.items.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
-                    >
-                      {"image" in item && item.image ? (
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          width={32}
-                          height={32}
-                          className="mt-0.5 h-8 w-8 flex-shrink-0 rounded-lg object-contain"
-                        />
-                      ) : (
-                        <span className="mt-0.5 text-2xl">
-                          {"icon" in item && item.icon}
-                        </span>
-                      )}
-                      <div className="flex-1">
-                        <p className="font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
-                          {item.name}
-                        </p>
-                        <p className="mt-1 text-sm text-navy-600 dark:text-white/70">
-                          {item.description}
-                        </p>
-                      </div>
-                      <svg
-                        className="mt-1 h-4 w-4 flex-shrink-0 text-horchata-400 group-hover:text-horchata-700 dark:text-navy-500 dark:group-hover:text-horchata-300"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M7 17L17 7M17 7H7M17 7v10" />
-                      </svg>
-                    </a>
+                    <ToolCard key={item.name} item={item} />
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Terminal & Shell, from my dotfiles */}
+      <section className="bg-horchata-50 py-16 md:py-20 dark:bg-navy-900">
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <SectionHeader label="Dotfiles" title="Terminal & Shell 💻" />
+          <p className="mt-4 max-w-2xl text-sm text-navy-600 dark:text-white/70">
+            My Mac setup lives in a public dotfiles repo: a bootstrap script
+            that installs my apps, shell, prompt, fonts, and macOS settings in
+            one go.{" "}
+            <a
+              href={DOTFILES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-horchata-700 hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-200"
+            >
+              View my dotfiles →
+            </a>
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {shellSetup.map((item) => (
+              <ToolCard key={item.name} item={item} />
             ))}
           </div>
         </div>

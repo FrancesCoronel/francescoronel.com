@@ -15,7 +15,15 @@ describe("app/uses/page", () => {
     expect(html).toContain("What I Use 🛠️");
     expect(html).toContain('href="https://app.warp.dev/referral/NPZPRR"');
     expect(html).toContain('alt="Warp"');
-    expect(html).toContain('<span class="mt-0.5 text-2xl">📬</span>');
+    expect(html).toContain('<span class="mt-0.5 text-2xl">👑</span>');
+  });
+
+  it("renders the terminal setup from the dotfiles repo", () => {
+    const html = renderToStaticMarkup(<UsesPage />);
+    expect(html).toContain("Terminal &amp; Shell 💻");
+    expect(html).toContain('href="https://github.com/FrancesCoronel/dotfiles"');
+    expect(html).toContain('alt="Starship"');
+    expect(html).toContain('alt="Zed"');
   });
 
   it("renders MCP servers with pluralised tool counts", () => {
