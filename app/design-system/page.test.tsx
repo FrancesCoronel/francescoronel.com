@@ -39,4 +39,23 @@ describe("app/design-system/page", () => {
     expect(html).toContain("Large hero text");
     expect(html).toContain("76px (4.75rem)");
   });
+
+  it("uses a section header with an emoji for every section", () => {
+    const html = renderToStaticMarkup(<DesignSystemPage />);
+    for (const title of ["Colors 🎨", "Typography 🔤", "Spacing &amp; Layout 📐", "Buttons &amp; Forms 🔘", "Cards &amp; Media 🖼️", "Post Patterns 📝", "Accessibility ♿"]) {
+      expect(html).toContain(title);
+    }
+  });
+
+  it("shows the newer patterns: photo cards, post covers, logos and the table of contents", () => {
+    const html = renderToStaticMarkup(<DesignSystemPage />);
+    expect(html).toContain("Photo Card");
+    expect(html).toContain("Post Cover");
+    expect(html).toContain("github-dark.png");
+    expect(html).toContain('aria-label="Table of contents"');
+  });
+
+  it("no longer documents the Cabin fallback font", () => {
+    expect(renderToStaticMarkup(<DesignSystemPage />)).not.toContain("Cabin");
+  });
 });
