@@ -10,13 +10,18 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
 import { PressSection } from "@/components/sections/press-section";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { InviteForm } from "@/components/ui/invite-form";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 import {
   EVENT_FORMAT_NOTE,
+  SPEAKER_BIO,
+  SPEAKER_HEADSHOT,
+  SPEAKER_NAME,
+  SPEAKER_PRONOUNS,
+  SPEAKER_TITLE,
   organizerTestimonialSlugs,
   pastJudging,
   proofOrgSlugs,
@@ -171,14 +176,47 @@ export default function SpeakingPage() {
 
       {/* Invite form */}
       <section id="invite-form" aria-labelledby="invite-form-heading" className={`scroll-mt-20 ${LIGHT_SECTION}`}>
-        <div className="mx-auto max-w-3xl px-6">
-          <SectionHeader id="invite-form-heading" label="Let's Do This" title="Send an Invite 💌" />
-          <p className="mt-4 text-base text-ink-muted sm:text-lg">
-            Share a few details and I&apos;ll get back to you within a week. The more you tell me about your event, the faster I can say yes.
-          </p>
-          <div className="mt-10">
-            <InviteForm />
+        <div className="mx-auto grid max-w-[var(--container-max)] gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div>
+            <SectionHeader id="invite-form-heading" label="Let's Do This" title="Send an Invite 💌" />
+            <p className="mt-4 text-base text-ink-muted sm:text-lg">
+              Share a few details and I&apos;ll get back to you within a week. The more you tell me about your event, the faster I can say yes.
+            </p>
+            <div className="mt-10">
+              <InviteForm />
+            </div>
           </div>
+
+          {/* Speaker kit: what organizers need for the program and promo */}
+          <aside id="speaker-kit" aria-labelledby="speaker-kit-heading" className="scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
+            <Card className="overflow-hidden">
+              <Image
+                src={SPEAKER_HEADSHOT.src}
+                alt={SPEAKER_HEADSHOT.alt}
+                width={SPEAKER_HEADSHOT.width}
+                height={SPEAKER_HEADSHOT.height}
+                sizes="(min-width: 1024px) 340px, 100vw"
+                className="aspect-[4/5] h-auto w-full object-cover object-top"
+              />
+              <div className="p-6">
+                <SectionHeader id="speaker-kit-heading" label="For Organizers" title="Speaker Kit 📎" size="sm" as="h3" />
+                <p className="mt-3 text-sm font-semibold text-ink">
+                  {SPEAKER_NAME} ({SPEAKER_PRONOUNS})
+                </p>
+                <p className="text-sm text-ink-muted">{SPEAKER_TITLE}</p>
+                <p className="mt-4 text-sm leading-relaxed text-ink-muted">{SPEAKER_BIO}</p>
+                <div className="mt-6 flex flex-col gap-3">
+                  {/* Plain links: these are files, not pages for the router */}
+                  <a href={SPEAKER_HEADSHOT.src} download="frances-coronel-headshot.jpg" className={buttonClasses({ variant: "secondary" })}>
+                    Download headshot
+                  </a>
+                  <a href="/speaker-kit.txt" className={buttonClasses({ variant: "secondary" })}>
+                    Bio and talks as text
+                  </a>
+                </div>
+              </div>
+            </Card>
+          </aside>
         </div>
       </section>
 

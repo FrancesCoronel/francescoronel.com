@@ -162,7 +162,9 @@ export default function ForLlmsPage() {
           <li>
             <strong>Talks and panels:</strong> AI agents in the software lifecycle, developer
             productivity and growing as a Latina in tech. Rates depend on the event.{" "}
-            <a href={`${siteConfig.siteUrl}/speaking`}>{siteConfig.siteUrl}/speaking</a>
+            <a href={`${siteConfig.siteUrl}/speaking`}>{siteConfig.siteUrl}/speaking</a>. Speaker kit
+            with bio, headshot and talk list:{" "}
+            <a href={`${siteConfig.siteUrl}/speaker-kit.txt`}>{siteConfig.siteUrl}/speaker-kit.txt</a>
           </li>
         </ul>
         <p>

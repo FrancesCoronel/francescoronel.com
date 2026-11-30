@@ -94,3 +94,56 @@ export const proofOrgSlugs = [
 
 /** Hand-picked testimonials for organizers (none of the site's are about a specific talk yet) */
 export const organizerTestimonialSlugs = ["esteban-ordonez", "mariela-passalacqua", "jeunee-simon"];
+
+/** Speaker kit: what organizers need for a program, a site or a press release */
+export const SPEAKER_HEADSHOT = {
+  src: "/images/speaking/frances-coronel-headshot.jpg",
+  alt: "Frances Coronel smiling in front of the Golden Gate Bridge",
+  width: 896,
+  height: 1200,
+};
+
+export const SPEAKER_NAME = "Frances Coronel";
+export const SPEAKER_PRONOUNS = "she/her";
+export const SPEAKER_TITLE = "Senior Software Engineer, Agentic SDLC at Slack";
+
+export const SPEAKER_BIO_SHORT =
+  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team and has spoken at 100+ events, including GitHub Universe, Dreamforce and Stanford.";
+
+export const SPEAKER_BIO =
+  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, where she brings AI agents into every step of how software gets built. She has spoken at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinx professionals in tech, is an Aspen Institute Fellow, and was named one of the 40 Under 40 Latino Leaders in the Bay Area.";
+
+/** Plain-text speaker kit served at /speaker-kit.txt */
+export function speakerKitText(siteUrl: string) {
+  const talks = speakingOffers
+    .filter((offer) => offer.kind !== "Judging")
+    .map((offer) => `- ${offer.title} (${offer.kind})\n  ${offer.description}`)
+    .join("\n");
+  return [
+    `# ${SPEAKER_NAME}: speaker kit`,
+    "",
+    `Name: ${SPEAKER_NAME} (${SPEAKER_PRONOUNS})`,
+    `Title: ${SPEAKER_TITLE}`,
+    `Headshot: ${siteUrl}${SPEAKER_HEADSHOT.src}`,
+    `Website: ${siteUrl}`,
+    "",
+    "## Short bio",
+    "",
+    SPEAKER_BIO_SHORT,
+    "",
+    "## Bio",
+    "",
+    SPEAKER_BIO,
+    "",
+    "## Talks and formats",
+    "",
+    talks,
+    "",
+    "## Logistics",
+    "",
+    EVENT_FORMAT_NOTE,
+    "",
+    `Invite Frances: ${siteUrl}/speaking#invite-form`,
+    "",
+  ].join("\n");
+}
