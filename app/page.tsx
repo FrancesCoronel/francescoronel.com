@@ -56,7 +56,7 @@ export default async function HomePage() {
   }).slice(0, 3);
   const { categoryImages } = getCategoryMaps();
 
-  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+  const FEATURED_SLUGS = ["latina-dev", "madrina-career-coach-for-women-engineers", "apprenticeships-me"];
   const allProjects = getProjects();
   const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(Boolean) as typeof allProjects;
 

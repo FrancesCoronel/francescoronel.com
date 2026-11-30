@@ -81,6 +81,8 @@ export function formatDateRange(start: string, end: string | null): string {
     month: "short",
   });
 
+  if (endStr === startStr) return startStr;
+
   return `${startStr} – ${endStr}`;
 }
 
