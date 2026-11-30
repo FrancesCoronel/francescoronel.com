@@ -19,7 +19,6 @@
       "Read(./.env.local)",
       "Read(./.env.*.local)",
       "Edit(./package-lock.json)",
-      "Edit(./content/claude-config/**)",
       "Edit(./scripts/migrations/**)",
       "Bash(node scripts/migrations/*)",
       "Bash(npx tsx scripts/migrations/*)",

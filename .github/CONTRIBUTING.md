@@ -22,10 +22,11 @@ This is a personal website. External contributions are welcome for:
 ## Local setup
 
 ```bash
-npm install
+npm ci            # package-lock.json is the lockfile
 npm run dev       # http://localhost:3000
 npm run build     # full build + Pagefind index
-npm run lint      # ESLint + Markdown lint
+npm run lint      # ESLint
+npm run lint:md   # Markdown lint on posts
 ```
 
 ## Code style
