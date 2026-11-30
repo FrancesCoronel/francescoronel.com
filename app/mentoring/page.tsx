@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { buildMetadata } from "@/lib/metadata";
+import { COACHING_CALLS } from "@/lib/offers";
 import { CalEmbed } from "@/components/ui/cal-embed";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
@@ -27,25 +28,15 @@ type PricingTier = {
   featured: boolean;
 };
 
-// Prices here must match the cal.com event types they link to.
-const pricingTiers: PricingTier[] = [
-  {
-    price: "$30",
-    label: "30-Minute Call",
-    description: "Quick career check-in or focused Q&A",
-    href: "https://cal.com/francescoronel/mentoring",
-    cta: "Book a call",
-    featured: true,
-  },
-  {
-    price: "$65",
-    label: "1-Hour Call",
-    description: "Deep dive on career strategy, a mock interview, or a resume and LinkedIn review",
-    href: "https://cal.com/francescoronel/mentoring-hour",
-    cta: "Book a call",
-    featured: false,
-  },
-];
+// Prices live in lib/offers.ts and must match the cal.com event types they link to.
+const pricingTiers: PricingTier[] = COACHING_CALLS.map((call, i) => ({
+  price: `$${call.price}`,
+  label: call.label,
+  description: call.description,
+  href: call.href,
+  cta: "Book a call",
+  featured: i === 0,
+}));
 
 type Offer = {
   emoji: string;

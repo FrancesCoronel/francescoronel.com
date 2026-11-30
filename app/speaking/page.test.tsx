@@ -109,4 +109,14 @@ describe("app/speaking/page", () => {
     expect(html).toContain('href="/testimonials/jeunee-simon"');
     expect(html).not.toContain('href="/testimonials/someone-else"');
   });
+
+  it("puts a speaker kit next to the invite form with a headshot, bio and downloads", () => {
+    const html = renderToStaticMarkup(<SpeakingPage />);
+    expect(html).toContain('id="speaker-kit"');
+    expect(html).toContain("Speaker Kit 📎");
+    expect(html).toContain("frances-coronel-headshot.jpg");
+    expect(html).toContain('download="frances-coronel-headshot.jpg"');
+    expect(html).toContain('href="/speaker-kit.txt"');
+    expect(html.indexOf('id="invite-form"')).toBeLessThan(html.indexOf('id="speaker-kit"'));
+  });
 });
