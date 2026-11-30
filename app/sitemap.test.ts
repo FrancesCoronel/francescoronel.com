@@ -15,6 +15,11 @@ describe("sitemap", () => {
   const entries = sitemap();
   const byUrl = new Map(entries.map((e) => [e.url, e]));
 
+  it("leaves out noindex pages", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).not.toContain(`${base}/testimonials`);
+  });
+
   it("lists static pages with the home page at top priority", () => {
     expect(entries[0]).toMatchObject({ url: base, priority: 1.0, changeFrequency: "weekly" });
     expect(byUrl.get(`${base}/about`)).toMatchObject({ priority: 0.8, changeFrequency: "weekly" });
@@ -45,7 +50,7 @@ describe("sitemap", () => {
     for (const [url, priority] of expected) {
       expect(byUrl.get(url as string)?.priority).toBe(priority);
     }
-    expect(entries).toHaveLength(14 + getAllPosts().length + expected.length);
+    expect(entries).toHaveLength(13 + getAllPosts().length + expected.length);
   });
 
   it("leaves out pages that redirect or would be empty", () => {

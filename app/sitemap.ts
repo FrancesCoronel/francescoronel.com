@@ -7,7 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = [
     "", "/essays", "/about", "/posts", "/contact", "/speaking",
-    "/mentoring", "/work", "/testimonials", "/organizations",
+    "/mentoring", "/work", "/organizations",
+    // /testimonials is left out on purpose: it is noindex
     "/for-llms", "/uses", "/now", "/giving",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
