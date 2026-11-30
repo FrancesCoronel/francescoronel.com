@@ -281,7 +281,6 @@ const nextConfig: NextConfig = {
       { source: "/tags/event-recap", destination: "/categories/events", permanent: true },
       { source: "/tags/conference", destination: "/categories/events", permanent: true },
       { source: "/tags/talks", destination: "/categories/speaking", permanent: true },
-      { source: "/tags/public-speaking", destination: "/categories/speaking", permanent: true },
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },

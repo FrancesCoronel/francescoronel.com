@@ -137,7 +137,9 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
 | `app/globals.css` | Tailwind v4 theme tokens (colors, fonts, spacing) |
-| `lighthouserc.json` | Config for `npm run lighthouse` and `lighthouse.yml` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0 |
+| `e2e/agent-indexing.spec.ts` | Every sitemap URL opens and isn't noindex, JSON-LD parses everywhere, llms.txt site links open, and the home, post and org pages have the structured data Google needs |
+| `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Old known-broken images are listed in it |
+| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of 2 or 3 pages |
 
 ## Where Things Live 🗂️
 
