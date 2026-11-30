@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ShowMore } from "@/components/ui/show-more";
 import { Timeline } from "@/components/ui/timeline";
 
 interface TimelineItem {
@@ -19,6 +20,10 @@ interface TimelineSectionProps {
   heading: string;
   items: TimelineItem[];
   dark?: boolean;
+  /** Show only this many items at first, with a button for the rest */
+  collapseAfter?: number;
+  /** What the items are called on that button ("roles") */
+  noun?: string;
   /** Extra content rendered inside the same section, below the timeline */
   children?: ReactNode;
 }
@@ -29,14 +34,19 @@ export function TimelineSection({
   heading,
   items,
   dark = false,
+  collapseAfter,
+  noun = "items",
   children,
 }: TimelineSectionProps) {
   if (items.length === 0) return null;
+  const collapse = collapseAfter !== undefined && items.length > collapseAfter;
+  const shown = collapse ? items.slice(0, collapseAfter) : items;
+  const rest = collapse ? items.slice(collapseAfter) : [];
 
   return (
     <section
       id={id}
-      className={`scroll-mt-20 py-16 md:py-20 ${
+      className={`scroll-mt-32 py-16 md:py-20 ${
         dark
           ? "border-y border-horchata-200 bg-horchata-100 dark:border-navy-700 dark:bg-navy-950"
           : ""
@@ -50,8 +60,15 @@ export function TimelineSection({
           {heading}
         </h2>
         <div className="mt-8">
-          <Timeline items={items} />
+          <Timeline items={shown} />
         </div>
+        {collapse && (
+          <ShowMore count={rest.length} noun={noun}>
+            <div className="mt-8 sm:mt-10">
+              <Timeline items={rest} />
+            </div>
+          </ShowMore>
+        )}
         {children}
       </div>
     </section>

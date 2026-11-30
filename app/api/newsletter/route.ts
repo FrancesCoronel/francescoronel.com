@@ -1,26 +1,13 @@
 import { NextResponse } from "next/server";
 import { newsletterConfirmEmail } from "@/lib/emails/newsletter-confirm";
 import { confirmTokenKey, createConfirmToken } from "@/lib/newsletter-token";
+import { clientIp, createRateLimiter } from "@/lib/rate-limit";
 
-// Simple in-memory rate limiter: max 3 requests per IP per 60 seconds
-const rateLimit = new Map<string, { count: number; resetAt: number }>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimit.get(ip);
-  if (!entry || now > entry.resetAt) {
-    rateLimit.set(ip, { count: 1, resetAt: now + 60_000 });
-    return false;
-  }
-  if (entry.count >= 3) return true;
-  entry.count++;
-  return false;
-}
+// Max 3 signups per IP per 60 seconds
+const isRateLimited = createRateLimiter({ limit: 3, windowMs: 60_000 });
 
 export async function POST(request: Request) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (isRateLimited(ip)) {
+  if (isRateLimited(clientIp(request))) {
     return NextResponse.json(
       { error: "Too many requests. Please try again later." },
       { status: 429 }
