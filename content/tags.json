@@ -28,10 +28,6 @@
     "slug": "women-of-color-in-tech"
   },
   {
-    "name": "School Project",
-    "slug": "school-project"
-  },
-  {
     "name": "Books",
     "slug": "books"
   },
@@ -48,8 +44,8 @@
     "slug": "diversity-and-inclusion"
   },
   {
-    "name": "Latinx in Tech",
-    "slug": "latinx-in-tech"
+    "name": "Latinos in Tech",
+    "slug": "latinos-in-tech"
   },
   {
     "name": "Developer Tips",
@@ -70,10 +66,6 @@
   {
     "name": "Scholarships",
     "slug": "scholarships"
-  },
-  {
-    "name": "Mobile",
-    "slug": "mobile"
   },
   {
     "name": "Hackathon",

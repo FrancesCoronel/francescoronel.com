@@ -9,13 +9,25 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+// Lets one test shrink a tag to a single post, since real content may have no one-post tag
+const onlyFirstPostOf = vi.hoisted(() => ({ slug: "" }));
+vi.mock("@/lib/content", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/content")>();
+  return {
+    ...actual,
+    getPostsByTag: (slug: string) => {
+      const posts = actual.getPostsByTag(slug);
+      return slug === onlyFirstPostOf.slug ? posts.slice(0, 1) : posts;
+    },
+  };
+});
+
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
 const tags = getTags();
 const postsOf = (slug: string) => getPostsByTag(slug).length;
 const rolesOf = (slug: string) => getExperiencesBySkill(slug).length;
-// Real content: a tag with one post and no roles, one with several posts, one with both, one with roles only
-const onePostTag = tags.find((t) => postsOf(t.slug) === 1 && rolesOf(t.slug) === 0)!;
+// Real content: a tag with several posts, one with posts and a role, one with roles only
 const multiTag = tags.find((t) => postsOf(t.slug) > 1 && rolesOf(t.slug) === 0)!;
 const mixedTag = tags.find((t) => postsOf(t.slug) > 1 && rolesOf(t.slug) === 1)!;
 const rolesOnlyTag = tags.find((t) => postsOf(t.slug) === 0 && rolesOf(t.slug) > 1)!;
@@ -46,11 +58,16 @@ describe("app/tags/[slug]/page", () => {
     });
 
     it("uses the singular label for a tag with one post", async () => {
-      const html = renderToStaticMarkup(await TagPage(params(onePostTag.slug)));
-      const [post] = getPostsByTag(onePostTag.slug);
-      expect(html).toContain(`1 post tagged with ${onePostTag.name}.`);
-      expect(html).toContain(`href="/posts/${encodeURIComponent(post.slug)}"`);
-      expect(html).not.toContain("Where I Used It");
+      onlyFirstPostOf.slug = multiTag.slug;
+      try {
+        const html = renderToStaticMarkup(await TagPage(params(multiTag.slug)));
+        const [post] = getPostsByTag(multiTag.slug);
+        expect(html).toContain(`1 post tagged with ${multiTag.name}.`);
+        expect(html).toContain(`href="/posts/${encodeURIComponent(post.slug)}"`);
+        expect(html).not.toContain("Where I Used It");
+      } finally {
+        onlyFirstPostOf.slug = "";
+      }
     });
 
     it("uses the plural label for a tag with several posts", async () => {

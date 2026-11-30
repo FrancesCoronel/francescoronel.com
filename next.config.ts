@@ -265,8 +265,9 @@ const nextConfig: NextConfig = {
       { source: "/categories/philanthropy", destination: "/categories/community", permanent: true },
 
       // ── Tag consolidation redirects ────────────────────────
-      // canonical: latinx-in-tech
-      { source: "/tags/latina-in-tech", destination: "/tags/latinx-in-tech", permanent: true },
+      // canonical: latinos-in-tech (renamed from latinx-in-tech 2026-11)
+      { source: "/tags/latinx-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/latina-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
       // webflow hash-slug duplicates
       { source: "/tags/mentoring-087f7", destination: "/tags/mentoring", permanent: true },
       { source: "/tags/design-systems-c4aed", destination: "/tags/design-systems", permanent: true },
@@ -274,8 +275,8 @@ const nextConfig: NextConfig = {
       { source: "/tags/ai-agents", destination: "/tags/ai", permanent: true },
       { source: "/tags/developer-productivity", destination: "/tags/developer-tips", permanent: true },
       { source: "/tags/yearly-reflection", destination: "/tags/personal-life", permanent: true },
-      { source: "/tags/job-board", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/employee-resource-group", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/job-board", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/employee-resource-group", destination: "/tags/latinos-in-tech", permanent: true },
       { source: "/tags/customer-acquisition", destination: "/tags/growth-engineering", permanent: true },
       // dropped tags that repeated a category go to that category
       { source: "/tags/event-recap", destination: "/categories/events", permanent: true },
@@ -285,6 +286,9 @@ const nextConfig: NextConfig = {
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },
+      // one-off tags
+      { source: "/tags/school-project", destination: "/posts", permanent: true },
+      { source: "/tags/mobile", destination: "/tags/software-engineering", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
