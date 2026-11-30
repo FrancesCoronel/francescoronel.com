@@ -88,14 +88,6 @@ export default function ContactPage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left: CTA copy */}
             <div className="flex flex-col justify-center">
-              <Image
-                src="/images/assets/heart-chat-bubble.webp"
-                alt=""
-                width={160}
-                height={160}
-                className="mb-6 h-28 w-28 object-contain drop-shadow-lg md:h-36 md:w-36"
-                aria-hidden="true"
-              />
               <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 Let&apos;s Work Together
               </p>
