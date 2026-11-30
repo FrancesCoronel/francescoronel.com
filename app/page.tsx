@@ -104,7 +104,7 @@ export default async function HomePage() {
             </div>
             <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featuredEssays.map((post) => (
-                <BlogCard key={post.slug} post={post} categoryImages={categoryImages} basePath="/posts" />
+                <BlogCard key={post.slug} post={post} categoryImages={categoryImages} basePath="/posts" hideCategories={["essays"]} />
               ))}
             </div>
           </div>
