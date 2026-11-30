@@ -30,8 +30,9 @@ import { OrganizationsPreview } from "@/components/sections/organizations-previe
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { buttonClasses } from "@/components/ui/button";
-import { SectionHeader } from "@/components/ui/section-header";
 import { SectionJumpNav } from "@/components/ui/section-jump-nav";
+import { OnStageSection, type StagePhoto } from "@/components/sections/on-stage-section";
+import { ShowMore } from "@/components/ui/show-more";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
@@ -56,6 +57,40 @@ const awardBlogPosts: Record<string, string> = {
   "best-device-privacy-hack-kent-hack-enough": "kent-hack-enough",
   "treehacks-dropbox-social-impact": "treehacks",
 };
+
+/** The awards shown as picture cards, most impressive first. The rest sit behind "Show more" */
+const FEATURED_AWARDS = [
+  "latinos-40-under-40",
+  "ricardo-salinas-scholar",
+  "sentry-open-source-grant",
+  "abc7-news-latino-heritage-month",
+  "the-connector-award-by-the-buildies",
+];
+
+const AWARD_IMAGE_FALLBACKS: Record<string, string> = {
+  "ricardo-salinas-scholar":
+    "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f4e6c21e65fd41857f2_PXL_20220125_031653685-rotated-e1670533100266.jpeg",
+};
+
+const STAGE_PHOTOS: StagePhoto[] = [
+  { src: "/images/speaking/github-universe-2026.jpeg", alt: "Frances presenting on stage at GitHub Universe", caption: "GitHub Universe 2026", talk: "How a shared AI config became Slack's internal tool platform", href: "/posts/github-universe-2026-ship-and-tell" },
+  { src: "/images/speaking/dreamforce.jpg", alt: "Frances speaking at a podium at Dreamforce", caption: "Dreamforce", talk: "Exploring AI agents in Slack", href: "/posts/speaking-at-dreamforce-exploring-ai-agents-in-slack" },
+  { src: "/images/speaking/futura-fest-2026.jpeg", alt: "Frances with fellow panelists at Futura Fest", caption: "Futura Fest 2026", talk: "Leadership without permission", href: "/posts/futura-fest-2026" },
+  { src: "/images/speaking/salesforce-futureforce-2026.webp", alt: "A crowd of interns at Salesforce Futureforce", caption: "Salesforce Futureforce 2026", talk: "Presenting to the intern class", href: "/posts/presenting-to-salesforce-futureforce-interns-2026" },
+  { src: "/images/speaking/github-universe-2026-slack-crew.jpeg", alt: "Frances with the Slack crew at GitHub Universe", caption: "With the Slack crew", talk: "GitHub Universe 2026", href: "/posts/github-universe-2026-ship-and-tell" },
+  { src: "/images/speaking/unidos-us.jpg", alt: "A room full of attendees at a UnidosUS event", caption: "UnidosUS", talk: "Latinas in tech: breaking the digital ceiling", href: "/posts/latinas-in-tech" },
+];
+
+/** Skills shown up front; the rest sit behind "Show more" */
+const FEATURED_SKILLS = [
+  "ai-agents", "agentic-coding", "mcp", "claude-code", "ai-developer-tools", "product-engineering", "typescript", "react", "next", "nodejs", "python", "design-systems",
+  "web-accessibility", "growth-engineering", "open-source", "public-speaking", "mentoring",
+  "teaching", "community-building",
+];
+
+/** Teaching gigs and side roles go behind "Show more" so full-time roles lead */
+const isSideRole = (title: string, company: string) =>
+  company === "The Coronel Estates" || /mentor|instructor|ambassador|curriculum|intern/i.test(title);
 
 const bioVariants = [
   {
@@ -154,7 +189,6 @@ const bioVariants = [
   },
   {
     label: "Press",
-    colSpan: 2,
     content: (
       <>
         <p>
@@ -211,7 +245,10 @@ export default function AboutPage() {
   const displayTestimonials =
     testimonials.length > 0 ? testimonials : getTestimonials().slice(0, 3);
 
-  const experienceItems = experiences.filter((exp) => exp.type !== "project").map((exp) => {
+  const experienceItems = [
+    ...experiences.filter((exp) => exp.type !== "project" && !isSideRole(exp.title, exp.company)),
+    ...experiences.filter((exp) => exp.type !== "project" && isSideRole(exp.title, exp.company)),
+  ].map((exp) => {
     const org = getOrganizationByName(exp.company);
     return {
       title: exp.title,
@@ -240,8 +277,21 @@ export default function AboutPage() {
       linkPrefix: "/education",
     };
   };
-  const educationItems = education.filter((edu) => edu.type !== "program").map(toEducationItem);
-  const programItems = education.filter((edu) => edu.type === "program").map(toEducationItem);
+  // Degrees first; study abroad, dual enrollment and summer courses behind "Show more"
+  const isCourse = (degree: string) => /dual enrollment|summer course|study abroad/i.test(degree);
+  const degreeItems = education.filter((edu) => edu.type !== "program" && !isCourse(edu.degree)).map(toEducationItem);
+  const courseItems = education.filter((edu) => edu.type !== "program" && isCourse(edu.degree)).map(toEducationItem);
+  const educationItems = [...degreeItems, ...courseItems];
+  const majorRoleCount = experiences.filter((exp) => exp.type !== "project" && !isSideRole(exp.title, exp.company)).length;
+  const featuredSkills = FEATURED_SKILLS.map((slug) => skills.find((sk) => sk.slug === slug)).filter((sk): sk is (typeof skills)[number] => !!sk);
+  const otherSkills = skills.filter((sk) => !FEATURED_SKILLS.includes(sk.slug));
+  const orderedBio = ["First Person", "Short Bio", "Third Person", "Press", "Social Media"]
+    .map((label) => bioVariants.find((v) => v.label === label))
+    .filter((v): v is (typeof bioVariants)[number] => !!v);
+  // Programs from the full-time years (2017 on) lead; earlier ones sit behind "Show more"
+  const programs = education.filter((edu) => edu.type === "program");
+  const programItems = programs.filter((edu) => edu.startDate >= "2017").map(toEducationItem);
+  const earlyProgramItems = programs.filter((edu) => edu.startDate < "2017").map(toEducationItem);
 
   return (
     <>
@@ -282,18 +332,47 @@ export default function AboutPage() {
         links={[
           { id: "bio", label: "Bio" },
           { id: "experience", label: "Experience" },
-          { id: "education", label: "Education" },
-          { id: "languages", label: "Languages" },
-          { id: "memoji", label: "Memoji" },
+          { id: "on-stage", label: "Speaking" },
           { id: "awards", label: "Awards" },
+          { id: "education", label: "Education" },
           { id: "skills", label: "Skills" },
           { id: "testimonials", label: "Testimonials" },
+          { id: "languages", label: "Languages" },
+          { id: "memoji", label: "Memoji" },
         ]}
       />
 
-      {/* Bio */}
+      {/* Bio, with the headline numbers under it */}
       <div id="bio" className="scroll-mt-32">
-        <BioSection variants={bioVariants} />
+        <BioSection variants={orderedBio}>
+          <div className="mt-10">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              {[
+                { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
+                { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
+                { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
+                { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
+                { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+                { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
+              ].map(({ stat, label, sublabel, icon, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="group flex flex-col gap-2 rounded-2xl border border-line bg-surface-raised px-4 py-4 transition-all sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-5 hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
+                >
+                  <span className="text-2xl sm:text-3xl" aria-hidden="true">{icon}</span>
+                  <div className="min-w-0">
+                    <p className="text-2xl font-bold text-navy-900 sm:text-3xl group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
+                      {stat}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
+                    <p className="hidden text-xs text-navy-600 sm:block dark:text-white/60">{sublabel}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </BioSection>
       </div>
 
       {/* Experience Timeline */}
@@ -302,9 +381,31 @@ export default function AboutPage() {
         label="Career"
         heading="Experience 💼"
         items={experienceItems}
-        collapseAfter={5}
-        noun="roles"
+        collapseAfter={majorRoleCount}
+        noun="teaching and side roles"
+        earlier={false}
       />
+
+      {/* Speaking photos */}
+      <div id="on-stage" className="scroll-mt-32">
+        <OnStageSection
+          photos={STAGE_PHOTOS}
+          className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950"
+        />
+      </div>
+
+      {/* Awards */}
+      <div id="awards" className="scroll-mt-32">
+        <AwardsSection
+          awards={awards}
+          blogPostMap={awardBlogPosts}
+          featured={FEATURED_AWARDS}
+          imageFallbacks={AWARD_IMAGE_FALLBACKS}
+        />
+      </div>
+
+      {/* Press */}
+      <PressSection posts={pressPosts.slice(0, 3)} total={pressPosts.length} categoryImages={categoryImages} />
 
       {/* Education Timeline */}
       <TimelineSection
@@ -312,7 +413,9 @@ export default function AboutPage() {
         label="Education"
         heading="Education 🎓"
         items={educationItems}
-        dark
+        collapseAfter={degreeItems.length}
+        noun="courses"
+        earlier={false}
       >
         {programItems.length > 0 && (
           <div id="programs" className="mt-16 scroll-mt-32">
@@ -325,23 +428,19 @@ export default function AboutPage() {
             <div className="mt-8">
               <Timeline items={programItems} />
             </div>
+            {earlyProgramItems.length > 0 && (
+              <ShowMore count={earlyProgramItems.length} noun={earlyProgramItems.length === 1 ? "program" : "programs"}>
+                <div className="mt-8 sm:mt-10">
+                  <Timeline items={earlyProgramItems} />
+                </div>
+              </ShowMore>
+            )}
           </div>
         )}
       </TimelineSection>
 
-      {/* Languages */}
-      <LanguagesSection />
-
-      {/* Memoji */}
-      <MemojiSection />
-
-      {/* Awards */}
-      <div id="awards" className="scroll-mt-32">
-        <AwardsSection awards={awards} blogPostMap={awardBlogPosts} />
-      </div>
-
-      {/* Press */}
-      <PressSection posts={pressPosts.slice(0, 6)} total={pressPosts.length} categoryImages={categoryImages} />
+      {/* Organizations */}
+      <OrganizationsPreview organizations={organizations} />
 
       {/* Skills */}
       <section id="skills" className="scroll-mt-32 py-16 md:py-20">
@@ -352,71 +451,51 @@ export default function AboutPage() {
           <h2 className="mt-1 text-lg font-bold text-navy-900 dark:text-horchata-100 sm:text-2xl">
             Skills &amp; Technologies 🛠️
           </h2>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {skills.map((skill) => {
-              // Skills are tags: link to the tag page when one exists
-              const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
-              const emoji = getSkillEmoji(skill.slug);
-              const isInternal = url?.startsWith("/");
-              const inner = (
-                <>
-                  <SkillIcon slug={skill.slug} size={18} />
-                  {emoji && !hasSkillIcon(skill.slug) && (
-                    <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
-                  )}
-                  {skill.name}
-                </>
-              );
-              const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
-              if (!url) return <span key={skill.slug} className={cls + " cursor-default"}>{inner}</span>;
-              if (isInternal) return <Link key={skill.slug} href={url} className={cls}>{inner}</Link>;
-              return <a key={skill.slug} href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
-            })}
-          </div>
+          {[featuredSkills, otherSkills].map((list, i) => {
+            const chips = (
+              <div className="mt-8 flex flex-wrap gap-2">
+                {list.map((skill) => {
+                  // Skills are tags: link to the tag page when one exists
+                  const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
+                  const emoji = getSkillEmoji(skill.slug);
+                  const isInternal = url?.startsWith("/");
+                  const inner = (
+                    <>
+                      <SkillIcon slug={skill.slug} size={18} />
+                      {emoji && !hasSkillIcon(skill.slug) && (
+                        <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
+                      )}
+                      {skill.name}
+                    </>
+                  );
+                  const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
+                  if (!url) return <span key={skill.slug} className={cls + " cursor-default"}>{inner}</span>;
+                  if (isInternal) return <Link key={skill.slug} href={url} className={cls}>{inner}</Link>;
+                  return <a key={skill.slug} href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
+                })}
+              </div>
+            );
+            return i === 0 ? (
+              <div key="featured">{chips}</div>
+            ) : list.length > 0 ? (
+              <ShowMore key="rest" count={list.length} noun="skills" earlier={false}>
+                {chips}
+              </ShowMore>
+            ) : null;
+          })}
         </div>
       </section>
-
-      {/* Organizations */}
-      <OrganizationsPreview organizations={organizations} />
 
       {/* Testimonials */}
       <div id="testimonials" className="scroll-mt-32">
-        <TestimonialsPreview testimonials={displayTestimonials} sectionClassName="border-y border-horchata-200 bg-horchata-50 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-900" />
+        <TestimonialsPreview testimonials={displayTestimonials} />
       </div>
 
-      {/* Stats */}
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
-        <div className="mx-auto max-w-[var(--container-max)] px-6">
-          <div className="mb-10 text-center">
-            <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
-              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
-              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
-              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
-            ].map(({ stat, label, sublabel, icon, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
-              >
-                <span className="text-3xl" aria-hidden="true">{icon}</span>
-                <div className="min-w-0">
-                  <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Languages */}
+      <LanguagesSection />
+
+      {/* Memoji */}
+      <MemojiSection />
 
       <ConnectCTA variant="hire" />
     </>

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { getAwards, getExperiences, getOrganizations, getTestimonials } from "@/lib/content";
 import { ActionCards } from "./action-cards";
 import { AwardsSection } from "./awards-section";
@@ -67,13 +67,31 @@ describe("AwardsSection", () => {
     expect(external).toHaveAttribute("target", "_blank");
     expect(external).toHaveAttribute("rel", "noopener noreferrer");
     expect(external.querySelector("svg")).not.toBeNull();
-    expect(within(external).getByText("Award Org")).toBeInTheDocument();
-    expect(within(external).getByText("January 10, 2023")).toBeInTheDocument();
+    expect(within(external).getByText("2023")).toBeInTheDocument();
 
     expect(screen.getByRole("link", { name: /Local Award/ })).toHaveAttribute(
       "href",
       "/awards/local"
     );
+  });
+
+  it("features the chosen awards as picture cards and lists the rest behind Show more", () => {
+    render(
+      <AwardsSection
+        awards={[
+          { slug: "old", title: "Old Award", date: "2012-05-01" },
+          { slug: "big", title: "Big Award", date: "2025-05-15", image: "/images/big.png" },
+          { slug: "mid", title: "Mid Award", date: "2019-03-21" },
+        ]}
+        featured={["big"]}
+      />
+    );
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent("Big Award");
+    expect(screen.getByRole("button", { name: /Show 2 more awards/ })).toHaveAttribute("aria-expanded", "false");
+    const rest = screen.getAllByRole("listitem", { hidden: true }).map((li) => li.textContent);
+    expect(rest[0]).toContain("Mid Award");
+    expect(rest[1]).toContain("Old Award");
   });
 
   it("renders real awards from content", () => {
@@ -84,20 +102,38 @@ describe("AwardsSection", () => {
 });
 
 describe("BioSection", () => {
-  it("renders each variant and widens colSpan=2 cards", () => {
+  it("shows one bio at a time and switches with the tabs", () => {
     render(
       <BioSection
         variants={[
           { label: "Short", content: <p>Short bio</p> },
-          { label: "Long", content: <p>Long bio</p>, colSpan: 2 },
+          { label: "Long", content: <p>Long bio</p> },
         ]}
       />
     );
-    const short = screen.getByRole("heading", { name: "Short" }).parentElement!;
-    const long = screen.getByRole("heading", { name: "Long" }).parentElement!;
-    expect(short).not.toHaveClass("md:col-span-2");
-    expect(long).toHaveClass("md:col-span-2");
-    expect(within(long).getByText("Long bio")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Short" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Short bio")).toBeVisible();
+    expect(screen.getByText("Long bio")).not.toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "Long" }));
+    expect(screen.getByRole("tab", { name: "Long" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Long bio")).toBeVisible();
+    expect(screen.getByText("Short bio")).not.toBeVisible();
+  });
+
+  it("moves between tabs with the arrow keys", () => {
+    render(
+      <BioSection
+        variants={[
+          { label: "Short", content: <p>Short bio</p> },
+          { label: "Long", content: <p>Long bio</p> },
+        ]}
+      />
+    );
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Short" }), { key: "ArrowRight" });
+    expect(screen.getByRole("tab", { name: "Long" })).toHaveFocus();
+    expect(screen.getByText("Long bio")).toBeVisible();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Long" }), { key: "ArrowRight" });
+    expect(screen.getByRole("tab", { name: "Short" })).toHaveFocus();
   });
 });
 

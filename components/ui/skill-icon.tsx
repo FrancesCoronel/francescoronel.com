@@ -129,6 +129,11 @@ const SKILL_ICON_MAP: Record<string, { path: string; color: string; url: string 
 
 // Emoji fallbacks for skills without a Simple Icon
 const SKILL_EMOJI_MAP: Record<string, string> = {
+  "ai-agents": "🤖",
+  "agentic-coding": "⚡",
+  mcp: "🔌",
+  "claude-code": "✳️",
+  "ai-developer-tools": "🧰",
   "engineering-management": "👩🏽‍💼",
   teaching: "👩🏽‍🏫",
   "web-design": "🎨",
@@ -153,6 +158,11 @@ const SKILL_EMOJI_MAP: Record<string, string> = {
 
 // URLs for skills without Simple Icons
 const SKILL_URL_FALLBACK: Record<string, string> = {
+  "ai-agents": "/tags/ai",
+  "agentic-coding": "/tags/ai",
+  mcp: "https://modelcontextprotocol.io",
+  "claude-code": "https://claude.com/claude-code",
+  "ai-developer-tools": "/uses",
   "engineering-management": "/about",
   teaching: "/mentoring",
   "web-design": "https://web.dev",

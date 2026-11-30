@@ -39,7 +39,6 @@ export const Default: Story = {
       },
       {
         label: "Long Bio",
-        colSpan: 2,
         content: (
           <>
             <p>
