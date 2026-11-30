@@ -31,7 +31,7 @@ describe("app/contact/page", () => {
   it("renders rounded impact stats from the real content", () => {
     const html = renderToStaticMarkup(<ContactPage />);
     expect(html).toContain("Contact 📨");
-    expect(statFor(html, "Mentoring sessions")).toBe("500+");
+    expect(statFor(html, "Coaching sessions")).toBe("500+");
     expect(statFor(html, "Blog posts")).toBe(`${roundDown(getAllBlogPosts().length)}+`);
     expect(statFor(html, "Speaking events")).toBe(`${roundDown(getBlogPostsByCategory("speaking").length)}+`);
     expect(statFor(html, "Years of experience")).toBe(`${YEARS_OF_EXPERIENCE}+`);

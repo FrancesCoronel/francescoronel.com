@@ -4,16 +4,8 @@
     "slug": "ai"
   },
   {
-    "name": "Developer Productivity",
-    "slug": "developer-productivity"
-  },
-  {
     "name": "Personal Life",
     "slug": "personal-life"
-  },
-  {
-    "name": "Yearly Reflection",
-    "slug": "yearly-reflection"
   },
   {
     "name": "WordPress",
@@ -30,14 +22,6 @@
   {
     "name": "React",
     "slug": "react"
-  },
-  {
-    "name": "Interviewing",
-    "slug": "interviewing"
-  },
-  {
-    "name": "AI Agents",
-    "slug": "ai-agents"
   },
   {
     "name": "Women of Color in Tech",
@@ -68,10 +52,6 @@
     "slug": "latinx-in-tech"
   },
   {
-    "name": "Latest Updates",
-    "slug": "latest-updates"
-  },
-  {
     "name": "Developer Tips",
     "slug": "developer-tips"
   },
@@ -80,16 +60,8 @@
     "slug": "career-advice"
   },
   {
-    "name": "Event Recap",
-    "slug": "event-recap"
-  },
-  {
     "name": "Mentoring",
     "slug": "mentoring"
-  },
-  {
-    "name": "Talks",
-    "slug": "talks"
   },
   {
     "name": "Software Engineering",
@@ -100,40 +72,16 @@
     "slug": "scholarships"
   },
   {
-    "name": "Podcast",
-    "slug": "podcast"
-  },
-  {
     "name": "Mobile",
     "slug": "mobile"
-  },
-  {
-    "name": "Job Board",
-    "slug": "job-board"
   },
   {
     "name": "Hackathon",
     "slug": "hackathon"
   },
   {
-    "name": "Employee Resource Group",
-    "slug": "employee-resource-group"
-  },
-  {
     "name": "Design Systems",
     "slug": "design-systems"
-  },
-  {
-    "name": "Customer Acquisition",
-    "slug": "customer-acquisition"
-  },
-  {
-    "name": "Conference",
-    "slug": "conference"
-  },
-  {
-    "name": "Community",
-    "slug": "community"
   },
   {
     "name": "Bootcamp",

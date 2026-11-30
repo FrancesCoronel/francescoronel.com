@@ -108,6 +108,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Short link for slides and email signatures
+      { source: "/invite", destination: "/speaking?ref=invite-link#invite", permanent: false },
+
       // ── Unified /posts namespace ───────────────────────────
       // More specific blog post exceptions must come BEFORE the wildcard catch-all
 
@@ -150,6 +153,9 @@ const nextConfig: NextConfig = {
       { source: "/posts/byteboard-skills-report-redesign", destination: "/posts/skills-report-redesign", permanent: true },
       { source: "/posts/byteboard-zero-state-dashboard", destination: "/posts/zero-state-dashboard", permanent: true },
       { source: "/posts/fullstack-academy", destination: "/posts/fullstack-academy-3", permanent: true },
+      // duplicate posts removed in the 2026-11 tag audit
+      { source: "/posts/onward-maintainer-framework", destination: "/posts/onward-a-framework-for-maintaining-maintainers", permanent: true },
+      { source: "/posts/fullstack-academy-alumni-spotlight", destination: "/posts/course-report-alumni-spotlight", permanent: true },
       { source: "/posts/pacific-shores-shuttle", destination: "/posts/pacific-shores-shuttle-app", permanent: true },
 
       // ── /blog and /newsletter → /posts ────────────────────
@@ -264,6 +270,20 @@ const nextConfig: NextConfig = {
       // webflow hash-slug duplicates
       { source: "/tags/mentoring-087f7", destination: "/tags/mentoring", permanent: true },
       { source: "/tags/design-systems-c4aed", destination: "/tags/design-systems", permanent: true },
+      // 2026-11 tag audit: merged tags go to the tag that replaced them
+      { source: "/tags/ai-agents", destination: "/tags/ai", permanent: true },
+      { source: "/tags/developer-productivity", destination: "/tags/developer-tips", permanent: true },
+      { source: "/tags/yearly-reflection", destination: "/tags/personal-life", permanent: true },
+      { source: "/tags/job-board", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/employee-resource-group", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/customer-acquisition", destination: "/tags/growth-engineering", permanent: true },
+      // dropped tags that repeated a category go to that category
+      { source: "/tags/event-recap", destination: "/categories/events", permanent: true },
+      { source: "/tags/conference", destination: "/categories/events", permanent: true },
+      { source: "/tags/talks", destination: "/categories/speaking", permanent: true },
+      { source: "/tags/community", destination: "/categories/community", permanent: true },
+      { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
+      { source: "/tags/latest-updates", destination: "/posts", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
@@ -370,6 +390,12 @@ const nextConfig: NextConfig = {
       { source: "/posts/interview-devleague", destination: "/posts/interview-with-devleague", permanent: true },
       { source: "/posts/interview-hack-reactor", destination: "/posts/interview-with-hack-reactor", permanent: true },
       { source: "/posts/interview-maker-square", destination: "/posts/interview-with-makersquare", permanent: true },
+      // Old Hugo URL whose 💻 got cut to three bytes; 746 visitors hit it in Aug to Nov 2026
+      { source: "/posts/my-experience-with-makersquare-%f0%9f%92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-%F0%9F%92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-%f0%9f%92%bb", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare-f0-9f-92", destination: "/posts/interview-with-makersquare", permanent: true },
+      { source: "/posts/my-experience-with-makersquare", destination: "/posts/interview-with-makersquare", permanent: true },
       { source: "/posts/interview-coding-dojo", destination: "/posts/interview-with-coding-dojo", permanent: true },
       // Retired category slugs
       { source: "/categories/tech-queens-podcast", destination: "/categories/podcast", permanent: true },

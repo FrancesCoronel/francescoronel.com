@@ -23,8 +23,7 @@ const entries = [
         items: [
           <>
             Building on the <strong>Agentic SDLC team at Slack</strong>, bringing
-            AI agents into every step of how software gets built, for engineers
-            and non-engineers alike.
+            AI agents into every step of how software gets built.
           </>,
           <>
             Averaging <strong>40+ PRs a day</strong> with coding agents and

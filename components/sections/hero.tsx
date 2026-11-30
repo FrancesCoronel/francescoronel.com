@@ -4,7 +4,7 @@ import { ActionCards } from "./action-cards";
 const descriptors = [
   { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻" },
   { text: "Writer & Speaker on AI Adoption", emoji: "🎤" },
-  { text: "Former Engineering Manager @ Slack", emoji: "🧭" },
+  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭" },
   { text: "Proud Peruvian-American", emoji: "🇵🇪" },
   { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉" },
 ];
@@ -41,9 +41,9 @@ export function Hero() {
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">
-              I help whole companies build with AI agents, engineers and everyone{" "}
+              I help engineers and everyone else build with AI{" "}
               <span className="whitespace-nowrap">
-                else.{" "}
+                agents.{" "}
                 <span className="inline-block" aria-hidden="true">
                   🚀
                 </span>

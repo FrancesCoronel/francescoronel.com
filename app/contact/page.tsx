@@ -26,12 +26,12 @@ export default function ContactPage() {
   const testimonialsCount = roundDown(getTestimonials().length);
 
   const stats = [
-    { stat: `${mentoringSessionCount}+`, label: "Mentoring sessions", sublabel: "logged on Cal.com & Calendly", icon: "💬", href: "/mentoring" },
-    { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2014", icon: "✍🏽", href: "/posts" },
+    { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
     { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
     { stat: `${YEARS_OF_EXPERIENCE}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
     { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-    { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from mentees, peers & leaders", icon: "⭐", href: "/testimonials" },
+    { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+    { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
   ];
 
   return (
@@ -40,7 +40,7 @@ export default function ContactPage() {
       <PageHeader
         label="Let's Work Together"
         heading="Contact 📨"
-        description="I'm available for speaking engagements, mentoring sessions, and collaborations. Let's connect."
+        description="I'm available for talks, panels, AI coaching, career coaching and press. Let's connect."
         aside={
           <Image
             src="/images/assets/heart-chat-bubble.webp"

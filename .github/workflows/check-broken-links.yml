@@ -5,11 +5,15 @@ on:
     paths:
       - "content/**"
       - "app/**"
+      - "public/**"
+      - "scripts/check-images.js"
   push:
     branches: [main]
     paths:
       - "content/**"
       - "app/**"
+      - "public/**"
+      - "scripts/check-images.js"
   schedule:
     - cron: "0 9 * * 1"  # Every Monday at 9am UTC
   workflow_dispatch:
@@ -69,6 +73,24 @@ jobs:
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
 
+  # ── Images posts and data files show (local and remote) ────────────────
+  check-images:
+    name: Images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Check every image loads
+        run: node scripts/check-images.js
+
   # ── External link checker (lychee) ────────────────────────────────────────
   check-external:
     name: External links (lychee)
@@ -97,6 +119,7 @@ jobs:
             app/contact/page.tsx
             app/mentoring/page.tsx
             content/projects.json
+            public/llms.txt
           # Don't fail the job — let the issue + Slack do the alerting
           fail: false
           token: ${{ secrets.GITHUB_TOKEN }}
