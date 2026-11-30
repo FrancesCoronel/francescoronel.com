@@ -1,7 +1,10 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { siteConfig } from "@/lib/metadata";
+import { COACHING_CALLS } from "@/lib/offers";
 import { BlogPostJsonLd, BreadcrumbJsonLd, OrganizationJsonLd, PersonJsonLd, WebSiteJsonLd } from "./json-ld";
 
 function readJsonLd(element: ReactElement) {
@@ -33,6 +36,26 @@ describe("PersonJsonLd", () => {
         "https://codepen.io/francescoronel",
       ]),
     );
+  });
+
+  it("lists the paid coaching calls as offers", () => {
+    const data = readJsonLd(<PersonJsonLd />);
+    expect(data.makesOffer).toEqual(
+      COACHING_CALLS.map((call) =>
+        expect.objectContaining({
+          "@type": "Offer",
+          price: call.price,
+          priceCurrency: "USD",
+          url: "https://francescoronel.com/mentoring",
+          itemOffered: expect.objectContaining({ "@type": "Service" }),
+        }),
+      ),
+    );
+  });
+
+  it("keeps llms.txt prices in step with the coaching calls", () => {
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    for (const call of COACHING_CALLS) expect(llms).toContain(`$${call.price}`);
   });
 });
 
