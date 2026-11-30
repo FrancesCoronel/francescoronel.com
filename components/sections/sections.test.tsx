@@ -6,6 +6,7 @@ import { getAwards, getExperiences, getOrganizations, getTestimonials } from "@/
 import { ActionCards } from "./action-cards";
 import { AwardsSection } from "./awards-section";
 import { BioSection } from "./bio-section";
+import { OnStageSection } from "./on-stage-section";
 import { ConnectCTA } from "./connect-cta";
 import { CredentialsMarquee } from "./credentials-marquee";
 import { Hero } from "./hero";
@@ -94,6 +95,25 @@ describe("AwardsSection", () => {
     expect(rest[1]).toContain("Old Award");
   });
 
+  it("uses a fallback picture, and a plain img for hosts next/image doesn't optimize", () => {
+    const { container } = render(
+      <AwardsSection
+        awards={[
+          { slug: "a", title: "A", date: "2024-01-01", image: "https://example.com/a.png" },
+          { slug: "b", title: "B", date: "2023-01-01" },
+          { slug: "c", title: "C", date: "2022-01-01" },
+        ]}
+        featured={["a", "b", "c"]}
+        imageFallbacks={{ b: "/images/b.png" }}
+      />
+    );
+    const imgs = Array.from(container.querySelectorAll("img")).map((img) => img.getAttribute("src"));
+    expect(imgs[0]).toBe("https://example.com/a.png");
+    expect(imgs[1]).toContain("b.png");
+    expect(imgs).toHaveLength(2);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("renders real awards from content", () => {
     const awards = getAwards();
     render(<AwardsSection awards={awards} />);
@@ -120,6 +140,11 @@ describe("BioSection", () => {
     expect(screen.getByText("Short bio")).not.toBeVisible();
   });
 
+  it("renders nothing without variants", () => {
+    const { container } = render(<BioSection variants={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("moves between tabs with the arrow keys", () => {
     render(
       <BioSection
@@ -134,6 +159,10 @@ describe("BioSection", () => {
     expect(screen.getByText("Long bio")).toBeVisible();
     fireEvent.keyDown(screen.getByRole("tab", { name: "Long" }), { key: "ArrowRight" });
     expect(screen.getByRole("tab", { name: "Short" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Short" }), { key: "ArrowLeft" });
+    expect(screen.getByRole("tab", { name: "Long" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Long" }), { key: "Enter" });
+    expect(screen.getByRole("tab", { name: "Long" })).toHaveAttribute("aria-selected", "true");
   });
 });
 
@@ -408,5 +437,29 @@ describe("TimelineSection collapse", () => {
   it("shows everything when there are few items", () => {
     render(<TimelineSection id="work" label="Career" heading="Experience 💼" items={items.slice(0, 2)} collapseAfter={5} />);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("OnStageSection", () => {
+  it("renders nothing without photos", () => {
+    const { container } = render(<OnStageSection photos={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("links photos that have a post and captions the rest", () => {
+    render(
+      <OnStageSection
+        photos={[
+          { src: "/images/a.jpg", alt: "On stage", caption: "Conf A", talk: "Talk A", href: "/posts/a" },
+          { src: "/images/b.jpg", alt: "Crowd", caption: "Conf B" },
+        ]}
+      />
+    );
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("On Stage 🎤");
+    expect(screen.getByRole("link", { name: /Conf A/ })).toHaveAttribute("href", "/posts/a");
+    expect(screen.queryByRole("link", { name: /Conf B/ })).toBeNull();
+    expect(screen.getByText("Talk A")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Crowd" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /All talks/ })).toHaveAttribute("href", "/speaking");
   });
 });

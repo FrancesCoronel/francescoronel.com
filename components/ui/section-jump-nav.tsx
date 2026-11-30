@@ -45,8 +45,8 @@ export function SectionJumpNav({ links }: { links: JumpLink[] }) {
       if (list.scrollLeft > 0) list.scrollTo({ left: 0, behavior });
       return;
     }
-    const pill = Array.from(list.querySelectorAll("a")).find((a) => a.getAttribute("href") === `#${active}`);
-    if (!pill) return;
+    // `active` always comes from `links`, so its pill is always rendered
+    const pill = Array.from(list.querySelectorAll("a")).find((a) => a.getAttribute("href") === `#${active}`)!;
     const listBox = list.getBoundingClientRect();
     const pillBox = pill.getBoundingClientRect();
     const pad = 24;

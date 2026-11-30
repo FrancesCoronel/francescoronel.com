@@ -71,4 +71,67 @@ describe("SectionJumpNav", () => {
       delete (HTMLUListElement.prototype as unknown as Record<string, unknown>).clientWidth;
     }
   });
+
+  describe("row scrolling", () => {
+    const rect = (left: number, right: number) => ({ left, right, top: 0, bottom: 0 }) as DOMRect;
+    const proto = HTMLUListElement.prototype as HTMLUListElement & Record<string, unknown>;
+    let pillLeft = 0;
+    let scrollLeft = 0;
+    const scrollBy = vi.fn();
+    const scrollTo = vi.fn();
+    const origUl = HTMLUListElement.prototype.getBoundingClientRect;
+    const origA = HTMLAnchorElement.prototype.getBoundingClientRect;
+
+    const setup = (reduce: boolean) => {
+      scrollBy.mockClear();
+      scrollTo.mockClear();
+      proto.scrollBy = scrollBy;
+      proto.scrollTo = scrollTo;
+      Object.defineProperty(proto, "scrollWidth", { configurable: true, get: () => 600 });
+      Object.defineProperty(proto, "clientWidth", { configurable: true, get: () => 390 });
+      Object.defineProperty(proto, "scrollLeft", { configurable: true, get: () => scrollLeft });
+      HTMLUListElement.prototype.getBoundingClientRect = () => rect(0, 390);
+      HTMLAnchorElement.prototype.getBoundingClientRect = () => rect(pillLeft, pillLeft + 60);
+      window.matchMedia = vi.fn().mockReturnValue({ matches: reduce }) as unknown as typeof window.matchMedia;
+    };
+
+    afterEach(() => {
+      for (const key of ["scrollBy", "scrollTo", "scrollWidth", "clientWidth", "scrollLeft"]) delete proto[key];
+      HTMLUListElement.prototype.getBoundingClientRect = origUl;
+      HTMLAnchorElement.prototype.getBoundingClientRect = origA;
+    });
+
+    it("slides back to the start above the first section, instantly with reduced motion", () => {
+      setup(true);
+      scrollLeft = 200;
+      place("bio", 500);
+      place("experience", 900);
+      render(<SectionJumpNav links={links} />);
+      expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "auto" });
+    });
+
+    it("leaves the row alone at the start when it is already there", () => {
+      setup(false);
+      scrollLeft = 0;
+      place("bio", 500);
+      render(<SectionJumpNav links={links} />);
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
+    it("scrolls left when the active pill is off the left edge", () => {
+      setup(false);
+      pillLeft = -100;
+      place("bio", -500);
+      render(<SectionJumpNav links={links} />);
+      expect(scrollBy).toHaveBeenCalledWith({ left: -124, behavior: "smooth" });
+    });
+
+    it("does nothing when the active pill is already in view", () => {
+      setup(false);
+      pillLeft = 100;
+      place("bio", -500);
+      render(<SectionJumpNav links={links} />);
+      expect(scrollBy).not.toHaveBeenCalled();
+    });
+  });
 });

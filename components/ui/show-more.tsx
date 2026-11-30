@@ -10,17 +10,22 @@ import { Button } from "@/components/ui/button";
 export function ShowMore({
   count,
   noun,
+  one,
   earlier = true,
   children,
 }: {
   count: number;
   noun: string;
+  /** Singular noun, used when only one item is hidden */
+  one?: string;
   /** Say "Show 5 earlier roles" (default) or "Show 5 more awards" */
   earlier?: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const label = count === 1 && one ? one : noun;
+  if (count === 0) return null;
 
   return (
     <>
@@ -29,7 +34,7 @@ export function ShowMore({
       </div>
       <div className="mt-8 flex justify-center">
         <Button variant="secondary" size="sm" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-          {open ? `Show fewer ${noun}` : `Show ${count} ${earlier ? "earlier" : "more"} ${noun}`}
+          {open ? `Show fewer ${label}` : `Show ${count} ${earlier ? "earlier" : "more"} ${label}`}
           <svg
             className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
             viewBox="0 0 24 24"

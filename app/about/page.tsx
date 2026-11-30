@@ -428,13 +428,11 @@ export default function AboutPage() {
             <div className="mt-8">
               <Timeline items={programItems} />
             </div>
-            {earlyProgramItems.length > 0 && (
-              <ShowMore count={earlyProgramItems.length} noun={earlyProgramItems.length === 1 ? "program" : "programs"}>
-                <div className="mt-8 sm:mt-10">
-                  <Timeline items={earlyProgramItems} />
-                </div>
-              </ShowMore>
-            )}
+            <ShowMore count={earlyProgramItems.length} noun="programs" one="program">
+              <div className="mt-8 sm:mt-10">
+                <Timeline items={earlyProgramItems} />
+              </div>
+            </ShowMore>
           </div>
         )}
       </TimelineSection>
@@ -477,11 +475,11 @@ export default function AboutPage() {
             );
             return i === 0 ? (
               <div key="featured">{chips}</div>
-            ) : list.length > 0 ? (
+            ) : (
               <ShowMore key="rest" count={list.length} noun="skills" earlier={false}>
                 {chips}
               </ShowMore>
-            ) : null;
+            );
           })}
         </div>
       </section>
