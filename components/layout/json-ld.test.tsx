@@ -40,7 +40,7 @@ describe("PersonJsonLd", () => {
 
   it("lists the paid coaching calls as offers", () => {
     const data = readJsonLd(<PersonJsonLd />);
-    expect(data.makesOffer).toEqual(
+    expect(data.makesOffer.slice(0, COACHING_CALLS.length)).toEqual(
       COACHING_CALLS.map((call) =>
         expect.objectContaining({
           "@type": "Offer",
@@ -51,6 +51,17 @@ describe("PersonJsonLd", () => {
         }),
       ),
     );
+  });
+
+  it("lists the talks as offers, without judging", () => {
+    const data = readJsonLd(<PersonJsonLd />);
+    const talks = data.makesOffer.slice(COACHING_CALLS.length);
+    expect(talks.length).toBeGreaterThan(0);
+    for (const talk of talks) {
+      expect(talk).toMatchObject({ "@type": "Offer", url: "https://francescoronel.com/speaking#invite-form" });
+      expect(talk.itemOffered.serviceType).toBe("Public speaking");
+    }
+    expect(talks.map((t: { name: string }) => t.name)).not.toContain("Hackathon judge");
   });
 
   it("keeps llms.txt prices in step with the coaching calls", () => {

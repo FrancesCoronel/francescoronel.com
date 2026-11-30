@@ -2,7 +2,16 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getOrganizations, getTestimonials } from "@/lib/content";
-import { inviteHref, organizerTestimonialSlugs, pastJudging, proofOrgSlugs, speakingOffers } from "./speaking";
+import {
+  SPEAKER_BIO,
+  SPEAKER_HEADSHOT,
+  inviteHref,
+  organizerTestimonialSlugs,
+  pastJudging,
+  proofOrgSlugs,
+  speakerKitText,
+  speakingOffers,
+} from "./speaking";
 
 describe("lib/speaking", () => {
   it("builds invite links that say where the visitor came from", () => {
@@ -27,5 +36,18 @@ describe("lib/speaking", () => {
     for (const slug of proofOrgSlugs) expect(orgs.has(slug)).toBe(true);
     const testimonials = new Set(getTestimonials().map((t) => t.slug));
     for (const slug of organizerTestimonialSlugs) expect(testimonials.has(slug)).toBe(true);
+  });
+
+  it("builds a speaker kit with every talk but not judging", () => {
+    const kit = speakerKitText("https://example.com");
+    expect(kit).toContain(SPEAKER_BIO);
+    expect(kit).toContain(`Headshot: https://example.com${SPEAKER_HEADSHOT.src}`);
+    for (const offer of speakingOffers.filter((o) => o.kind !== "Judging")) expect(kit).toContain(offer.title);
+    expect(kit).not.toContain("Hackathon judge");
+    expect(kit).not.toMatch(/\u2014/);
+  });
+
+  it("points the speaker kit at a headshot that exists", () => {
+    expect(existsSync(path.join(process.cwd(), "public", SPEAKER_HEADSHOT.src))).toBe(true);
   });
 });
