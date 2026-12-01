@@ -7,9 +7,25 @@ import { Button } from "@/components/ui/button";
  * Hides its children behind a "Show N more" button. The hidden content stays
  * in the HTML, so search and crawlers still see it.
  */
-export function ShowMore({ count, noun, children }: { count: number; noun: string; children: ReactNode }) {
+export function ShowMore({
+  count,
+  noun,
+  one,
+  earlier = true,
+  children,
+}: {
+  count: number;
+  noun: string;
+  /** Singular noun, used when only one item is hidden */
+  one?: string;
+  /** Say "Show 5 earlier roles" (default) or "Show 5 more awards" */
+  earlier?: boolean;
+  children: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const label = count === 1 && one ? one : noun;
+  if (count === 0) return null;
 
   return (
     <>
@@ -18,7 +34,7 @@ export function ShowMore({ count, noun, children }: { count: number; noun: strin
       </div>
       <div className="mt-8 flex justify-center">
         <Button variant="secondary" size="sm" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-          {open ? `Show fewer ${noun}` : `Show ${count} earlier ${noun}`}
+          {open ? `Show fewer ${label}` : `Show ${count} ${earlier ? "earlier" : "more"} ${label}`}
           <svg
             className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
             viewBox="0 0 24 24"

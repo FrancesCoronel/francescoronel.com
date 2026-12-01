@@ -313,5 +313,40 @@
     "category": "",
     "icon": "",
     "proficiency": 0
+  },
+  {
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Agentic Coding",
+    "slug": "agentic-coding",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Model Context Protocol (MCP)",
+    "slug": "mcp",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Claude Code",
+    "slug": "claude-code",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "AI Developer Tools",
+    "slug": "ai-developer-tools",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
   }
 ]

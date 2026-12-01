@@ -21,4 +21,22 @@ describe("ShowMore", () => {
     expect(screen.getByRole("button", { name: /Show fewer roles/ })).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Older role").closest("[hidden]")).toBeNull();
   });
+
+  it("says more instead of earlier, and uses the singular for one item", () => {
+    render(
+      <ShowMore count={1} noun="programs" one="program" earlier={false}>
+        <p>Bootcamp</p>
+      </ShowMore>,
+    );
+    expect(screen.getByRole("button", { name: /Show 1 more program$/ })).toBeInTheDocument();
+  });
+
+  it("renders nothing when there is nothing to hide", () => {
+    const { container } = render(
+      <ShowMore count={0} noun="skills">
+        <p>Nothing</p>
+      </ShowMore>,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
 });

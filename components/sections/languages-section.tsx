@@ -17,7 +17,7 @@ export function LanguagesSection({
   languages = defaultLanguages,
 }: LanguagesSectionProps) {
   return (
-    <section className="py-16 md:py-20">
+    <section id="languages" className="scroll-mt-32 py-16 md:py-20">
       <div className="mx-auto max-w-[var(--container-max)] px-6">
         <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-horchata-500">
           Communication
