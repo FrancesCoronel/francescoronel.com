@@ -25,7 +25,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 | Fonts | Latina Essential via `next/font/local` (`public/fonts/`) |
 | Perf/A11y | axe-core and Lighthouse via the shared `web-quality.yml` (URLs in `.github/workflows/pr.yml`) |
 | Errors | Sentry (`instrumentation.ts`, `instrumentation-client.ts`, `sentry.*.config.ts`) |
-| Tests | Playwright (`e2e/`), Storybook + Vitest component tests (`*.stories.tsx`) |
+| Tests | Playwright (`e2e/`, including visual regression against `e2e/visual.spec.ts-snapshots/`), Storybook + Vitest component tests (`*.stories.tsx`) |
 
 ## Architecture 🏗️
 
@@ -168,6 +168,15 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
+
+## Visual Regression 📸
+
+`e2e/visual.spec.ts` compares key pages (light and dark, desktop and phone) with the baselines in `e2e/visual.spec.ts-snapshots/`, in the `Visual regression` job of `e2e.yml`. It runs in the `mcr.microsoft.com/playwright` Docker image, since fonts render differently elsewhere, so never make baselines on your own machine
+- A page that changes by more than 1% of its pixels fails; the `visual-diffs` artifact has expected, actual and diff images
+- To accept an intentional change (or add a new screenshot), add the `update-visual-baselines` label to the PR. `visual-baselines.yml` commits the new baselines and re-runs the PR checks
+- Keep the Docker image tag in both workflows equal to the installed `@playwright/test` version
+
+`e2e/a11y-dark.spec.ts` runs axe in dark mode on the same pages as the `web-quality` gate in `pr.yml` (which only checks light mode). Keep the two lists in step.
 
 ## Commands 💻
 

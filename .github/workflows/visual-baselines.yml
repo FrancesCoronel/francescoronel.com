@@ -1,0 +1,107 @@
+name: Update visual baselines
+
+# Accepts an intentional visual change: add the "update-visual-baselines"
+# label to a PR and this remakes the screenshots that changed (or are new) in
+# e2e/visual.spec.ts-snapshots/, commits them to the PR's branch, removes the
+# label and starts the PR checks again on the new commit.
+#
+# It runs in the same Playwright Docker image as the visual check in e2e.yml,
+# so the baselines match what CI renders.
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: visual-baselines-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: Update visual baselines
+    # Only for branches in this repo: a fork's token can't push
+    if: >-
+      github.event.label.name == 'update-visual-baselines' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # The branch tip, not the labeled commit, so a push since then is included
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npx next build
+
+      - name: Start server
+        run: |
+          nohup npm run start > /tmp/server.log 2>&1 &
+          npx wait-on http://localhost:3000 --timeout 60000
+
+      - name: Remake changed and new screenshots
+        run: npm run test:e2e:visual -- --update-snapshots=changed || true
+        env:
+          CI: true
+          BASE_URL: http://localhost:3000
+
+      - name: Check the new baselines pass
+        run: npm run test:e2e:visual
+        env:
+          CI: true
+          BASE_URL: http://localhost:3000
+
+      - name: Commit and push
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git add e2e/visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Baselines already match."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "test: update visual baselines"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${BRANCH}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN starts no workflows, so start the PR
+      # checks on the new commit by hand (workflow_dispatch is the exception)
+      - name: Run the PR checks on the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/pr.yml/dispatches" \
+            -d "$(node -e 'console.log(JSON.stringify({ ref: process.env.BRANCH }))')"
+
+      - name: Remove the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          curl -sS -o /dev/null -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/issues/$PR/labels/update-visual-baselines"
