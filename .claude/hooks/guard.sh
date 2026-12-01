@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse guard: blocks the one-off migration scripts and edits to
-# generated, lock or secret files. Deny rules in settings.json are prefix
+# migration, lock or secret files. Deny rules in settings.json are prefix
 # matches, so this catches forms they miss (`cd x && ...`, absolute paths).
 # Exit 2 blocks the tool call and shows stderr to Claude.
 set -euo pipefail
@@ -18,8 +18,8 @@ fi
 if [ -n "$file_path" ]; then
   case "$file_path" in
     *.env.local.example) ;;
-    *content/claude-config/* | *scripts/migrations/*)
-      echo "Blocked: $file_path is generated or kept for reference only; don't edit it by hand (see AGENTS.md)." >&2
+    *scripts/migrations/*)
+      echo "Blocked: $file_path is a one-off migration kept for reference only; don't edit it by hand (see AGENTS.md)." >&2
       exit 2
       ;;
     *package-lock.json)

@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Build the site and push the current branch to trigger a Vercel deployment.
+description: Build the site and push the current branch so Vercel builds a preview. Production deploys when a PR merges to main.
 disable-model-invocation: true
 ---
 
@@ -23,5 +23,5 @@ Build the site and push to trigger a Vercel deployment.
 ## Important
 
 - Never force push.
-- Never push to `main` without asking first.
+- Never push to `main`. Open a PR instead; merging it deploys production (and, for new posts, fires cross-posting and the newsletter draft).
 - If the build warns about missing images or broken links, flag them before pushing.

@@ -57,7 +57,8 @@ Turn an artifact URL, notes, outline or transcript into a complete, publish-read
 
 ## Voice guidelines
 
-- Write as Frances: a Senior Software Engineer at Slack, PADI Divemaster candidate, Latina in tech, community builder
+- Write as Frances: a senior software engineer at Slack, a product engineer turned developer experience (DevXP) AI engineer, a Latina in AI and tech, and a community builder (Latina Dev)
+- Never claim staff, executive or engineering-manager expertise
 - First person throughout
 - Mix technical precision with human warmth
 - Specific beats generic: real details over vague claims
