@@ -1,5 +1,28 @@
 [
   {
+    "title": "Madrina",
+    "slug": "madrina-career-coach-for-women-engineers",
+    "tagline": "AI career coach in Slack for women software engineers",
+    "logo": "/images/projects/madrina-icon.png",
+    "url": "https://github.com/FrancesCoronel/madrina",
+    "startDate": "2026-11-06T00:00:00.000Z",
+    "endDate": "2026-11-06T00:00:00.000Z",
+    "category": "hackathon",
+    "status": "complete",
+    "description": "Madrina is a career coach in Slack for women software engineers, built on Claude in about 2 hours at Anthropic's Code with Claude: Women in AI Hackathon. It shows your path to your next level, flags when your work drifts from what your manager said matters, and turns your wins into promo-ready bullets.",
+    "highlights": [
+      "Built on Claude in one morning at the Code with Claude: Women in AI Hackathon",
+      "Slack app that maps your path to the next level and drafts promo-ready bullets from your wins",
+      "Being rebuilt for the Latina Dev Slack community"
+    ],
+    "skills": [
+      "open-source"
+    ],
+    "organization": "latina-dev",
+    "github": "FrancesCoronel/madrina",
+    "featuredImage": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-app-home-dashboard-L0iWoXt9jVqIprnhHfUeMpDy1V3EKa.png"
+  },
+  {
     "title": "Latina Dev",
     "slug": "latina-dev",
     "tagline": "Open-source directory of Latina software engineers",
@@ -12,6 +35,7 @@
     "highlights": [
       "Built and maintain an open-source directory at latina.dev to increase visibility for Latina software engineers",
       "Hosts the community on a pro Slack workspace and deploys via Vercel's open source plan",
+      "Home of the job search guide at latina.dev/job-search (formerly Hire Me)",
       "GitHub: github.com/Latina-Dev/latina-dev"
     ],
     "skills": [
@@ -162,16 +186,16 @@
     "slug": "hire-me",
     "tagline": "A curated guide to getting an awesome tech gig",
     "logo": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/icon.svg",
-    "url": "https://engjobsearch.com",
+    "url": "https://latina.dev/job-search",
     "startDate": "2018-01-01T00:00:00.000Z",
-    "endDate": null,
+    "endDate": "2026-11-23T00:00:00.000Z",
     "category": "open-source",
-    "status": "active",
-    "description": "An open-source resource site with tips, templates, and strategies for landing a job in tech — from resume writing to interview prep to offer negotiation.",
+    "status": "archived",
+    "description": "An open-source resource site with tips, templates, and strategies for landing a job in tech, from resume writing to interview prep to offer negotiation. In November 2026 the guide moved to Latina Dev at latina.dev/job-search and this repo was archived.",
     "highlights": [
       "Public GitHub repo with curated job search resources",
       "Covers resume optimization, portfolio tips, interview prep, and salary negotiation",
-      "GitHub: github.com/FrancesCoronel/hire-me — live at engjobsearch.com"
+      "Moved to latina.dev/job-search in November 2026; the original repo is archived at github.com/FrancesCoronel/hire-me"
     ],
     "skills": [
       "open-source",
