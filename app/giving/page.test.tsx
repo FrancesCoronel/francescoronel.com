@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import giving from "@/content/giving.json";
@@ -27,6 +29,15 @@ describe("app/giving/page", () => {
     const html = renderToStaticMarkup(<GivingPage />);
     expect(html).toContain("techqueria.png");
     expect(html).toContain('aria-hidden="true">🗳️</span>');
+  });
+
+  it("points every stored logo at a file in public/", () => {
+    for (const group of giving) {
+      for (const org of group.orgs) {
+        if (!("logo" in org) || !org.logo) continue;
+        expect(existsSync(path.join(process.cwd(), "public", org.logo)), org.logo).toBe(true);
+      }
+    }
   });
 
   it("keeps site copy free of em dashes", () => {

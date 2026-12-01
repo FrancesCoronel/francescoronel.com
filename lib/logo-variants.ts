@@ -17,9 +17,13 @@ const LOGOS_WITH_DARK_VARIANT = new Set([
   "/images/organizations/leland.svg",
   "/images/organizations/notion.svg",
   "/images/organizations/sabio.png",
+  "/images/organizations/sierra-club.png",
   "/images/organizations/tidewater-community-college.png",
+  "/images/organizations/times-up.png",
   "/images/organizations/unidos-us.png",
+  "/images/organizations/virginia-zoo.png",
   "/images/organizations/women-who-code.png",
+  "/images/organizations/wwf.png",
 ]);
 
 /** The dark-mode version of a logo, or null when the logo reads fine on dark surfaces as is. */
