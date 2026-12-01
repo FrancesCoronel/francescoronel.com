@@ -168,6 +168,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
+- Keep `/design-system` (`app/design-system/page.tsx`) current in the same PR: a new or changed color token, type size, shared component (`components/ui/`) or reusable pattern (a card layout, form field, nav element) gets a demo or note there. `app/design-system/page.test.tsx` fails when a `--color-*` token in `@theme` has no swatch.
 
 ## Commands 💻
 
