@@ -50,13 +50,13 @@ Fun twist: I get distracted easily, which is why I naturally go wide. That bread
 
 The **DevXP AI catalog.** I started it on the side before I even joined the team, because resources were scattered everywhere. It's a directory/dashboard/Slack app/MCP of all the tools, MCP servers, skills and plugins we offer within Slack. Now it's a core surface the team uses for metrics and enablement, it's raised our team's brand, and I demoed it on stage at **[GitHub Universe's Ship & Tell](/posts/github-universe-2026-ship-and-tell)** in October. Full circle. 🎉
 
-![Bar chart: the DevXP AI catalog grew from 25 to 196 skills, 18 to 104 MCP servers and 18 to 79 plugins between its March 2026 launch and December 2026](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/2026-review/catalog-growth-1j1s95H6tMBkZZ6wDkF2xlryABR4VK.png)
+![Bar chart: the DevXP AI catalog grew from 25 to 196 skills, 18 to 104 MCP servers and 18 to 79 plugins between its March 2026 launch and December 2026](/images/blog/2026-review/catalog-growth-v2.png)
 
 ![Frances on stage at GitHub Universe 2026, next to a slide that reads "My Claude Code config was a mess"](/images/speaking/github-universe-2026-config-slide.jpeg)
 
-I'm also really proud of the **model gateway**, our LiteLLM gateway. In about 10 weeks it went from zero to carrying over 80% of our team's Bedrock traffic, as services like Speck, Buddy and Codex moved onto it. It's technically complex, I led it from the start. And I'm proud I championed a teammate to lead Speck, our coding agent. Since late July it's grown about 10x in weekly users and over 100x in weekly sessions.
+I'm also really proud of the **model gateway**, our LiteLLM gateway. In about 10 weeks it went from zero to carrying over 80% of our team's Bedrock traffic, as services like Speck, Buddy and Codex moved onto it. If Bedrock goes down, it now falls back to GCP Vertex automatically. It's technically complex, I led it from the start. And I'm proud I championed a teammate to lead Speck, our coding agent. Since late July it's grown about 10x in weekly users and over 100x in weekly sessions.
 
-![Diagram: tools and agents like Speck, Buddy, the Slack Claude CLI and Codex send every model call through one LiteLLM gateway, which handles config, auth, fallback and paging before routing to Claude models on Amazon Bedrock](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/2026-review/model-gateway-sxcv7RjAI4057WvpsOVcI1kNb3DtAX.png)
+![Diagram: tools and agents like Speck, Buddy, the Slack Claude CLI and Codex send every model call through one LiteLLM gateway, which handles config, auth, fallback and paging before routing to Claude models on Amazon Bedrock, with GCP Vertex as the fallback if Bedrock goes down](/images/blog/2026-review/model-gateway-v2.png)
 
 ## Speaking, writing and community 🎤
 
@@ -78,7 +78,7 @@ Most of what I built this year was for work, and wow, it was a lot. A few highli
 - 🧭 **Agentic SDLC leadership and branding**: owning our AI enablement goals, leading the WAVE champions program, hosting AI Club huddles that grew from about 6 to 60 people, an AI adoption model inspired by karate belts 🥋 and co-organizing Tidepool Day with Anthropic
 - 🏭 **Background agent "factories"**, which helped me open 1,921 PRs across 79 repos this year (12.7x last year), with peak days over 30
 
-![Bar chart of pull requests Frances opened each month in 2026, from 34 in January to a peak of 400 in October, with August to November highlighted as the agent factories era at about 15 PRs a weekday](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/2026-review/prs-by-month-GcsGq4E2CyUpw52K2C6NrZpMNHP4Mu.png)
+![Bar chart of pull requests Frances opened each month in 2026, from 34 in January to a peak of 400 in October, with August to November highlighted as the agent factories era at about 15 PRs a weekday](/images/blog/2026-review/prs-by-month-v2.png)
 
 I also revamped a ton of my open source projects, with agents doing a lot of the heavy lifting:
 
