@@ -11,77 +11,89 @@ skills: []
 source: "nextjs"
 ---
 
-In January, I gave 2026 one theme: **go deeper, not wider.** 🌊 My top priority was working toward Staff Engineer, and I wanted a year that felt grounded, ambitious and sustainable.
+In January, I gave 2026 one theme: **go deeper, not wider.** My top priority was working toward Staff Engineer, and I wanted a year that felt grounded, ambitious and sustainable.
 
-Looking back from late November, I did go deeper. Way deeper. I joined the Agentic SDLC team under DevXP AI at Slack and became an expert in things I barely touched a year ago: our LiteLLM gateway, Speck (our internal coding agent), Buddy (our code review agent) and our Slack Claude CLI. I got to collaborate closely with Anthropic, Amazon and the other AI vendors we use. I learned so much. 👩🏽‍💻
+Looking back from late November, I did go deeper. Way deeper. I joined the DevXP AI team under the Agentic SDLC pillar at Slack and became an expert in things that didn't even exist a year ago: our LiteLLM gateway, Speck (our internal coding agent), Buddy (our code review agent) and our Slack Claude CLI. I got to collaborate closely with Anthropic, Amazon and the other AI vendors we use. I learned so much. 👩🏽‍💻
 
 I also worked really, really hard. Grounded and ambitious? Yes. Sustainable? I'm still working on that one. 😅 This post is my honest look at the year: what I built, what was hard, what I let go of, and what I'm carrying into 2027.
 
-It's also been a wild time to be a software engineer. The rate of change, what's expected of us and how high the bar is now have all shifted in a single year. Living through that firsthand has been fascinating. ✨
+It's also been a wild time to be a software engineer. The rate of change, what's expected of us and how high the bar is now have all shifted in a single year. Living through that firsthand has been fascinating.
 
 ## Work: finding my side in the AI shift 🚀
 
 The shift started for me back in June 2025. I'd spent six months in a manager trial being told to stop acting like an IC and stop shipping code. When the EM role didn't happen after layoffs, it was time to go back to building. Honestly, I almost left Slack. That one hurt. 💔
 
-So I did what I always do: I reached for every tool I could find to ramp up and feel confident in my skills again. For as long as I can remember, I've loved optimizing my organization and productivity workflows. I was in the GitHub Copilot technical preview back in 2021 and used it a lot, then went heavy on ChatGPT. I tried Codex and Cursor too, but I ultimately landed on Claude Code. By January, I'd removed the IDE from my workflow entirely and started sharing my Claude Code setup publicly. 🚀
+So I did what I always do: I reached for every tool I could find to ramp up and feel confident in my skills again. For as long as I can remember, I've loved optimizing my productivity workflows. I was in the GitHub Copilot technical preview back in 2021 and used it a lot, then went heavy on ChatGPT. I tried Codex and Cursor too, but I ultimately landed on Claude Code. By January, I'd removed the IDE from my workflow entirely and started sharing my Claude Code setup publicly.
 
-What really made it click was feeling resistance. I was on a team that wasn't a fit for how I wanted to build, and I realized I felt really strongly about these tools. I saw two schools of thought:
+It really clicked when I started getting pushback. I was on a team that wasn't a fit for how I wanted to build, and I realized I felt really strongly about these tools. I saw two schools of thought:
 
 - **AI makes me replaceable.** My job is meaningless, Claude can do anything I can do.
 - **AI makes me unstoppable.** I don't have to do the tedious parts anymore, I can solve problems faster, and I can have impact across a whole org.
 
-I'm firmly in the second camp. As a Latina, a woman of color and the daughter of two Peruvian immigrants, I already have so many things working against me. **Of course I'm going to use every tool possible to make an impact.** 💪🏽 I trusted my gut, moved on, and found my people on Agentic SDLC.
+I'm firmly in the second camp. As a Latina and the daughter of Peruvian immigrants, I already have so many things working against me. In California, where I live, Latinas are [paid about 49 cents](https://latino.ucla.edu/press/latinas-remain-the-lowest-paid-group-in-the-u-s-workforce-despite-historic-gains-in-education) for every dollar paid to white men, and [the share of Black, Latina and Native American women in tech](https://www.mckinsey.com/featured-insights/week-in-charts/a-dearth-of-blna-women-in-tech) has been shrinking, even as more of us earn computing degrees. I know my own situation is the exception, which is exactly why I don't take it for granted. **Of course I'm going to use every tool possible to make an impact.** 💪🏽 I trusted my gut, moved on, and found my people on Agentic SDLC.
 
 ### Tidepool Day 🌊
 
-In July, Slack and Anthropic brought out **350+ people**, in person and on the livestream, for a full 9 to 5 day of AI tooling ([full recap here](/posts/tidepool-day-2026)). Half the talks came from Anthropic (how they lead and build at the frontier, the latest in Claude Code, a story straight from a Claude Code engineer) and half from Slack engineers, PMs, designers and EMs sharing their workflows.
+In July, Slack and Anthropic brought out **350+ people** (179 in the room, 173 on the livestream) for a full 9 to 5 day of AI tooling ([full recap here](/posts/tidepool-day-2026)). Half the talks came from Anthropic (how they lead and build at the frontier, the latest in Claude Code, a story straight from a Claude Code engineer) and half from Slack engineers, PMs, designers and engineering leaders sharing their workflows.
 
-My biggest takeaways were how powerful in-person collaboration is, and how much working in public matters. The session that hit hardest was about collaborating in a multiplayer human and agent environment. Months later, someone told me Tidepool Day mentally primed their team for the multiplayer collaboration we now have with Speck, our internal coding agent. 🥹
+![A packed room of Slack engineers watching a fireside chat on stage at Tidepool Day in July 2026](/images/blog/tidepool-day-2026.jpeg)
+
+My biggest takeaway was how much working in public matters. How it can compound as other humans and their agents reap the benefits of your ideas. The session that hit hardest was about collaborating in a multiplayer human and agent environment. Today, its 18 recordings are part of engineering onboarding at Slack.
 
 ### Working in public 📣
 
-If you work in a silo, the only person who benefits is you. Working in public has made me the face of AI enablement and tooling at Slack. It makes it obvious who owns what (hi, it's me, the gateway DRI 👋🏽). Sharing a skill, a plugin or my setup helps people trust me enough to ask questions. That's the multiplier effect, and I wish more engineers thought at the scale of the whole engineering org, not just their team.
+If you work in a silo, the only person who benefits is you. Working in public has made me a go-to person for AI tooling questions at Slack. It felt like me sharing advice publicly helped people trust me enough to ask questions. That's the multiplier effect, and I really shifted to think about how I can scale the whole engineering org, not just my own team.
 
-Fun twist: I get distracted easily, which is why I naturally go wide. That breadth is exactly what gave me a high-level view of everything happening across AI enablement at Slack. 😂
+Fun twist: I get distracted easily, which is why I naturally go wide. That breadth is exactly what gave me a high-level view of everything happening across AI enablement at Slack. 🐙
 
 ### What I'm proudest of 🏆
 
-The **DevXP AI catalog.** I started it on the side before I even joined the team, because resources were scattered everywhere. It's a directory of tools, MCP servers, skills and plugins, with its own MCP. Now it's a core surface the team uses for metrics and enablement, it's raised our team's brand, and I demoed it on stage at **[GitHub Universe's Ship & Tell](/posts/github-universe-2026-ship-and-tell)** in October. Full circle. 🎉
+The **DevXP AI catalog.** I started it on the side before I even joined the team, because resources were scattered everywhere. It's a directory/dashboard/Slack app/MCP of all the tools, MCP servers, skills and plugins we offer within Slack. Now it's a core surface the team uses for metrics and enablement, it's raised our team's brand, and I demoed it on stage at **[GitHub Universe's Ship & Tell](/posts/github-universe-2026-ship-and-tell)** in October. Full circle. 🎉
 
-I'm also really proud of the **model gateway**, the LiteLLM gateway Slack uses to run all of its inference, with automatic fallback to GCP Vertex if Bedrock goes down. It's technically complex, I led it from the start, and I was the sole engineer on it for a while. And I'm proud I pushed for the person with the big ideas behind Speck (our coding agent) to lead it. It has since scaled tenfold.
+![Bar chart: the DevXP AI catalog grew from 25 to 196 skills, 18 to 104 MCP servers and 18 to 79 plugins between its March 2026 launch and December 2026](/images/blog/2026-review/catalog-growth.png)
+
+![Frances on stage at GitHub Universe 2026, next to a slide that reads "My Claude Code config was a mess"](/images/speaking/github-universe-2026-config-slide.jpeg)
+
+I'm also really proud of the **model gateway**, our LiteLLM gateway. In about 10 weeks it went from zero to carrying over 80% of our team's Bedrock traffic, as services like Speck, Buddy and Codex moved onto it. It's technically complex, I led it from the start. And I'm proud I championed a teammate to lead Speck, our coding agent. Since late July it's grown about 10x in weekly users and over 100x in weekly sessions.
+
+![Diagram: tools and agents like Speck, Buddy, the Slack Claude CLI and Codex send every model call through one LiteLLM gateway, which handles config, auth, fallback and paging before routing to Claude models on Amazon Bedrock](/images/blog/2026-review/model-gateway.png)
 
 ## Speaking, writing and community 🎤
 
-This year I spoke at [Salesforce Futureforce](/posts/presenting-to-salesforce-futureforce-interns-2026), [Stanford SOLE](/posts/speaking-for-stanford-sole-2026), [Futura Fest](/posts/futura-fest-2026), the [Latino AI Summit](/posts/latino-ai-summit-2026) and [GitHub Universe](/posts/github-universe-2026-ship-and-tell), plus a [Leland AMA](/posts/leland-ama-software-engineering-interviewer). Most of those were invites. The only ones I applied to were the Latino AI Summit and Universe.
+This year I spoke at [Salesforce Futureforce](/posts/presenting-to-salesforce-futureforce-interns-2026), [Stanford SOLE](/posts/speaking-for-stanford-sole-2026), [Futura Fest](/posts/futura-fest-2026), the [Latino AI Summit](/posts/latino-ai-summit-2026) and [GitHub Universe](/posts/github-universe-2026-ship-and-tell), plus a [Leland AMA](/posts/leland-ama-software-engineering-interviewer). Most of those were invites. The only one I applied to without an invite was the Latino AI Summit.
 
-The Latino AI Summit wasn't well attended, and that's okay. Practicing how I tell my story is always valuable, and not many people can share it from my background. But I was intentional about not going too hard on speaking this year. I've already done a lot of talks, mentoring and external visibility. Those things matter to me, but they weren't going to be what helped me grow the most this year. So I challenged myself in a different way. 🎯
+Practicing how I tell my story is always valuable, and not many people can share it from my background. But I was intentional about not going too hard on speaking this year. I've already done a lot of talks, mentoring and had a lot of external visibility. Those things matter to me, but they weren't going to be what helped me grow the most this year. So I challenged myself in a different way: going deep on technically complex work like the LiteLLM gateway and our agentic tooling, a whole new surface area for me.
 
-Tbh, I didn't write much publicly this year. I wrote a *ton* for my job, but most of it is internal. The one essay I'm proud of is [AI Is Fertilizer. Now We Have to Learn to Prune.](/posts/ai-is-fertilizer-learn-to-prune) It came from watching Andrew tend the orange trees we planted in the backyard (I love oranges 🍊). Agents are creating unprecedented growth in our codebases, and without guardrails, that growth gets out of control.
+Tbh, I didn't write much publicly this year. I wrote a *ton* for my job, but most of it is internal. The one external essay I'm proud of is [AI Is Fertilizer. Now We Have to Learn to Prune.](/posts/ai-is-fertilizer-learn-to-prune) It came from watching Andrew tend the orange trees we planted in the backyard (I love oranges 🍊). Agents are creating unprecedented growth in our codebases, and without guardrails, that growth gets out of control.
 
-On community: I missed being more involved some days. But I didn't really step away. I just spent this year in a different community. I went to [Code with Claude](/posts/code-with-claude-2026), [the AI Engineer conference](/posts/ai-engineer-conference-2026) and [GitHub Universe](/posts/github-universe-2026-ship-and-tell), and leaned into the agentic SDLC world more than the Latino identity community. That's where my priorities were. [Latina.dev](https://latina.dev) and my open source projects are still close to my heart, and agents make tending them easier than ever. I've made myself a promise: once work settles down, I'm giving back more. 🌱
+On community: I missed being more involved some days. But I didn't really step away. I just spent this year in a different community. I went to [Code with Claude](/posts/code-with-claude-2026), [the AI Engineer conference](/posts/ai-engineer-conference-2026) and [GitHub Universe](/posts/github-universe-2026-ship-and-tell), and leaned into the agentic SDLC world more than Latinos in tech spaces. That's where my priorities were. [Latina.dev](https://latina.dev) and my open source projects are still close to my heart, and agents make tending them easier than ever. 🌱
 
 ## Things I built 🛠️
 
-Most of what I built this year was for work, and wow, it was a lot. 😅 A few highlights:
+Most of what I built this year was for work, and wow, it was a lot. A few highlights:
 
-- 🛣️ **The model gateway**, which runs all of Slack's inference
-- 📚 **The DevXP AI catalog**, with its own MCP
-- 💻 **Our Slack Claude CLI**
-- 🧭 **Agentic SDLC leadership and branding**: quarterly planning, team culture, our AI Development Maturity Model (karate belts! 🥋) and 6+ hours of Claude Code enablement co-hosted with Anthropic
-- 🏭 **Background agent "factories"**, which had me opening and merging 20 to 30 PRs a day
+- 🛣️ **The model gateway**, which all of Slack's AI traffic now runs through
+- 📚 **The DevXP AI catalog**, which grew from 18 to 104 MCP servers and 25 to 196 skills since its March launch, with 50+ contributors
+- 💻 **Our Slack Claude CLI**, where I landed about 1 in 5 merged PRs since August
+- 🧭 **Agentic SDLC leadership and branding**: owning our AI enablement goals, leading the WAVE champions program, hosting AI Club huddles that grew from about 6 to 60 people, an AI adoption model inspired by karate belts 🥋 and co-organizing Tidepool Day with Anthropic
+- 🏭 **Background agent "factories"**, which helped me open 1,921 PRs across 79 repos this year (12.7x last year), with peak days over 30
 
-I also revamped a ton of my open source projects, with agents doing a lot of the heavy lifting: ✨
+![Bar chart of pull requests Frances opened each month in 2026, from 34 in January to a peak of 400 in October, with August to November highlighted as the agent factories era at about 15 PRs a weekday](/images/blog/2026-review/prs-by-month.png)
 
-- 🌐 **[francescoronel.com](/)**, refactored
+I also revamped a ton of my open source projects, with agents doing a lot of the heavy lifting:
+
+- 🌐 **[francescoronel.com](https://francescoronel.com)**, refactored
 - 👩🏽‍💻 **[Latina.dev](https://latina.dev)**, now with its own MCP so agents can search it
-- 🎓 **[apprenticeships.me](https://apprenticeships.me)**, fully revamped, with the Inti design system in progress
+- 🎓 **[apprenticeships.me](https://apprenticeships.me)**, fully revamped, with it's own "Inti" design system
 - ⚙️ **[Shared GitHub workflows](https://github.com/FrancesCoronel/workflows)** across all my repos, plus Dependabot auto-merge when tests pass
 
 And outside of all that, I still found time for a few new things of my own.
 
 At Anthropic's Women in AI Hackathon in November, I built **Madrina**, a career coach for women software engineers, in about two hours. It came from my own pain points. So much of getting promoted runs on unsaid rules that people only learn through experience, and for women, the rules are different. Madrina tries to codify those unsaid rules so early career women (and anyone pushing for their next level) don't have to learn them the hard way. I wrote the whole story in [Madrina: A Career Coach for Women Engineers](/posts/madrina-career-coach-for-women-engineers).
 
-Outside of work, I went hard on Claude artifacts every time I planned a trip. I love building a full page, sharing it and getting feedback. This fall, I finally got real multiplayer feedback at home: my sister Rosi and my brother Francisco both left comments on the plan for our December holiday break. 🤩 That's exactly what I want. I'm used to making every decision, and I'm good at it, but I'd much rather everyone feels bought into the plan. Same lesson as Tidepool Day, just with family. 👨‍👩‍👧‍👦
+![Madrina's App Home in Slack, showing a demo engineer's path from Senior to Staff, her top 3 gaps, a recommended resource and her logged wins](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-app-home-hd-K2edRd1RT5F27xJn9Vzyc6PwiDLiwy.png)
+
+Outside of work, I went hard on Claude artifacts every time I planned a trip. I love building a full page, sharing it and getting feedback. This fall, I finally got real multiplayer feedback at home: my sister Rosi and my brother Francisco both left comments on the plan for our December holiday break. 🤩 That's exactly what I want. I am used to driving things forward on my own, but I enjoy it a lot more when everyone feels bought into the plan. Same lesson as Tidepool Day, just with family.
 
 ## Life: adventures, home, the pack and Andrew 🏡
 
@@ -89,16 +101,16 @@ Outside of work, I went hard on Claude artifacts every time I planned a trip. I 
 
 Divemaster training challenged me in a whole new way. I TA'd for first-time divers, high schoolers and veterans, each with very different personalities.
 
-One moment will stay with me. In a Discover Scuba class, a veteran kept panicking underwater, breathing too hard and surfacing again and again. The group needed to move on, so I offered to stay with him. We tried everything: talking through the mental part, slowing down, drinking water, sipping some seltzer. Then I told him it's okay to cough, choke, spit, even yell or cry into your regulator. People have thrown up while diving! Whatever you need to do to get comfortable, do it. 🫧
+One moment will stay with me. In a Discover Scuba class, a veteran kept panicking underwater, breathing too hard and surfacing again and again. The group needed to move on, so I offered to stay with him. We tried everything: talking through what was holding him back mentally, slowing down, taking a break with some water. Then I told him it's okay to cough, choke, spit, even yell or cry into your regulator. People have thrown up while diving! Whatever you need to do to get comfortable, do it. 🫧
 
-It looked like it wasn't going to happen. Then, after a few more tries, it did. By the end of class he was genuinely into it and so grateful. Unlocking that for someone felt amazing. 🥹
+It looked like it wasn't going to happen. Then, after a few more tries, it did. By the end of class he was genuinely into it and so grateful. Unlocking that for someone felt amazing.
 
-In Belize, I joined the class while Andrew got his open water certification. It wasn't the most fun dive trip for me, but I'm glad I was there to support the group, who were closer to my age, and I'm proud Andrew got certified. 💙
+In Belize, I helped supervise the class where Andrew got his open water certification. It wasn't the most fun dive trip for me cause the instructor was a bit of a negative nelly, but I'm glad I was there to support the group, who were closer to my age, and I'm proud Andrew got certified. 💙
 
 ### On the road ✈️
 
-- **Puerto Rico** over Labor Day was my favorite trip. Everything was planned out and a little luxurious, and I loved hanging out with my brother Francisco and Andrew together. Plot twist: Francisco came home and started dating a Puerto Rican girl. 😂🇵🇷
-- **New York City** hosted our 19-person family reunion in June. It confirmed I'm really not a NYC person, but laughing with my family and watching them meet Andrew made it so worth it. 🗽
+- **Puerto Rico** over Labor Day was my favorite trip. Everything was planned out and a little luxurious, and I loved hanging out with my brother Francisco and Andrew together. Plot twist: Francisco came home and started dating a Puerto Rican girl. 🇵🇷
+- **New York City** hosted our 19-person family reunion in June. It confirmed I'm really not a NYC person, but laughing with my family and watching them meet Andrew made it so worth it.
 
 ### Home 🌿
 
@@ -106,36 +118,39 @@ This year we redid almost the whole backyard in Concord: turf, pavers and a lot 
 
 ### The pack 🐶
 
-Luna and Sueño are still very spoiled (new luxury beds this year, obviously). Their big story was the pack growing: Andrew and his pup Apollo moved in this June, and we're all still learning to share the couch. Luna and Apollo are already buddies, and we're working on Sueño. 🐾
+Luna and Sueño are still very spoiled. Their big story was the pack growing: Andrew and his pup Apollo moved in this June, and we're all still learning to share the couch. Luna and Apollo are already buddies, and we're working on Sueño. 🐾
 
-My mom also took the dogs for the summer, which gave me space to travel to conferences and host Tidepool Day. Thank you, Mama. 💛 We're doing it again next summer.
+My mom also took the dogs for the summer, which gave me space to travel to conferences and host Tidepool Day. Gracias, Mama. 💛 We're doing it again next summer.
 
 ### Andrew ❤️
 
-I already knew how calming and thoughtful Andrew is, and this year made it even clearer. He can take something tangled up in my head, break it down and say it back to me so clearly that I feel completely understood. He always responds to my feedback. He treated me to a special birthday weekend and made our anniversary special too. 🥰 And I love our daily rituals: breakfast, lunch and dinner together, dog walks, and even working out together. 💪🏽
+My partner Andrew is an incredibly calm and thoughtful person and this year made those qualities of his even clearer to me. He can take something tangled up in my head, break it down and say it back to me so clearly that I feel completely understood. He always responds to my feedback. He treated me to a special birthday weekend and made our anniversary special too. And I love our daily rituals: breakfast, lunch and dinner together, dog walks, and even working out together.
 
-We're similar in so many ways and different in fun ones. He's into longevity research, and I'm not sold on the value of living forever, so we have the best philosophical debates. 😄
+We're similar in so many ways and different in fun ones. He's got a PhD in the biology of aging (longevity) and I'm not sold on the value of living forever, so we have the best philosophical debates.
 
-No matter where I am in life, I feel like we can solve things together. That's powerful, calming and validating. I love him very much, and I want a long future with him. 🥰
+No matter where we are in life, it feel like we can solve anything together. I'm so grateful we are on the same team. I love him very much, and I want a long future with him. 🥰
 
 ## What was hard, what I let go of, what I learned 🍂
 
-This year wasn't all highlights. I felt like I was juggling too much, more than once. I said yes to too many things. And some days I felt like I wasn't where I expected to be in life, whether that was my title or my life situation. That weighed on me.
+This year wasn't all highlights. I felt like I was juggling too much, more than once. I said yes to too many things. And some days I felt like I wasn't where I expected to be in life, whether that was my title or my life situation. I've been a full-time software engineer since 2017 and I'm still a senior engineer. I try to remember everything I've done along the way, but title-wise, it's not where I hoped to be. That weighed on me.
 
-I also burned out a little trying to get promoted. There were stretches where I felt really insecure about whether Staff would happen. My team went through a lot of churn, and agentic SDLC basically exploded around us. Health and rest have never been big priorities for me, because I genuinely love my work, so this was a season where I leaned all the way in. 🔥
+I also burned out a little trying to get promoted. There were stretches where I felt really insecure about whether Staff would happen. My team went through a lot of churn, and agentic SDLC basically exploded around us.
 
 Here's what I came out of it with:
 
-- **I'm in charge of my own path.** So much of your career can be decided by other people. That doesn't mean you can't decide for yourself. No one is going to hold my hand, and no one is here to save me. 💪🏽
-- **I'll be okay either way.** I've grown so much in new skills and a new surface area that I feel undoubtedly confident: even if Staff doesn't work out, I'll figure it out and be better off for it.
+- **I'm in charge of my own path.** So much of your career can be decided by other people. That doesn't mean you can't decide for yourself. No one is going to hold my hand, and no one is here to save me.
+- **I'll be okay either way.** I've grown so much in new skills and a new surface area that I feel confident: even if what I set out to do doesn't work out, I'll figure it out and be better off for it.
 - **Trust your gut about people.** If my gut says I won't work well with a group, I probably won't, and it's okay to move on.
 - **Seasons are real.** This one was intense and challenging at times. I don't regret it. I just need to balance the next one better.
+- **Community can show up in different ways.** For long stretches of my career, I relied on communities outside of work. This year I learned you can build one inside work too. Other women engineers at Slack became the people I could vent to and feel supported by.
 
-The biggest thing I let go of was my old picture of a successful software engineer. For years I heard, "Frances, you're great at cross-functional collaboration, leadership, communication and documentation," with technical complexity as the gap. Agents changed all of that. You still need to understand the domain, the system design and the architecture, because you don't know what you don't know. But the skills I was praised for are now at the center of the job, and the scale of what's possible is so much bigger. That's really exciting. ✨
+The biggest thing I let go of was my old picture of what I means to be a successful software engineer. I've always loved working closely with designers, who taught me to value taste, judgment, quality and craft. And historically, I have been praised for my cross-functional collaboration, leadership, communication, documentation and execution. Technical complexity always ended up being the gap.
+
+Agents changed all of that. Yes, you still need to deeply understand the surface area and the high level system design and the architecture. But the skills I was praised for are now at the center of the job, and the scale of what's possible is so much bigger. That's really exciting. ✨
 
 ## Looking ahead to 2027: let go, let flow 🌊
 
-I'll find out about Staff by March, and a lot of 2027 depends on it. It's a milestone that matters to me, and I want to feel valued title-wise. But whatever happens, the vibe for next year is the same: **let go, let flow.** More breaks. More decompressing. Less workaholic, more balance. About a year ago, agents started writing code like a senior engineer, and they've only gotten better since, and I'm finally getting used to working this way, so I think I can find a better rhythm.
+I'll find out about Staff early next year, and a lot of 2027 depends on it. It's a milestone that matters to me, and I want to feel valued title-wise. But whatever happens, the vibe for next year is the same: **let go, let flow.** More breaks. More decompressing. Less workaholic, more balance. About a year ago, agents started writing code like a senior engineer, and they've only gotten better since, and I'm finally getting used to working this way, and I know I can find a better rhythm.
 
 I've already planned my 2027 travel on purpose, to counter how intensely I went this year:
 
@@ -143,6 +158,6 @@ I've already planned my 2027 travel on purpose, to counter how intensely I went 
 - 🌲 An Olympic National Park road trip with my family in June
 - 🤿 My PADI [Instructor Development Course in Cozumel](https://cozumeldiveschool.mx) in November, the next big step in my scuba journey
 
-I'm also excited to help revamp [Slack's engineering blog](https://slack.engineering) with our team, making the process agentic so more engineering ICs can publish and share their thought leadership externally. ✍🏽 And I want more time for [Latina.dev](https://latina.dev) and my community. 👩🏽‍💻
+I'm also excited to help revamp [Slack's engineering blog](https://slack.engineering) with our team, making the process agentic so more engineering ICs can publish and share their thought leadership externally. ✍🏽 And I want more time for [Latina.dev](https://latina.dev) and my community.
 
 2026 taught me that I'm in charge of my own path. In 2027, I want to enjoy walking it. 🙌🏽
