@@ -48,7 +48,20 @@ const CATEGORY_LABELS: Record<string, string> = {
   "side-project": "Side Project",
 };
 
+/** How many of the newest posts a Vercel preview build pre-renders. */
+const PREVIEW_PRERENDERED_POSTS = 20;
+
+// Posts that weren't pre-rendered render on their first visit (previews only).
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
+  // Previews pre-render only the newest posts to save build minutes; the rest
+  // render on demand. Production, CI and local builds pre-render every post.
+  if (process.env.VERCEL_ENV === "preview") {
+    return getAllPosts()
+      .slice(0, PREVIEW_PRERENDERED_POSTS)
+      .map(({ slug }) => ({ slug }));
+  }
   return getPostSlugs().map((slug) => ({ slug }));
 }
 
