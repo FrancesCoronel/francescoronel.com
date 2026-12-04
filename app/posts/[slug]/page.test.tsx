@@ -89,6 +89,17 @@ describe("app/posts/[slug]/page", () => {
     const result = await generateStaticParams();
     expect(result).toEqual(content.getPostSlugs().map((slug) => ({ slug })));
     expect(result).toContainEqual({ slug: "wordpress-website" });
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await generateStaticParams()).toEqual(result);
+  });
+
+  it("pre-renders only the newest posts in Vercel previews", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    const result = await generateStaticParams();
+    const newest = content.getAllPosts().slice(0, 20);
+    expect(result).toEqual(newest.map(({ slug }) => ({ slug })));
+    // newest first
+    expect(newest[0].date >= newest[19].date).toBe(true);
   });
 
   it("ends event recaps with an invite and other posts with the follow CTA", async () => {
