@@ -17,5 +17,5 @@ Get a post Frances wrote ready to merge. The words are hers: fix frontmatter and
 4. Upload local images to Vercel Blob with the snippet in AGENTS.md "Image Hosting" and swap in the blob URLs. Without a Blob token (cloud or phone sessions), commit them under `public/images/<folder>/` instead and let the upload-post-images workflow move them on push. Never link external CDNs.
 5. Site rules for anything you write (frontmatter, alt text, headings): no em dashes, and skin-tone emoji always use 🏽.
 6. Make sure the MDX compiles: escape bare `<` outside code, close every JSX tag.
-7. Run `npm run lint:md` and `npm run build`, and show the output.
+7. Run `npm run links:refresh` so bare URLs in the post get their preview cards, and commit `content/link-previews.json` if it changed. Then run `npm run lint:md` and `npm run build`, and show the output.
 8. Commit on a branch (`content: publish the <title> post`) and open a PR. Don't push to `main`; merging it deploys and fires cross-posting.
