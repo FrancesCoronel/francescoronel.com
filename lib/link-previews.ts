@@ -64,13 +64,14 @@ interface MdastNode {
 }
 
 function collectFrom(node: MdastNode, urls: Set<string>) {
+  const children = node.children ?? [];
   if (node.type === "link" && node.url) {
-    const [only, ...rest] = node.children ?? [];
+    const [only, ...rest] = children;
     if (!rest.length && only?.type === "text" && only.value === node.url && isPreviewCardUrl(node.url)) {
       urls.add(node.url);
     }
   }
-  for (const child of node.children ?? []) collectFrom(child, urls);
+  for (const child of children) collectFrom(child, urls);
 }
 
 /**
@@ -81,7 +82,14 @@ function collectFrom(node: MdastNode, urls: Set<string>) {
  */
 export async function collectPreviewUrls(source: string): Promise<string[]> {
   const urls = new Set<string>();
-  const collect = () => (tree: MdastNode) => collectFrom(tree, urls);
+  // The links are known once remark has parsed the post, so stop the compile
+  // there: the rest of it (rehype, JS output) is most of the cost.
+  let parsed = false;
+  const collect = () => (tree: MdastNode) => {
+    collectFrom(tree, urls);
+    parsed = true;
+    throw new Error("Links collected");
+  };
   try {
     // Loaded on demand: the compiler is ESM-only, and the refresh script runs this file under tsx as CommonJS
     const { serialize } = await import("next-mdx-remote/serialize");
@@ -89,7 +97,8 @@ export async function collectPreviewUrls(source: string): Promise<string[]> {
       mdxOptions: { remarkPlugins: [remarkGfm, collect] },
     });
   } catch {
-    return [];
+    // A post that fails to parse renders as plain text, so it has no cards
+    if (!parsed) return [];
   }
   return [...urls];
 }
