@@ -67,17 +67,25 @@ describe("collectPreviewUrls", () => {
 
 describe("content/link-previews.json", () => {
   it("has a preview for every bare URL in a post, so builds never fetch one", async () => {
+    // Parsing all ~700 posts keeps a CPU busy for seconds and slowed timing-sensitive
+    // tests running alongside it. A quick scan finds every URL that could be a card's
+    // (anything not in a link destination or attribute); only posts where one of those
+    // isn't cached get parsed. A parsed URL that differs from its raw text (trailing
+    // punctuation, entities) shows up here as an uncached raw URL, so its post is parsed.
+    const RAW_URL = /(?<![("'=\w:/])(?:https?:)?\/\/[^\s<>()[\]"'`]+/g;
     const missing: string[] = [];
     for (const slug of getPostSlugs()) {
       const content = getPost(slug)?.content;
       if (!content) continue;
+      const raw = [...content.matchAll(RAW_URL)].map((m) => m[0]).filter(isPreviewCardUrl);
+      if (raw.every((url) => getCachedLinkPreview(url) !== undefined)) continue;
       for (const url of await collectPreviewUrls(content)) {
         if (getCachedLinkPreview(url) === undefined) missing.push(`${slug}: ${url}`);
       }
     }
     // Fix with `npm run links:refresh`, then commit content/link-previews.json
     expect(missing).toEqual([]);
-  }, 60_000);
+  }, 30_000);
 
   it("tells a cached plain link apart from a URL it has never seen", () => {
     expect(getCachedLinkPreview("https://not-in-the-cache.example.com/")).toBeUndefined();
