@@ -110,13 +110,17 @@ describe("mdxComponents.a", () => {
     }
   });
 
-  it("wraps other naked links in a link preview with a plain-link fallback", () => {
-    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+  it("wraps other naked links in a cached link preview, never fetching", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const href = "https://news.example.com/story";
     const out = html(<A href={href}>{href}</A>);
     expect(out).toContain('class="not-prose my-6 flex justify-center"');
     expect(out).toContain(`href="${href}"`);
     expect(out).toContain(`>${href}</a>`);
+    expect(fetchMock).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });
 

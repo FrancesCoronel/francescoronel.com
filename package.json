@@ -34,7 +34,8 @@
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
     "test:e2e:agents": "playwright test e2e/agent-indexing.spec.ts --project=chromium",
     "test:e2e:weight": "playwright test e2e/page-weight.spec.ts --project=\"Mobile Chrome\"",
-    "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium"
+    "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium",
+    "links:refresh": "tsx scripts/refresh-link-previews.mts"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.23.0",
