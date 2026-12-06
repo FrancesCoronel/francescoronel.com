@@ -76,6 +76,10 @@ Zero client-side content payload — works great even on 3G
 - Fallback `<img>` tag for unrecognized hosts
 - `components/mdx/mdx-components.tsx` has the `OPTIMIZED_HOSTS` set — must match `next.config.ts` remotePatterns
 
+### Link Preview Cards 🔗
+
+A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
+
 ### MDX Sanitization 🧹
 
 `lib/sanitize-mdx.ts` escapes bare `<` characters outside code blocks/inline code to prevent JSX parse errors — blog post rendering has a try/catch fallback to raw text if MDX compilation fails
@@ -133,6 +137,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `lib/content.ts` | All content loading functions (blog posts, JSON data, cross-references) |
 | `lib/metadata.ts` | Site config, `buildMetadata()` helper |
 | `lib/sanitize-mdx.ts` | Escapes `<` in MDX content |
+| `lib/link-previews.ts` | Link preview cache lookup, bare-URL detection and the `<head>`-only fetcher behind `npm run links:refresh` |
 | `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
@@ -179,6 +184,7 @@ npm run start            # serve production build
 npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
+npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)

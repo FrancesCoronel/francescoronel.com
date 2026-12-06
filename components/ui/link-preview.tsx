@@ -1,91 +1,15 @@
-interface OgData {
-  title: string;
-  description: string;
-  image: string | null;
-  siteName: string;
-}
+import { getCachedLinkPreview } from "@/lib/link-previews";
 
-function decodeHtmlEntities(str: string): string {
-  // Decode &amp; last — it is the escape character itself, so decoding it
-  // first would cause double-unescaping of sequences like &amp;lt; → &lt; → <
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
-    .replace(/&amp;/g, "&");
-}
-
-async function fetchOgData(url: string): Promise<OgData | null> {
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; francescoronel.com link preview)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-      signal: AbortSignal.timeout(5000),
-      next: { revalidate: false },
-    });
-
-    if (!res.ok) return null;
-
-    const html = await res.text();
-
-    function getMeta(attr: string, value: string): string | null {
-      const a = new RegExp(
-        `<meta[^>]+${attr}=["']${value}["'][^>]+content=["']([^"']+)["']`,
-        "i"
-      );
-      const b = new RegExp(
-        `<meta[^>]+content=["']([^"']+)["'][^>]+${attr}=["']${value}["']`,
-        "i"
-      );
-      return (html.match(a) ?? html.match(b))?.[1] ?? null;
-    }
-
-    const title =
-      getMeta("property", "og:title") ??
-      getMeta("name", "twitter:title") ??
-      html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] ??
-      "";
-
-    if (!title) return null;
-
-    return {
-      title: decodeHtmlEntities(title),
-      description: decodeHtmlEntities(
-        getMeta("property", "og:description") ??
-          getMeta("name", "twitter:description") ??
-          getMeta("name", "description") ??
-          ""
-      ),
-      image: absoluteUrl(getMeta("property", "og:image") ?? getMeta("name", "twitter:image"), res.url || url),
-      siteName: decodeHtmlEntities(
-        getMeta("property", "og:site_name") ??
-          new URL(url).hostname.replace(/^www\./, "")
-      ),
-    };
-  } catch {
-    return null;
+/**
+ * A preview card for a bare URL in a post, from the committed cache
+ * (content/link-previews.json), so rendering never touches the network.
+ * A URL the cache doesn't have yet, or one with no preview, is a plain link.
+ */
+export function LinkPreview({ url }: { url: string }) {
+  const og = getCachedLinkPreview(url);
+  if (og === undefined) {
+    console.warn(`No cached link preview for ${url}. Run \`npm run links:refresh\`.`);
   }
-}
-
-/** Sites sometimes give a relative og:image; resolve it against the page so it doesn't point at our own domain. */
-function absoluteUrl(src: string | null, base: string): string | null {
-  if (!src) return null;
-  try {
-    return new URL(src, base).href;
-  } catch {
-    return null;
-  }
-}
-
-export async function LinkPreview({ url }: { url: string }) {
-  const og = await fetchOgData(url);
-  const hostname = new URL(url).hostname.replace(/^www\./, "");
 
   const linkClass =
     "text-horchata-800 underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200";
@@ -98,6 +22,7 @@ export async function LinkPreview({ url }: { url: string }) {
     );
   }
 
+  const hostname = new URL(url).hostname.replace(/^www\./, "");
   return (
     <a
       href={url}
