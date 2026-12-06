@@ -32,6 +32,8 @@
     "test:e2e:smoke": "playwright test e2e/smoke.spec.ts",
     "test:e2e:search": "playwright test e2e/search.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
+    "test:e2e:agents": "playwright test e2e/agent-indexing.spec.ts --project=chromium",
+    "test:e2e:weight": "playwright test e2e/page-weight.spec.ts --project=\"Mobile Chrome\"",
     "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium"
   },
   "dependencies": {
@@ -41,6 +43,7 @@
     "@vercel/blob": "^2.9.0",
     "@vercel/speed-insights": "^2.1.0",
     "clsx": "^2.1.1",
+    "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "next": "16.4.6",
     "next-mdx-remote": "^6.0.0",

@@ -21,14 +21,14 @@ export default function Error({
         Something went wrong
       </p>
       <h1 className="mt-2 text-3xl font-bold text-navy-900 dark:text-horchata-100">
-        Unexpected Error
+        That Didn&apos;t Load
       </h1>
       <p className="mt-3 max-w-sm text-navy-600 dark:text-white/60">
-        An error occurred while loading this page. Please try again.
+        Something broke on my end. Try again, and if it keeps happening, let me know.
       </p>
       <button
         onClick={reset}
-        className="mt-6 rounded-xl bg-horchata-700 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale"
+        className="mt-6 rounded-xl bg-horchata-700 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
       >
         Try again
       </button>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import {
@@ -10,6 +9,7 @@ import {
 } from "@/lib/content";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { formatDateRange } from "@/lib/utils";
+import { LogoImage } from "@/components/ui/logo-image";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +56,7 @@ export default async function EducationPage({ params }: PageProps) {
 
           <div className="flex items-center gap-3 sm:gap-5">
             {edu.logo && (
-              <Image
+              <LogoImage
                 src={edu.logo}
                 alt={edu.institution}
                 width={72}
@@ -128,7 +128,7 @@ export default async function EducationPage({ params }: PageProps) {
               href={edu.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-horchata-700 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-horchata-700 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
             >
               Visit institution
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>

@@ -58,7 +58,7 @@ const whatToExpect = [
   {
     emoji: "✍🏽",
     title: "New posts",
-    text: "Essays and posts on engineering, careers, mentoring and building community, sent when they're published.",
+    text: "Essays on building with AI agents, plus what I'm learning about engineering and careers, sent when they're published.",
   },
   {
     emoji: "📭",
@@ -73,7 +73,7 @@ const whatToExpect = [
 ];
 
 const primaryButtonClass =
-  "rounded-full bg-horchata-700 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-horchata-500 dark:text-navy-900 dark:hover:bg-horchata-400";
+  "rounded-full bg-horchata-700 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover";
 
 const linkClass =
   "font-medium text-horchata-600 underline hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300";

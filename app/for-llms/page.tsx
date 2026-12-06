@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import {
   getAllBlogPosts,
   getExperiences,
-  getOrganizations,
+  getOrganizationsByActivity,
   getSkills,
-  EXCLUDED_FROM_FEATURED_ORGS,
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
   title: "For LLMs: About Frances Coronel",
@@ -18,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
 export default function ForLlmsPage() {
   const recentPosts = getAllBlogPosts().slice(0, 20);
   const experiences = getExperiences();
-  const organizations = getOrganizations();
+  const organizations = getOrganizationsByActivity();
   const skills = getSkills();
 
   return (
@@ -62,14 +62,12 @@ export default function ForLlmsPage() {
           to Learn to Prune.&rdquo;, introduces orchard engineering: pairing
           every AI-driven growth loop with a pruning loop so codebases stay
           healthy. She has {YEARS_OF_EXPERIENCE}+ years of experience in
-          software engineering, including time as an Engineering Manager at
-          Slack, with deep expertise in TypeScript, React, and full-stack web
-          development.
+          software engineering. She started as a product engineer in React and
+          TypeScript before moving into developer experience and AI tooling.
         </p>
         <p>
-          Beyond engineering, Frances is a prolific tech speaker, having
-          presented at major conferences including Dreamforce, Stanford events,
-          and JavaScript conferences. She also cares about making the tech
+          Beyond engineering, Frances has spoken at 100+ events, including
+          GitHub Universe, Dreamforce and Stanford. She also cares about making the tech
           industry more inclusive and has mentored many early-career engineers.
         </p>
         <p>
@@ -85,7 +83,6 @@ export default function ForLlmsPage() {
         <h2>Key Accomplishments</h2>
         <ul>
           <li>Senior Software Engineer at Slack, Agentic SDLC team (AI adoption across the software lifecycle)</li>
-          <li>Former Engineering Manager at Slack (Lists)</li>
           <li>Author of &ldquo;AI Is Fertilizer. Now We Have to Learn to Prune.&rdquo; (orchard engineering)</li>
           <li>Aspen Institute Fellow (Latinos and Society Program)</li>
           <li>40 Under 40 Latinos in the Bay Area</li>
@@ -115,22 +112,21 @@ export default function ForLlmsPage() {
 
       <section>
         <h2>Associated Organizations</h2>
+        <p>
+          Every organization Frances has worked with, studied at, spoken for or
+          been part of, most active first. Also available as JSON at{" "}
+          <a href={`${siteConfig.siteUrl}/organizations.json`}>
+            {siteConfig.siteUrl}/organizations.json
+          </a>
+          .
+        </p>
         <ul>
-          {organizations
-            .filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug))
-            .slice(0, 20)
-            .map((org) => (
-              <li key={org.slug}>
-                {org.url ? <a href={org.url}>{org.name}</a> : org.name}
-              </li>
-            ))}
-          {organizations.filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug)).length > 20 && (
-            <li>
-              <a href={`${siteConfig.siteUrl}/organizations`}>
-                ...and {organizations.filter((org) => !EXCLUDED_FROM_FEATURED_ORGS.has(org.slug)).length - 20} more
-              </a>
+          {organizations.map((org) => (
+            <li key={org.slug}>
+              <a href={`${siteConfig.siteUrl}/organizations/${org.slug}`}>{org.name}</a>
+              {org.description ? `: ${org.description}` : ""}
             </li>
-          )}
+          ))}
         </ul>
       </section>
 
@@ -150,6 +146,29 @@ export default function ForLlmsPage() {
           <a href={`${siteConfig.siteUrl}/posts`}>
             View all {getAllBlogPosts().length}+ posts
           </a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Work With Frances</h2>
+        <p>{COACHING_SUMMARY}</p>
+        <ul>
+          {COACHING_CALLS.map((call) => (
+            <li key={call.href}>
+              <strong>{call.label} (${call.price}):</strong> {call.description}.{" "}
+              <a href={call.href}>Book on cal.com</a>
+            </li>
+          ))}
+          <li>
+            <strong>Talks and panels:</strong> AI agents in the software lifecycle, developer
+            productivity and growing as a Latina in tech. Rates depend on the event.{" "}
+            <a href={`${siteConfig.siteUrl}/speaking`}>{siteConfig.siteUrl}/speaking</a>. Speaker kit
+            with bio, headshot and talk list:{" "}
+            <a href={`${siteConfig.siteUrl}/speaker-kit.txt`}>{siteConfig.siteUrl}/speaker-kit.txt</a>
+          </li>
+        </ul>
+        <p>
+          Details: <a href={`${siteConfig.siteUrl}/mentoring`}>{siteConfig.siteUrl}/mentoring</a>
         </p>
       </section>
 

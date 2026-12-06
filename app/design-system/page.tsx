@@ -40,17 +40,36 @@ const horchatColors = [
   { name: "horchata-950", hex: "#38090a" },
 ];
 
+// Dark mode remaps these steps to graphite (keep in sync with .dark in app/globals.css)
+const darkModeColors = [
+  { name: "navy-300", hex: "#8a8f98" },
+  { name: "navy-400", hex: "#6b7079" },
+  { name: "navy-500", hex: "#4b4f56" },
+  { name: "navy-600", hex: "#34373c" },
+  { name: "navy-700", hex: "#26282c" },
+  { name: "navy-800", hex: "#18191c" },
+  { name: "navy-900", hex: "#0f1012" },
+  { name: "navy-950", hex: "#08090a" },
+  { name: "horchata-100", hex: "#f4f5f6" },
+  { name: "horchata-200", hex: "#e2e4e7" },
+  { name: "horchata-300", hex: "#b8bcc3" },
+  { name: "horchata-400", hex: "#c9cdd3" },
+  { name: "horchata-500", hex: "#9a9fa8" },
+  { name: "accent-light", hex: "#e5534b" },
+  { name: "brand-fill", hex: "#c2362e" },
+];
+
 // Semantic colors flip with the theme, so each swatch is drawn with the live token
 const semanticColors = [
-  { name: "surface", swatch: "bg-surface", light: "horchata-50", dark: "navy-900", usage: "Page background" },
-  { name: "surface-muted", swatch: "bg-surface-muted", light: "horchata-100", dark: "navy-950", usage: "Alternating sections" },
-  { name: "surface-raised", swatch: "bg-surface-raised", light: "white", dark: "navy-800", usage: "Cards" },
-  { name: "ink", swatch: "bg-ink", light: "navy-900", dark: "horchata-100", usage: "Headings and body text" },
-  { name: "ink-muted", swatch: "bg-ink-muted", light: "navy-600", dark: "horchata-300", usage: "Secondary text" },
-  { name: "line", swatch: "bg-line", light: "horchata-200", dark: "navy-700", usage: "Borders and dividers" },
-  { name: "brand", swatch: "bg-brand", light: "accent #9e2b25", dark: "accent-light #f0b0a8", usage: "Links and section labels" },
-  { name: "brand-fill", swatch: "bg-brand-fill", light: "accent #9e2b25", dark: "accent-light #f0b0a8", usage: "Primary buttons" },
-  { name: "on-brand", swatch: "bg-on-brand", light: "white", dark: "navy-950", usage: "Text on primary buttons" },
+  { name: "surface", swatch: "bg-surface", light: "horchata-50", dark: "graphite #0f1012", usage: "Page background" },
+  { name: "surface-muted", swatch: "bg-surface-muted", light: "horchata-100", dark: "graphite #08090a", usage: "Alternating sections" },
+  { name: "surface-raised", swatch: "bg-surface-raised", light: "white", dark: "graphite #18191c", usage: "Cards" },
+  { name: "ink", swatch: "bg-ink", light: "navy-900", dark: "#f4f5f6", usage: "Headings and body text" },
+  { name: "ink-muted", swatch: "bg-ink-muted", light: "navy-600", dark: "#b8bcc3", usage: "Secondary text" },
+  { name: "line", swatch: "bg-line", light: "horchata-200", dark: "graphite #26282c", usage: "Borders and dividers" },
+  { name: "brand", swatch: "bg-brand", light: "accent #9e2b25", dark: "accent-light #e5534b", usage: "Links and section labels" },
+  { name: "brand-fill", swatch: "bg-brand-fill", light: "accent #9e2b25", dark: "#c2362e", usage: "Primary buttons" },
+  { name: "on-brand", swatch: "bg-on-brand", light: "white", dark: "white", usage: "Text on primary buttons" },
 ];
 
 // Status colors: a text color plus a -soft background, each flipping with the theme.
@@ -59,7 +78,7 @@ const statusColors = [
   { name: "success", pill: "bg-success-soft text-success", light: "#2e6b45 on #e2efe4", dark: "#9fd4ae on #1f3d2c", usage: "Active, tips, open source" },
   { name: "info", pill: "bg-info-soft text-info", light: "#2d5f73 on #dfecf1", dark: "#a3cfde on #1c3a45", usage: "Notes, hackathons" },
   { name: "warning", pill: "bg-warning-soft text-warning", light: "#8a5410 on #f7ead2", dark: "#efc685 on #45361a", usage: "Cautions, podcasts" },
-  { name: "danger", pill: "bg-danger-soft text-danger", light: "#9e2b25 on #f8e3e0", dark: "#f0b0a8 on #4a2421", usage: "Errors, required fields" },
+  { name: "danger", pill: "bg-danger-soft text-danger", light: "#9e2b25 on #f8e3e0", dark: "#e5534b on #2e1514", usage: "Errors, required fields" },
 ];
 
 const typographyScale = [
@@ -113,7 +132,7 @@ export default function DesignSystemPage() {
               href="https://69c087c8a9b267e23aa27530-wqalrhjovn.chromatic.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-800 dark:bg-horchata-500 dark:text-navy-900 dark:hover:bg-horchata-400"
+              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                 <path fillRule="evenodd" clipRule="evenodd" d="M16.34.99l-.09 2.12a.19.19 0 00.31.16l1.13-.87.87.71a.19.19 0 00.31-.16l-.09-1.83L19.74 1A1.18 1.18 0 0120.93 2l.07.46V22a1.19 1.19 0 01-1 1.17l-15.28.82A1.18 1.18 0 013.5 22.8V1.2A1.18 1.18 0 014.62.01L16.34.99zM13.7 9.12c0 .6 4.05.31 4.6-.11 0-4.4-2.37-6.71-6.69-6.71-4.33 0-6.75 2.35-6.75 5.86 0 6.09 8.21 6.2 8.21 9.52 0 1.05-.49 1.65-1.6 1.65-1.49 0-2.08-.76-2.03-3.32 0-.45-4.71-.6-4.82 0-.24 5.15 2.85 6.64 6.9 6.64 3.95 0 7.02-2.1 7.02-5.91 0-6.53-8.32-6.35-8.32-9.58 0-1.31.98-1.49 1.65-1.49.73 0 1.83.17 1.83 3.45z" />
@@ -139,7 +158,8 @@ export default function DesignSystemPage() {
             Navy (Teal Charcoal)
           </h3>
           <p className="mt-2 text-sm text-navy-600 dark:text-white/70">
-            Teal charcoal for text, dark mode backgrounds, and elevated surfaces.
+            Teal charcoal for text and surfaces in light mode. Dark mode swaps
+            these for graphite (below).
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
             {navyColors.map((c) => (
@@ -154,12 +174,28 @@ export default function DesignSystemPage() {
           <p className="mt-2 text-sm text-navy-600 dark:text-white/70">
             Linen neutrals (50 to 500) for warm backgrounds and borders, then
             one brick red hue (600 to 950) for the accent. The accent is
-            horchata-700 (#9e2b25) in light mode and accent-light (#f0b0a8) in
+            horchata-700 (#9e2b25) in light mode and accent-light (#e5534b) in
             dark mode.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
             {horchatColors.map((c) => (
               <ColorSwatch key={c.name} name={c.name} hex={c.hex} />
+            ))}
+          </div>
+
+          {/* Dark mode */}
+          <h3 className="mt-14 text-xl font-bold text-navy-900 dark:text-horchata-100">
+            Graphite (Dark Mode)
+          </h3>
+          <p className="mt-2 text-sm text-navy-600 dark:text-white/70">
+            A cool near-black with neutral grays. In dark mode these values
+            replace the navy steps used for surfaces and borders and the linen
+            steps used for text, so every <code>dark:</code> class follows.
+            The accent becomes a brighter brick red for text, and buttons use a deeper brick with white text.
+          </p>
+          <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+            {darkModeColors.map((c) => (
+              <ColorSwatch key={`dark-${c.name}`} name={c.name} hex={c.hex} />
             ))}
           </div>
 

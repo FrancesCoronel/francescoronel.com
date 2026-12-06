@@ -68,10 +68,12 @@ describe("app/experience/[slug]/page", () => {
   });
 
   it("renders the company as plain text when it has no organization page", async () => {
+    const springboard = getExperiences().find((e) => e.slug === "springboard-2023")!;
+    vi.mocked(getExperienceBySlug).mockReturnValue({ ...springboard, company: "Unlisted Mentoring Co" });
     const html = renderToStaticMarkup(await ExperiencePage(params("springboard-2023")));
     expect(html).toContain("Software Engineering Mentor");
-    expect(html).toContain(">Springboard</p>");
-    expect(html).not.toContain('href="/organizations/springboard"');
+    expect(html).toContain(">Unlisted Mentoring Co</p>");
+    expect(html).not.toContain('href="/organizations/');
   });
 
   it("hides optional sections when the experience is sparse", async () => {

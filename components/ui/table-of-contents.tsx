@@ -1,64 +1,114 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Heading } from "@/lib/extract-headings";
 
 interface TableOfContentsProps {
   headings: Heading[];
 }
 
-export function TableOfContents({ headings }: TableOfContentsProps) {
-  const [activeId, setActiveId] = useState<string>("");
-  const observerRef = useRef<IntersectionObserver | null>(null);
+/** Share of the viewport, from the top, a heading must pass to count as the current section. */
+const ACTIVE_LINE = 0.35;
+
+/** Drops trailing emoji so a label never wraps onto a line of its own. */
+export function tocLabel(text: string) {
+  return text.replace(/[\s\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}️‍]+$/u, "") || text;
+}
+
+/**
+ * The current section is the last heading that has scrolled above ACTIVE_LINE.
+ * Before the first heading nothing is active.
+ */
+function useActiveHeading(headings: Heading[]) {
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const headingEls = headings
       .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
-
     if (headingEls.length === 0) return;
 
-    // Track which headings are visible; active = topmost visible one
-    const visible = new Set<string>();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * ACTIVE_LINE;
+      let current = "";
+      for (const el of headingEls) {
+        if (el.getBoundingClientRect().top > line) break;
+        current = el.id;
+      }
+      setActiveId(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
 
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visible.add(entry.target.id);
-          } else {
-            visible.delete(entry.target.id);
-          }
-        }
-        // Pick the first heading in document order that is visible
-        const first = headingEls.find((el) => visible.has(el.id));
-        if (first) setActiveId(first.id);
-      },
-      { rootMargin: "0px 0px -60% 0px", threshold: 0 }
-    );
-
-    for (const el of headingEls) observerRef.current.observe(el);
-    return () => observerRef.current?.disconnect();
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [headings]);
+
+  return [activeId, setActiveId] as const;
+}
+
+/**
+ * "On this page" progress rail: sections you've passed fill in with the accent,
+ * the line fills down to the current section, and a counter shows how far along you are.
+ */
+export function TableOfContents({ headings }: TableOfContentsProps) {
+  const [activeId, setActiveId] = useActiveHeading(headings);
 
   if (headings.length === 0) return null;
 
+  const activeIndex = headings.findIndex((h) => h.id === activeId);
+
   return (
     <nav aria-label="Table of contents">
-      <p className="mb-4 text-xs font-bold uppercase tracking-widest text-navy-600 dark:text-horchata-200">
-        On this page
-      </p>
-      <ul className="relative border-l-2 border-horchata-200 dark:border-navy-700">
-        {headings.map(({ id, text, level }) => {
-          const isActive = activeId === id;
+      <div className="mb-4 flex items-baseline justify-between gap-3 text-2xs font-semibold uppercase tracking-widest text-ink-muted">
+        <p>On this page</p>
+        {activeIndex >= 0 && (
+          <p className="font-normal normal-case tracking-normal tabular-nums">
+            <span className="sr-only">Section </span>
+            {activeIndex + 1} of {headings.length}
+          </p>
+        )}
+      </div>
+      <ol>
+        {headings.map(({ id, text, level }, i) => {
+          const isActive = i === activeIndex;
+          const isRead = i < activeIndex;
+          const isLast = i === headings.length - 1;
+          const isTop = level === 2;
           return (
-            <li key={id} className="relative">
-              {isActive && (
+            <li key={id} className="relative pb-3 pl-7">
+              {!isLast && (
                 <span
-                  className="absolute -left-[2px] top-0 h-full w-[2px] rounded-full bg-horchata-500 dark:bg-horchata-400"
                   aria-hidden="true"
+                  data-testid="toc-line"
+                  className={[
+                    "absolute bottom-[-0.45rem] left-[5px] top-[0.95rem] w-px transition-colors",
+                    isRead ? "bg-brand" : "bg-line",
+                  ].join(" ")}
                 />
               )}
+              <span
+                aria-hidden="true"
+                data-testid="toc-dot"
+                className={[
+                  "absolute top-[0.45rem] rounded-full transition-colors",
+                  isTop ? "left-0 size-[11px] border-2" : "left-[2px] size-[7px] border",
+                  isActive
+                    ? "border-brand bg-brand ring-4 ring-brand/15"
+                    : isRead
+                      ? "border-brand bg-brand"
+                      : "border-ink-muted/40 bg-surface",
+                ].join(" ")}
+              />
               <a
                 href={`#${id}`}
                 onClick={(e) => {
@@ -66,20 +116,18 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
                   setActiveId(id);
                 }}
+                aria-current={isActive ? "location" : undefined}
                 className={[
-                  "block py-1.5 text-sm leading-snug transition-colors",
-                  level === 3 ? "pl-6" : "pl-4",
-                  isActive
-                    ? "font-semibold text-horchata-600 dark:text-horchata-400"
-                    : "text-navy-600 hover:text-navy-700 dark:text-white/60 dark:hover:text-white/70",
+                  "block text-2xs leading-snug transition-colors",
+                  isActive ? "font-semibold text-ink" : "text-ink-muted hover:text-ink",
                 ].join(" ")}
               >
-                {text}
+                {tocLabel(text)}
               </a>
             </li>
           );
         })}
-      </ul>
+      </ol>
     </nav>
   );
 }

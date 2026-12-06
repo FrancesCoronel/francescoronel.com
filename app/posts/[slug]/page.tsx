@@ -19,7 +19,7 @@ import { getRepoData } from "@/lib/github";
 import { formatDate, formatDateRange, canOptimize, formatSlugLabel } from "@/lib/utils";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
-import { buildMetadata, siteConfig } from "@/lib/metadata";
+import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/layout/json-ld";
 import { PrevNextNav } from "@/components/ui/prev-next-nav";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -34,6 +34,7 @@ import nailedItEpisodes from "@/content/nailed-it-episodes.json";
 import nailedItContestants from "@/content/nailed-it-contestants.json";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
+import { LogoImage } from "@/components/ui/logo-image";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -93,6 +94,9 @@ export default async function PostPage({ params }: PageProps) {
     .filter((org): org is NonNullable<typeof org> => org != null);
 
   const { categoryImages } = getCategoryMaps();
+
+  // Event recaps end with an invite, since organizers often land on them
+  const isEventPost = post.categories.some((c) => c === "speaking" || c === "events");
 
   // ── Project layout ─────────────────────────────────────────
   if (post.postType === "project") {
@@ -173,7 +177,7 @@ export default async function PostPage({ params }: PageProps) {
                       href={post.projectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-horchata-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-horchata-800 dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale"
+                      className="inline-flex items-center gap-2 rounded-full bg-horchata-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-horchata-800 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
                     >
                       View Project
                       <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
@@ -399,7 +403,7 @@ export default async function PostPage({ params }: PageProps) {
                     className="group mt-3 flex items-center gap-3 text-sm font-medium text-navy-700 transition-colors hover:text-horchata-700 dark:text-horchata-200 dark:hover:text-horchata-400"
                   >
                     {orgData?.logo && (
-                      <Image
+                      <LogoImage
                         src={orgData.logo}
                         alt=""
                         width={32}
@@ -425,7 +429,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
 
         <NewsletterCTA />
-        <ConnectCTA variant="hire" />
+        <ConnectCTA variant={isEventPost ? "invite" : "hire"} />
       </>
     );
   }
@@ -454,7 +458,7 @@ export default async function PostPage({ params }: PageProps) {
 
   // Related posts scored by shared categories (3pts), tags (2pts), orgs (2pts), recency (1pt)
   const postDate = new Date(post.date).getTime();
-  const relatedPosts = allPosts
+  let relatedPosts = allPosts
     .filter((p) => p.slug !== post.slug && p.postType === "post")
     .map((p) => {
       const sharedCategories = p.categories.filter((c) => post.categories.includes(c)).length;
@@ -470,6 +474,18 @@ export default async function PostPage({ params }: PageProps) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(({ post: p }) => p);
+
+  // A post with no tags or organizations only matches on category and date,
+  // which for old posts means other old posts on unrelated topics. Show the
+  // newest essays with a featured image instead.
+  const hasTopics = post.tags.length > 0 || post.organizations.length > 0;
+  const showEssays = !hasTopics && !post.categories.includes("essays");
+  if (showEssays) {
+    relatedPosts = allPosts
+      .filter((p) => p.slug !== post.slug && p.postType === "post" && p.categories.includes("essays") && p.featuredImage)
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, 3);
+  }
 
   let imgSrc = post.featuredImage ?? null;
   if (imgSrc?.startsWith("//")) imgSrc = `https:${imgSrc}`;
@@ -606,18 +622,17 @@ export default async function PostPage({ params }: PageProps) {
             </p>
             <div className="flex flex-wrap gap-3">
               {organizations.map((org) => {
-                // Some orgs (e.g. anthropic, notion) have no logo yet: show the name alone
-                let logoSrc: string | undefined = org.logo;
-                if (logoSrc?.startsWith("//")) logoSrc = `https:${logoSrc}`;
-                const isOptimizable = logoSrc ? canOptimize(logoSrc) : false;
+                let logoSrc = org.logo;
+                if (logoSrc.startsWith("//")) logoSrc = `https:${logoSrc}`;
+                const isOptimizable = canOptimize(logoSrc);
                 return (
                   <Link
                     key={org.slug}
                     href={`/organizations/${org.slug}`}
                     className="flex items-center gap-2 rounded-lg bg-horchata-50 px-3 py-2 text-sm font-medium text-navy-700 transition-colors hover:bg-horchata-100 dark:bg-navy-800 dark:text-white/70 dark:hover:bg-navy-700"
                   >
-                    {!logoSrc ? null : isOptimizable ? (
-                      <Image
+                    {isOptimizable ? (
+                      <LogoImage
                         src={logoSrc}
                         alt=""
                         width={32}
@@ -643,8 +658,8 @@ export default async function PostPage({ params }: PageProps) {
             className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
           >
             <Image
-              src="/images/assets/frances-slack.jpg"
-              alt="Frances Coronel"
+              src={HEADSHOT.src}
+              alt={HEADSHOT.alt}
               width={64}
               height={64}
               className="h-16 w-16 flex-shrink-0 rounded-full object-cover ring-2 ring-horchata-400"
@@ -655,7 +670,7 @@ export default async function PostPage({ params }: PageProps) {
               </p>
               <p className="mt-1 text-base font-bold text-navy-900 dark:text-white">Frances Coronel</p>
               <p className="mt-1 text-sm text-navy-600 dark:text-white/60">
-                Senior Software Engineer at Slack. Speaker, mentor, and proud Peruvian-American. 👩🏽‍💻
+                Senior Software Engineer on Slack&apos;s Agentic SDLC team. Writer and speaker on AI adoption, and proud Peruvian-American. 👩🏽‍💻
               </p>
             </div>
             <svg
@@ -683,7 +698,7 @@ export default async function PostPage({ params }: PageProps) {
 
       {headings.length >= 3 && (
         <aside className="hidden xl:block">
-          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto [scrollbar-width:thin]">
             <TableOfContents headings={headings} />
           </div>
         </aside>
@@ -697,7 +712,12 @@ export default async function PostPage({ params }: PageProps) {
       {relatedPosts.length > 0 && (
         <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
           <div className="mx-auto max-w-[var(--container-max)] px-6">
-            <SectionHeader label="Keep Reading" title="Related Posts" size="md" className="mb-8" />
+            <SectionHeader
+              label="Keep Reading"
+              title={showEssays ? "Latest Essays ✍🏽" : "Related Posts"}
+              size="md"
+              className="mb-8"
+            />
             <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((p) => (
                 <BlogCard key={p.slug} post={p} categoryImages={categoryImages} basePath="/posts" />
@@ -707,7 +727,7 @@ export default async function PostPage({ params }: PageProps) {
         </section>
       )}
 
-      <ConnectCTA variant="follow" />
+      <ConnectCTA variant={isEventPost ? "invite" : "follow"} />
     </>
   );
 }

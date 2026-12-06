@@ -24,15 +24,22 @@ const testimonial = (slug: string, role: string, quote: string): Testimonial => 
 });
 
 describe("app/mentoring/page", () => {
+  it("lists the offers beyond 1:1 calls with their prices", () => {
+    const html = renderToStaticMarkup(<MentoringPage />);
+    for (const text of ["AI Workflow Coaching", "Talks &amp; Panels", "Same as a career call: $30 or $65"]) {
+      expect(html).toContain(text);
+    }
+  });
+
   it("exports metadata for the mentoring page", () => {
-    expect(metadata.title).toBe("Mentoring");
+    expect(metadata.title).toBe("Work With Me");
     expect(metadata.alternates?.canonical).toBe("https://francescoronel.com/mentoring");
   });
 
   it("summarises session totals from the mentoring data", () => {
     const html = renderToStaticMarkup(<MentoringPage />);
-    expect(html).toContain("Mentoring 💬");
-    expect(html).toContain("561+ sessions and 260+ hours in.");
+    expect(html).toContain("Work With Me 🤝🏽");
+    expect(html).toContain("561+ sessions and 260+ hours of coaching so far.");
   });
 
   it("renders both pricing tiers and flags the featured one", () => {
@@ -47,10 +54,10 @@ describe("app/mentoring/page", () => {
 
   it("renders help topics, expertise areas and the refund policy", () => {
     const html = renderToStaticMarkup(<MentoringPage />);
-    expect(html).toContain("How I Can Help 🚀");
+    expect(html).toContain("What We Can Work On 🚀");
     expect(html).toContain("Negotiate confidently");
     expect(html).toContain("Software Engineering Careers 💻");
-    expect(html).toContain("Web performance optimization");
+    expect(html).toContain("Working With AI Agents 🤖");
     expect(html).toContain("Refund Policy 📋");
   });
 

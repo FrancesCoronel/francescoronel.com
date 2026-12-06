@@ -10,12 +10,13 @@ import {
   getTestimonials,
   getAllBlogPosts,
   getBlogPostsByCategory,
+  getCategoryMaps,
   getTagHref,
   EXCLUDED_FROM_FEATURED_ORGS,
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
 import { Timeline } from "@/components/ui/timeline";
@@ -24,11 +25,13 @@ import { LanguagesSection } from "@/components/sections/languages-section";
 import { MemojiSection } from "@/components/sections/memoji-section";
 import { SkillIcon, getSkillUrl, getSkillEmoji, hasSkillIcon } from "@/components/ui/skill-icon";
 import { AwardsSection } from "@/components/sections/awards-section";
+import { PressSection } from "@/components/sections/press-section";
 import { OrganizationsPreview } from "@/components/sections/organizations-preview";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { buttonClasses } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SectionJumpNav } from "@/components/ui/section-jump-nav";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
@@ -162,10 +165,11 @@ const bioVariants = [
           &ldquo;AI Is Fertilizer. Now We Have to Learn to Prune.&rdquo;
         </p>
         <p>
-          With {YEARS_OF_EXPERIENCE}+ years of experience in frontend engineering, Frances specializes
-          in React and TypeScript, bridging design and development to deliver
-          elegant, user-centered solutions at scale. Her work on Slack&apos;s settings
-          redesign drove a 5x increase in user engagement.
+          With {YEARS_OF_EXPERIENCE}+ years in industry, Frances started as a product
+          engineer, shipping features used by millions of people at Slack, before moving
+          into developer experience and AI tooling. She led Tidepool Day, a full day of
+          AI tooling for 350+ people, and spoke at GitHub Universe about how a shared AI
+          config became Slack&apos;s internal tool platform.
         </p>
         <p>
           A proud Peruvian-American, Frances is also a speaker, mentor, and
@@ -186,6 +190,8 @@ export default function AboutPage() {
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const allPostsCount = roundDown(getAllBlogPosts().length);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
+  const pressPosts = getBlogPostsByCategory("press");
+  const { categoryImages } = getCategoryMaps();
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
@@ -243,12 +249,12 @@ export default function AboutPage() {
       <PageHeader
         label="Engineer, Writer & Speaker"
         heading="About 👩🏽‍💻"
-        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help whole companies build with AI agents, engineers and everyone else, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
+        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help engineers and everyone else build with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
         aside={
           <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 dark:bg-navy-700 dark:ring-navy-600 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Image
-              src="/images/assets/frances-slack.jpg"
-              alt="Frances Coronel"
+              src={HEADSHOT.src}
+              alt={HEADSHOT.alt}
               width={384}
               height={384}
               className="h-full w-full object-cover"
@@ -272,8 +278,21 @@ export default function AboutPage() {
         </a>
       </PageHeader>
 
+      <SectionJumpNav
+        links={[
+          { id: "bio", label: "Bio" },
+          { id: "experience", label: "Experience" },
+          { id: "education", label: "Education" },
+          { id: "awards", label: "Awards" },
+          { id: "skills", label: "Skills" },
+          { id: "testimonials", label: "Testimonials" },
+        ]}
+      />
+
       {/* Bio */}
-      <BioSection variants={bioVariants} />
+      <div id="bio" className="scroll-mt-32">
+        <BioSection variants={bioVariants} />
+      </div>
 
       {/* Experience Timeline */}
       <TimelineSection
@@ -281,6 +300,8 @@ export default function AboutPage() {
         label="Career"
         heading="Experience 💼"
         items={experienceItems}
+        collapseAfter={5}
+        noun="roles"
       />
 
       {/* Education Timeline */}
@@ -292,7 +313,7 @@ export default function AboutPage() {
         dark
       >
         {programItems.length > 0 && (
-          <div id="programs" className="mt-16 scroll-mt-20">
+          <div id="programs" className="mt-16 scroll-mt-32">
             <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
               Programs
             </p>
@@ -313,12 +334,15 @@ export default function AboutPage() {
       <MemojiSection />
 
       {/* Awards */}
-      <div id="awards">
+      <div id="awards" className="scroll-mt-32">
         <AwardsSection awards={awards} blogPostMap={awardBlogPosts} />
       </div>
 
+      {/* Press */}
+      <PressSection posts={pressPosts.slice(0, 6)} total={pressPosts.length} categoryImages={categoryImages} />
+
       {/* Skills */}
-      <section className="py-16 md:py-20">
+      <section id="skills" className="scroll-mt-32 py-16 md:py-20">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
             Expertise
@@ -354,7 +378,9 @@ export default function AboutPage() {
       <OrganizationsPreview organizations={organizations} />
 
       {/* Testimonials */}
-      <TestimonialsPreview testimonials={displayTestimonials} sectionClassName="border-y border-horchata-200 bg-horchata-50 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-900" />
+      <div id="testimonials" className="scroll-mt-32">
+        <TestimonialsPreview testimonials={displayTestimonials} sectionClassName="border-y border-horchata-200 bg-horchata-50 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-900" />
+      </div>
 
       {/* Stats */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
@@ -364,12 +390,12 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2014", icon: "✍🏽", href: "/posts" },
+              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
               { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
               { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from mentees, peers & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Mentoring sessions", sublabel: "logged on Cal.com & Calendly", icon: "💬", href: "/mentoring" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
             ].map(({ stat, label, sublabel, icon, href }) => (
               <Link
                 key={label}

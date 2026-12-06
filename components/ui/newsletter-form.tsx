@@ -80,7 +80,7 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full flex-shrink-0 rounded-xl bg-accent-light px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-accent-pale disabled:opacity-60 sm:w-auto"
+              className="w-full flex-shrink-0 rounded-xl bg-accent-light px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-accent-pale dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover disabled:opacity-60 sm:w-auto"
             >
               {status === "loading" ? "Subscribing…" : "Subscribe"}
             </button>
@@ -119,7 +119,7 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full rounded-lg bg-horchata-700 px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-horchata-800 disabled:opacity-60 dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale sm:w-auto"
+              className="w-full rounded-lg bg-horchata-700 px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-horchata-800 disabled:opacity-60 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover sm:w-auto"
             >
               {status === "loading" ? "..." : "Subscribe"}
             </button>
@@ -157,7 +157,7 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full rounded-xl bg-horchata-700 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 disabled:opacity-60 dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale sm:w-auto"
+            className="w-full rounded-xl bg-horchata-700 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-horchata-800 disabled:opacity-60 dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover sm:w-auto"
           >
             {status === "loading" ? "Subscribing…" : "Subscribe"}
           </button>

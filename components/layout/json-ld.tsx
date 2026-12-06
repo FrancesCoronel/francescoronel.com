@@ -1,4 +1,7 @@
-import { siteConfig } from "@/lib/metadata";
+import { HEADSHOT, siteConfig } from "@/lib/metadata";
+import type { Organization } from "@/lib/types";
+import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
+import { speakingOffers } from "@/lib/speaking";
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -8,7 +11,7 @@ export function PersonJsonLd() {
     givenName: "Frances",
     familyName: "Coronel",
     url: siteConfig.siteUrl,
-    image: `${siteConfig.siteUrl}/images/headshot.png`,
+    image: `${siteConfig.siteUrl}${HEADSHOT.src}`,
     jobTitle: "Senior Software Engineer, Agentic SDLC",
     worksFor: {
       "@type": "Organization",
@@ -32,16 +35,59 @@ export function PersonJsonLd() {
         url: "https://www.hamptonu.edu",
       },
     ],
+    memberOf: [
+      {
+        "@type": "Organization",
+        name: "Techqueria",
+        url: "https://techqueria.org",
+      },
+      {
+        "@type": "Organization",
+        name: "Latinas in Tech",
+        url: "https://latinasintech.org",
+      },
+    ],
     knowsAbout: [
       "Agentic AI",
       "AI Adoption",
       "AI Agents",
       "Developer Experience",
-      "Engineering Leadership",
+      "Developer Productivity",
       "Software Engineering",
       "TypeScript",
       "React",
       "Public Speaking",
+    ],
+    makesOffer: [
+      ...COACHING_CALLS.map((call) => ({
+        "@type": "Offer",
+        name: call.label,
+        description: call.description,
+        price: call.price,
+        priceCurrency: "USD",
+        url: `${siteConfig.siteUrl}/mentoring`,
+        itemOffered: {
+          "@type": "Service",
+          name: `Career and AI coaching (${call.minutes} minutes)`,
+          description: COACHING_SUMMARY,
+          serviceType: "Career coaching",
+        },
+      })),
+      // Talks and panels: no fixed price, so no price fields
+      ...speakingOffers
+        .filter((offer) => offer.kind !== "Judging")
+        .map((offer) => ({
+          "@type": "Offer",
+          name: offer.title,
+          description: offer.description,
+          url: `${siteConfig.siteUrl}/speaking#invite-form`,
+          itemOffered: {
+            "@type": "Service",
+            name: offer.title,
+            description: offer.description,
+            serviceType: "Public speaking",
+          },
+        })),
     ],
     nationality: {
       "@type": "Country",
@@ -163,6 +209,40 @@ export function WebSiteJsonLd() {
       name: siteConfig.author,
     },
     description: siteConfig.description,
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+const ORG_SCHEMA_TYPES: Record<Organization["type"], string> = {
+  employer: "Organization",
+  community: "Organization",
+  conference: "Organization",
+  media: "NewsMediaOrganization",
+  education: "EducationalOrganization",
+};
+
+/** Absolute URL for a site-relative path, unchanged when already absolute */
+function absoluteUrl(path: string): string {
+  return path.startsWith("http") ? path : `${siteConfig.siteUrl}${path}`;
+}
+
+export function OrganizationJsonLd({ org }: { org: Organization }) {
+  const pageUrl = `${siteConfig.siteUrl}/organizations/${org.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ORG_SCHEMA_TYPES[org.type],
+    "@id": `${pageUrl}#organization`,
+    name: org.name,
+    ...(org.description && { description: org.description }),
+    ...(org.url && { url: org.url, sameAs: [org.url] }),
+    ...(org.logo && { logo: absoluteUrl(org.logo) }),
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
   };
 
   return (

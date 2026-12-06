@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { HEADSHOT } from "@/lib/metadata";
 import { ActionCards } from "./action-cards";
 
 const descriptors = [
   { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻" },
   { text: "Writer & Speaker on AI Adoption", emoji: "🎤" },
-  { text: "Former Engineering Manager @ Slack", emoji: "🧭" },
+  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭" },
   { text: "Proud Peruvian-American", emoji: "🇵🇪" },
   { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉" },
 ];
@@ -41,9 +42,9 @@ export function Hero() {
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">
-              I help whole companies build with AI agents, engineers and everyone{" "}
+              I help engineers and everyone else build with AI{" "}
               <span className="whitespace-nowrap">
-                else.{" "}
+                agents.{" "}
                 <span className="inline-block" aria-hidden="true">
                   🚀
                 </span>
@@ -67,8 +68,8 @@ export function Hero() {
           <div className="relative flex-shrink-0">
             <div className="relative h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80 xl:h-96 xl:w-96">
               <Image
-                src="/images/assets/frances-slack.jpg"
-                alt="Frances Coronel"
+                src={HEADSHOT.src}
+                alt={HEADSHOT.alt}
                 width={384}
                 height={384}
                 className="h-full w-full rounded-full object-cover ring-4 ring-horchata-200 drop-shadow-lg dark:ring-navy-600"
