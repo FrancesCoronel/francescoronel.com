@@ -16,7 +16,8 @@
  * The script:
  *   1. Finds image files added under public/images/ since --base
  *   2. Keeps the ones referenced by a post in content/posts/
- *   3. Uploads each to Blob, keeping its folder (public/images/speaking/a.jpg -> speaking/a.jpg)
+ *   3. Uploads each to Blob, keeping its folder (public/images/speaking/a.jpg -> speaking/a.jpg),
+ *      with GPS and other camera metadata stripped (scripts/strip-image-metadata.js)
  *   4. Swaps "/images/..." for the Blob URL in every post that references it
  *   5. Deletes the local copy once nothing else in the repo points at it
  */
@@ -24,6 +25,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
+const { stripImageMetadata } = require("./strip-image-metadata");
 
 const ROOT = path.resolve(__dirname, "..");
 const POSTS_DIR = path.join(ROOT, "content", "posts");
@@ -87,10 +89,18 @@ function stillReferenced(publicPath) {
   }
 }
 
+// Phone photos carry EXIF with the GPS spot they were taken at, and Blob URLs
+// are public, so strip camera metadata before anything leaves the repo
+function cleanImage(file) {
+  const { buffer, changed } = stripImageMetadata(fs.readFileSync(path.join(ROOT, file)));
+  if (changed) console.log(`${file}: removed camera metadata`);
+  return buffer;
+}
+
 async function upload(file, blobPath) {
   const { put } = require("@vercel/blob");
   const contentType = CONTENT_TYPES[path.extname(file).toLowerCase()];
-  const blob = await put(blobPath, fs.readFileSync(path.join(ROOT, file)), {
+  const blob = await put(blobPath, cleanImage(file), {
     access: "public",
     contentType,
     addRandomSuffix: true,

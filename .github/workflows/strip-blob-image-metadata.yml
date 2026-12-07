@@ -1,0 +1,45 @@
+name: Strip location from Blob images
+
+# Finds images on Vercel Blob that still carry GPS coordinates from the
+# camera. Run it by hand: "report" lists them, "fix" replaces each one at the
+# same URL with a copy that has the camera metadata removed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "report lists images with GPS, fix replaces them"
+        type: choice
+        options: [report, fix]
+        default: report
+
+permissions:
+  contents: read
+
+jobs:
+  strip:
+    name: Check Blob images for GPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check images
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "fix" ]; then
+            node scripts/strip-blob-image-metadata.js --fix
+          else
+            node scripts/strip-blob-image-metadata.js
+          fi
