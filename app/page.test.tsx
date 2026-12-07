@@ -111,13 +111,16 @@ describe("app/page (home)", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({ "latina-dev": 0 });
     vi.mocked(content.getProjects).mockReturnValue([
       project("latina-dev", { emoji: "🦙", github: "x/latina-dev" }),
+      project("splitwise-mcp"),
       project("apprenticeships-me", { status: "archived" }),
     ]);
     const html = await render();
     expect(getMultipleRepoStars).toHaveBeenCalledWith({ "latina-dev": "x/latina-dev" });
     expect(html).toContain("🦙");
     expect(html).toContain('<span class="text-xl">🛠️</span>');
-    expect(html).toContain('aria-label="Project apprenticeships-me"');
+    expect(html).toContain('aria-label="Project splitwise-mcp"');
+    // Archived projects never show on the homepage, even when picked
+    expect(html).not.toContain("Project apprenticeships-me");
     expect(html).not.toContain("hire-me");
     expect(html).not.toContain(">Active</span>");
     expect(html).not.toContain("fill-current text-horchata-500");

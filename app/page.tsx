@@ -56,9 +56,12 @@ export default async function HomePage() {
   }).slice(0, 3);
   const { categoryImages } = getCategoryMaps();
 
-  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me"];
+  // Only active work belongs on the homepage; an archived pick drops out on its own
+  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "splitwise-mcp"];
   const allProjects = getProjects();
-  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(Boolean) as typeof allProjects;
+  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof allProjects)[number] => !!p && p.status !== "archived" && p.status !== "abandoned" && p.status !== "complete",
+  );
 
   // Fetch GitHub stars for featured projects
   const featuredProjectRepos = Object.fromEntries(
