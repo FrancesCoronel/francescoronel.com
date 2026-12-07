@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+import cache from "@/content/link-previews.json";
 import { getPost, getPostSlugs } from "./content";
 import {
   collectPreviewUrls,
+  decodeHtmlEntities,
   extractInstagramId,
   extractTweetId,
   extractYouTubeId,
@@ -9,6 +11,7 @@ import {
   getCachedLinkPreview,
   isExternalHref,
   isPreviewCardUrl,
+  type LinkPreviewCache,
   MAX_HEAD_BYTES,
   parseLinkPreview,
 } from "./link-previews";
@@ -87,8 +90,30 @@ describe("content/link-previews.json", () => {
     expect(missing).toEqual([]);
   }, 30_000);
 
+  it("stores card text and image URLs decoded, so nothing shows an HTML entity", () => {
+    const encoded = Object.entries(cache as LinkPreviewCache).flatMap(([url, card]) =>
+      Object.entries(card ?? {})
+        .filter(([, value]) => typeof value === "string" && /&(#x?[0-9a-f]+|[a-z]+);/i.test(value))
+        .map(([field]) => `${url}: ${field}`)
+    );
+    expect(encoded).toEqual([]);
+  });
+
   it("tells a cached plain link apart from a URL it has never seen", () => {
     expect(getCachedLinkPreview("https://not-in-the-cache.example.com/")).toBeUndefined();
+  });
+});
+
+describe("decodeHtmlEntities", () => {
+  it("decodes named, decimal and hex entities in one pass", () => {
+    expect(decodeHtmlEntities("Tom &amp; Jerry&#39;s &#x27;show&#X27; &nbsp;&QUOT;&#128512;&hellip;")).toBe(
+      "Tom & Jerry's 'show' \u00a0\"😀…"
+    );
+    expect(decodeHtmlEntities("&amp;lt;")).toBe("&lt;");
+  });
+
+  it("leaves unknown and out-of-range entities alone", () => {
+    expect(decodeHtmlEntities("&copyx; &#x110000; &#9999999; a & b")).toBe("&copyx; &#x110000; &#9999999; a & b");
   });
 });
 
@@ -108,6 +133,11 @@ describe("parseLinkPreview", () => {
       image: "https://img.example.com/og.png",
       siteName: "Example News",
     });
+  });
+
+  it("decodes entities in og:image so query strings keep working", () => {
+    const html = `<meta property="og:title" content="Img"><meta property="og:image" content="https://img.example.com/a?w=1&amp;h=2&#038;q=3">`;
+    expect(parseLinkPreview(html, URL_)?.image).toBe("https://img.example.com/a?w=1&h=2&q=3");
   });
 
   it("resolves a relative og:image against the final URL, and drops one that can't be parsed", () => {
