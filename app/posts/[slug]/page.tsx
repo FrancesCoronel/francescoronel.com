@@ -16,7 +16,8 @@ import {
   getTagHref,
 } from "@/lib/content";
 import { getRepoData } from "@/lib/github";
-import { formatDate, formatDateRange, canOptimize, formatSlugLabel } from "@/lib/utils";
+import { formatDate, formatDateRange, canOptimize, formatSlugLabel, cn } from "@/lib/utils";
+import { getDarkLogoSrc } from "@/lib/logo-variants";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
@@ -654,7 +655,20 @@ export default async function PostPage({ params }: PageProps) {
                       />
                     ) : (
                       /* eslint-disable @next/next/no-img-element */
-                      <img src={logoSrc} alt="" className="h-8 w-8 rounded object-contain" />
+                      <>
+                        <img
+                          src={logoSrc}
+                          alt=""
+                          className={cn("h-8 w-8 rounded object-contain", getDarkLogoSrc(logoSrc) && "dark:hidden")}
+                        />
+                        {getDarkLogoSrc(logoSrc) && (
+                          <img
+                            src={getDarkLogoSrc(logoSrc)!}
+                            alt=""
+                            className="hidden h-8 w-8 rounded object-contain dark:inline-block"
+                          />
+                        )}
+                      </>
                     )}
                     {org.name}
                   </Link>
