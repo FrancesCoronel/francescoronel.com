@@ -279,19 +279,23 @@ Colors follow a **teal/charcoal + linen/brick red** palette defined in `app/glob
 
 All new images must be uploaded to Vercel Blob storage before use. Never reference external image CDNs (AWS S3, Webflow CDN, imgix, etc.) directly.
 
-**No Blob token (cloud or phone sessions):** commit the image under `public/images/<folder>/` and reference it as `/images/<folder>/<file>` in the post. On a branch push, `.github/workflows/upload-post-images.yml` runs `scripts/upload-post-images.js`, which uploads new images that posts reference to Blob, swaps in the Blob URLs and removes the local copies. It strips GPS and other camera metadata first (`scripts/strip-image-metadata.js`, lossless, keeps JPEG orientation). The image still sits in the branch's git history with its metadata, so for a phone photo taken at home, strip it before committing. The **Strip location from Blob images** workflow (run by hand) reports, or with `fix` replaces, older Blob images that still have GPS. It needs the `BLOB_READ_WRITE_TOKEN` repo secret (a token for the current store below). Pull before editing again, since the workflow pushes a commit to the branch.
+**No Blob token (cloud or phone sessions):** commit the image under `public/images/<folder>/` and reference it as `/images/<folder>/<file>` in the post. On a branch push, `.github/workflows/upload-post-images.yml` runs `scripts/upload-post-images.js`, which uploads new images that posts reference, swaps in the Blob URLs and removes the local copies. It strips GPS and other camera metadata first (`scripts/strip-image-metadata.js`, lossless, keeps JPEG orientation), then sends each image through the site's `/api/social-upload` route with `?folder=`, so the workflow needs only the `SOCIAL_UPLOAD_TOKEN` repo secret, never a Blob token. PNG, JPEG, GIF and WebP up to 4 MB; top-level images land in `static/`. The image still sits in the branch's git history with its metadata, so for a phone photo taken at home, strip it before committing. Pull before editing again, since the workflow pushes a commit to the branch.
+
+**Blob credentials:** server code authenticates through `lib/blob-auth.ts`: Vercel OIDC (the store ID Vercel adds when the store connection is upgraded to OIDC) when present, otherwise the read-write token. Never hardcode a Blob token in a file, including one-off scripts: a token in git history is public for good, even after the file is deleted. Use `vercel env pull` and `--env-file=.env.local` instead.
+
+**Older images with GPS:** `scripts/strip-blob-image-metadata.js` reports (or with `--fix` replaces) Blob images that still have GPS, and PDFs with GPS photos or author fields. Run it locally after `vercel env pull`; the **Strip location from Blob images** workflow only works while the store still has a read-write token.
 
 **Store ID:** `store_GZQhCZL3EhDy3Foa`
 **Public base URL:** `https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/`
 
-**Upload a new image:**
+**Upload a new image:** use the upload route below (`?folder=<folder>` for post images). From a local machine with `vercel env pull` done, the SDK also works over OIDC:
 ```bash
 node --env-file=.env.local -e "
 const { put } = require('@vercel/blob');
 const fs = require('fs');
 async function main() {
   const buf = fs.readFileSync('/path/to/image.png');
-  const blob = await put('folder/filename.png', buf, { access: 'public', contentType: 'image/png', token: process.env.BLOB_READ_WRITE_TOKEN });
+  const blob = await put('folder/filename.png', buf, { access: 'public', contentType: 'image/png', addRandomSuffix: true, storeId: process.env.IMAGES_BLOB_STORE_ID || process.env.BLOB_STORE_ID });
   console.log(blob.url);
 }
 main();
@@ -308,7 +312,8 @@ curl -sS -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" 
 - PNG, JPEG, GIF or WebP only (checked from the file's bytes), 4 MB at most, so no video
 - Needs `SOCIAL_UPLOAD_TOKEN` in the Vercel project's env. In a Claude Code cloud session the token is a network secret for `francescoronel.com` that the proxy adds as the `x-upload-token` header; send any placeholder value for it and never ask for the real one in chat
 - On a local machine, read the token from a private file (`-H "x-upload-token: $(cat ~/.social-upload-token)"`) and have Frances run the command. Don't route it through the clipboard, since copying the next command replaces it
-- Blob token: the route uses `IMAGES_BLOB_READ_WRITE_TOKEN` first and falls back to `BLOB_READ_WRITE_TOKEN`. The `francescoronel-images` store is connected to the Vercel project with the `IMAGES` prefix, so Vercel keeps the prefixed one current. The project's unprefixed `BLOB_READ_WRITE_TOKEN` was left over from the store deleted in the blob migration, so don't rely on it in new server code
+- Blob credentials come from `lib/blob-auth.ts`: OIDC via the store ID once the `francescoronel-images` store connection (prefix `IMAGES`) is upgraded, otherwise `IMAGES_BLOB_READ_WRITE_TOKEN`, then `BLOB_READ_WRITE_TOKEN`. The project's unprefixed `BLOB_READ_WRITE_TOKEN` was left over from the store deleted in the blob migration, so don't rely on it in new server code
+- `?folder=speaking` (lowercase, up to three levels) puts the image in that folder without the date prefix; the upload workflow uses this for post images
 - Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
 - Code: `app/api/social-upload/route.ts`
 

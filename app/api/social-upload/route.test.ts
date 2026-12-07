@@ -13,10 +13,16 @@ const WEBP = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50];
 
 function uploadRequest(
   body: number[] | Uint8Array,
-  { token = TOKEN, name, headers = {} }: { token?: string | null; name?: string; headers?: Record<string, string> } = {}
+  {
+    token = TOKEN,
+    name,
+    folder,
+    headers = {},
+  }: { token?: string | null; name?: string; folder?: string; headers?: Record<string, string> } = {}
 ) {
   const url = new URL("https://francescoronel.com/api/social-upload");
   if (name !== undefined) url.searchParams.set("name", name);
+  if (folder !== undefined) url.searchParams.set("folder", folder);
   return new Request(url, {
     method: "POST",
     headers: { ...(token ? { "x-upload-token": token } : {}), ...headers },
@@ -28,6 +34,7 @@ beforeEach(() => {
   vi.stubEnv("SOCIAL_UPLOAD_TOKEN", TOKEN);
   vi.stubEnv("BLOB_READ_WRITE_TOKEN", "blob-token");
   vi.stubEnv("IMAGES_BLOB_READ_WRITE_TOKEN", "");
+  for (const name of ["IMAGES_BLOB_STORE_ID", "IMAGES_STORE_ID", "BLOB_STORE_ID"]) vi.stubEnv(name, "");
   vi.useFakeTimers({ now: new Date("2026-11-10T12:00:00Z") });
   putMock.mockImplementation(
     async (pathname) =>
@@ -113,6 +120,45 @@ describe("POST /api/social-upload", () => {
         expect.objectContaining({ token: "images-token" })
       );
     }
+  });
+
+  it("uses OIDC (the store ID) instead of any token once Vercel provides one", async () => {
+    vi.stubEnv("IMAGES_BLOB_STORE_ID", "store_abc");
+    vi.stubEnv("IMAGES_BLOB_READ_WRITE_TOKEN", "images-token");
+    const res = await POST(uploadRequest(PNG));
+    expect(res.status).toBe(200);
+    const options = putMock.mock.lastCall?.[2];
+    expect(options).toMatchObject({ storeId: "store_abc" });
+    expect(options).not.toHaveProperty("token");
+  });
+
+  it("works with only the store ID after the read-write token is revoked", async () => {
+    vi.stubEnv("BLOB_READ_WRITE_TOKEN", "");
+    vi.stubEnv("IMAGES_BLOB_STORE_ID", "store_abc");
+    const res = await POST(uploadRequest(PNG));
+    expect(res.status).toBe(200);
+  });
+
+  it("puts post images in the folder asked for, without a date prefix", async () => {
+    for (const folder of ["speaking", "blog/2026", "assets/photos/2026"]) {
+      const res = await POST(uploadRequest(JPEG, { name: "team photo.jpeg", folder }));
+      expect(res.status).toBe(200);
+      expect((await res.json()).pathname).toBe(`${folder}/team-photo.jpg`);
+    }
+    expect(putMock).toHaveBeenLastCalledWith(
+      "assets/photos/2026/team-photo.jpg",
+      expect.anything(),
+      expect.objectContaining({ addRandomSuffix: true })
+    );
+  });
+
+  it("rejects folders that could escape or aren't plain names", async () => {
+    for (const folder of ["", "../static", "/static", "Speaking", "a/b/c/d", "speaking/", "spe aking", "a/./b"]) {
+      const res = await POST(uploadRequest(PNG, { folder }));
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "Invalid folder" });
+    }
+    expect(putMock).not.toHaveBeenCalled();
   });
 
   it("takes the extension and content type from the bytes for every supported format", async () => {

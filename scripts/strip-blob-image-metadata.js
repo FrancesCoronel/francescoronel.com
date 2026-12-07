@@ -19,8 +19,11 @@
  * content/*.json keeps working. Run by hand from the "Strip location from Blob
  * images" workflow, which has the token.
  *
- * Required env vars:
- *   BLOB_READ_WRITE_TOKEN: Vercel Blob read/write token for store_GZQhCZL3EhDy3Foa
+ * Credentials, either:
+ *   - OIDC: run locally after `vercel env pull` (gives VERCEL_OIDC_TOKEN and the
+ *     store ID): node --env-file=.env.local scripts/strip-blob-image-metadata.js
+ *   - BLOB_READ_WRITE_TOKEN, while the store still has a read-write token. The
+ *     workflow uses this, so it stops working once the token is revoked
  */
 
 const { hasGps, stripImageMetadata } = require("./strip-image-metadata");
@@ -49,11 +52,19 @@ function pdfFindings(buf) {
   return notes;
 }
 
-async function* allBlobs(token) {
+// Store ID (OIDC) when present, otherwise the read-write token
+function blobAuth(env = process.env) {
+  const storeId = env.IMAGES_BLOB_STORE_ID || env.IMAGES_STORE_ID || env.BLOB_STORE_ID;
+  if (storeId) return { storeId };
+  const token = env.IMAGES_BLOB_READ_WRITE_TOKEN || env.BLOB_READ_WRITE_TOKEN;
+  return token ? { token } : null;
+}
+
+async function* allBlobs(auth) {
   const { list } = require("@vercel/blob");
   let cursor;
   do {
-    const page = await list({ cursor, limit: 1000, token });
+    const page = await list({ cursor, limit: 1000, ...auth });
     yield* page.blobs;
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
@@ -61,9 +72,9 @@ async function* allBlobs(token) {
 
 async function main() {
   const fix = process.argv.includes("--fix");
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token) {
-    console.error("Error: BLOB_READ_WRITE_TOKEN is not set.");
+  const auth = blobAuth();
+  if (!auth) {
+    console.error("Error: no Blob credentials. Run `vercel env pull` and pass --env-file=.env.local, or set BLOB_READ_WRITE_TOKEN.");
     process.exit(1);
   }
   const { put } = require("@vercel/blob");
@@ -73,7 +84,7 @@ async function main() {
   const withGps = [];
   const pdfs = [];
 
-  for await (const blob of allBlobs(token)) {
+  for await (const blob of allBlobs(auth)) {
     const isPdf = /\.pdf$/i.test(blob.pathname);
     if (!CHECKED.test(blob.pathname) && !isPdf) continue;
     checked++;
@@ -114,7 +125,7 @@ async function main() {
       contentType: blob.contentType,
       addRandomSuffix: false,
       allowOverwrite: true,
-      token,
+      ...auth,
     });
     console.log(`Cleaned: ${blob.pathname}`);
   }

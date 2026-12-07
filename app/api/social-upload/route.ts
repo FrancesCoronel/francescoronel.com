@@ -1,10 +1,13 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
+import { blobAuth } from "@/lib/blob-auth";
 
-// Lets a Claude session (or any script) host a social media graphic without
-// holding the Blob token: POST the image bytes with the x-upload-token header
-// and get back a public Blob URL to attach to a Buffer post.
+// Lets a Claude session (or any script) host an image without holding the Blob
+// token: POST the image bytes with the x-upload-token header and get back a
+// public Blob URL. By default it lands in social/ (for Buffer posts); pass
+// ?folder=speaking (or blog/2026, ...) to put a post image in that folder, which
+// is how the upload-post-images workflow publishes images from public/images/.
 //
 //   curl -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" \
 //     -H "x-upload-token: $SOCIAL_UPLOAD_TOKEN" --data-binary @my-graphic.png
@@ -54,13 +57,16 @@ function slugify(name: string): string {
     .slice(0, 60);
 }
 
+// "speaking", "blog/2026": lowercase folder names, up to three levels, no dots,
+// so a folder can never climb out of the store's tree
+const FOLDER = /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/;
+
 export async function POST(request: Request) {
   const expected = process.env.SOCIAL_UPLOAD_TOKEN;
-  // Vercel names the connected store's token IMAGES_BLOB_READ_WRITE_TOKEN (the
-  // store is linked with the IMAGES prefix) and keeps it current. The unprefixed
-  // name is the fallback for local runs
-  const blobToken = process.env.IMAGES_BLOB_READ_WRITE_TOKEN || process.env.BLOB_READ_WRITE_TOKEN;
-  if (!expected || !blobToken) {
+  // OIDC (store ID) once the store connection is upgraded, the read-write token
+  // until then; see lib/blob-auth.ts
+  const auth = blobAuth();
+  if (!expected || !auth) {
     return NextResponse.json({ error: "Social upload not configured" }, { status: 503 });
   }
 
@@ -83,17 +89,23 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = slugify(new URL(request.url).searchParams.get("name") ?? "") || "graphic";
+  const params = new URL(request.url).searchParams;
+  const name = slugify(params.get("name") ?? "") || "graphic";
+  const folder = params.get("folder");
+  if (folder !== null && !FOLDER.test(folder)) {
+    return NextResponse.json({ error: "Invalid folder" }, { status: 400 });
+  }
   const date = new Date().toISOString().slice(0, 10);
+  const pathname = folder ? `${folder}/${name}.${type.ext}` : `social/${date}-${name}.${type.ext}`;
 
   try {
     // The random suffix means an upload can never overwrite an image an
     // already-scheduled post points at
-    const blob = await put(`social/${date}-${name}.${type.ext}`, Buffer.from(bytes), {
+    const blob = await put(pathname, Buffer.from(bytes), {
       access: "public",
       contentType: type.contentType,
       addRandomSuffix: true,
-      token: blobToken,
+      ...auth,
     });
     return NextResponse.json({
       url: blob.url,
