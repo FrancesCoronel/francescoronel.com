@@ -532,6 +532,9 @@ export default withSentryConfig(nextConfig, {
   silent: !process.env.CI,
   // Upload source maps to Sentry for readable stack traces in production
   widenClientFileUpload: true,
+  // Only production deploys upload source maps. Previews, CI and local builds
+  // skip it, which saves ~6s per Vercel preview build.
+  sourcemaps: { disable: process.env.VERCEL_ENV !== "production" },
   // Automatically tree-shake Sentry logger statements
   bundleSizeOptimizations: { excludeDebugStatements: true },
 });

@@ -3,7 +3,9 @@
 /**
  * Checks that every image posts and data files reference actually loads:
  * - Featured images and images shown in content/posts/*.mdx
- * - Image fields (logo, image, ...) in content/*.json
+ * - Image fields (logo, image, ...) in content/*.json, except link-previews.json:
+ *   its images are other sites' Open Graph images (some are signed URLs that
+ *   expire), cached by scripts/refresh-link-previews.mts rather than chosen by us
  *
  * Local paths (/images/...) must exist in public/. Remote URLs (Vercel Blob,
  * Webflow CDN, ...) must answer 200 with an image content type, retried twice so one slow
@@ -57,7 +59,8 @@ for (const name of fs.readdirSync(postsDir).filter((f) => f.endsWith(".mdx"))) {
   }
 }
 
-for (const name of fs.readdirSync(contentDir).filter((f) => f.endsWith(".json"))) {
+const SKIPPED_JSON = new Set(["link-previews.json"]);
+for (const name of fs.readdirSync(contentDir).filter((f) => f.endsWith(".json") && !SKIPPED_JSON.has(f))) {
   const file = path.join(contentDir, name);
   for (const [url] of fs.readFileSync(file, "utf8").matchAll(IMAGE_URL)) add(url, file);
 }
