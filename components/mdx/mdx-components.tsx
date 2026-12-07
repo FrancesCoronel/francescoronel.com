@@ -220,6 +220,16 @@ function MdxParagraph({
   // (children are unrendered React elements at this point, not rendered HTML).
   const child =
     Array.isArray(children) && children.length === 1 ? children[0] : children;
+  // A captioned image renders a <figure>, which is also invalid inside <p>.
+  if (
+    child &&
+    typeof child === "object" &&
+    "type" in child &&
+    child.type === MdxImage &&
+    child.props?.title
+  ) {
+    return <div {...props}>{children}</div>;
+  }
   if (
     child &&
     typeof child === "object" &&
