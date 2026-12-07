@@ -222,6 +222,13 @@ describe("SearchModal", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("gives focus back to the search button when it closes", async () => {
+    const { user } = await openModal();
+    await waitFor(() => expect(screen.getByPlaceholderText("Search all content...")).toHaveFocus());
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Search (⌘K)" })).toHaveFocus();
+  });
+
   it("traps Tab focus inside the modal", async () => {
     const { user, input } = await openModal();
     await user.type(input, "post");
