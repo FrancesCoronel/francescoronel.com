@@ -1,3 +1,4 @@
+import { deflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { hasGps, stripImageMetadata } from "./strip-image-metadata.js";
 
@@ -147,6 +148,19 @@ describe("strip-image-metadata", () => {
       expect(hasGps(buffer)).toBe(false);
       expect(buffer.includes(Buffer.from("eXIf"))).toBe(false);
       expect(buffer.includes(Buffer.from("IDATpixels"))).toBe(true);
+    });
+  });
+
+  describe("PNG compressed text", () => {
+    it("finds GPS in compressed iTXt XMP and zTXt", () => {
+      const xmp = deflateSync(Buffer.from("<x:xmpmeta><exif:GPSLatitude>37,58N</exif:GPSLatitude></x:xmpmeta>"));
+      const itxt = Buffer.concat([Buffer.from("XML:com.adobe.xmp\0\x01\x00\0\0", "latin1"), xmp]);
+      const ztxt = Buffer.concat([Buffer.from("Comment\0\0", "latin1"), xmp]);
+      for (const chunk of [pngChunk("iTXt", itxt), pngChunk("zTXt", ztxt)]) {
+        const png = Buffer.concat([PNG_SIG, pngChunk("IHDR", Buffer.alloc(13)), chunk, pngChunk("IEND", Buffer.alloc(0))]);
+        expect(hasGps(png)).toBe(true);
+        expect(hasGps(stripImageMetadata(png).buffer)).toBe(false);
+      }
     });
   });
 

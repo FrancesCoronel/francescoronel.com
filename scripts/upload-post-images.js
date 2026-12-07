@@ -92,7 +92,12 @@ function stillReferenced(publicPath) {
 // Phone photos carry EXIF with the GPS spot they were taken at, and Blob URLs
 // are public, so strip camera metadata before anything leaves the repo
 function cleanImage(file) {
-  const { buffer, changed } = stripImageMetadata(fs.readFileSync(path.join(ROOT, file)));
+  const { buffer, changed, supported } = stripImageMetadata(fs.readFileSync(path.join(ROOT, file)));
+  // GIF and SVG carry no camera metadata. AVIF (and HEIC saved as .avif) can,
+  // and the stripper can't clean it, so refuse rather than publish it as is
+  if (!supported && /\.avif$/i.test(file)) {
+    throw new Error(`${file}: can't strip metadata from AVIF. Convert it to JPEG or WebP first.`);
+  }
   if (changed) console.log(`${file}: removed camera metadata`);
   return buffer;
 }

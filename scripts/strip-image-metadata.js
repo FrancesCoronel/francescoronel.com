@@ -11,6 +11,8 @@
  * scripts/strip-blob-image-metadata.js for images already on Blob.
  */
 
+const zlib = require("zlib");
+
 const EXIF_HEADER = Buffer.from("Exif\0\0", "latin1");
 const XMP_HEADER = "http://ns.adobe.com/xap/1.0/";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -169,11 +171,31 @@ function pngChunks(buf) {
   return chunks;
 }
 
+// Text of a tEXt, zTXt or iTXt chunk, inflating it when compressed (XMP is
+// often stored in a compressed iTXt chunk)
+function pngText(chunk) {
+  const { data, type } = chunk;
+  const keywordEnd = data.indexOf(0);
+  if (keywordEnd === -1) return data.toString("latin1");
+  try {
+    if (type === "zTXt") return zlib.inflateSync(data.subarray(keywordEnd + 2)).toString("latin1");
+    if (type === "iTXt" && data[keywordEnd + 1] === 1) {
+      // keyword\0 flag method language\0 translated\0 text
+      const lang = data.indexOf(0, keywordEnd + 3);
+      const translated = data.indexOf(0, lang + 1);
+      return zlib.inflateSync(data.subarray(translated + 1)).toString("latin1");
+    }
+  } catch {
+    return data.toString("latin1");
+  }
+  return data.toString("latin1");
+}
+
 function pngHasGps(buf) {
   return pngChunks(buf).some(
     (c) =>
       (c.type === "eXIf" && tiffHasGps(c.data)) ||
-      (c.type !== "eXIf" && PNG_METADATA_CHUNKS.has(c.type) && c.data.toString("latin1").includes("GPSLatitude"))
+      (c.type !== "eXIf" && PNG_METADATA_CHUNKS.has(c.type) && pngText(c).includes("GPSLatitude"))
   );
 }
 
