@@ -69,6 +69,14 @@ export function InviteForm() {
     if (status === "success") successRef.current?.focus();
   }, [status]);
 
+  // Bumped on every failed send. Focusing in an effect waits for React to
+  // render the error summary; a requestAnimationFrame could run before it
+  // exists on a slow device and drop focus on the page.
+  const [errorFocus, setErrorFocus] = useState(0);
+  useEffect(() => {
+    if (errorFocus) summaryRef.current?.focus();
+  }, [errorFocus]);
+
   const set = (field: InviteField) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const value = e.target.value;
     setValues((v) => ({ ...v, [field]: value }));
@@ -97,7 +105,7 @@ export function InviteForm() {
     setErrors(next);
     setStatus("error");
     setMessage("Please fix the fields below.");
-    requestAnimationFrame(() => summaryRef.current?.focus());
+    setErrorFocus((n) => n + 1);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -147,12 +155,12 @@ export function InviteForm() {
           ? "You've sent a few invites in a row. Please wait a few minutes and try again."
           : "Something went wrong and your invite didn't send. Please try again, or email hello@francescoronel.com.",
       );
-      requestAnimationFrame(() => summaryRef.current?.focus());
+      setErrorFocus((n) => n + 1);
     } catch {
       track("error");
       setStatus("error");
       setMessage("Something went wrong and your invite didn't send. Please try again, or email hello@francescoronel.com.");
-      requestAnimationFrame(() => summaryRef.current?.focus());
+      setErrorFocus((n) => n + 1);
     }
   }
 
