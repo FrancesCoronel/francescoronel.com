@@ -7,9 +7,9 @@ describe("NotFound page", () => {
     const html = renderToStaticMarkup(<NotFound />);
     expect(html).toContain("<h1");
     expect(html).toMatch(/>\s*404\s*</);
-    expect(html).toContain("This page doesn&#x27;t exist.");
+    expect(html).toContain("Luna sniffed everywhere and couldn&#x27;t find this page.");
     expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Go Home<\/a>/);
-    expect(html).toMatch(/<img [^>]*alt=""[^>]*aria-hidden="true"/);
-    expect(html).toContain("memoji-thinking.png");
+    // The corgi is decorative, so screen readers skip it.
+    expect(html).toMatch(/<svg [^>]*aria-hidden="true"/);
   });
 });

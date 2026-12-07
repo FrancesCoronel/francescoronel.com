@@ -299,6 +299,62 @@ input, textarea, select {
   animation: marquee 30s linear infinite;
 }
 
+/* Easter egg: Luna and Sueño walk across the bottom of the screen */
+@keyframes corgi-walk {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(calc(100vw + 20px));
+  }
+}
+
+@keyframes corgi-step {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes corgi-bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes corgi-fade {
+  0%, 100% {
+    opacity: 0;
+  }
+  8%, 85% {
+    opacity: 1;
+  }
+}
+
+.corgi-walk {
+  animation: corgi-walk 7s linear forwards;
+}
+
+.corgi-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: corgi-step 0.18s ease-in-out infinite alternate;
+}
+
+.corgi-leg-b {
+  animation-delay: -0.18s;
+}
+
+.corgi-bob {
+  animation: corgi-bob 0.36s ease-in-out infinite;
+}
+
+.corgi-fade {
+  animation: corgi-fade 7s ease-in-out forwards;
+}
+
 /* Smooth scroll; anchor jumps stop below the sticky header instead of under it */
 html {
   scroll-behavior: smooth;
@@ -307,8 +363,17 @@ html {
 
 /* Respect the OS "reduce motion" setting: stop the marquee and jump-scroll instead of gliding */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .corgi-leg,
+  .corgi-bob,
+  .corgi-fade {
     animation: none;
+  }
+  /* The corgis sit still in the middle instead of walking across */
+  .corgi-walk {
+    animation: none;
+    left: 50%;
+    transform: translateX(-50%);
   }
   html {
     scroll-behavior: auto;

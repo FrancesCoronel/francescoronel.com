@@ -118,9 +118,19 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
+| `easter_egg` | The corgi parade (`components/ui/easter-eggs.tsx`), once per parade, with `name` and `trigger` (`konami`, `typed_name`, `paw_button`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 
 Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
+
+### Easter Eggs 🐾
+
+`components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`) renders nothing until someone finds an egg, and the parade's code loads only then:
+- A one-time console greeting that points developers at the repo and agents at `/llms.txt`
+- The Konami code, typing "luna" or "sueño" outside a form field, or the "Supervised by Luna and Sueño" button in the footer sends Luna and Sueño (`components/ui/corgi.tsx`, a hand-drawn SVG) across the bottom of the screen. Escape sends them home. With reduced motion they sit still for a few seconds instead
+- The 404 page shows the corgi
+
+New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `role="status"` message at most), respect `prefers-reduced-motion`, and add no JS until triggered.
 
 ### SEO & AI Discoverability 🤖
 
@@ -385,3 +395,21 @@ Pages must alternate between light and dark section backgrounds.
 Pattern: PageHeader(light) → dark → light → dark → NewsletterCTA → ConnectCTA(light) → Footer nav(dark)
 
 When adding a new section, check what the section before it is and apply the opposite bg. Use `sectionClassName` prop on shared components (like `TestimonialsPreview`) to override their default bg when needed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

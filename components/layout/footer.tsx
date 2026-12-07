@@ -2,6 +2,7 @@ import React from "react";
 import { inviteHref } from "@/lib/speaking";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
+import { PawButton } from "@/components/ui/paw-button";
 
 const socialLinks: { label: string; href: string; rel?: string; icon: React.ReactNode }[] = [
   {
@@ -178,7 +179,8 @@ export function Footer() {
             <Link href="/" className="transition-colors hover:text-navy-600 dark:hover:text-white/70">
               Frances Coronel
             </Link>
-            . All rights reserved.
+            . All rights reserved.{" "}
+            <PawButton />
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 md:order-2 md:mt-0">
             {socialLinks.map((link) => (
