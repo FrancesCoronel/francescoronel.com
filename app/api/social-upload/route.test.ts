@@ -81,7 +81,8 @@ describe("POST /api/social-upload", () => {
   it("rejects anything that is not an image or video, whatever its content type says", async () => {
     const html = ascii("<html><script>alert(1)</script></html>");
     const truncatedFtyp = [0, 0, 0, 0x20, ...ascii("ftyp")];
-    for (const body of [html, [], [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x41, 0x56, 0x45], truncatedFtyp]) {
+    const m4a = [0, 0, 0, 0x20, ...ascii("ftypM4A "), 0, 0, 2, 0];
+    for (const body of [html, [], [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x41, 0x56, 0x45], truncatedFtyp, m4a]) {
       const res = await POST(uploadRequest(body, { headers: { "content-type": "video/mp4" } }));
       expect(res.status).toBe(415);
       expect(await res.json()).toEqual({
