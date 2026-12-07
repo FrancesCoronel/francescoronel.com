@@ -56,7 +56,7 @@ The **DevXP AI catalog.** I started it on the side before I even joined the team
 
 I'm also really proud of the **model gateway**, our LiteLLM gateway. In about 10 weeks it went from zero to carrying over 80% of our team's Bedrock traffic, as services like Speck, Buddy and Codex moved onto it. If Bedrock goes down, it now falls back to GCP Vertex automatically. Our Claude Desktop enterprise app runs through it too. It's technically complex, I led it from the start. And I'm proud I championed a teammate to lead Speck, our coding agent. Since late July it's grown about 10x in weekly users and over 100x in weekly sessions.
 
-![Diagram: tools and agents like Speck, Buddy, the Slack Claude CLI, the Claude Desktop enterprise app and Codex send every model call through one LiteLLM gateway, which handles config, auth, fallback and paging before routing to Claude models on Amazon Bedrock, with GCP Vertex as the fallback if Bedrock goes down](/images/blog/2026-review/model-gateway-v3.png "How the model gateway fits together, simplified")
+![Diagram: tools and agents like Speck, Buddy, the Slack Claude CLI, the Claude Desktop enterprise app and Codex send every model call through one LiteLLM gateway, which handles config, auth, fallback and paging before routing to Claude models on Amazon Bedrock, with GCP Vertex as the fallback if Bedrock goes down](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/2026-review/model-gateway-v3-a37RZ0pDE4Q5tDUZHeqsy4QkA5r8Mh.png "How the model gateway fits together, simplified")
 
 ## Speaking, writing and community 🎤
 
