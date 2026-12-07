@@ -1,7 +1,8 @@
 name: Strip location from Blob images
 
 # Finds images on Vercel Blob that still carry GPS coordinates from the
-# camera. Run it by hand: "report" lists them, "fix" replaces each one at the
+# camera, plus PDFs with GPS photos, author or XMP fields (report only). Run it
+# by hand: "report" lists them, "fix" replaces each image at the
 # same URL with a copy that has the camera metadata removed.
 
 on:

@@ -2,6 +2,8 @@
 /**
  * Find images already on Vercel Blob that still carry GPS coordinates, and
  * optionally replace them with copies that have the camera metadata removed.
+ * PDFs are checked too (photos inside them with GPS, author and XMP fields),
+ * but only reported, since they need re-exporting by hand.
  *
  * Images uploaded before scripts/upload-post-images.js started stripping
  * metadata went up byte for byte, so phone photos can still hold the location
@@ -25,6 +27,28 @@ const { hasGps, stripImageMetadata } = require("./strip-image-metadata");
 
 const CHECKED = /\.(jpe?g|png|webp)$/i;
 
+/**
+ * What a PDF gives away, without printing the values (CI logs are public):
+ * photos inside it that still have GPS, and author or XMP fields.
+ */
+function pdfFindings(buf) {
+  const notes = [];
+  // Photos dropped into a deck are often embedded as the original JPEG bytes
+  let at = buf.indexOf(Buffer.from([0xff, 0xd8, 0xff]));
+  while (at !== -1) {
+    if (hasGps(buf.subarray(at))) {
+      notes.push("embedded photo with GPS");
+      break;
+    }
+    at = buf.indexOf(Buffer.from([0xff, 0xd8, 0xff]), at + 3);
+  }
+  const raw = buf.toString("latin1");
+  if (!notes.length && raw.includes("GPSLatitude")) notes.push("GPS in XMP");
+  if (/\/Author\s*(\(\s*[^)\s]|<\s*[0-9a-f]{4})/i.test(raw)) notes.push("author field");
+  if (raw.includes("<x:xmpmeta")) notes.push("XMP metadata");
+  return notes;
+}
+
 async function* allBlobs(token) {
   const { list } = require("@vercel/blob");
   let cursor;
@@ -47,9 +71,11 @@ async function main() {
   let checked = 0;
   let failed = 0;
   const withGps = [];
+  const pdfs = [];
 
   for await (const blob of allBlobs(token)) {
-    if (!CHECKED.test(blob.pathname)) continue;
+    const isPdf = /\.pdf$/i.test(blob.pathname);
+    if (!CHECKED.test(blob.pathname) && !isPdf) continue;
     checked++;
     let buf;
     try {
@@ -59,6 +85,15 @@ async function main() {
     } catch (err) {
       failed++;
       console.warn(`Skipped ${blob.pathname}: ${err.message}`);
+      continue;
+    }
+    if (isPdf) {
+      // Report only: rewriting PDFs safely needs a PDF tool, so fix these by hand
+      const notes = pdfFindings(buf);
+      if (notes.length) {
+        pdfs.push(blob.pathname);
+        console.log(`PDF: ${blob.pathname} (${notes.join(", ")})`);
+      }
       continue;
     }
     if (!hasGps(buf)) continue;
@@ -85,14 +120,24 @@ async function main() {
   }
 
   console.log(
-    `\nChecked ${checked} images. ${withGps.length} had GPS${fix ? " and were replaced" : ""}.` +
+    `\nChecked ${checked} images and PDFs. ${withGps.length} had GPS${fix ? " and were replaced" : ""}.` +
       (failed ? ` ${failed} skipped or failed.` : "")
   );
   if (!fix && withGps.length) console.log("Run again with --fix to replace them.");
+  if (pdfs.length) {
+    console.log(
+      `${pdfs.length} PDFs carry metadata worth a look. Re-export them without it ` +
+        "(or run them through a metadata remover) and upload the clean copy to the same path."
+    );
+  }
   if (failed) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exit(1);
-});
+module.exports = { pdfFindings };
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}
