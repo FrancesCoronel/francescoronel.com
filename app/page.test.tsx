@@ -84,7 +84,6 @@ describe("app/page (home)", () => {
     expect(getMultipleRepoStars).toHaveBeenCalledWith({
       "latina-dev": "Latina-Dev/latina-dev",
       "apprenticeships-me": "FrancesCoronel/apprenticeships",
-      "hire-me": "FrancesCoronel/hire-me",
     });
   });
 
@@ -112,14 +111,14 @@ describe("app/page (home)", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({ "latina-dev": 0 });
     vi.mocked(content.getProjects).mockReturnValue([
       project("latina-dev", { emoji: "🦙", github: "x/latina-dev" }),
-      project("hire-me", { status: "archived" }),
+      project("apprenticeships-me", { status: "archived" }),
     ]);
     const html = await render();
     expect(getMultipleRepoStars).toHaveBeenCalledWith({ "latina-dev": "x/latina-dev" });
     expect(html).toContain("🦙");
     expect(html).toContain('<span class="text-xl">🛠️</span>');
-    expect(html).toContain('aria-label="Project hire-me"');
-    expect(html).not.toContain("apprenticeships-me");
+    expect(html).toContain('aria-label="Project apprenticeships-me"');
+    expect(html).not.toContain("hire-me");
     expect(html).not.toContain(">Active</span>");
     expect(html).not.toContain("fill-current text-horchata-500");
   });
