@@ -1,16 +1,9 @@
-// Sentry's browser SDK is the largest script on the page. Loading it after the
-// load event keeps it off the critical path for first paint and LCP; errors
-// thrown before then are not reported.
-function loadSentry() {
-  void import("./sentry.client.config");
-}
+import { lazyLoadSentryOnError, loadSentry } from "@/lib/lazy-sentry";
 
+// Sentry's browser SDK loads only once the page throws (see lib/lazy-sentry.ts),
+// so phones that never hit an error never download or run it.
 if (typeof window !== "undefined") {
-  if (document.readyState === "complete") {
-    loadSentry();
-  } else {
-    window.addEventListener("load", loadSentry, { once: true });
-  }
+  lazyLoadSentryOnError(window, loadSentry);
 }
 
 type TransitionHook = (href: string, navigationType: string) => void;
