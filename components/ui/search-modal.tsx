@@ -91,11 +91,12 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
   // search (usually the nav button) when it closes, so keyboard users
   // don't land back at the top of the page
   useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Never null while the document has focus: it's <body> when nothing else is
+    const opener = document.activeElement as HTMLElement;
     const timer = setTimeout(() => inputRef.current?.focus(), 50);
     return () => {
       clearTimeout(timer);
-      if (opener?.isConnected) opener.focus();
+      opener.focus();
     };
   }, []);
 
