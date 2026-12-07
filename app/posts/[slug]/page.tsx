@@ -16,7 +16,8 @@ import {
   getTagHref,
 } from "@/lib/content";
 import { getRepoData } from "@/lib/github";
-import { formatDate, formatDateRange, canOptimize, formatSlugLabel } from "@/lib/utils";
+import { formatDate, formatDateRange, canOptimize, formatSlugLabel, cn } from "@/lib/utils";
+import { getDarkLogoSrc } from "@/lib/logo-variants";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
@@ -48,7 +49,20 @@ const CATEGORY_LABELS: Record<string, string> = {
   "side-project": "Side Project",
 };
 
+/** How many of the newest posts a Vercel preview build pre-renders. */
+const PREVIEW_PRERENDERED_POSTS = 20;
+
+// Posts that weren't pre-rendered render on their first visit (previews only).
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
+  // Previews pre-render only the newest posts to save build minutes; the rest
+  // render on demand. Production, CI and local builds pre-render every post.
+  if (process.env.VERCEL_ENV === "preview") {
+    return getAllPosts()
+      .slice(0, PREVIEW_PRERENDERED_POSTS)
+      .map(({ slug }) => ({ slug }));
+  }
   return getPostSlugs().map((slug) => ({ slug }));
 }
 
@@ -641,7 +655,20 @@ export default async function PostPage({ params }: PageProps) {
                       />
                     ) : (
                       /* eslint-disable @next/next/no-img-element */
-                      <img src={logoSrc} alt="" className="h-8 w-8 rounded object-contain" />
+                      <>
+                        <img
+                          src={logoSrc}
+                          alt=""
+                          className={cn("h-8 w-8 rounded object-contain", getDarkLogoSrc(logoSrc) && "dark:hidden")}
+                        />
+                        {getDarkLogoSrc(logoSrc) && (
+                          <img
+                            src={getDarkLogoSrc(logoSrc)!}
+                            alt=""
+                            className="hidden h-8 w-8 rounded object-contain dark:inline-block"
+                          />
+                        )}
+                      </>
                     )}
                     {org.name}
                   </Link>
