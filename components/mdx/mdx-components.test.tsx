@@ -54,6 +54,26 @@ describe("mdxComponents.img", () => {
     expect(out).not.toContain('title="Luna and Sueño"');
   });
 
+  it("keeps a captioned image out of a <p> so the HTML stays valid", () => {
+    const out = html(
+      <P>
+        <Img src="//example.com/pic.gif" alt="x" title="Caption" />
+      </P>
+    );
+    expect(out.startsWith("<div")).toBe(true);
+    expect(out).not.toContain("<p");
+    expect(out).toContain("<figure");
+  });
+
+  it("keeps uncaptioned images inside the paragraph", () => {
+    const out = html(
+      <P>
+        <Img src="//example.com/pic.gif" alt="x" />
+      </P>
+    );
+    expect(out.startsWith("<p")).toBe(true);
+  });
+
   it("leaves images without a title unwrapped", () => {
     expect(html(<Img src="//example.com/pic.gif" alt="x" />)).not.toContain("<figure");
   });
