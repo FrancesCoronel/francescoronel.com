@@ -11,13 +11,17 @@
  *   node scripts/upload-post-images.js [--base origin/main] [--dry-run]
  *
  * Required env vars (not needed with --dry-run):
- *   BLOB_READ_WRITE_TOKEN: Vercel Blob read/write token for store_GZQhCZL3EhDy3Foa
+ *   SOCIAL_UPLOAD_TOKEN: the site's upload token. Images go through the site's
+ *   /api/social-upload route, which talks to Blob itself, so CI never holds a
+ *   Blob read-write token
  *
  * The script:
  *   1. Finds image files added under public/images/ since --base
  *   2. Keeps the ones referenced by a post in content/posts/
- *   3. Uploads each to Blob, keeping its folder (public/images/speaking/a.jpg -> speaking/a.jpg),
- *      with GPS and other camera metadata stripped (scripts/strip-image-metadata.js)
+ *   3. Uploads each to Blob through the site, keeping its folder
+ *      (public/images/speaking/a.jpg -> speaking/a-<suffix>.jpg; images at the
+ *      top of public/images/ go to static/), with GPS and other camera metadata
+ *      stripped first (scripts/strip-image-metadata.js)
  *   4. Swaps "/images/..." for the Blob URL in every post that references it
  *   5. Deletes the local copy once nothing else in the repo points at it
  */
@@ -26,19 +30,16 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { stripImageMetadata } = require("./strip-image-metadata");
+const { SITE_URL } = require("./site-url");
 
 const ROOT = path.resolve(__dirname, "..");
 const POSTS_DIR = path.join(ROOT, "content", "posts");
 const IMAGE_EXT = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
-const CONTENT_TYPES = {
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".png": "image/png",
-  ".gif": "image/gif",
-  ".webp": "image/webp",
-  ".avif": "image/avif",
-  ".svg": "image/svg+xml",
-};
+// The upload route takes PNG, JPEG, GIF and WebP up to 4 MB (Vercel's request
+// body limit is 4.5 MB)
+const UPLOADABLE = /\.(jpe?g|png|gif|webp)$/i;
+const MAX_BYTES = 4 * 1024 * 1024;
+const UPLOAD_URL = `${SITE_URL}/api/social-upload`;
 // Places outside the posts that may point at a public/images file
 const OTHER_REF_DIRS = ["app", "components", "lib", "content", "public"];
 
@@ -102,22 +103,45 @@ function cleanImage(file) {
   return buffer;
 }
 
+// "speaking/Team Photo.jpg" -> { folder: "speaking", name: "Team Photo" }.
+// Folder names are lowercased to what the route accepts
+function splitBlobPath(blobPath) {
+  const parts = blobPath.split("/");
+  const file = parts.pop();
+  const folder = parts
+    .map((p) => p.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""))
+    .filter(Boolean)
+    .slice(0, 3)
+    .join("/");
+  return { folder: folder || "static", name: file.replace(/\.[^.]+$/, "") };
+}
+
 async function upload(file, blobPath) {
-  const { put } = require("@vercel/blob");
-  const contentType = CONTENT_TYPES[path.extname(file).toLowerCase()];
-  const blob = await put(blobPath, cleanImage(file), {
-    access: "public",
-    contentType,
-    addRandomSuffix: true,
-    token: process.env.BLOB_READ_WRITE_TOKEN,
+  if (!UPLOADABLE.test(file)) {
+    throw new Error(`${file}: only PNG, JPEG, GIF and WebP can be uploaded. Convert it first.`);
+  }
+  const bytes = cleanImage(file);
+  if (bytes.length > MAX_BYTES) {
+    throw new Error(`${file}: ${(bytes.length / 1048576).toFixed(1)} MB is over the 4 MB upload limit. Resize it first.`);
+  }
+  const { folder, name } = splitBlobPath(blobPath);
+  const url = `${UPLOAD_URL}?${new URLSearchParams({ folder, name })}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "x-upload-token": process.env.SOCIAL_UPLOAD_TOKEN },
+    body: bytes,
   });
-  return blob.url;
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.url) {
+    throw new Error(`${file}: upload failed (${res.status} ${body.error || res.statusText})`);
+  }
+  return body.url;
 }
 
 async function main() {
   const { base, dryRun } = parseArgs(process.argv.slice(2));
-  if (!dryRun && !process.env.BLOB_READ_WRITE_TOKEN) {
-    console.error("Error: BLOB_READ_WRITE_TOKEN is not set.");
+  if (!dryRun && !process.env.SOCIAL_UPLOAD_TOKEN) {
+    console.error("Error: SOCIAL_UPLOAD_TOKEN is not set.");
     process.exit(1);
   }
 
@@ -155,7 +179,11 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exit(1);
-});
+module.exports = { splitBlobPath };
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}

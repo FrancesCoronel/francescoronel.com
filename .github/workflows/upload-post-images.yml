@@ -38,12 +38,14 @@ jobs:
 
       - run: npm ci
 
+      # Uploads go through the site's /api/social-upload route, so this job
+      # only needs the site's upload token, never a Blob read-write token
       - name: Upload images and update posts
         env:
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          SOCIAL_UPLOAD_TOKEN: ${{ secrets.SOCIAL_UPLOAD_TOKEN }}
         run: |
-          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then
-            echo "::warning::BLOB_READ_WRITE_TOKEN secret isn't set, so images stay in public/images/."
+          if [ -z "$SOCIAL_UPLOAD_TOKEN" ]; then
+            echo "::warning::SOCIAL_UPLOAD_TOKEN secret isn't set, so images stay in public/images/."
             exit 0
           fi
           node scripts/upload-post-images.js --base origin/main
