@@ -103,17 +103,40 @@ export async function collectPreviewUrls(source: string): Promise<string[]> {
   return [...urls];
 }
 
-function decodeHtmlEntities(str: string): string {
-  // Decode &amp; last — it is the escape character itself, so decoding it
-  // first would cause double-unescaping of sequences like &amp;lt; → &lt; → <
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
-    .replace(/&amp;/g, "&");
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: "\u00a0",
+  hellip: "…",
+  mdash: "—",
+  ndash: "–",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  copy: "©",
+  reg: "®",
+  trade: "™",
+};
+
+/**
+ * Decodes named, decimal (&#39;) and hex (&#x27;) entities in one pass, so an
+ * escaped entity like &amp;lt; becomes &lt; and is not decoded twice. Unknown
+ * or invalid entities are left as they are.
+ */
+export function decodeHtmlEntities(str: string): string {
+  return str.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
+    if (code[0] !== "#") return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
+    const point = code[1] === "x" || code[1] === "X" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+    return point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+  });
+}
+
+function decodeOrNull(str: string | null): string | null {
+  return str === null ? null : decodeHtmlEntities(str);
 }
 
 /** Sites sometimes give a relative og:image; resolve it against the page so it doesn't point at our own domain. */
@@ -150,7 +173,7 @@ export function parseLinkPreview(html: string, url: string, finalUrl = url): Lin
         getMeta("name", "description") ??
         ""
     ),
-    image: absoluteUrl(getMeta("property", "og:image") ?? getMeta("name", "twitter:image"), finalUrl),
+    image: absoluteUrl(decodeOrNull(getMeta("property", "og:image") ?? getMeta("name", "twitter:image")), finalUrl),
     siteName: decodeHtmlEntities(
       getMeta("property", "og:site_name") ?? new URL(url).hostname.replace(/^www\./, "")
     ),
