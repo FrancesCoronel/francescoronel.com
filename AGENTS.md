@@ -298,18 +298,18 @@ main();
 "
 ```
 
-**Social media graphics (for Buffer posts):** `POST /api/social-upload` stores an image in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
+**Social media graphics and clips (for Buffer posts):** `POST /api/social-upload` stores an image or short video in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
 
 ```bash
 curl -sS -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" -H "x-upload-token: $SOCIAL_UPLOAD_TOKEN" --data-binary @my-graphic.png
 ```
 
 - Response: `{ "url": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/social/<date>-my-graphic-<suffix>.png", ... }`
-- PNG, JPEG, GIF or WebP only (checked from the file's bytes), 4 MB at most, so no video
+- PNG, JPEG, GIF, WebP, MP4, MOV or WebM (checked from the file's bytes), 4 MB at most, since Vercel rejects bigger request bodies. Re-encode a clip to fit first, for example `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2.2M -bufsize 4M -c:a aac -b:a 96k -movflags +faststart out.mp4` (about 15 seconds at 1080p)
 - Needs `SOCIAL_UPLOAD_TOKEN` in the Vercel project's env. In a Claude Code cloud session the token is a network secret for `francescoronel.com` that the proxy adds as the `x-upload-token` header; send any placeholder value for it and never ask for the real one in chat
 - On a local machine, read the token from a private file (`-H "x-upload-token: $(cat ~/.social-upload-token)"`) and have Frances run the command. Don't route it through the clipboard, since copying the next command replaces it
 - Blob token: the route uses `IMAGES_BLOB_READ_WRITE_TOKEN` first and falls back to `BLOB_READ_WRITE_TOKEN`. The `francescoronel-images` store is connected to the Vercel project with the `IMAGES` prefix, so Vercel keeps the prefixed one current. The project's unprefixed `BLOB_READ_WRITE_TOKEN` was left over from the store deleted in the blob migration, so don't rely on it in new server code
-- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
+- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image or video, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
 - Code: `app/api/social-upload/route.ts`
 
 Setting or rotating `SOCIAL_UPLOAD_TOKEN` (Vercel team `latina-dev`, project `francescoronel`; run `vercel link` once per checkout). Vercel hides a Secret after saving, so keep the value in the file until it's also saved as the cloud network secret or in a password manager:
