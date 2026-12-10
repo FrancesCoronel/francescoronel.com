@@ -106,6 +106,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "gzqhczl3ehdy3foa.public.blob.vercel-storage.com" },
     ],
   },
+  async rewrites() {
+    return {
+      // /posts/<slug>.md serves the post as Markdown (app/posts-md/[slug]/route.ts).
+      // beforeFiles so it wins over the /posts/[slug] page.
+      beforeFiles: [{ source: "/posts/:slug.md", destination: "/posts-md/:slug" }],
+    };
+  },
   async redirects() {
     return [
       // Short link for slides and email signatures
