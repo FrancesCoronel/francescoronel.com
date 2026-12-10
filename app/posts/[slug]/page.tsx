@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       path: `/posts/${slug}`,
-      ogImage: post.logo || undefined,
+      ogImage: post.banner || post.logo || undefined,
     });
   }
 
@@ -227,6 +227,19 @@ export default async function PostPage({ params }: PageProps) {
         <section className="border-b border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
           <div className="mx-auto max-w-3xl px-6">
             <div className="space-y-10">
+              {/* Banner (a JSON project's featuredImage, when it isn't just its logo) */}
+              {post.banner && post.banner !== post.logo && (
+                <Image
+                  src={post.banner}
+                  alt={`${post.title} banner`}
+                  width={1600}
+                  height={800}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="h-auto w-full rounded-2xl border border-line"
+                  priority
+                />
+              )}
+
               {/* Description */}
               {post.excerpt && post.excerpt !== post.tagline && (
                 <div>

@@ -11,7 +11,7 @@ import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 
-const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+const FEATURED_SLUGS = ["splitwise-mcp", "latina-dev", "apprenticeships-me", "hire-me"];
 
 const CATEGORY_LABELS: Record<string, string> = {
   "open-source": "Open Source",
@@ -116,7 +116,7 @@ export default async function ProjectsPage() {
                     />
                   ) : (
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-horchata-100 text-xl dark:bg-navy-700">
-                      🛠️
+                      {project.emoji ?? "🛠️"}
                     </div>
                   )}
                   <div className="flex flex-col items-end gap-1">

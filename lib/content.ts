@@ -332,6 +332,7 @@ function projectToPost(project: Project): Post {
     tagline: project.tagline,
     highlights: project.highlights,
     logo: project.logo,
+    banner: project.featuredImage,
     emoji: project.emoji,
     projectUrl: project.url,
     startDate: project.startDate,

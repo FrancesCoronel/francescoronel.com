@@ -79,11 +79,13 @@ describe("app/work/page", () => {
     vi.mocked(getProjects).mockReturnValue([
       project({ slug: "latina-dev", title: "Latina Dev", logo: "/images/p/latina.png", category: "open-source", status: "active" }),
       project({ slug: "hire-me", title: "Hire Me", category: "mystery" as Project["category"], status: "archived" }),
+      project({ slug: "splitwise-mcp", title: "Splitwise MCP", emoji: "💸", category: "open-source" }),
       project({ slug: "not-featured", title: "Not Featured" }),
     ]);
     const html = renderToStaticMarkup(await WorkPage());
     expect(html).toContain('alt="Latina Dev"');
     expect(html).toContain('dark:bg-navy-700">🛠️</div>');
+    expect(html).toContain('dark:bg-navy-700">💸</div>');
     expect(html).toContain(">Open Source</span>");
     expect(html).toMatch(/bg-horchata-100[^"]*">mystery<\/span>/);
     expect(html.match(/>Active<\/span>/g)).toHaveLength(1);

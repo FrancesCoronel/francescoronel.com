@@ -1,5 +1,34 @@
 [
   {
+    "title": "Splitwise MCP",
+    "slug": "splitwise-mcp",
+    "tagline": "Remote MCP server that brings Splitwise into Claude and ChatGPT, even on your phone",
+    "logo": "",
+    "emoji": "💸",
+    "url": "https://github.com/FrancesCoronel/splitwise-mcp",
+    "startDate": "2026-11-23T00:00:00.000Z",
+    "endDate": null,
+    "category": "open-source",
+    "status": "active",
+    "description": "Splitwise MCP is a small remote MCP server that lets you ask Claude or ChatGPT to check balances, log expenses and settle up in Splitwise from any device. It runs as one Vercel Function on the free Hobby plan, with no database, and works as a custom connector in the web and mobile apps. Unofficial and not affiliated with Splitwise.",
+    "highlights": [
+      "Read balances and expense history, log expenses with even or exact splits, settle up, and add repeating expenses like monthly rent",
+      "Remote Streamable HTTP endpoint, so it works as a connector in Claude and ChatGPT on mobile, not just in desktop apps",
+      "Set up with a one-click Vercel deploy, one command, or a coding agent following AGENTS.md",
+      "Read-only by default, guarded by a 32+ character access key, with shares validated to the cent",
+      "Treats Splitwise's HTTP 200 responses with errors as failures, backed by 60+ tests with all HTTP mocked",
+      "Needs a Splitwise Pro subscription for the API key",
+      "GitHub: github.com/FrancesCoronel/splitwise-mcp"
+    ],
+    "skills": [
+      "open-source",
+      "typescript",
+      "vercel"
+    ],
+    "github": "FrancesCoronel/splitwise-mcp",
+    "featuredImage": "/images/projects/splitwise-mcp-hero.png"
+  },
+  {
     "title": "Latina Dev",
     "slug": "latina-dev",
     "tagline": "Open-source directory of Latina software engineers",
