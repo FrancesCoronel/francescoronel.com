@@ -16,6 +16,10 @@ Speck, our internal AI coding agent at Slack, now merges over half of all pull r
 
 I work on Agentic SDLC at Slack, and one of the things I focus on is adoption: getting engineers (and plenty of non-engineers) to actually use Speck. A great tool nobody opens is just a demo. So this post is about the people side of the story.
 
+![Speck's pixel art logo: a blue character with paint splashes of red, yellow and green](/images/blog/speck-logo.png)
+
+*Speck's logo, which I designed. 🎨*
+
 My teammates Aldo Polanco and Dan Murphy wrote up how Speck works under the hood on the Slack Engineering blog. Start there if you want the architecture:
 
 https://slack.engineering/speck-we-moved-the-agent-not-the-work/
@@ -27,6 +31,12 @@ https://slack.engineering/speck-we-moved-the-agent-not-the-work/
 Back in July I led [Tidepool Day](/posts/tidepool-day-2026), a day of talks at Slack with the Anthropic team. The lesson that stuck with me: work in public, because agents only know what they can see. 👀
 
 Speck has worked in public by default from day one. Every task gets its own code channel that holds the conversation, the environment, the diff and the pull request. Teammates can push back on the plan while the code is being written, not after. And Speck acts as whoever asked it, so every commit still has a human author.
+
+![A Speck code channel in Slack: Speck answers a question about Block Kit's timeline component and a teammate approves opening a PR](/images/blog/speck-code-channel.jpg)
+
+*A code channel in action. Image from the [Slack Engineering write-up](https://slack.engineering/speck-we-moved-the-agent-not-the-work/).*
+
+Working in public only works if those channels stay easy to scan. So there are no walls of text: key decisions show up as Block Kit cards, and noisier agent updates, like deploy stages, stay in threads.
 
 That design is a gift for adoption. When the work happens in channels, people see their teammates using the agent every day. Curiosity spreads on its own. My part was making it easy to go from "huh, what's that?" to "I just shipped my first change with Speck." 🙌🏽
 
@@ -43,6 +53,10 @@ Here's where things stand, from the [Slack Engineering write-up](https://slack.e
 | Weekly merges by the week of November 30 | About 24 times the September average |
 | People who started code channels since October 19 | 1,159 |
 | Code channels opened in one day in December | 1,948, by 475 people |
+
+![Bar chart of weekly pull requests merged with Speck compared to the September average, climbing to 24x by the week of November 30](/images/blog/speck-prs-growth.png)
+
+*Weekly pull requests merged with Speck, compared to the September average. Chart from the [Slack Engineering write-up](https://slack.engineering/speck-we-moved-the-agent-not-the-work/).*
 
 It isn't just engineers either. Designers, product managers and engineering managers use Speck too, including for work that isn't code at all, like keeping canvases up to date and building slide decks. That part makes me especially proud. 💛
 
@@ -88,7 +102,7 @@ Speck isn't only for people who write code all day. Designers, product managers 
 
 ## What I'd tell anyone rolling out an agent
 
-1. **Default to public.** Shared channels do your marketing for you, and they keep humans in the loop.
+1. **Default to public, and keep it scannable.** Shared channels do your marketing for you and keep humans in the loop, as long as key decisions stand out and the noise lives in threads.
 2. **Teach in person, on a schedule.** A weekly 30-minute session beats a wiki page nobody reads.
 3. **Start on day 1.** Put the agent in new hire onboarding, and put the onboarding inside the tool, not in a doc they have to go find.
 4. **Ship visibly, and make it one tap to try.** A changelog with a button that runs the new feature beats a changelog people only read.
