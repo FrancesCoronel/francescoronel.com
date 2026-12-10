@@ -1,0 +1,88 @@
+---
+title: "I Built a Splitwise MCP So I Can Ask Claude Who I Owe"
+slug: "i-built-a-splitwise-mcp-so-i-can-ask-claude-who-i-owe"
+date: "2026-12-10"
+draft: true
+excerpt: "I wanted to ask Claude \"who do I owe?\" from my phone, so I built Splitwise MCP: a free, remote MCP server that brings Splitwise into Claude and ChatGPT on any device."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/splitwise-mcp-hero-TyYgV4r0jMWGw9zgoqaR0faMRivR7n.png"
+categories: ["blog"]
+tags: ["ai", "open-source", "typescript", "developer-tips"]
+organizations: ["anthropic"]
+skills: []
+source: "nextjs"
+social: "I wanted to ask Claude \"who do I owe?\" from my phone, so I built Splitwise MCP. It's a free, open-source remote server that brings Splitwise into Claude and ChatGPT, even on mobile 💸"
+---
+
+I use Splitwise for the money stuff that repeats: paying my dog walker and keeping track of rent. It works, but every check-in means opening the app, finding the right group and doing the math in my head 🐕
+
+What I actually wanted was to ask Claude "who do I owe?" or "add this month's rent" from my phone and be done with it. So I built [Splitwise MCP](https://github.com/FrancesCoronel/splitwise-mcp), an open-source MCP server that connects Splitwise to Claude and ChatGPT 💸
+
+---
+
+## What it does
+
+Once it's connected, you just talk to your AI like you'd talk to a friend who's good with spreadsheets ✨
+
+- **Read balances and history:** who owes you, who you owe, per person and per group, plus expense history you can filter by date, friend or group
+- **Log expenses:** split evenly across a group, or with exact shares for each person
+- **Settle up:** record a payment when someone pays you back, or when you pay them
+- **Repeating expenses:** weekly, every two weeks, monthly or yearly, so rent only has to be set up once
+- **Find people:** look up a friend by name or email, with your balance and the groups you share
+- **Manage groups and friends:** start a group for a new apartment or trip, add or remove people, or add a friend by email
+
+Here's the kind of thing I ask it, with made-up examples:
+
+- *"Split last night's $90 dinner at Nopa with Ana and Ben. I paid."*
+- *"Add this month's rent, $3,200, split evenly in our apartment group."*
+- *"Who owes me money right now?"*
+- *"Make a group called Beach trip with Ana and Ben."*
+
+For the dinner, it logs a $90 expense with Ana and Ben each owing $30, then tells me I'm owed $60 💵
+
+---
+
+## Why it's different
+
+There are already a few open-source Splitwise MCP servers. Most of them run locally, so they only work in a desktop app on the machine where you installed them. That rules out the moment I actually need it, which is usually when I only have my phone 📱
+
+Splitwise MCP is a **remote** server instead:
+
+- **It runs on Vercel's free Hobby plan** as one small function, with no database and nothing to keep running
+- **It works as a custom connector** in Claude and ChatGPT, so it follows you to the web and mobile apps
+- **Setup is quick:** click the Deploy with Vercel button, run one command, or paste one prompt into a coding agent like Claude Code and let it follow the repo's `AGENTS.md`
+
+That last option is my favorite. The `AGENTS.md` file gives the agent exact, checkable steps, and it asks before turning on write access 🤖
+
+---
+
+## The safety choices I made
+
+This server touches real money, so I was careful about the defaults 🔒
+
+- **Read-only by default:** the tools that change anything (expenses, payments, groups and friends) don't exist until you turn them on
+- **A long access key:** the endpoint refuses every request without a key of at least 32 characters
+- **Shares validated to the cent:** before anything reaches Splitwise, the server checks that what people paid and what they owe each add up to the total exactly
+- **Errors that look like success are treated as errors:** Splitwise sometimes answers a failed write with HTTP 200 and an `errors` object, and the server reports that as a failure instead of telling you it worked
+- **A paper trail for every change:** each write attempt logs one line in Vercel's logs with IDs only, so no amounts, descriptions, names or emails end up there
+
+If you turn on writes, I'd also set the write tools to ask before use in your AI app, so you approve every change. Adding someone by email makes Splitwise send them an invite, and expense notes are written by whoever adds them, which is text your AI reads 👀
+
+---
+
+## What you need
+
+- **A paid Splitwise Pro subscription.** Splitwise only lets Pro members register an app and get an API key, and the server can't run without one, so check your plan first
+- **A free Vercel account** for hosting
+- **Claude, ChatGPT or another MCP client** that supports remote servers
+
+One more note: Splitwise MCP is unofficial and not affiliated with or endorsed by Splitwise. I built it because I use Splitwise every month and wanted it where I already ask for help 💛
+
+---
+
+## Try it
+
+The server is about 700 lines you can read in an afternoon, with 80+ tests and a CHANGELOG that tracks every release. It's MIT licensed 🧪
+
+If it saves you a few trips into the app, give the repo a star or try setting it up, and tell me what you'd want it to do next ⭐
+
+*[Star or try Splitwise MCP on GitHub](https://github.com/FrancesCoronel/splitwise-mcp)*
