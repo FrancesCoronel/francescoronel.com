@@ -10,8 +10,9 @@ import { PostsListClient } from "@/components/ui/posts-list-client";
 import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
+import { hasStarsToShow } from "@/lib/utils";
 
-const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+const FEATURED_SLUGS = ["splitwise-mcp", "latina-dev", "apprenticeships-me", "hire-me"];
 
 const CATEGORY_LABELS: Record<string, string> = {
   "open-source": "Open Source",
@@ -116,7 +117,7 @@ export default async function ProjectsPage() {
                     />
                   ) : (
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-horchata-100 text-xl dark:bg-navy-700">
-                      🛠️
+                      {project.emoji ?? "🛠️"}
                     </div>
                   )}
                   <div className="flex flex-col items-end gap-1">
@@ -136,7 +137,7 @@ export default async function ProjectsPage() {
                 <p className="mt-1 flex-1 line-clamp-2 text-sm text-navy-600 dark:text-white/60">
                   {project.tagline}
                 </p>
-                {starsMap[project.slug] != null && (
+                {hasStarsToShow(starsMap[project.slug]) && (
                   <div className="mt-3 flex items-center gap-1 text-xs text-navy-600 dark:text-white/60">
                     <svg className="h-3.5 w-3.5 fill-current text-horchata-500" viewBox="0 0 24 24">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

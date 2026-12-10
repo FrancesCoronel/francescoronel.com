@@ -130,6 +130,13 @@ describe("app/posts/[slug]/page", () => {
       ]);
     });
 
+    it("prefers a project's banner over its logo as the og image", async () => {
+      const meta = await generateMetadata(params("splitwise-mcp"));
+      expect(meta.openGraph?.images).toEqual([
+        expect.objectContaining({ url: "/images/projects/splitwise-mcp-hero.png" }),
+      ]);
+    });
+
     it("falls back to the default image for a project without a logo", async () => {
       const meta = await generateMetadata(params("wordpress-website"));
       expect(meta.openGraph?.images).toEqual([
@@ -302,6 +309,13 @@ describe("app/posts/[slug]/page", () => {
       expect(html).toContain('href="/projects?skill=C%2B%2B"');
       expect(html).toContain('href="/organizations/slack"');
       expect(html).toContain(">Slack</span>");
+    });
+
+    it("shows a project's banner only when it differs from its logo", async () => {
+      servePost({ ...baseProject, logo: "/images/p/logo.png", banner: "/images/p/banner.png" });
+      expect(await render(baseProject.slug)).toContain('alt="Synthetic Project banner"');
+      servePost({ ...baseProject, logo: "/images/p/logo.png", banner: "/images/p/logo.png" });
+      expect(await render(baseProject.slug)).not.toContain("banner");
     });
 
     it("renders a sparse project with emoji fallback and no GitHub stats", async () => {

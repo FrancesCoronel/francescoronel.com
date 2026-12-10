@@ -156,6 +156,8 @@ export interface Post extends BlogPost {
   tagline?: string;
   highlights?: string[];
   logo?: string;
+  /** Wide banner for a JSON project (its featuredImage), shown on its page */
+  banner?: string;
   emoji?: string;
   projectUrl?: string;
   startDate?: string;

@@ -163,3 +163,11 @@ export function formatSlugLabel(slug: string): string {
     })
     .join(" ");
 }
+
+/** Repos with fewer GitHub stars than this don't show a star count */
+export const MIN_STARS_TO_SHOW = 20;
+
+/** Whether a repo's star count is high enough to show */
+export function hasStarsToShow(stars: number | null | undefined): stars is number {
+  return stars != null && stars >= MIN_STARS_TO_SHOW;
+}
