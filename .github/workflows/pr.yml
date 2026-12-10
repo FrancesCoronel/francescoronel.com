@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main, master]
+  # Lets visual-baselines.yml re-run the checks after it commits new baselines
+  workflow_dispatch:
 
 permissions:
   contents: read
