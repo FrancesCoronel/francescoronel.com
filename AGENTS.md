@@ -141,7 +141,9 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
-| `app/globals.css` | Tailwind v4 theme tokens (colors, fonts, spacing) |
+| `design-tokens/tokens.json` | Source of truth for colors (light and `.dark` graphite), fonts, spacing and radii. `npm run tokens` writes them into `app/globals.css` |
+| `lib/design-tokens.ts` | Renders tokens.json to CSS for `npm run tokens`, and feeds the `/design-system` swatches |
+| `app/globals.css` | Tailwind v4 setup, fonts and global styles. Its token variables sit in a generated block between `BEGIN/END GENERATED TOKENS` comments |
 | `e2e/agent-indexing.spec.ts` | Every sitemap URL opens and isn't noindex, JSON-LD parses everywhere, llms.txt site links open, and the home, post and org pages have the structured data Google needs |
 | `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Old known-broken images are listed in it |
 | `e2e/page-weight.spec.ts` | Page weight budgets (JS, CSS, fonts, images, total) for key pages at phone size. Raise a budget in the same PR when a page has to grow |
@@ -159,6 +161,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
+| `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
 | `public/` | Static assets and fonts; `public/llms.txt` is hand-maintained |
 | `e2e/` | Playwright specs |
 | `.storybook/` | Storybook config; stories sit next to their components |
@@ -185,6 +188,7 @@ npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
+npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)
@@ -263,15 +267,19 @@ Repo skills don't load in Claude Code Project threads, so their key rules also l
 
 ## Design Tokens 🎨
 
-Colors follow a **teal/charcoal + linen/brick red** palette defined in `app/globals.css` under `@theme` (Frances Coronel Design System). `/design-system` shows every token:
+Colors follow a **teal/charcoal + linen/brick red** palette (Frances Coronel Design System). `design-tokens/tokens.json` is the single source of truth for every color (the light palette and the `.dark` graphite palette), font, spacing and radius token. `npm run tokens` generates the `@theme`, `:root` and `.dark` variables in `app/globals.css` between the `BEGIN GENERATED TOKENS` / `END GENERATED TOKENS` comments, and `/design-system` reads its swatches from the same file.
+
+**Rule:** any color, font, spacing or radius change goes through `design-tokens/tokens.json` and `npm run tokens`, never by editing the values in `app/globals.css` directly. `app/design-system/tokens.test.ts` fails CI when the two disagree or a token variable is defined outside the generated block. `npm run tokens -- --check` runs the same comparison without writing.
+
+What the tokens are for:
 - `navy-50` through `navy-950` — teal-charcoal ramp for text, backgrounds, and dark surfaces
 - `horchata-50` through `horchata-500` — linen/warm neutral ramp for warm backgrounds and borders
 - `horchata-600` through `horchata-950` — one brick red hue for accent, links, and CTAs
 - Accent (links, labels, CTAs): `horchata-700` / `accent` (#9e2b25, brick red). Primary buttons are `bg-horchata-700` with white text
-- Dark-mode accent: `accent-light` (#f0b0a8, brick tint) — the brick ramp (`horchata-600`+) fails WCAG AA on every navy surface, so any `text-horchata-600`–`900` needs a dark override: `dark:text-accent-light` for red labels, `dark:text-horchata-400` for links. Dark-mode primary buttons are `dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale`
+- Dark-mode accent: `accent-light` (#f0b0a8 brick tint in light mode; `.dark` turns it into brick red #e5534b) — the brick ramp (`horchata-600`+) fails WCAG AA on every navy surface, so any `text-horchata-600`–`900` needs a dark override: `dark:text-accent-light` for red labels, `dark:text-horchata-400` for links. Dark-mode primary buttons are `dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale`
 - Light mode bg: `horchata-50` (#f9f5f3), warm section bg: `horchata-100` (#f0ebe9)
-- Dark mode bg: `navy-900` (#253137, dark teal/charcoal)
-- Primary ink: `navy-900` (#253137)
+- Dark mode bg: graphite `#0f1012`. `.dark` remaps `navy-300` through `navy-950` to a graphite ramp (page `navy-900` #0f1012, cards `navy-800` #18191c, alternating sections `navy-950` #08090a, borders `navy-700` #26282c) and `horchata-100` through `500` to neutral grays for text
+- Primary ink (light mode): `navy-900` (#253137, teal charcoal). Dark mode ink is `horchata-100` (#f4f5f6)
 - **Semantic tokens** flip with the theme on their own, so they need no `dark:` pair: `surface`, `surface-muted`, `surface-raised`, `ink`, `ink-muted`, `line`, `brand`, `brand-fill`, `on-brand` (e.g. `bg-surface-raised text-ink border-line`). Prefer them in new code; older code still uses the raw ramps with `dark:` pairs
 - **Status colors** also flip on their own: `success` (green), `info` (teal), `warning` (ochre), `danger` (brick), each with a `-soft` background (`bg-success-soft text-success`). They are also the three category hues (open source, hackathon, podcast). Don't use Tailwind's stock green, blue, purple or red
 
