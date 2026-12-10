@@ -27,14 +27,15 @@ Once it's connected, you just talk to your AI like you'd talk to a friend who's 
 - **Log expenses:** split evenly across a group, or with exact shares for each person
 - **Settle up:** record a payment when someone pays you back, or when you pay them
 - **Repeating expenses:** weekly, every two weeks, monthly or yearly, so rent only has to be set up once
+- **Find people:** look up a friend by name or email, with your balance and the groups you share
+- **Manage groups and friends:** start a group for a new apartment or trip, add or remove people, or add a friend by email
 
 Here's the kind of thing I ask it, with made-up examples:
 
-> *"Split last night's $90 dinner at Nopa with Ana and Ben. I paid."*
->
-> *"Add this month's rent, $3,200, split evenly in our apartment group."*
->
-> *"Who owes me money right now?"*
+- *"Split last night's $90 dinner at Nopa with Ana and Ben. I paid."*
+- *"Add this month's rent, $3,200, split evenly in our apartment group."*
+- *"Who owes me money right now?"*
+- *"Make a group called Beach trip with Ana and Ben."*
 
 For the dinner, it logs a $90 expense with Ana and Ben each owing $30, then tells me I'm owed $60 💵
 
@@ -58,12 +59,13 @@ That last option is my favorite. The `AGENTS.md` file gives the agent exact, che
 
 This server touches real money, so I was careful about the defaults 🔒
 
-- **Read-only by default:** the tools that add, edit or delete expenses don't exist until you turn them on
+- **Read-only by default:** the tools that change anything (expenses, payments, groups and friends) don't exist until you turn them on
 - **A long access key:** the endpoint refuses every request without a key of at least 32 characters
 - **Shares validated to the cent:** before anything reaches Splitwise, the server checks that what people paid and what they owe each add up to the total exactly
 - **Errors that look like success are treated as errors:** Splitwise sometimes answers a failed write with HTTP 200 and an `errors` object, and the server reports that as a failure instead of telling you it worked
+- **A paper trail for every change:** each write attempt logs one line in Vercel's logs with IDs only, so no amounts, descriptions, names or emails end up there
 
-If you turn on writes, I'd also set the write tools to ask before use in your AI app, so you approve every change. Expense notes are written by whoever adds them, and that's text your AI reads 👀
+If you turn on writes, I'd also set the write tools to ask before use in your AI app, so you approve every change. Adding someone by email makes Splitwise send them an invite, and expense notes are written by whoever adds them, which is text your AI reads 👀
 
 ---
 
@@ -79,7 +81,7 @@ One more note: Splitwise MCP is unofficial and not affiliated with or endorsed b
 
 ## Try it
 
-The code is about 500 lines you can read in one sitting, with 60+ tests, and it's MIT licensed 🧪
+The server is about 700 lines you can read in an afternoon, with 80+ tests and a CHANGELOG that tracks every release. It's MIT licensed 🧪
 
 If it saves you a few trips into the app, give the repo a star or try setting it up, and tell me what you'd want it to do next ⭐
 
