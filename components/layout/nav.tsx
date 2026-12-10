@@ -71,10 +71,10 @@ export function Nav() {
             <SearchModal />
             <ThemeToggle />
             <Link
-              href="/contact"
-              className="rounded-full bg-horchata-700 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
+              href="/mentoring"
+              className="whitespace-nowrap rounded-full bg-horchata-700 px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
             >
-              Contact
+              Work With Me
             </Link>
           </div>
         </div>
@@ -140,11 +140,11 @@ export function Nav() {
               <ThemeToggle />
             </div>
             <Link
-              href="/contact"
+              href="/mentoring"
               className="block rounded-full bg-horchata-700 py-2 text-center text-sm font-medium text-white shadow-sm transition-all hover:bg-horchata-800 hover:shadow-md dark:bg-brand-fill dark:text-on-brand dark:hover:bg-brand-fill-hover"
               onClick={() => setMobileOpen(false)}
             >
-              Contact
+              Work With Me
             </Link>
           </div>
         </div>

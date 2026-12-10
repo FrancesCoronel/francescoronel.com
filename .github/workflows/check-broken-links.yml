@@ -5,11 +5,15 @@ on:
     paths:
       - "content/**"
       - "app/**"
+      - "public/**"
+      - "scripts/check-images.js"
   push:
     branches: [main]
     paths:
       - "content/**"
       - "app/**"
+      - "public/**"
+      - "scripts/check-images.js"
   schedule:
     - cron: "0 9 * * 1"  # Every Monday at 9am UTC
   workflow_dispatch:
@@ -40,7 +44,7 @@ jobs:
 
       - name: Notify Slack on failure
         if: failure() && steps.internal.outcome == 'failure' && github.event_name == 'schedule'
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d  # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa  # v4.1.0
         with:
           channel-id: ${{ secrets.SLACK_CHANNEL_ID }}
           payload: |
@@ -68,6 +72,24 @@ jobs:
             }
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+
+  # ── Images posts and data files show (local and remote) ────────────────
+  check-images:
+    name: Images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Check every image loads
+        run: node scripts/check-images.js
 
   # ── External link checker (lychee) ────────────────────────────────────────
   check-external:
@@ -97,6 +119,7 @@ jobs:
             app/contact/page.tsx
             app/mentoring/page.tsx
             content/projects.json
+            public/llms.txt
           # Don't fail the job — let the issue + Slack do the alerting
           fail: false
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -114,7 +137,7 @@ jobs:
 
       - name: Notify Slack if broken links found
         if: steps.lychee.outputs.exit_code != 0 && github.event_name == 'schedule'
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d  # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa  # v4.1.0
         with:
           channel-id: ${{ secrets.SLACK_CHANNEL_ID }}
           payload: |

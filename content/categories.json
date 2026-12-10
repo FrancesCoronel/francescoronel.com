@@ -6,7 +6,7 @@
     "fontColor": "#202020",
     "emoji": "🎉",
     "image": "/images/categories/awards.png",
-    "description": ""
+    "description": "Awards, scholarships, fellowships and grants, from college research programs to tech community honors."
   },
   {
     "name": "Blog",
@@ -15,7 +15,7 @@
     "fontColor": "#202020",
     "emoji": "💡",
     "image": "/images/categories/blog.png",
-    "description": ""
+    "description": "Personal writing on tech, learning to code, yearly goals, games and life."
   },
   {
     "name": "Essays",
@@ -33,7 +33,7 @@
     "fontColor": "#ffffff",
     "emoji": "📍",
     "image": "/images/categories/events.png",
-    "description": ""
+    "description": "Recaps from conferences, hackathons, meetups and company events."
   },
   {
     "name": "Freelancing",
@@ -42,7 +42,7 @@
     "fontColor": "#ffffff",
     "emoji": "👍🏽",
     "image": "/images/categories/freelancing.png",
-    "description": ""
+    "description": "Freelance and contract work with companies and programs."
   },
   {
     "name": "Community",
@@ -60,7 +60,7 @@
     "fontColor": "#ffffff",
     "emoji": "👑",
     "image": "/images/categories/podcast.png",
-    "description": ""
+    "description": "Episodes of Tech Queens, the podcast Frances hosted, plus shows she joined as a guest."
   },
   {
     "name": "Portfolio",
@@ -69,7 +69,7 @@
     "fontColor": "#202020",
     "emoji": "🛠️",
     "image": "/images/categories/portfolio.png",
-    "description": ""
+    "description": "Projects Frances built, from hackathon apps and side projects to work at companies."
   },
   {
     "name": "Press",
@@ -78,7 +78,7 @@
     "fontColor": "#ffffff",
     "emoji": "📰",
     "image": "/images/categories/press.png",
-    "description": ""
+    "description": "Interviews, features, podcasts and articles where Frances was featured, quoted or published."
   },
   {
     "name": "Speaking",
@@ -87,6 +87,6 @@
     "fontColor": "#ffffff",
     "emoji": "📣",
     "image": "/images/categories/speaking.png",
-    "description": ""
+    "description": "Talks, panels, workshops and keynotes Frances has given."
   }
 ]

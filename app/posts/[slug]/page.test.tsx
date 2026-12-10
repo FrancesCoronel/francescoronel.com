@@ -89,6 +89,31 @@ describe("app/posts/[slug]/page", () => {
     const result = await generateStaticParams();
     expect(result).toEqual(content.getPostSlugs().map((slug) => ({ slug })));
     expect(result).toContainEqual({ slug: "wordpress-website" });
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await generateStaticParams()).toEqual(result);
+  });
+
+  it("pre-renders only the newest posts in Vercel previews", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    const result = await generateStaticParams();
+    const newest = content.getAllPosts().slice(0, 20);
+    expect(result).toEqual(newest.map(({ slug }) => ({ slug })));
+    // newest first
+    expect(newest[0].date >= newest[19].date).toBe(true);
+  });
+
+  it("ends event recaps with an invite and other posts with the follow CTA", async () => {
+    servePost({ ...basePost, slug: "synthetic-event", categories: ["events"] });
+    expect(await render("synthetic-event")).toContain("Want Me at Your Event?");
+    servePost(basePost);
+    const html = await render(basePost.slug);
+    expect(html).toContain("Stay in the Loop");
+    expect(html).not.toContain("Want Me at Your Event?");
+  });
+
+  it("ends speaking projects with an invite too", async () => {
+    servePost({ ...baseProject, categories: ["speaking"] });
+    expect(await render(baseProject.slug)).toContain("Want Me at Your Event?");
   });
 
   describe("generateMetadata", () => {
@@ -123,7 +148,9 @@ describe("app/posts/[slug]/page", () => {
     });
 
     it("uses the default image for a blog post without a featured image", async () => {
-      const meta = await generateMetadata(params("techquerias-job-board"));
+      const post = content.getPost("techquerias-job-board")!;
+      vi.mocked(content.getPost).mockReturnValueOnce({ ...post, featuredImage: "" });
+      const meta = await generateMetadata(params(post.slug));
       expect(meta.openGraph?.images).toEqual([
         expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
       ]);

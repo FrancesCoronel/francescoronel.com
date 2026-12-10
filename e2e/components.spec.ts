@@ -6,7 +6,7 @@
  * theme toggle, search overlay, newsletter form, pagination, and more.
  */
 
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 // ─── Theme toggle ─────────────────────────────────────────────────────────────
 
@@ -139,15 +139,49 @@ test("newsletter — shows validation on empty submit", async ({ page }) => {
   await expect(page).not.toHaveTitle(/error|500/i);
 });
 
-test("newsletter — accepts valid email input", async ({ page }) => {
+// Submitting for real, with /api/newsletter faked so no email is sent and no
+// Resend quota is used. newsletter-live.spec.ts covers the real signup weekly.
+
+// The home page shows the big newsletter section, which hides the footer form
+async function submitHomeSignup(page: Page, email = "reader@example.com") {
   await page.goto("/");
-  const emailInput = page.getByRole("textbox", { name: /email/i }).first();
-  if (!(await emailInput.isVisible())) {
-    test.skip(true, "Newsletter email input not found");
-    return;
-  }
-  await emailInput.fill("test@example.com");
-  await expect(emailInput).toHaveValue("test@example.com");
+  const input = page.locator("#newsletter-email-dark");
+  await input.scrollIntoViewIfNeeded();
+  await input.fill(email);
+  await page.locator("form").filter({ has: input }).getByRole("button", { name: "Subscribe" }).click();
+}
+
+test("newsletter — signing up sends the email and asks to confirm", async ({ page }) => {
+  let sent: unknown;
+  await page.route("**/api/newsletter", async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ json: { success: true } });
+  });
+
+  await submitHomeSignup(page);
+
+  await expect(page.getByText("Almost there! Check your inbox to confirm.")).toBeVisible();
+  await expect(page.locator("#newsletter-email-dark")).toHaveCount(0);
+  expect(sent).toEqual({ email: "reader@example.com" });
+});
+
+test("newsletter — shows the error the server sends back", async ({ page }) => {
+  await page.route("**/api/newsletter", (route) =>
+    route.fulfill({ status: 400, json: { error: "Please enter a valid email address." } }),
+  );
+
+  await submitHomeSignup(page);
+
+  await expect(page.getByText("Please enter a valid email address.")).toBeVisible();
+  await expect(page.locator("#newsletter-email-dark")).toHaveValue("reader@example.com");
+});
+
+test("newsletter — says something went wrong when the request fails", async ({ page }) => {
+  await page.route("**/api/newsletter", (route) => route.abort());
+
+  await submitHomeSignup(page);
+
+  await expect(page.getByText("Something went wrong. Please try again.")).toBeVisible();
 });
 
 // ─── Testimonial expand/collapse ──────────────────────────────────────────────

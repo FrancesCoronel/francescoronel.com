@@ -32,18 +32,21 @@
     "test:e2e:smoke": "playwright test e2e/smoke.spec.ts",
     "test:e2e:search": "playwright test e2e/search.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
-    "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium"
+    "test:e2e:agents": "playwright test e2e/agent-indexing.spec.ts --project=chromium",
+    "test:e2e:weight": "playwright test e2e/page-weight.spec.ts --project=\"Mobile Chrome\"",
+    "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium",
+    "links:refresh": "tsx scripts/refresh-link-previews.mts"
   },
   "dependencies": {
-    "@sentry/nextjs": "^11.16.0",
+    "@sentry/nextjs": "^11.23.0",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "next-mdx-remote": "^6.0.0",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
@@ -57,8 +60,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
-    "@chromatic-com/storybook": "^5.6.0",
-    "@playwright/test": "^1.65.1",
+    "@chromatic-com/storybook": "^5.6.1",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",
     "@storybook/addon-mcp": "10.6.8",
@@ -70,11 +73,11 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitest/browser-playwright": "^5.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.0.5",
-    "chromatic": "18.15.1",
+    "chromatic": "18.17.0",
     "eslint": "^10",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.0",
     "eslint-plugin-storybook": "^10.6.8",
     "jsdom": "^31.0.1",
     "markdownlint-cli2": "^0.24.2",
@@ -106,10 +109,10 @@
       "postcss-selector-parser": "^6.1.5"
     },
     "eslint": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.10"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.10"
     },
     "@joshwooding/vite-plugin-react-docgen-typescript": {
       "glob": "^14.0.3"

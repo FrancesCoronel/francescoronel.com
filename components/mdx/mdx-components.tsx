@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
 import { canOptimize } from "@/lib/utils";
 
 function SafeTweet({ id }: { id: string }) {
@@ -16,28 +15,15 @@ function SafeTweet({ id }: { id: string }) {
   );
 }
 import { ZoomableImage } from "@/components/ui/zoomable-image";
-import { LinkPreview as LinkPreviewRSC } from "@/components/ui/link-preview";
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const LinkPreview = LinkPreviewRSC as any as (props: { url: string }) => React.ReactElement;
+import { LinkPreview } from "@/components/ui/link-preview";
+import {
+  extractInstagramId,
+  extractTweetId,
+  extractYouTubeId,
+  isExternalHref,
+} from "@/lib/link-previews";
 import type { MDXComponents } from "mdx/types";
-
-
-function extractYouTubeId(url: string): string | null {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]+)/
-  );
-  return match ? match[1] : null;
-}
-
-function extractInstagramId(url: string): string | null {
-  const match = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
-  return match ? match[1] : null;
-}
-
-function extractTweetId(url: string): string | null {
-  const match = url.match(/(?:twitter\.com|x\.com)\/\w+\/status\/(\d+)/);
-  return match ? match[1] : null;
-}
+import { CardList } from "./card-list";
 
 
 function normalizeUrl(url: string): string {
@@ -93,7 +79,7 @@ function MdxLink({
   if (!href) return <span {...props}>{children}</span>;
 
   const isNaked = children === href;
-  const isExternal = href.startsWith("http") || href.startsWith("//");
+  const isExternal = isExternalHref(href);
 
   if (isNaked && isExternal) {
     // Twitter/X embed
@@ -142,20 +128,7 @@ function MdxLink({
     // Generic OG preview card for news articles, blog posts, etc.
     return (
       <span className="not-prose my-6 flex justify-center">
-        <Suspense
-          fallback={
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-horchata-800 underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
-            >
-              {href}
-            </a>
-          }
-        >
-          <LinkPreview url={href} />
-        </Suspense>
+        <LinkPreview url={href} />
       </span>
     );
   }
@@ -260,6 +233,7 @@ function MdxParagraph({
 }
 
 export const mdxComponents: MDXComponents = {
+  CardList,
   img: MdxImage,
   a: MdxLink,
   p: MdxParagraph,

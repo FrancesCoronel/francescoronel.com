@@ -15,6 +15,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Docs-only PRs (Markdown outside content/, .claude/, PR and issue
+  # templates) can't change the site, so they skip the build-heavy checks
+  # below: coverage, web-quality and e2e. Everything else runs them all.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      site: ${{ steps.files.outputs.site }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then echo "site=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' > files.txt
+          if grep -qvE '^(\.claude/|\.github/(ISSUE_TEMPLATE/|PULL_REQUEST_TEMPLATE\.md|CONTRIBUTING\.md)|[^/]+\.md$|LICENSE)' files.txt; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only docs changed, so the site checks are skipped."
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          fi
+
   ci:
     uses: FrancesCoronel/workflows/.github/workflows/ci-node.yml@v1
     with:
@@ -26,6 +51,8 @@ jobs:
   # run in their own workflow; their browser coverage doesn't merge cleanly
   # with the unit project's, so it isn't counted here.
   coverage:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     uses: FrancesCoronel/workflows/.github/workflows/coverage.yml@v1
     with:
       min: 100
@@ -36,28 +63,71 @@ jobs:
   # Zero axe violations (WCAG 2 AA) and Lighthouse 85+ performance,
   # 100 accessibility, best practices and SEO on the key pages.
   # /testimonials is left out: it is noindex on purpose, so its SEO score is always 66.
+  #
+  # Split into parallel shards because one job checking every page took about
+  # 16 minutes (axe ~33s and Lighthouse ~38s per page). Each shard builds the
+  # site itself (~1.5 min), then checks 2 or 3 pages, so the gate finishes in
+  # about 5 minutes. Add a new page to the shard with the fewest.
   web-quality:
+    name: web-quality (${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: home
+            urls: |
+              /
+              /about
+              /giving
+          - shard: pages
+            urls: |
+              /contact
+              /speaking
+              /mentoring
+          - shard: orgs
+            urls: |
+              /organizations
+              /organizations/slack
+              /posts
+          - shard: posts
+            urls: |
+              /posts/i-think-im-becoming-a-cracked-engineer
+              /posts/ai-engineer-conference-2026
+          - shard: taxonomy
+            urls: |
+              /tags/yearly-reflection
+              /categories/awards
     uses: FrancesCoronel/workflows/.github/workflows/web-quality.yml@v1
     with:
       # Starts at 85: post, tag and speaking pages score 86-96 on CI runners today.
       # Raise to the shared 0.9 once they clear it consistently.
       performance-min: 0.85
-      urls: |
-        /
-        /about
-        /giving
-        /contact
-        /speaking
-        /mentoring
-        /organizations
-        /organizations/slack
-        /posts
-        /posts/i-think-im-becoming-a-cracked-engineer
-        /posts/ai-engineer-conference-2026
-        /tags/yearly-reflection
-        /categories/awards
+      urls: ${{ matrix.urls }}
+
+  # One result for all web-quality shards, under the check name the main
+  # branch ruleset requires ("web-quality / web-quality"), so changing the
+  # shards never needs a ruleset change. Passes when every shard passed, or
+  # when they were skipped on a docs-only PR.
+  web-quality-result:
+    name: web-quality / web-quality
+    needs: web-quality
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every shard passed
+        env:
+          RESULT: ${{ needs.web-quality.result }}
+        run: |
+          case "$RESULT" in
+            success|skipped) echo "web-quality: $RESULT" ;;
+            *) echo "::error::A web-quality shard ended with $RESULT"; exit 1 ;;
+          esac
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     uses: ./.github/workflows/e2e.yml
     permissions:
       contents: read

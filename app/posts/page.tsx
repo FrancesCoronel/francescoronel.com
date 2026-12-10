@@ -9,7 +9,7 @@ import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 export const metadata: Metadata = buildMetadata({
   title: "Posts",
   description:
-    "Blog posts, project write-ups, and case studies by Frances Coronel covering software engineering, tech careers, AI, and more.",
+    "Blog posts, project write-ups and case studies by Frances Coronel on AI agents, software engineering and tech careers, since 2013.",
   path: "/posts",
   ogImage: "/images/og/blog.jpg",
 });
@@ -32,7 +32,7 @@ export default function PostsListingPage() {
       <PageHeader
         label="Writing & Work"
         heading="Posts ✍🏽"
-        description="Blog posts, project write-ups, and case studies on software engineering, tech career, AI, and more."
+        description="Blog posts, project write-ups and case studies on AI agents, software engineering and tech careers, since 2013."
         aside={
           <Image
             src="/images/assets/newsletter-cta.webp"

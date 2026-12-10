@@ -1,7 +1,10 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { siteConfig } from "@/lib/metadata";
+import { COACHING_CALLS } from "@/lib/offers";
 import { BlogPostJsonLd, BreadcrumbJsonLd, OrganizationJsonLd, PersonJsonLd, WebSiteJsonLd } from "./json-ld";
 
 function readJsonLd(element: ReactElement) {
@@ -19,6 +22,7 @@ describe("PersonJsonLd", () => {
       "@type": "Person",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
+      image: "https://francescoronel.com/images/frances-coronel-headshot-square.jpg",
       jobTitle: "Senior Software Engineer, Agentic SDLC",
       worksFor: { name: "Slack", parentOrganization: { name: "Salesforce" } },
     });
@@ -33,6 +37,37 @@ describe("PersonJsonLd", () => {
         "https://codepen.io/francescoronel",
       ]),
     );
+  });
+
+  it("lists the paid coaching calls as offers", () => {
+    const data = readJsonLd(<PersonJsonLd />);
+    expect(data.makesOffer.slice(0, COACHING_CALLS.length)).toEqual(
+      COACHING_CALLS.map((call) =>
+        expect.objectContaining({
+          "@type": "Offer",
+          price: call.price,
+          priceCurrency: "USD",
+          url: "https://francescoronel.com/mentoring",
+          itemOffered: expect.objectContaining({ "@type": "Service" }),
+        }),
+      ),
+    );
+  });
+
+  it("lists the talks as offers, without judging", () => {
+    const data = readJsonLd(<PersonJsonLd />);
+    const talks = data.makesOffer.slice(COACHING_CALLS.length);
+    expect(talks.length).toBeGreaterThan(0);
+    for (const talk of talks) {
+      expect(talk).toMatchObject({ "@type": "Offer", url: "https://francescoronel.com/speaking#invite-form" });
+      expect(talk.itemOffered.serviceType).toBe("Public speaking");
+    }
+    expect(talks.map((t: { name: string }) => t.name)).not.toContain("Hackathon judge");
+  });
+
+  it("keeps llms.txt prices in step with the coaching calls", () => {
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    for (const call of COACHING_CALLS) expect(llms).toContain(`$${call.price}`);
   });
 });
 
