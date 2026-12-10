@@ -16,7 +16,7 @@ import {
   getAwards,
   getTestimonials,
 } from "@/lib/content";
-import { formatDateRange } from "@/lib/utils";
+import { formatDateRange, hasStarsToShow } from "@/lib/utils";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
@@ -197,7 +197,7 @@ export default async function HomePage() {
                       <p className="mt-1.5 text-sm text-navy-600 dark:text-white/60">{project.tagline}</p>
                       <div className="mt-2 flex flex-col gap-1 text-xs text-navy-600 sm:flex-row sm:items-center sm:gap-3 dark:text-white/60">
                         <span>{formatDateRange(project.startDate, project.endDate)}</span>
-                        {stars != null && stars > 0 && (
+                        {hasStarsToShow(stars) && (
                           <span className="flex items-center gap-1">
                             <svg className="h-3 w-3 fill-current text-horchata-500" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             {stars.toLocaleString()}

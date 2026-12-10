@@ -65,13 +65,15 @@ describe("app/work/page", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({
       "latina-dev": 1200,
       "hire-me": 34,
-      "apprenticeships-me": null,
+      "apprenticeships-me": 3,
     });
     const html = renderToStaticMarkup(await WorkPage());
-    expect(html).toContain('<span class="font-semibold text-navy-700 dark:text-white/80">1,234</span>total GitHub stars');
-    expect(html).toContain('<span class="font-semibold text-navy-700 dark:text-white/80">2</span>repos tracked');
+    expect(html).toContain('<span class="font-semibold text-navy-700 dark:text-white/80">1,237</span>total GitHub stars');
+    expect(html).toContain('<span class="font-semibold text-navy-700 dark:text-white/80">3</span>repos tracked');
     expect(html).toContain("</svg>1,200 stars</div>");
     expect(html).toContain("</svg>34 stars</div>");
+    // Under 20 stars still counts toward the total but isn't shown on its card
+    expect(html).not.toContain("</svg>3 stars</div>");
   });
 
   it("renders logo, placeholder, status and category variants for featured projects", async () => {

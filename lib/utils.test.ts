@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canOptimize, cn, formatDate, formatDateRange, formatSlugLabel, OPTIMIZED_HOSTS, slugify, truncate } from "./utils";
+import { canOptimize, cn, formatDate, formatDateRange, formatSlugLabel, hasStarsToShow, OPTIMIZED_HOSTS, slugify, truncate } from "./utils";
 
 describe("canOptimize", () => {
   it("accepts local raster images", () => {
@@ -83,5 +83,16 @@ describe("formatSlugLabel", () => {
     expect(formatSlugLabel("diversity-and-inclusion")).toBe("Diversity and Inclusion");
     expect(formatSlugLabel("the-end")).toBe("The End");
     expect(formatSlugLabel("blog")).toBe("Blog");
+  });
+});
+
+describe("hasStarsToShow", () => {
+  it("shows star counts only from 20 up", () => {
+    expect(hasStarsToShow(20)).toBe(true);
+    expect(hasStarsToShow(1500)).toBe(true);
+    expect(hasStarsToShow(19)).toBe(false);
+    expect(hasStarsToShow(0)).toBe(false);
+    expect(hasStarsToShow(null)).toBe(false);
+    expect(hasStarsToShow(undefined)).toBe(false);
   });
 });

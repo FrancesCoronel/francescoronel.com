@@ -46,7 +46,7 @@ const starsMap: Record<string, number | null> = {
   "featured-b": 0,
   hack: 42,
   work: null,
-  odd: 0,
+  odd: 19,
 };
 
 function renderGrid(props: Partial<Parameters<typeof ProjectsGridClient>[0]> = {}) {
@@ -100,9 +100,9 @@ describe("ProjectsGridClient", () => {
     // Unknown categories fall back to the raw key and the side-project colour
     const odd = card("Odd One");
     expect(within(odd).getByText("experiment")).toHaveClass("text-horchata-700");
-    // Zero stars are hidden like missing ones
+    // Fewer than 20 stars are hidden like missing ones
     expect(within(odd).getByText("Jan 2020 – Jun 2021").tagName).toBe("P");
-    expect(within(odd).queryByText("0")).not.toBeInTheDocument();
+    expect(within(odd).queryByText("19")).not.toBeInTheDocument();
 
     expect(screen.queryByRole("link", { name: "Side 11" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "2" }));
