@@ -53,7 +53,7 @@ describe("app/work/page", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({ "latina-dev": null });
     const html = renderToStaticMarkup(await WorkPage());
     expect(html).toContain("Work 🛠️");
-    for (const slug of ["latina-dev", "apprenticeships-me", "hire-me"]) {
+    for (const slug of ["latina-dev", "apprenticeships-me", "splitwise-mcp"]) {
       expect(html).toContain(`href="/posts/${slug}"`);
     }
     expect(html).not.toContain("total GitHub stars");
@@ -64,7 +64,7 @@ describe("app/work/page", () => {
   it("totals stars across repos and shows per-project counts", async () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({
       "latina-dev": 1200,
-      "hire-me": 34,
+      "splitwise-mcp": 34,
       "apprenticeships-me": null,
     });
     const html = renderToStaticMarkup(await WorkPage());
@@ -78,7 +78,7 @@ describe("app/work/page", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({});
     vi.mocked(getProjects).mockReturnValue([
       project({ slug: "latina-dev", title: "Latina Dev", logo: "/images/p/latina.png", category: "open-source", status: "active" }),
-      project({ slug: "hire-me", title: "Hire Me", category: "mystery" as Project["category"], status: "archived" }),
+      project({ slug: "splitwise-mcp", title: "Splitwise MCP", category: "mystery" as Project["category"], status: "archived" }),
       project({ slug: "not-featured", title: "Not Featured" }),
     ]);
     const html = renderToStaticMarkup(await WorkPage());

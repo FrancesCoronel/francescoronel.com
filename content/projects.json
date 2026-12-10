@@ -164,9 +164,9 @@
     "logo": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/icon.svg",
     "url": "https://engjobsearch.com",
     "startDate": "2018-01-01T00:00:00.000Z",
-    "endDate": null,
+    "endDate": "2026-11-23T14:45:02Z",
     "category": "open-source",
-    "status": "active",
+    "status": "archived",
     "description": "An open-source resource site with tips, templates, and strategies for landing a job in tech — from resume writing to interview prep to offer negotiation.",
     "highlights": [
       "Public GitHub repo with curated job search resources",
@@ -210,9 +210,9 @@
     "logo": "",
     "url": "https://github.com/FrancesCoronel/diversify-me",
     "startDate": "2016-01-01T00:00:00.000Z",
-    "endDate": null,
+    "endDate": "2026-11-07T16:10:41Z",
     "category": "open-source",
-    "status": "active",
+    "status": "archived",
     "description": "A community-maintained list of tech conferences that offer diversity travel grants and scholarships — helping underrepresented engineers attend events they could not otherwise afford.",
     "highlights": [
       "237+ GitHub stars",
@@ -1870,5 +1870,78 @@
     ],
     "github": "FrancesCoronel/coder-bits",
     "emoji": "💡"
+  },
+  {
+    "title": "Splitwise MCP",
+    "slug": "splitwise-mcp",
+    "tagline": "Remote MCP server that lets Claude read my Splitwise balances, groups and expenses",
+    "logo": "",
+    "emoji": "💸",
+    "url": "",
+    "startDate": "2026-11-26T01:46:44Z",
+    "endDate": null,
+    "category": "side-project",
+    "status": "active",
+    "description": "A small read-only MCP server on Vercel that connects Splitwise to Claude, so I can ask who owes me money, see per-group balances and dig into expense history without opening the app.",
+    "highlights": [
+      "Five read-only tools: balances, groups, expenses, expense detail and account",
+      "Runs as a single Vercel Function at /api/mcp, guarded by an access key",
+      "Nothing can add, edit or delete in Splitwise"
+    ],
+    "skills": [
+      "typescript",
+      "vercel"
+    ],
+    "repo": "FrancesCoronel/splitwise-mcp"
+  },
+  {
+    "title": "Workflows",
+    "slug": "workflows",
+    "tagline": "Reusable GitHub Actions for CI, security, coverage and Dependabot auto-merge across my repos",
+    "logo": "",
+    "emoji": "🔁",
+    "url": "https://github.com/FrancesCoronel/workflows",
+    "startDate": "2026-10-09T12:43:45Z",
+    "endDate": null,
+    "category": "open-source",
+    "status": "active",
+    "description": "Shared GitHub Actions for all my repos. Each repo keeps a tiny caller file and the real logic lives here, so one fix reaches every project at once.",
+    "highlights": [
+      "Node and Markdown CI, coverage floors, axe and Lighthouse quality gates",
+      "Security checks with CodeQL, dependency review, zizmor and gitleaks",
+      "Dependabot patch and minor bumps auto-merge only after CI passes",
+      "GitHub: github.com/FrancesCoronel/workflows"
+    ],
+    "skills": [
+      "open-source",
+      "git"
+    ],
+    "github": "FrancesCoronel/workflows"
+  },
+  {
+    "title": "francescoronel.com",
+    "slug": "francescoronel-com",
+    "tagline": "My self-owned personal site, moved off Webflow and edited by prompting Claude",
+    "logo": "",
+    "emoji": "🌐",
+    "url": "https://francescoronel.com",
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "endDate": null,
+    "category": "open-source",
+    "status": "active",
+    "description": "My personal website, rebuilt on Next.js with no vendor lock-in. About 700 posts from five platform eras live as MDX in one repo, and I make most changes by asking Claude, including from my phone.",
+    "highlights": [
+      "Consolidated posts from Webflow, WordPress and three Hugo versions",
+      "Next.js App Router, Tailwind, Pagefind search and Vercel Blob images",
+      "Cross-posts new essays to dev.to, LinkedIn and Substack automatically",
+      "GitHub: github.com/FrancesCoronel/francescoronel.com"
+    ],
+    "skills": [
+      "open-source",
+      "next",
+      "typescript",
+      "tailwind"
+    ],
+    "github": "FrancesCoronel/francescoronel.com"
   }
 ]

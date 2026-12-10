@@ -56,9 +56,12 @@ export default async function HomePage() {
   }).slice(0, 3);
   const { categoryImages } = getCategoryMaps();
 
-  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+  // Only active work belongs on the homepage; an archived pick drops out on its own
+  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "splitwise-mcp"];
   const allProjects = getProjects();
-  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(Boolean) as typeof allProjects;
+  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof allProjects)[number] => !!p && p.status !== "archived" && p.status !== "abandoned" && p.status !== "complete",
+  );
 
   // Fetch GitHub stars for featured projects
   const featuredProjectRepos = Object.fromEntries(
@@ -224,28 +227,31 @@ export default async function HomePage() {
           <div className="mb-10 text-center">
             <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {[
-              { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
-              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
-              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
-              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
-            ].map(({ stat, label, sublabel, icon, href }) => (
+              { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", tone: "bg-info-soft ring-info/20", bar: "bg-info", href: "/posts" },
+              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", tone: "bg-danger-soft ring-danger/20", bar: "bg-danger", href: "/speaking" },
+              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", tone: "bg-success-soft ring-success/20", bar: "bg-success", href: "/about#experience" },
+              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", tone: "bg-warning-soft ring-warning/20", bar: "bg-warning", href: "/awards" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "🌟", tone: "bg-danger-soft ring-danger/20", bar: "bg-danger", href: "/testimonials" },
+              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "🤝🏽", tone: "bg-info-soft ring-info/20", bar: "bg-info", href: "/mentoring" },
+            ].map(({ stat, label, sublabel, icon, tone, bar, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-surface-raised px-4 py-3 transition-all hover:border-horchata-400 hover:shadow-md sm:gap-5 sm:px-6 sm:py-5 dark:hover:border-navy-500"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 hover:shadow-md sm:p-6 dark:hover:border-navy-500"
               >
-                <span className="hidden text-3xl sm:inline" aria-hidden="true">{icon}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-navy-900 group-hover:text-horchata-700 sm:text-3xl dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="hidden text-xs text-navy-600 sm:block dark:text-white/60">{sublabel}</p>
-                </div>
+                <span className={`absolute inset-x-0 top-0 h-1 ${bar}`} aria-hidden="true" />
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ring-1 transition-transform group-hover:scale-110 sm:h-14 sm:w-14 sm:text-3xl ${tone}`}
+                  aria-hidden="true"
+                >
+                  {icon}
+                </span>
+                <p className="mt-3 text-2xl font-bold text-navy-900 group-hover:text-horchata-700 sm:mt-4 sm:text-4xl dark:text-horchata-100 dark:group-hover:text-horchata-400">
+                  {stat}
+                </p><p className="mt-0.5 text-sm font-semibold text-navy-700 dark:text-white/80">{label}</p>
+                <p className="mt-0.5 text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
               </Link>
             ))}
           </div>
