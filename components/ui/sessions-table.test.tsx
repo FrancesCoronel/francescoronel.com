@@ -88,12 +88,12 @@ describe("SessionsTable", () => {
       "Community",
       "Formation",
     ]);
-    expect(within(formation).getByRole("img", { name: "formation" })).toHaveAttribute(
+    expect(formation.querySelector('img[data-source="formation"]')).toHaveAttribute(
       "src",
       "/images/organizations/formation.png"
     );
     expect(within(podcast).getByText("Community")).toBeInTheDocument();
-    expect(within(podcast).getByRole("img", { name: "cal.com" })).toBeInTheDocument();
+    expect(podcast.querySelector('img[data-source="cal.com"]')).toHaveAttribute("alt", "");
     expect(within(interview).getByText("Interview Prep")).toBeInTheDocument();
     expect(within(interview).getByText("Leland")).toBeInTheDocument();
   });
@@ -129,7 +129,7 @@ describe("SessionsTable", () => {
     expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
     // Sessions with no source are attributed to Calendly
     expect(within(bodyRows()[0]).getByText("Calendly")).toBeInTheDocument();
-    expect(within(bodyRows()[0]).getByRole("img", { name: "calendly" })).toBeInTheDocument();
+    expect(bodyRows()[0].querySelector('img[data-source="calendly"]')).toBeInTheDocument();
 
     await user.selectOptions(yearSelect, "2027");
     expect(screen.getByText("4 sessions")).toBeInTheDocument();

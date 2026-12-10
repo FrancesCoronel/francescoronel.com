@@ -63,7 +63,9 @@ function SourceLogo({ source }: { source: string }) {
   return (
     <img
       src={src}
-      alt={source}
+      // Decorative: the source's name is written right next to the logo
+      alt=""
+      data-source={source}
       className="h-5 w-5 rounded-sm object-contain"
     />
   );
@@ -242,7 +244,13 @@ export function SessionsTable() {
       </div>
 
       {/* Table */}
-      <div className="mt-4 overflow-x-auto rounded-xl border border-horchata-200 dark:border-navy-700">
+      {/* Focusable so keyboard users can scroll the table sideways on small screens */}
+      <div
+        className="mt-4 overflow-x-auto rounded-xl border border-horchata-200 dark:border-navy-700"
+        tabIndex={0}
+        role="region"
+        aria-label="Mentoring sessions table"
+      >
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-horchata-200 bg-horchata-50 text-left dark:border-navy-700 dark:bg-navy-800">

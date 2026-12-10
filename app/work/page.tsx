@@ -60,8 +60,11 @@ export default async function ProjectsPage() {
             alt=""
             width={300}
             height={300}
+            sizes="(min-width: 768px) 360px, (min-width: 640px) 260px, 200px"
             className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
             aria-hidden="true"
+            priority
+            fetchPriority="high"
           />
         }
       />
