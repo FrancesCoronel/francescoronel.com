@@ -1,0 +1,99 @@
+---
+title: "What Got Slack Hooked on Speck, Our Internal AI Agent"
+slug: "what-got-slack-hooked-on-speck-our-internal-ai-agent"
+date: "2026-12-10"
+excerpt: "Speck, Slack's internal AI coding agent, now merges over half of all pull requests in our main repos. My job has been getting people to use it, and here's the adoption playbook that worked."
+featuredImage: "/images/blog/what-got-slack-hooked-on-speck-our-internal-ai-agent.png"
+categories: ["essays"]
+tags: ["ai", "software-engineering", "developer-tips"]
+organizations: ["slack", "anthropic"]
+skills: []
+source: "nextjs"
+social: "Speck now merges over half of Slack's PRs, and my whole job has been getting people hooked 🙌🏽 Here's the adoption playbook: weekly huddles, onboarding inside the tool, one-tap changelog buttons, a brand people love and bringing non-engineers along."
+---
+
+Speck, our internal AI coding agent at Slack, now merges over half of all pull requests in our main repos. 🤯 In the first week of December alone, it merged over 5,000 of them.
+
+I work on Agentic SDLC at Slack, and my focus is adoption: getting engineers (and plenty of non-engineers) to actually use Speck. A great tool nobody opens is just a demo. So this post is about the people side of the story.
+
+My teammates Aldo Polanco and Dan Murphy wrote up how Speck works under the hood on the Slack Engineering blog. Start there if you want the architecture:
+
+https://slack.engineering/speck-we-moved-the-agent-not-the-work/
+
+---
+
+## Why adoption was the hard part
+
+Back in July I led [Tidepool Day](/posts/tidepool-day-2026), a day of talks at Slack with the Anthropic team. The lesson that stuck with me: work in public, because agents only know what they can see. 👀
+
+Speck has worked in public by default from day one. Every task gets its own code channel that holds the conversation, the environment, the diff and the pull request. Teammates can push back on the plan while the code is being written, not after. And Speck acts as whoever asked it, so every commit still has a human author.
+
+That design is a gift for adoption. When the work happens in channels, people see their teammates using the agent every day. Curiosity spreads on its own. My job was to make it easy to go from "huh, what's that?" to "I just shipped my first change with Speck." 🙌🏽
+
+---
+
+## The numbers
+
+Here's where things stand, from the [Slack Engineering write-up](https://slack.engineering/speck-we-moved-the-agent-not-the-work/):
+
+| What | How much |
+| --- | --- |
+| Share of pull requests in our main repos merged by Speck | Over half |
+| Pull requests merged in the first week of December | Over 5,000 |
+| Weekly merges by the week of November 30 | About 24 times the September average |
+| People who started code channels since October 19 | 1,159 |
+| Code channels opened in one day in December | 1,948, by 475 people |
+
+It isn't just engineers either. Designers, product managers and engineering managers use Speck too, including for work that isn't code at all, like keeping canvases up to date and building slide decks. That part makes me especially proud. 💛
+
+---
+
+## The adoption playbook
+
+Here's what helped most.
+
+### 1. Let the agent introduce people to each other 🤝🏽
+
+Since everything happens in public, Speck can tell when someone is already working on something similar and suggest you join forces. An AI agent nudging humans to collaborate was not on my bingo card, and it's one of my favorite parts.
+
+### 2. Run a weekly huddle 🎓
+
+Every Friday we run Speck Sessions: 30 minutes where teams demo how they use Speck, followed by open Q&A. Watching a teammate from another team solve a real problem lands way better than any doc. It also gives skeptics a low-stakes place to ask the questions they might not ask in a big channel.
+
+### 3. Build onboarding into the tool, not a doc 🧭
+
+Docs about a fast-moving tool go stale in weeks. So onboarding lives inside Speck itself. New users get a welcome card the first time they show up, and the App Home is where you set preferences and connect your MCP servers. You learn Speck by using Speck.
+
+### 4. Make the changelog impossible to miss 📣
+
+The team ships constantly, so we built a What's New changelog and a dedicated changelog channel. My favorite detail: every changelog post has buttons that invoke Speck with a custom prompt for that feature. You read about something new, tap a button and you're already trying it. No copying prompts, no hunting for docs. Updates become a reason to come back, not just something to scroll past.
+
+### 5. Celebrate wins out loud 🎉
+
+A dedicated wins channel makes it easy to share a win with a reacji or a quick post. Every win doubles as a real-world example for the next person wondering what Speck is good for.
+
+### 6. Give it a brand people love 🎨
+
+I was very gung ho on brand. An AI agent that can merge code into production can feel intimidating, so I wanted Speck to feel fun, safe and easy to use from the first click. I gave Speck its look: the logo, the brand page and a whole lot of Speck emoji.
+
+Then we made it easy for any team to create custom Speck emoji of their own with agent skills, and they all land in a dedicated emoji channel. It sounds silly. It works. When a tool has your team's emoji, it starts to feel like yours.
+
+### 7. Bring non-engineers along 🌊
+
+Speck isn't only for people who write code all day. Designers, product managers and engineering managers use it too, so I spent real time supporting non-engineers on their Speck journey: answering questions, pairing on first tasks and making sure nobody felt like they needed permission to try. Some of the most creative uses I've seen came from people who would never call themselves engineers.
+
+---
+
+## What I'd tell anyone rolling out an agent
+
+1. **Default to public.** Shared channels do your marketing for you, and they keep humans in the loop.
+2. **Teach in person, on a schedule.** A weekly 30-minute session beats a wiki page nobody reads.
+3. **Put onboarding where people already are.** Inside the tool, not in a doc they have to go find.
+4. **Ship visibly, and make it one tap to try.** A changelog with a button that runs the new feature beats a changelog people only read.
+5. **Make it social.** Wins, reacji and team emoji turn a tool into a habit.
+6. **Invest in brand.** Fun, safe and easy is a design choice, and it lowers the fear of trying something new.
+7. **Don't forget non-engineers.** The people who don't write code all day often find the most surprising uses.
+
+The technology is the part people write about. The rollout is the part that decides whether anyone uses it. 💛
+
+*Rolling out an AI agent on your team? I'd love to hear what's worked (or flopped) for you, so reach out on [LinkedIn](https://www.linkedin.com/in/francescoronel/).*
