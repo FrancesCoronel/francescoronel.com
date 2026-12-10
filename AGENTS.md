@@ -76,6 +76,10 @@ Zero client-side content payload — works great even on 3G
 - Fallback `<img>` tag for unrecognized hosts
 - `components/mdx/mdx-components.tsx` has the `OPTIMIZED_HOSTS` set — must match `next.config.ts` remotePatterns
 
+### Link Preview Cards 🔗
+
+A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
+
 ### MDX Sanitization 🧹
 
 `lib/sanitize-mdx.ts` escapes bare `<` characters outside code blocks/inline code to prevent JSX parse errors — blog post rendering has a try/catch fallback to raw text if MDX compilation fails
@@ -133,6 +137,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `lib/content.ts` | All content loading functions (blog posts, JSON data, cross-references) |
 | `lib/metadata.ts` | Site config, `buildMetadata()` helper |
 | `lib/sanitize-mdx.ts` | Escapes `<` in MDX content |
+| `lib/link-previews.ts` | Link preview cache lookup, bare-URL detection and the `<head>`-only fetcher behind `npm run links:refresh` |
 | `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
@@ -179,6 +184,7 @@ npm run start            # serve production build
 npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
+npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)
@@ -292,18 +298,18 @@ main();
 "
 ```
 
-**Social media graphics (for Buffer posts):** `POST /api/social-upload` stores an image in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
+**Social media graphics and clips (for Buffer posts):** `POST /api/social-upload` stores an image or short video in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
 
 ```bash
 curl -sS -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" -H "x-upload-token: $SOCIAL_UPLOAD_TOKEN" --data-binary @my-graphic.png
 ```
 
 - Response: `{ "url": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/social/<date>-my-graphic-<suffix>.png", ... }`
-- PNG, JPEG, GIF or WebP only (checked from the file's bytes), 4 MB at most, so no video
+- PNG, JPEG, GIF, WebP, MP4, MOV or WebM (checked from the file's bytes), 4 MB at most, since Vercel rejects bigger request bodies. Re-encode a clip to fit first, for example `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2.2M -bufsize 4M -c:a aac -b:a 96k -movflags +faststart out.mp4` (about 15 seconds at 1080p)
 - Needs `SOCIAL_UPLOAD_TOKEN` in the Vercel project's env. In a Claude Code cloud session the token is a network secret for `francescoronel.com` that the proxy adds as the `x-upload-token` header; send any placeholder value for it and never ask for the real one in chat
 - On a local machine, read the token from a private file (`-H "x-upload-token: $(cat ~/.social-upload-token)"`) and have Frances run the command. Don't route it through the clipboard, since copying the next command replaces it
 - Blob token: the route uses `IMAGES_BLOB_READ_WRITE_TOKEN` first and falls back to `BLOB_READ_WRITE_TOKEN`. The `francescoronel-images` store is connected to the Vercel project with the `IMAGES` prefix, so Vercel keeps the prefixed one current. The project's unprefixed `BLOB_READ_WRITE_TOKEN` was left over from the store deleted in the blob migration, so don't rely on it in new server code
-- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
+- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image or video, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
 - Code: `app/api/social-upload/route.ts`
 
 Setting or rotating `SOCIAL_UPLOAD_TOKEN` (Vercel team `latina-dev`, project `francescoronel`; run `vercel link` once per checkout). Vercel hides a Secret after saving, so keep the value in the file until it's also saved as the cloud network secret or in a password manager:

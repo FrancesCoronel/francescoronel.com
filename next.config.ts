@@ -72,7 +72,7 @@ const nextConfig: NextConfig = {
     // AVIF first, WebP fallback. Quality 90 keeps photos visually lossless; next/image
     // never upscales, and srcset serves 2x sizes so retina screens stay sharp.
     formats: ["image/avif", "image/webp"],
-    qualities: [90],
+    qualities: [70, 90],
     remotePatterns: [
       // Webflow CDN (current image hosting)
       { protocol: "https", hostname: "cdn.prod.website-files.com" },
@@ -532,6 +532,9 @@ export default withSentryConfig(nextConfig, {
   silent: !process.env.CI,
   // Upload source maps to Sentry for readable stack traces in production
   widenClientFileUpload: true,
+  // Only production deploys upload source maps. Previews, CI and local builds
+  // skip it, which saves ~6s per Vercel preview build.
+  sourcemaps: { disable: process.env.VERCEL_ENV !== "production" },
   // Automatically tree-shake Sentry logger statements
   bundleSizeOptimizations: { excludeDebugStatements: true },
 });
