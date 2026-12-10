@@ -9,12 +9,12 @@ tags: ["ai", "software-engineering", "developer-tips"]
 organizations: ["slack", "anthropic"]
 skills: []
 source: "nextjs"
-social: "Speck now merges over half of Slack's PRs, and my whole job has been getting people hooked 🙌🏽 Here's the adoption playbook: weekly huddles, onboarding inside the tool, one-tap changelog buttons, a brand people love and bringing non-engineers along."
+social: "Speck now merges over half of Slack's PRs, and a big part of my work has been getting people hooked 🙌🏽 Here's the adoption playbook: Speck in onboarding from day 1, weekly huddles, one-tap changelog buttons, a brand people love and bringing non-engineers along."
 ---
 
 Speck, our internal AI coding agent at Slack, now merges over half of all pull requests in our main repos. 🤯 In the first week of December alone, it merged over 5,000 of them.
 
-I work on Agentic SDLC at Slack, and my focus is adoption: getting engineers (and plenty of non-engineers) to actually use Speck. A great tool nobody opens is just a demo. So this post is about the people side of the story.
+I work on Agentic SDLC at Slack, and one of the things I focus on is adoption: getting engineers (and plenty of non-engineers) to actually use Speck. A great tool nobody opens is just a demo. So this post is about the people side of the story.
 
 My teammates Aldo Polanco and Dan Murphy wrote up how Speck works under the hood on the Slack Engineering blog. Start there if you want the architecture:
 
@@ -28,7 +28,7 @@ Back in July I led [Tidepool Day](/posts/tidepool-day-2026), a day of talks at S
 
 Speck has worked in public by default from day one. Every task gets its own code channel that holds the conversation, the environment, the diff and the pull request. Teammates can push back on the plan while the code is being written, not after. And Speck acts as whoever asked it, so every commit still has a human author.
 
-That design is a gift for adoption. When the work happens in channels, people see their teammates using the agent every day. Curiosity spreads on its own. My job was to make it easy to go from "huh, what's that?" to "I just shipped my first change with Speck." 🙌🏽
+That design is a gift for adoption. When the work happens in channels, people see their teammates using the agent every day. Curiosity spreads on its own. My part was making it easy to go from "huh, what's that?" to "I just shipped my first change with Speck." 🙌🏽
 
 ---
 
@@ -60,9 +60,11 @@ Since everything happens in public, Speck can tell when someone is already worki
 
 Every Friday we run Speck Sessions: 30 minutes where teams demo how they use Speck, followed by open Q&A. Watching a teammate from another team solve a real problem lands way better than any doc. It also gives skeptics a low-stakes place to ask the questions they might not ask in a big channel.
 
-### 3. Build onboarding into the tool, not a doc 🧭
+### 3. Make it part of onboarding from day 1 🧭
 
-Docs about a fast-moving tool go stale in weeks. So onboarding lives inside Speck itself. New users get a welcome card the first time they show up, and the App Home is where you set preferences and connect your MCP servers. You learn Speck by using Speck.
+Speck is part of new engineer onboarding from day 1, so for new hires it's simply how work gets done at Slack, not a tool they discover months later.
+
+The onboarding also lives inside Speck itself, because docs about a fast-moving tool go stale in weeks. New users get a welcome card the first time they show up, and the App Home is where you set preferences and connect your MCP servers. You learn Speck by using Speck.
 
 ### 4. Make the changelog impossible to miss 📣
 
@@ -88,7 +90,7 @@ Speck isn't only for people who write code all day. Designers, product managers 
 
 1. **Default to public.** Shared channels do your marketing for you, and they keep humans in the loop.
 2. **Teach in person, on a schedule.** A weekly 30-minute session beats a wiki page nobody reads.
-3. **Put onboarding where people already are.** Inside the tool, not in a doc they have to go find.
+3. **Start on day 1.** Put the agent in new hire onboarding, and put the onboarding inside the tool, not in a doc they have to go find.
 4. **Ship visibly, and make it one tap to try.** A changelog with a button that runs the new feature beats a changelog people only read.
 5. **Make it social.** Wins, reacji and team emoji turn a tool into a habit.
 6. **Invest in brand.** Fun, safe and easy is a design choice, and it lowers the fear of trying something new.
