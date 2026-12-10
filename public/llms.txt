@@ -27,6 +27,7 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 
 - Website: https://francescoronel.com
 - Posts: https://francescoronel.com/posts
+- Any post as Markdown: add .md to its URL, e.g. https://francescoronel.com/posts/ai-is-fertilizer-learn-to-prune.md (title, dates and canonical URL at the top)
 - Speaking: https://francescoronel.com/speaking
 - Speaker kit (bio, headshot, talks): https://francescoronel.com/speaker-kit.txt
 - Invite Frances to speak: https://francescoronel.com/speaking#invite-form

@@ -39,6 +39,8 @@ interface BuildMetadataOptions {
   publishedTime?: string;
   modifiedTime?: string;
   robots?: Metadata["robots"];
+  /** Path of the page's Markdown twin, advertised as <link rel="alternate" type="text/markdown"> */
+  markdownPath?: string;
 }
 
 export function buildMetadata({
@@ -50,6 +52,7 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
   robots,
+  markdownPath,
 }: BuildMetadataOptions = {}): Metadata {
   const url = path ? `${siteConfig.siteUrl}${path}` : siteConfig.siteUrl;
   const metaTitle = title || siteConfig.title;
@@ -64,7 +67,12 @@ export function buildMetadata({
       ? title
       : { default: siteConfig.title, template: `%s | ${siteConfig.title}` },
     description: metaDescription,
-    alternates: path ? { canonical: url } : undefined,
+    alternates: path
+      ? {
+          canonical: url,
+          ...(markdownPath ? { types: { "text/markdown": `${siteConfig.siteUrl}${markdownPath}` } } : {}),
+        }
+      : undefined,
     openGraph: {
       type: ogType,
       locale: "en_US",
