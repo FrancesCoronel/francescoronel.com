@@ -13,6 +13,7 @@
 - [ ] `npm run lint:md` passes (if touching posts)
 - [ ] Tested in the browser (dev server or production build)
 - [ ] No Lighthouse or accessibility regressions (if touching layout or performance-critical code)
+- [ ] `/design-system` updated (if adding or changing a token, shared component or reusable pattern)
 
 ## Screenshots
 
