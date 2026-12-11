@@ -151,7 +151,7 @@ export default function NowPage() {
       <PageHeader
         label="Right Now"
         heading="Now 📍"
-        description="A snapshot of what I'm currently focused on, updated whenever something changes."
+        description={`What I've been focused on lately. I update this every so often, so each entry is dated. Last updated ${entries[0].date}.`}
         aside={
           <Image
             src="/images/assets/memoji-laptop.png"
