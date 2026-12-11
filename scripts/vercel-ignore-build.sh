@@ -13,8 +13,15 @@ git fetch --quiet --depth=50 origin main 2>/dev/null || true
 
 if [ -n "${VERCEL_GIT_PREVIOUS_SHA:-}" ] && git cat-file -e "${VERCEL_GIT_PREVIOUS_SHA}^{commit}" 2>/dev/null; then
   BASE="$VERCEL_GIT_PREVIOUS_SHA"
+elif BASE="$(git merge-base HEAD origin/main 2>/dev/null)" && [ -n "$BASE" ]; then
+  :
 else
-  BASE="$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD^)"
+  # No previous deployment and main couldn't be fetched (Vercel's clone often
+  # can't), so there's no base for the whole branch. Comparing against HEAD^
+  # alone would skip a branch whose newest commit is docs-only even when
+  # earlier commits change the site, so build instead.
+  echo "No previous deployment or merge base with main: building preview."
+  exit 1
 fi
 
 # If git can't work out the diff (shallow clone, missing base), build rather
