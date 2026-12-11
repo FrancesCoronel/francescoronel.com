@@ -46,6 +46,10 @@ describe("formatDateRange", () => {
   it("formats a closed range", () => {
     expect(formatDateRange("2020-06-15T12:00:00", "2021-08-15T12:00:00")).toBe("Jun 2020 – Aug 2021");
   });
+
+  it("shows one month when a range starts and ends in the same month", () => {
+    expect(formatDateRange("2026-11-06T12:00:00", "2026-11-06T12:00:00")).toBe("Nov 2026");
+  });
 });
 
 describe("truncate", () => {

@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { FeaturedProjects, FEATURED_PROJECTS } from "./featured-projects";
+import { getPostSlugs } from "@/lib/content";
+
+describe("FeaturedProjects", () => {
+  it("renders a labelled section with every card", () => {
+    const html = renderToStaticMarkup(<FeaturedProjects />);
+    expect(html).toContain("Featured Projects ⭐");
+    expect(html).toContain('href="/work"');
+    for (const item of FEATURED_PROJECTS) {
+      expect(html).toContain(`href="${item.href}"`);
+      expect(html).toContain(`alt="${item.imageAlt.replace(/'/g, "&#x27;")}"`);
+    }
+  });
+
+  it("links only to posts that exist and local images that exist", () => {
+    const slugs = new Set(getPostSlugs().map((s) => `/posts/${s}`));
+    for (const { href, image } of FEATURED_PROJECTS) {
+      expect(slugs.has(href)).toBe(true);
+      if (image.startsWith("/")) expect(existsSync(path.join(process.cwd(), "public", image))).toBe(true);
+    }
+  });
+
+  it("applies a cover position only when one is set", () => {
+    const html = renderToStaticMarkup(
+      <FeaturedProjects
+        items={[
+          { kind: "A", title: "One", description: "d", href: "/posts/a", image: "/a.jpg", imageAlt: "a", imagePosition: "top" },
+          { kind: "B", title: "Two", description: "d", href: "/posts/b", image: "/b.jpg", imageAlt: "b" },
+        ]}
+      />,
+    );
+    expect(html.match(/object-position:top/g)).toHaveLength(1);
+  });
+});
