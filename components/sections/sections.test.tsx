@@ -343,6 +343,12 @@ describe("PressSection", () => {
     expect(screen.getByRole("link", { name: "Featured Somewhere" })).toHaveAttribute("href", "/posts/featured-somewhere");
   });
 
+  it("leaves the Press category off the cards but keeps the others", () => {
+    render(<PressSection posts={[{ ...post, categories: ["press", "podcast"] }]} total={1} />);
+    expect(screen.queryByText("Press", { selector: "span" })).not.toBeInTheDocument();
+    expect(screen.getByText("Podcast", { selector: "span" })).toBeInTheDocument();
+  });
+
   it("renders without a section when bare", () => {
     const { container } = render(<PressSection posts={[post]} total={1} bare />);
     expect(container.querySelector("section")).not.toBeInTheDocument();
