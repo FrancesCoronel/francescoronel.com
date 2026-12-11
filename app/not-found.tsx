@@ -1,25 +1,25 @@
-import Image from "next/image";
 import Link from "next/link";
 import { TrackNotFound } from "@/components/ui/track-not-found";
+import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
+    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center">
       <TrackNotFound />
       <Image
-        src="/images/assets/memoji-thinking.png"
+        src="/images/assets/luna-looking-up.webp"
         alt=""
-        width={120}
-        height={120}
-        className="mb-4 h-24 w-24 object-contain"
-        aria-hidden="true"
+        width={703}
+        height={520}
+        sizes="224px"
+        className="mb-4 h-auto w-56 drop-shadow-lg"
       />
       <h1 className="text-6xl font-bold text-navy-900 dark:text-horchata-100">
         404
       </h1>
-      <p className="mt-4 text-lg text-navy-600 dark:text-white/70">
-        This page doesn&apos;t exist. Maybe it was moved or you typed the URL
-        wrong?
+      <p className="mt-4 max-w-xl text-lg text-navy-600 dark:text-white/70">
+        Luna sniffed everywhere and couldn&apos;t find this page. Maybe it
+        moved, or the URL has a typo.
       </p>
       <Link
         href="/"

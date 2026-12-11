@@ -1,26 +1,44 @@
 import Image from "next/image";
 import { HEADSHOT } from "@/lib/metadata";
+import { EggButton } from "@/components/ui/egg-button";
+import type { Egg } from "@/lib/eggs";
+import { RightNow } from "@/components/ui/right-now";
 import { ActionCards } from "./action-cards";
 
-const descriptors = [
+type Descriptor = {
+  text: string;
+  emoji: string;
+  /** Makes the emoji a button that starts an Easter egg. */
+  egg?: { egg: Egg; trigger: string; label: string };
+};
+
+const EGG_BUTTON = "inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none";
+
+const descriptors: Descriptor[] = [
   { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻" },
   { text: "Writer & Speaker on AI Adoption", emoji: "🎤" },
   { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭" },
-  { text: "Proud Peruvian-American", emoji: "🇵🇪" },
+  { text: "Proud Peruvian-American", emoji: "🇵🇪", egg: { egg: "peru", trigger: "hero_flag", label: "Celebrate Peru" } },
   { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉" },
 ];
 
 /** Keeps the emoji on the same line as the last word, so it never wraps alone. */
-function withTrailingEmoji(text: string, emoji: string) {
+function withTrailingEmoji({ text, emoji, egg }: Descriptor) {
   const i = text.lastIndexOf(" ");
   return (
     <>
       {text.slice(0, i + 1)}
       <span className="whitespace-nowrap">
         {text.slice(i + 1)}{" "}
-        <span className="inline-block" aria-hidden="true">
-          {emoji}
-        </span>
+        {egg ? (
+          <EggButton {...egg} className={EGG_BUTTON}>
+            {emoji}
+          </EggButton>
+        ) : (
+          <span className="inline-block" aria-hidden="true">
+            {emoji}
+          </span>
+        )}
       </span>
     </>
   );
@@ -38,7 +56,12 @@ export function Hero() {
           {/* Text content */}
           <div className="w-full flex-1 text-left">
             <h1 className="text-2xl font-black leading-[1.1] tracking-tight text-navy-900 dark:text-horchata-100 sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
-              Hi, I&apos;m <span className="whitespace-nowrap">Frances! 👋🏽</span>
+              Hi, I&apos;m <span className="whitespace-nowrap">
+                Frances!{" "}
+                <EggButton egg="emoji" trigger="hero_wave" label="Wave back" className={EGG_BUTTON}>
+                  👋🏽
+                </EggButton>
+              </span>
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">
@@ -58,10 +81,12 @@ export function Hero() {
                   key={d.text}
                   className="text-sm text-navy-600 dark:text-white/70 md:text-base lg:text-lg"
                 >
-                  {withTrailingEmoji(d.text, d.emoji)}
+                  {withTrailingEmoji(d)}
                 </p>
               ))}
             </div>
+
+            <RightNow compact className="mt-6" />
           </div>
 
           {/* Circular profile photo + Memoji overlay */}

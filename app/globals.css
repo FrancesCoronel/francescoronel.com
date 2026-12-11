@@ -309,6 +309,69 @@ input, textarea, select {
   animation: marquee 30s linear infinite;
 }
 
+/* Easter eggs: Luna and Sueño pop up from the bottom edge; confetti and emoji showers fall */
+@keyframes corgi-pop {
+  0%, 100% {
+    transform: translateY(105%);
+  }
+  10%, 90% {
+    transform: translateY(0);
+  }
+  16%, 84% {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes shower-fall {
+  to {
+    transform: translateY(115vh) rotate(540deg);
+  }
+}
+
+.corgi-pop {
+  animation: corgi-pop 5s ease-in-out forwards;
+}
+
+.shower-piece {
+  position: absolute;
+  top: -5vh;
+  animation: shower-fall linear forwards;
+}
+
+.shower-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.shower-red,
+.shower-white {
+  width: 0.6rem;
+  height: 1rem;
+  border-radius: 2px;
+}
+
+.shower-red {
+  background-color: #d91023;
+}
+
+.shower-white {
+  background-color: #ffffff;
+  border: 1px solid #d91023;
+}
+
+.shower-fade {
+  animation: shower-fade 3.8s ease-in-out forwards;
+}
+
+@keyframes shower-fade {
+  0%, 100% {
+    opacity: 0;
+  }
+  10%, 85% {
+    opacity: 1;
+  }
+}
+
 /* Smooth scroll; anchor jumps stop below the sticky header instead of under it */
 html {
   scroll-behavior: smooth;
@@ -317,8 +380,13 @@ html {
 
 /* Respect the OS "reduce motion" setting: stop the marquee and jump-scroll instead of gliding */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .corgi-pop,
+  .shower-fade {
     animation: none;
+  }
+  .shower-piece {
+    display: none;
   }
   html {
     scroll-behavior: auto;

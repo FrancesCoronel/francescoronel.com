@@ -2,6 +2,7 @@ import React from "react";
 import { inviteHref } from "@/lib/speaking";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
+import { EggButton } from "@/components/ui/egg-button";
 
 const socialLinks: { label: string; href: string; rel?: string; icon: React.ReactNode }[] = [
   {
@@ -178,7 +179,14 @@ export function Footer() {
             <Link href="/" className="transition-colors hover:text-navy-600 dark:hover:text-white/70">
               Frances Coronel
             </Link>
-            . All rights reserved.
+            . All rights reserved.{" "}
+            <EggButton
+              egg="corgis"
+              trigger="paw_button"
+              className="rounded transition-colors hover:text-horchata-700 dark:hover:text-accent-light"
+            >
+              Supervised by Luna and Sueño <span aria-hidden="true">🐾</span>
+            </EggButton>
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 md:order-2 md:mt-0">
             {socialLinks.map((link) => (
