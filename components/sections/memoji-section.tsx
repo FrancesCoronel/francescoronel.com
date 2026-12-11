@@ -26,7 +26,7 @@ const defaultMemojis: Memoji[] = [
 
 export function MemojiSection({ memojis = defaultMemojis }: MemojiSectionProps) {
   return (
-    <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+    <section id="memoji" className="scroll-mt-32 border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
       <div className="mx-auto max-w-[var(--container-max)] px-6">
         <div className="mb-10 text-center">
           <SectionHeader label="My Memoji" title="Many Moods of Frances 🎭" size="sm" />

@@ -1,37 +1,72 @@
+"use client";
+
+import { useId, useState } from "react";
+import { SectionHeader } from "@/components/ui/section-header";
+
 interface BioVariant {
   label: string;
   content: React.ReactNode;
-  colSpan?: number;
 }
 
 interface BioSectionProps {
   variants: BioVariant[];
+  /** Rendered below the bio, inside the same section */
+  children?: React.ReactNode;
 }
 
-export function BioSection({ variants }: BioSectionProps) {
+/**
+ * One bio at a time. The first variant shows by default; the tabs swap in the
+ * other lengths and voices for anyone who needs to copy one.
+ */
+export function BioSection({ variants, children }: BioSectionProps) {
+  const [current, setCurrent] = useState(0);
+  const base = useId();
+  if (variants.length === 0) return null;
+
   return (
     <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
       <div className="mx-auto max-w-[var(--container-max)] px-6">
-        <h2 className="text-2xl font-bold text-navy-900 dark:text-horchata-100">
-          Bio 📝
-        </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {variants.map((variant) => (
-            <div
+        <SectionHeader label="Hello" title="Bio 📝" size="md" />
+        <div role="tablist" aria-label="Bio versions" className="mt-8 flex flex-wrap gap-2">
+          {variants.map((variant, i) => (
+            <button
               key={variant.label}
-              className={`rounded-2xl border border-horchata-200 bg-white p-6 dark:border-navy-700 dark:bg-navy-800${
-                variant.colSpan === 2 ? " md:col-span-2" : ""
+              id={`${base}-tab-${i}`}
+              role="tab"
+              type="button"
+              aria-selected={current === i}
+              aria-controls={`${base}-panel-${i}`}
+              tabIndex={current === i ? 0 : -1}
+              onClick={() => setCurrent(i)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                const next = (i + (e.key === "ArrowRight" ? 1 : -1) + variants.length) % variants.length;
+                setCurrent(next);
+                document.getElementById(`${base}-tab-${next}`)?.focus();
+              }}
+              className={`rounded-full border px-4 py-1.5 text-2xs font-semibold transition-colors ${
+                current === i
+                  ? "border-brand-fill bg-brand-fill text-on-brand"
+                  : "border-line bg-surface-raised text-ink hover:border-brand hover:text-brand"
               }`}
             >
-              <h3 className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-                {variant.label}
-              </h3>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-navy-600 dark:text-white/70">
-                {variant.content}
-              </div>
-            </div>
+              {variant.label}
+            </button>
           ))}
         </div>
+        {variants.map((variant, i) => (
+          <div
+            key={variant.label}
+            id={`${base}-panel-${i}`}
+            role="tabpanel"
+            aria-labelledby={`${base}-tab-${i}`}
+            hidden={current !== i}
+            className="mt-4 max-w-3xl space-y-4 rounded-2xl border border-line bg-surface-raised p-6 text-base leading-relaxed text-ink-muted md:p-8"
+          >
+            {variant.content}
+          </div>
+        ))}
+        {children}
       </div>
     </section>
   );

@@ -24,6 +24,8 @@ interface TimelineSectionProps {
   collapseAfter?: number;
   /** What the items are called on that button ("roles") */
   noun?: string;
+  /** Button says "Show 5 earlier roles" (default) or "Show 5 more roles" */
+  earlier?: boolean;
   /** Extra content rendered inside the same section, below the timeline */
   children?: ReactNode;
 }
@@ -36,6 +38,7 @@ export function TimelineSection({
   dark = false,
   collapseAfter,
   noun = "items",
+  earlier = true,
   children,
 }: TimelineSectionProps) {
   if (items.length === 0) return null;
@@ -63,7 +66,7 @@ export function TimelineSection({
           <Timeline items={shown} />
         </div>
         {collapse && (
-          <ShowMore count={rest.length} noun={noun}>
+          <ShowMore count={rest.length} noun={noun} earlier={earlier}>
             <div className="mt-8 sm:mt-10">
               <Timeline items={rest} />
             </div>
