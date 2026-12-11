@@ -1,0 +1,45 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { RightNow } from "./right-now";
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+describe("RightNow", () => {
+  it("renders steady placeholders on the server", () => {
+    const html = renderToStaticMarkup(<RightNow />);
+    expect(html).toContain("Based in the Bay Area");
+    expect(html).toContain("Corgi mom to Luna and Sueño");
+    expect(html).toContain("Growing two navel orange trees");
+  });
+
+  it("shows Frances's local time and what the pups are doing, and refreshes each minute", () => {
+    vi.setSystemTime(new Date("2026-12-11T18:59:30Z")); // 10:59 AM Pacific
+    render(<RightNow className="mt-6" />);
+    const list = screen.getByRole("list", { name: "Right now" });
+    expect(list).toHaveClass("mt-6");
+    expect(list).toHaveTextContent("10:59 AM in the Bay Area");
+    expect(list).toHaveTextContent("Luna and Sueño are supervising me");
+    expect(list).toHaveTextContent("Working toward PADI Divemaster");
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(list).toHaveTextContent("11:00 AM in the Bay Area");
+  });
+
+  it("keeps only the clock chips when compact, plus the Fiestas Patrias chip on July 28", () => {
+    vi.setSystemTime(new Date("2026-07-28T19:00:00Z"));
+    render(<RightNow compact />);
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent("¡Felices Fiestas Patrias!");
+    expect(screen.queryByText("Growing two navel orange trees")).toBeNull();
+  });
+});

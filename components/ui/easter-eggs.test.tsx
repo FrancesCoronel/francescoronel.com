@@ -6,18 +6,26 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
 
-// Load the parade right away instead of through a lazy chunk, but still run the loader.
+vi.mock("next/image", () => ({
+  // eslint-disable-next-line @next/next/no-img-element
+  default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
+}));
+
+// Load each egg right away instead of through a lazy chunk, but still run the loaders.
 vi.mock("next/dynamic", async () => {
-  const { CorgiParade } = await import("./corgi-parade");
+  const { CorgiHello } = await import("./corgi-hello");
+  const { Shower } = await import("./shower");
   return {
     default: (loader: () => Promise<unknown>) => {
       void loader();
-      return CorgiParade;
+      return String(loader).includes("corgi-hello") ? CorgiHello : Shower;
     },
   };
 });
 
-import { CORGI_EVENT, EasterEggs } from "./easter-eggs";
+import { triggerEgg } from "@/lib/eggs";
+import { EggButton } from "./egg-button";
+import { EasterEggs } from "./easter-eggs";
 
 function stubMotion(reduce: boolean) {
   window.matchMedia = vi.fn().mockReturnValue({ matches: reduce }) as unknown as typeof window.matchMedia;
@@ -27,7 +35,7 @@ function press(...keys: string[]) {
   for (const key of keys) fireEvent.keyDown(window, { key });
 }
 
-const parade = () => screen.queryByTestId("corgi-parade");
+const corgis = () => screen.queryByTestId("corgi-hello");
 
 beforeEach(() => {
   stubMotion(false);
@@ -52,27 +60,28 @@ describe("EasterEggs", () => {
   });
 
   it("renders nothing until an egg is found", () => {
-    render(<EasterEggs />);
-    expect(parade()).toBeNull();
+    const { container } = render(<EasterEggs />);
+    expect(container).toBeEmptyDOMElement();
   });
 
-  it("starts the corgi parade with the Konami code and ends it after the walk", () => {
+  it("brings the corgis up with the Konami code and sends them home after a few seconds", () => {
     render(<EasterEggs />);
     press("ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a");
-    expect(parade()).toBeInTheDocument();
+    expect(corgis()).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Luna and Sueño say hi");
-    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgi_parade", trigger: "konami" });
-    act(() => vi.advanceTimersByTime(7000));
-    expect(parade()).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("Art by @alyssamariag");
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgis", trigger: "konami" });
+    act(() => vi.advanceTimersByTime(5000));
+    expect(corgis()).toBeNull();
   });
 
-  it("starts when someone types a corgi's name, and tracks it once per parade", () => {
+  it("starts when someone types a corgi's name, and tracks it once per visit from the pups", () => {
     render(<EasterEggs />);
     press("l", "u", "n", "a");
-    expect(parade()).toBeInTheDocument();
+    expect(corgis()).toBeInTheDocument();
     press("s", "u", "e", "ñ", "o");
     expect(trackEvent).toHaveBeenCalledTimes(1);
-    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgi_parade", trigger: "typed_name" });
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgis", trigger: "typed_name" });
   });
 
   it("ignores typing in form fields and shortcuts with modifier keys", () => {
@@ -87,27 +96,58 @@ describe("EasterEggs", () => {
     for (const key of "luna") fireEvent.keyDown(input, { key });
     for (const key of "luna") fireEvent.keyDown(screen.getByTestId("editable"), { key });
     for (const key of "luna") fireEvent.keyDown(window, { key, metaKey: true });
-    expect(parade()).toBeNull();
+    expect(corgis()).toBeNull();
   });
 
-  it("starts from the footer paw button event and closes with Escape", () => {
-    render(<EasterEggs />);
-    act(() => {
-      window.dispatchEvent(new Event(CORGI_EVENT));
-    });
-    expect(parade()).toBeInTheDocument();
-    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgi_parade", trigger: "paw_button" });
+  it("starts from a button anywhere on the page and closes with Escape", () => {
+    render(
+      <>
+        <EasterEggs />
+        <EggButton egg="corgis" trigger="paw_button">
+          Supervised by Luna and Sueño
+        </EggButton>
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Supervised by Luna and Sueño" }));
+    expect(corgis()).toBeInTheDocument();
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "corgis", trigger: "paw_button" });
     press("Enter");
-    expect(parade()).toBeInTheDocument();
+    expect(corgis()).toBeInTheDocument();
     press("Escape");
-    expect(parade()).toBeNull();
+    expect(corgis()).toBeNull();
   });
 
-  it("keeps the corgis still for a shorter time with reduced motion", () => {
+  it("keeps the corgis up for a shorter time with reduced motion", () => {
     stubMotion(true);
     render(<EasterEggs />);
     press("l", "u", "n", "a");
     act(() => vi.advanceTimersByTime(4000));
-    expect(parade()).toBeNull();
+    expect(corgis()).toBeNull();
+  });
+
+  it("showers red and white confetti for Peru", () => {
+    render(<EasterEggs />);
+    press("p", "e", "r", "ú");
+    const shower = screen.getByTestId("peru-shower");
+    expect(screen.getByRole("status")).toHaveTextContent("¡Arriba Perú! 🇵🇪");
+    expect(shower.querySelectorAll(".shower-red")).toHaveLength(18);
+    expect(shower.querySelectorAll(".shower-white")).toHaveLength(18);
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "peru", trigger: "typed_name" });
+    act(() => vi.advanceTimersByTime(3800));
+    expect(screen.queryByTestId("peru-shower")).toBeNull();
+  });
+
+  it("showers emoji when asked, with only the message under reduced motion timing", () => {
+    stubMotion(true);
+    render(<EasterEggs />);
+    act(() => triggerEgg("emoji", "hero_wave"));
+    const shower = screen.getByTestId("emoji-shower");
+    expect(screen.getByRole("status")).toHaveTextContent("Emoji are my love language");
+    expect(shower.querySelectorAll(".shower-emoji")).toHaveLength(36);
+    expect(shower.querySelector(".shower-emoji")).toHaveTextContent("👋🏽");
+    expect(shower.querySelector("[aria-hidden='true']")).toContainElement(shower.querySelector(".shower-emoji") as HTMLElement);
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "emoji", trigger: "hero_wave" });
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.queryByTestId("emoji-shower")).toBeNull();
   });
 });

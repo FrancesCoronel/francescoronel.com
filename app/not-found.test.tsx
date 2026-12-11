@@ -9,7 +9,8 @@ describe("NotFound page", () => {
     expect(html).toMatch(/>\s*404\s*</);
     expect(html).toContain("Luna sniffed everywhere and couldn&#x27;t find this page.");
     expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Go Home<\/a>/);
-    // The corgi is decorative, so screen readers skip it.
-    expect(html).toMatch(/<svg [^>]*aria-hidden="true"/);
+    // Luna's photo is decorative, so screen readers skip it.
+    expect(html).toMatch(/<img [^>]*alt=""/);
+    expect(html).toContain("luna-looking-up.webp");
   });
 });

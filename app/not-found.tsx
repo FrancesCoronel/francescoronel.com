@@ -1,12 +1,19 @@
 import Link from "next/link";
 import { TrackNotFound } from "@/components/ui/track-not-found";
-import { Corgi } from "@/components/ui/corgi";
+import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
+    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center">
       <TrackNotFound />
-      <Corgi className="mb-4 h-24 w-auto" />
+      <Image
+        src="/images/assets/luna-looking-up.webp"
+        alt=""
+        width={703}
+        height={520}
+        sizes="224px"
+        className="mb-4 h-auto w-56 drop-shadow-lg"
+      />
       <h1 className="text-6xl font-bold text-navy-900 dark:text-horchata-100">
         404
       </h1>

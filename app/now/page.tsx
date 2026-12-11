@@ -4,6 +4,7 @@ import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { PageHeader } from "@/components/ui/page-header";
+import { RightNow } from "@/components/ui/right-now";
 
 export const metadata: Metadata = buildMetadata({
   title: "Now",
@@ -162,7 +163,9 @@ export default function NowPage() {
             aria-hidden="true"
           />
         }
-      />
+      >
+        <RightNow className="mt-6" />
+      </PageHeader>
 
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-3xl px-6">
