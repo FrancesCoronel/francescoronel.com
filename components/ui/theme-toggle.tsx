@@ -7,8 +7,12 @@ import { trackEvent } from "@/lib/analytics";
 
 const BEDTIME_MS = 4000;
 
-/** Late night for the visitor: 10 PM to 5 AM on their own clock. */
+/**
+ * Late night for the visitor: 10 PM to 5 AM on their own clock. Adding
+ * `?bedtime` to the URL counts as late at any hour, to preview the note.
+ */
 function isLate(date: Date) {
+  if (new URLSearchParams(window.location.search).has("bedtime")) return true;
   const hour = date.getHours();
   return hour >= 22 || hour < 5;
 }

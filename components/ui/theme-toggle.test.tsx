@@ -102,4 +102,16 @@ describe("ThemeToggle", () => {
     fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
     expect(screen.queryByRole("status")).toBeNull();
   });
+
+  it("shows the note at any hour with ?bedtime in the URL, for previews", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 12, 14, 0));
+    window.history.pushState({}, "", "/?bedtime");
+    theme.current = "light";
+    theme.system = "light";
+    render(<ThemeToggle />);
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    window.history.pushState({}, "", "/");
+  });
 });
