@@ -6,6 +6,7 @@ import { SpeakingListClient } from "@/components/ui/speaking-list-client";
 import { OrgLogo } from "@/components/ui/org-logo";
 import { UpcomingEvents } from "@/components/ui/upcoming-events";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { AlpacaTrot } from "@/components/ui/eggs/alpaca-trot";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -103,7 +104,11 @@ export default function SpeakingPage() {
       {/* Hero */}
       <PageHeader
         label="Events"
-        heading="Speaking 🎤"
+        heading={
+          <>
+            Speaking <AlpacaTrot />
+          </>
+        }
         description="I give talks and join panels about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
           <Image
