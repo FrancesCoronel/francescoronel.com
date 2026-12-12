@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { trackEvent } from "@/lib/analytics";
 
 const BEDTIME_MS = 4000;
@@ -72,14 +73,17 @@ export function ThemeToggle() {
           </svg>
         )}
       </button>
-      {bedtime && (
-        <p
-          role="status"
-          className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
-        >
-          Luna says it&apos;s late. Go to bed 🌙
-        </p>
-      )}
+      {bedtime &&
+        // In a portal so the mobile menu, which has its own stacking context, can't trap it
+        createPortal(
+          <p
+            role="status"
+            className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
+          >
+            Luna says it&apos;s late. Go to bed 🌙
+          </p>,
+          document.body,
+        )}
     </>
   );
 }
