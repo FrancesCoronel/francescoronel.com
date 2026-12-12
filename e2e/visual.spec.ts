@@ -33,6 +33,9 @@ const PAGES = [
 
 async function open(page: Page, path: string) {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // The homepage "right now" chips show the time and what the pups are doing,
+  // so pin the clock to keep them the same on every run
+  await page.clock.setFixedTime(new Date("2026-06-15T19:00:00Z"));
   await page.goto(path);
   await page.waitForLoadState("load");
   await page.evaluate(() => document.fonts.ready);
