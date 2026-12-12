@@ -174,4 +174,9 @@ describe("other MDX components", () => {
       expect(out).toMatch(new RegExp(`^<${tag} class="[^"]+" id="${tag}-id">Title</${tag}>$`));
     }
   });
+
+  it("makes code blocks focusable so they can be scrolled with the keyboard", () => {
+    const Pre = c.pre;
+    expect(html(<Pre data-language="ts">code</Pre>)).toBe('<pre tabindex="0" data-language="ts">code</pre>');
+  });
 });

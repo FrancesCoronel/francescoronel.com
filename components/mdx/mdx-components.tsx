@@ -241,6 +241,13 @@ export const mdxComponents: MDXComponents = {
   Image: MdxImage,
   Tweet: SafeTweet,
   LinkedInEmbed,
+  // Long code lines scroll sideways, so the block has to be focusable for
+  // keyboard users to scroll it (WCAG 2.1.1)
+  pre: ({ children, ...props }) => (
+    <pre tabIndex={0} {...props}>
+      {children}
+    </pre>
+  ),
   h1: ({ children, ...props }) => (
     <h1 className="mt-8 mb-4 text-2xl font-bold tracking-tight text-navy-900 dark:text-horchata-100" {...props}>
       {children}
