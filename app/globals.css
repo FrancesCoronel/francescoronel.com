@@ -309,6 +309,44 @@ input, textarea, select {
   animation: marquee 30s linear infinite;
 }
 
+/* Easter egg: red and white confetti for Peru */
+@keyframes confetti-fall {
+  to {
+    transform: translateY(115vh) rotate(540deg);
+  }
+}
+
+@keyframes confetti-fade {
+  0%, 100% {
+    opacity: 0;
+  }
+  10%, 85% {
+    opacity: 1;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -5vh;
+  width: 0.6rem;
+  height: 1rem;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+.confetti-red {
+  background-color: #d91023;
+}
+
+.confetti-white {
+  background-color: #ffffff;
+  border: 1px solid #d91023;
+}
+
+.confetti-fade {
+  animation: confetti-fade 3.8s ease-in-out forwards;
+}
+
 /* Smooth scroll; anchor jumps stop below the sticky header instead of under it */
 html {
   scroll-behavior: smooth;
@@ -317,8 +355,12 @@ html {
 
 /* Respect the OS "reduce motion" setting: stop the marquee and jump-scroll instead of gliding */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .confetti-fade {
     animation: none;
+  }
+  .confetti-piece {
+    display: none;
   }
   html {
     scroll-behavior: auto;
