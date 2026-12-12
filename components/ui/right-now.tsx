@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RIGHT_NOW, pupChip, seasonalChip, timeChip, type NowChip } from "@/lib/right-now";
+import { RIGHT_NOW, pupChip, timeChip, type NowChip } from "@/lib/right-now";
 
 /**
  * Small "right now" chips: Frances's local time, what the pups are doing and
@@ -18,9 +18,7 @@ export function RightNow({ compact = false, className = "" }: { compact?: boolea
     return () => window.clearInterval(id);
   }, []);
 
-  const seasonal = now ? seasonalChip(now) : null;
   const chips: NowChip[] = [
-    ...(seasonal ? [seasonal] : []),
     now ? timeChip(now) : { emoji: "📍", text: "Based in the Bay Area" },
     now ? pupChip(now) : { emoji: "🐕", text: "Corgi mom to Luna and Sueño" },
     ...(compact ? [] : RIGHT_NOW),

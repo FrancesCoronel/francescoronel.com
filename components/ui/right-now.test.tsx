@@ -34,12 +34,10 @@ describe("RightNow", () => {
     expect(list).toHaveTextContent("11:00 AM in the Bay Area");
   });
 
-  it("keeps only the clock chips when compact, plus the Fiestas Patrias chip on July 28", () => {
+  it("keeps only the clock chips when compact", () => {
     vi.setSystemTime(new Date("2026-07-28T19:00:00Z"));
     render(<RightNow compact />);
-    const items = screen.getAllByRole("listitem");
-    expect(items).toHaveLength(3);
-    expect(items[0]).toHaveTextContent("¡Felices Fiestas Patrias!");
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.queryByText("Growing two navel orange trees")).toBeNull();
   });
 });

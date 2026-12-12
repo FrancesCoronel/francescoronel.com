@@ -131,7 +131,7 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 - A one-time console greeting that points developers at the repo and agents at `/llms.txt`
 - **Peru**: tapping the 🇵🇪 flag in the homepage hero, typing "peru" outside a form field, or the Konami code drops red and white confetti with "¡Arriba Perú!" (`components/ui/peru-confetti.tsx`)
 
-The "right now" chips (`components/ui/right-now.tsx`, on the homepage hero and `/now`) show Frances's local time and what the pups are probably doing at that hour, plus a Fiestas Patrias chip on July 28 and 29. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes.
+The "right now" chips (`components/ui/right-now.tsx`, on the homepage hero and `/now`) show Frances's local time and what the pups are probably doing at that hour. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes.
 
 New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `role="status"` message at most), respect `prefers-reduced-motion`, work by tap, and add no JS until triggered.
 

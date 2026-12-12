@@ -14,14 +14,11 @@ export const RIGHT_NOW: NowChip[] = [
   { emoji: "🤿", text: "Working toward PADI Divemaster" },
 ];
 
-/** Hour (0 to 23) and month/day in Frances's time zone. */
+/** Hour (0 to 23) and clock time in Frances's time zone. */
 export function homeClock(date: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: HOME_TIME_ZONE,
     hour: "numeric",
-    minute: "2-digit",
-    month: "numeric",
-    day: "numeric",
     hourCycle: "h23",
   }).formatToParts(date);
   const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
@@ -30,7 +27,7 @@ export function homeClock(date: Date) {
     hour: "numeric",
     minute: "2-digit",
   }).format(date);
-  return { hour: get("hour"), month: get("month"), day: get("day"), time };
+  return { hour: get("hour"), time };
 }
 
 export function timeChip(date: Date): NowChip {
@@ -51,13 +48,4 @@ export function pupChip(date: Date): NowChip {
     hour < 22 ? "are on the couch" :
     "are asleep";
   return { emoji: "🐕", text: `Luna and Sueño ${text}` };
-}
-
-/** Peru's Fiestas Patrias (July 28 and 29) get their own chip. */
-export function seasonalChip(date: Date): NowChip | null {
-  const { month, day } = homeClock(date);
-  if (month === 7 && (day === 28 || day === 29)) {
-    return { emoji: "🇵🇪", text: "¡Felices Fiestas Patrias!" };
-  }
-  return null;
 }
