@@ -1,18 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./alpaca-trot.module.css";
 
 const SHOW_MS = 4000;
 
 /**
- * Easter egg on /speaking: the 🎤 in the page heading is a button, and
+ * Easter egg on /speaking: the 🎤 in the page heading (and the big microphone
+ * picture in the header, which passes its own children) is a button, and
  * pressing it sends an alpaca with a mic trotting across the bottom of the
  * screen (a nod to Peru). Decorative: hidden from screen readers and from
  * people who prefer reduced motion, who get only the short message.
  */
-export function AlpacaTrot() {
+export function AlpacaTrot({
+  children = "🎤",
+  trigger = "speaking_mic",
+  className = "inline-block rounded transition-transform hover:scale-110 active:scale-95 motion-reduce:transition-none",
+}: {
+  children?: ReactNode;
+  trigger?: string;
+  className?: string;
+}) {
   const [trotting, setTrotting] = useState(false);
 
   useEffect(() => {
@@ -26,14 +35,14 @@ export function AlpacaTrot() {
       <button
         type="button"
         aria-label="Call the alpaca"
-        className="inline-block rounded transition-transform hover:scale-110 active:scale-95 motion-reduce:transition-none"
+        className={className}
         onClick={() => {
           if (trotting) return;
-          trackEvent("easter_egg", { name: "alpaca", trigger: "speaking_mic" });
+          trackEvent("easter_egg", { name: "alpaca", trigger });
           setTrotting(true);
         }}
       >
-        🎤
+        {children}
       </button>
       {trotting && (
         <span

@@ -36,4 +36,16 @@ describe("AlpacaTrot", () => {
     act(() => vi.advanceTimersByTime(4000));
     expect(screen.queryByTestId("alpaca-trot")).toBeNull();
   });
+
+  it("can wrap a picture with its own trigger", () => {
+    render(
+      <AlpacaTrot trigger="speaking_image" className="picture">
+        <img alt="Mic" src="/mic.png" />
+      </AlpacaTrot>
+    );
+    const button = screen.getByRole("button", { name: "Call the alpaca" });
+    expect(button).toHaveClass("picture");
+    fireEvent.click(button);
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "alpaca", trigger: "speaking_image" });
+  });
 });
