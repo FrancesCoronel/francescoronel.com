@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
 import { OrangeTree } from "@/components/ui/eggs/orange-tree";
 import { ConnectCTA } from "@/components/sections/connect-cta";
+import { MemojiMoods } from "@/components/ui/eggs/memoji-moods";
 import { PageHeader } from "@/components/ui/page-header";
 import { RightNow } from "@/components/ui/right-now";
 
@@ -155,16 +155,7 @@ export default function NowPage() {
         heading="Now 📍"
         description="A snapshot of what I'm currently focused on, updated whenever something changes."
         aside={
-          <Image
-            src="/images/assets/memoji-laptop.png"
-            alt=""
-            width={256}
-            height={256}
-            className="h-48 w-48 object-contain drop-shadow-lg md:h-56 md:w-56"
-            aria-hidden="true"
-            priority
-            fetchPriority="high"
-          />
+          <MemojiMoods className="h-48 w-48 object-contain drop-shadow-lg md:h-56 md:w-56" />
         }
       >
         <RightNow className="mt-6" />

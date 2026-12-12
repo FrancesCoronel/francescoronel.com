@@ -44,7 +44,8 @@ jobs:
     uses: FrancesCoronel/workflows/.github/workflows/ci-node.yml@v1
     with:
       run-build: false # e2e and Lighthouse already build the site
-      extra-scripts: lint:md
+      # docs:check runs here, not in coverage, so docs-only PRs get it too
+      extra-scripts: lint:md docs:check
 
   # Unit tests with coverage over app/, components/ and lib/. Every file is
   # fully covered, so new untested code fails. Storybook interaction tests
