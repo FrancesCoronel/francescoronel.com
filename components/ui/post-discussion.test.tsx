@@ -15,7 +15,7 @@ function comment(i: number, extra: Partial<DiscussionComment> = {}): DiscussionC
   return {
     uri: `at://did:plc:a/app.bsky.feed.post/${i}`,
     url: `https://bsky.app/profile/a.bsky.social/post/${i}`,
-    author: { handle: `p${i}.bsky.social`, isFrances: false },
+    author: { name: `Person${i}`, handle: `p${i}.bsky.social`, isFrances: false },
     segments: [{ text: `Reply ${i} ` }, { text: "link", href: "https://example.com" }],
     createdAt: "2026-12-01T10:00:00.000Z",
     likeCount: i,
@@ -95,9 +95,9 @@ describe("PostDiscussion", () => {
     window.history.replaceState(null, "", "/");
   });
 
-  it("shows Bluesky replies by handle, nested replies, mentions and the platform links", async () => {
+  it("shows Bluesky replies by first name, nested replies, mentions and the platform links", async () => {
     const replies = Array.from({ length: 10 }, (_, i) => comment(i + 1));
-    replies[0].replies = [comment(99, { author: { handle: "francescoronel.bsky.social", isFrances: true } })];
+    replies[0].replies = [comment(99, { author: { name: "Frances", handle: "francescoronel.bsky.social", isFrances: true } })];
     const fetchMock = respond({ bluesky: thread(replies, { likeCount: 12, repostCount: 1 }), mentions: [comment(50)] });
     const links = {
       bluesky: "https://bsky.app/profile/f/post/root",
@@ -120,23 +120,23 @@ describe("PostDiscussion", () => {
     expect(screen.getByRole("link", { name: /Comment on LinkedIn/ })).toHaveAttribute("href", links.linkedin);
     expect(screen.getByRole("link", { name: /Comment on Substack/ })).toHaveAttribute("href", links.substack);
     expect(screen.getByText("Author")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^@p1\.bsky\.social\s*on Bluesky/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^Person1\s*on Bluesky/ })).toHaveAttribute(
       "href",
       "https://bsky.app/profile/p1.bsky.social"
     );
     expect(screen.getByText("Shared on Bluesky by")).toBeInTheDocument();
-    expect(screen.getByRole("article", { name: "Reply from @p50.bsky.social" })).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Reply from Person50" })).toBeInTheDocument();
     // Only the first 8 top-level replies until "Show all"
-    expect(screen.queryByRole("article", { name: "Reply from @p9.bsky.social" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("article", { name: "Reply from Person9" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show all 10 replies" }));
-    expect(screen.getByRole("article", { name: "Reply from @p10.bsky.social" })).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Reply from Person10" })).toBeInTheDocument();
     const link = screen.getAllByRole("link", { name: "link" })[0];
     expect(link).toHaveAttribute("rel", "noopener noreferrer nofollow ugc");
   });
 
   it("uses singular counts, avatars, and stops indenting deep replies", async () => {
     const deep = comment(3, { createdAt: "not a date" });
-    const mid = comment(2, { replies: [deep], author: { handle: "b.bsky.social", avatar: "https://cdn.bsky.app/a.jpg", isFrances: false } });
+    const mid = comment(2, { replies: [deep], author: { name: "Bea", handle: "b.bsky.social", avatar: "https://cdn.bsky.app/a.jpg", isFrances: false } });
     respond({ bluesky: thread([comment(1, { replies: [comment(4, { replies: [mid] })] })], { likeCount: 1, repostCount: 2 }), mentions: [] });
     const { container } = render(<PostDiscussion {...props} />);
     expect(await screen.findByText("4 replies on Bluesky")).toBeInTheDocument();

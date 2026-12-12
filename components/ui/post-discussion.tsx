@@ -152,7 +152,7 @@ function shortDate(iso: string) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-function Avatar({ src, handle, small = false }: { src?: string; handle: string; small?: boolean }) {
+function Avatar({ src, name, small = false }: { src?: string; name: string; small?: boolean }) {
   const size = small ? "h-8 w-8" : "h-10 w-10";
   if (src) {
     return (
@@ -173,7 +173,7 @@ function Avatar({ src, handle, small = false }: { src?: string; handle: string; 
       aria-hidden="true"
       className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-horchata-100 text-sm font-bold text-horchata-800 dark:bg-navy-700 dark:text-horchata-200`}
     >
-      {handle.charAt(0).toUpperCase()}
+      {name.charAt(0).toUpperCase()}
     </span>
   );
 }
@@ -182,17 +182,17 @@ function Comment({ comment, depth }: { comment: DiscussionComment; depth: number
   const { author } = comment;
   return (
     <li>
-      <article className={depth > 0 ? "flex gap-2 sm:gap-3" : "flex gap-3"} aria-label={`Reply from @${author.handle}`}>
-        <Avatar src={author.avatar} handle={author.handle} small={depth > 0} />
+      <article className={depth > 0 ? "flex gap-2 sm:gap-3" : "flex gap-3"} aria-label={`Reply from ${author.name}`}>
+        <Avatar src={author.avatar} name={author.name} small={depth > 0} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
             <a
               href={`https://bsky.app/profile/${author.handle}`}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="min-w-0 break-all font-semibold text-ink hover:underline"
+              className="min-w-0 break-words font-semibold text-ink hover:underline"
             >
-              @{author.handle}
+              {author.name}
               <span className="sr-only"> on Bluesky (opens in a new tab)</span>
             </a>
             {author.isFrances && (

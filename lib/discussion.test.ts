@@ -5,6 +5,7 @@ import {
   atUriToBlueskyUrl,
   blueskyUrlToAtUri,
   countComments,
+  firstName,
   discussionLinks,
   isPlatformUrl,
   postUrlVariants,
@@ -156,11 +157,12 @@ describe("threadToDiscussion", () => {
     expect(countComments(d.comments)).toBe(4);
   });
 
-  it("keeps only the handle, never the display name", () => {
-    const c = toComment(post("at://a/app.bsky.feed.post/1", { author: { did: "did:plc:x", handle: "x.bsky.social", displayName: "X Person" } }))!;
-    expect(c.author).toEqual({ handle: "x.bsky.social", avatar: undefined, isFrances: false });
+  it("keeps only the first name, falling back to the handle", () => {
+    const c = toComment(post("at://a/app.bsky.feed.post/1", { author: { did: "did:plc:x", handle: "x.bsky.social", displayName: "  ✨ María José Sánchez" } }))!;
+    expect(c.author).toEqual({ name: "María", handle: "x.bsky.social", avatar: undefined, isFrances: false });
+    expect(firstName(" ", "devon.example.com")).toBe("devon");
+    expect(firstName(undefined, "sam.bsky.social")).toBe("sam");
   });
-
   it("keeps going when fields are missing", () => {
     expect(atUriToBlueskyUrl("at://did:plc:a/app.bsky.feed.post/3x")).toBe("https://bsky.app/profile/did:plc:a/post/3x");
     const indexed = toComment(post("at://a/app.bsky.feed.post/1", { record: { text: "hi" }, indexedAt: "2026-12-05T00:00:00Z" }))!;

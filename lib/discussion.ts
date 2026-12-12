@@ -124,7 +124,7 @@ export function textSegments(text: string, facets: Facet[] = []): TextSegment[] 
 export interface DiscussionComment {
   uri: string;
   url: string;
-  author: { handle: string; avatar?: string; isFrances: boolean };
+  author: { name: string; handle: string; avatar?: string; isFrances: boolean };
   segments: TextSegment[];
   createdAt: string;
   likeCount: number;
@@ -178,6 +178,15 @@ function isHidden(post: BskyPostView): boolean {
   return labels.some((l) => HIDDEN_LABELS.has(l.val));
 }
 
+/**
+ * Just the first name: the first word of the Bluesky display name that has a
+ * letter or digit in it, or the first part of the handle when there's none.
+ */
+export function firstName(displayName: string | undefined, handle: string) {
+  const word = (displayName ?? "").trim().split(/\s+/).find((w) => /[\p{L}\p{N}]/u.test(w));
+  return word ?? handle.split(".")[0];
+}
+
 /** A Bluesky post as a comment, or null when it should stay hidden */
 export function toComment(post: BskyPostView): DiscussionComment | null {
   if (isHidden(post) || !post.record?.text?.trim()) return null;
@@ -185,6 +194,7 @@ export function toComment(post: BskyPostView): DiscussionComment | null {
     uri: post.uri,
     url: atUriToBlueskyUrl(post.uri, post.author.handle),
     author: {
+      name: firstName(post.author.displayName, post.author.handle),
       handle: post.author.handle,
       avatar: post.author.avatar,
       isFrances: post.author.did === BLUESKY_DID,
