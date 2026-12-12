@@ -188,6 +188,7 @@ New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `r
 
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
+- When you rename a script or move a file, run `npm run docs:check`. README.md stays evergreen: no versions, counts or feature lists, just links to the file that owns each fact.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
 
 ## Visual Regression 📸
@@ -211,6 +212,7 @@ npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
+npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)
