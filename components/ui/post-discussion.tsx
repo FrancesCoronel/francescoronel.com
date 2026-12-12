@@ -227,8 +227,8 @@ export function PostDiscussion({
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    // The section always renders, so the ref is set by the time effects run
+    const el = ref.current!;
     let cancelled = false;
 
     function load() {

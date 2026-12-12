@@ -11,7 +11,7 @@ function reply(uri: string, text: string) {
   };
 }
 
-function mockFetch({ linking = [] as { did: string; rkey: string }[], fail = false } = {}) {
+function mockFetch({ linking = [] as { did: string; rkey: string; collection?: string }[], fail = false, postsDown = false } = {}) {
   const calls: string[] = [];
   vi.stubGlobal(
     "fetch",
@@ -22,7 +22,8 @@ function mockFetch({ linking = [] as { did: string; rkey: string }[], fail = fal
       if (u.hostname === "constellation.microcosm.blue") {
         // Only the first variant and path has records, like real data
         const first = u.searchParams.get("target") === "https://francescoronel.com/posts/hello" && u.searchParams.get("path") === ".embed.external.uri";
-        return Response.json({ linking_records: first ? linking.map((l) => ({ ...l, collection: "app.bsky.feed.post" })) : [] });
+        if (u.searchParams.get("path")?.startsWith(".facets")) return new Response("busy", { status: 503 });
+        return Response.json({ linking_records: first ? linking.map((l) => ({ collection: "app.bsky.feed.post", ...l })) : [] });
       }
       if (u.pathname.endsWith("getPostThread")) {
         return Response.json({
@@ -34,8 +35,9 @@ function mockFetch({ linking = [] as { did: string; rkey: string }[], fail = fal
         });
       }
       if (u.pathname.endsWith("getPosts")) {
+        if (postsDown) return Response.json({});
         return Response.json({
-          posts: u.searchParams.getAll("uris").map((uri) => ({ uri, author: { did: "did:plc:b", handle: "b.bsky.social" }, record: { text: "sharing this", createdAt: "2026-12-02T00:00:00Z" } })),
+          posts: u.searchParams.getAll("uris").map((uri, i) => ({ uri, author: { did: "did:plc:b", handle: "b.bsky.social" }, record: { text: "sharing this", createdAt: `2026-12-0${i + 1}T00:00:00Z` } })),
         });
       }
       return new Response("not found", { status: 404 });
@@ -56,13 +58,24 @@ describe("GET /api/discussion/[slug]", () => {
   });
 
   it("finds Frances's own Bluesky post by its link and returns its replies, with other shares as mentions", async () => {
-    mockFetch({ linking: [{ did: "did:plc:b", rkey: "share" }, { did: BLUESKY_DID, rkey: "root" }] });
+    mockFetch({
+      linking: [
+        { did: "did:plc:b", rkey: "share" },
+        { did: BLUESKY_DID, rkey: "root" },
+        { did: "did:plc:c", rkey: "later" },
+        { did: "did:plc:d", rkey: "like", collection: "app.bsky.feed.like" },
+      ],
+    });
     const res = await call("hello");
     expect(res.headers.get("Cache-Control")).toContain("s-maxage=600");
     const body = await res.json();
     expect(body.bluesky.url).toBe("https://bsky.app/profile/francescoronel.bsky.social/post/root");
     expect(body.bluesky.comments.map((c: { uri: string }) => c.uri)).toEqual(["at://did:plc:a/app.bsky.feed.post/r1"]);
-    expect(body.mentions.map((c: { uri: string }) => c.uri)).toEqual(["at://did:plc:b/app.bsky.feed.post/share"]);
+    // Newest share first; likes aren't shares
+    expect(body.mentions.map((c: { uri: string }) => c.uri)).toEqual([
+      "at://did:plc:c/app.bsky.feed.post/later",
+      "at://did:plc:b/app.bsky.feed.post/share",
+    ]);
   });
 
   it("uses the Bluesky post named in frontmatter", async () => {
@@ -71,6 +84,11 @@ describe("GET /api/discussion/[slug]", () => {
     expect(calls.some((u) => u.includes(encodeURIComponent("at://francescoronel.bsky.social/app.bsky.feed.post/pinned")))).toBe(true);
     expect(body.bluesky.comments).toHaveLength(1);
     expect(body.mentions).toEqual([]);
+  });
+
+  it("leaves out mentions when Bluesky returns no posts", async () => {
+    mockFetch({ linking: [{ did: "did:plc:b", rkey: "share" }], postsDown: true });
+    expect(await (await call("hello")).json()).toEqual({ bluesky: null, mentions: [] });
   });
 
   it("returns an empty discussion when nothing links to the post", async () => {

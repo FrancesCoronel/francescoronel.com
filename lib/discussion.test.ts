@@ -111,6 +111,11 @@ describe("textSegments", () => {
       { index: { byteStart: 3, byteEnd: 99 }, features: [{ $type: "app.bsky.richtext.facet#link", uri: "https://x.com" }] },
     ];
     expect(textSegments("click here", facets)).toEqual([{ text: "click" }, { text: " here" }]);
+    const overlapping = [
+      { index: { byteStart: 0, byteEnd: 5 }, features: [{ $type: "app.bsky.richtext.facet#link", uri: "https://a.com" }] },
+      { index: { byteStart: 2, byteEnd: 7 }, features: [{ $type: "app.bsky.richtext.facet#link", uri: "https://b.com" }] },
+    ];
+    expect(textSegments("click here", overlapping)).toEqual([{ text: "click", href: "https://a.com" }, { text: " here" }]);
   });
 });
 
@@ -157,5 +162,30 @@ describe("threadToDiscussion", () => {
   it("falls back to the handle when there's no display name", () => {
     const c = toComment(post("at://a/app.bsky.feed.post/1", { author: { did: "did:plc:x", handle: "x.bsky.social", displayName: " " } }))!;
     expect(c.author.displayName).toBe("x.bsky.social");
+  });
+
+  it("keeps going when fields are missing", () => {
+    expect(atUriToBlueskyUrl("at://did:plc:a/app.bsky.feed.post/3x")).toBe("https://bsky.app/profile/did:plc:a/post/3x");
+    const indexed = toComment(post("at://a/app.bsky.feed.post/1", { record: { text: "hi" }, indexedAt: "2026-12-05T00:00:00Z" }))!;
+    expect(indexed.createdAt).toBe("2026-12-05T00:00:00Z");
+    expect(toComment(post("at://a/app.bsky.feed.post/2", { record: { text: "hi" } }))!.createdAt).toBe("");
+
+    const bare = threadToDiscussion({ thread: { $type: "app.bsky.feed.defs#threadViewPost", post: { uri: "at://a/app.bsky.feed.post/r", author: { did: "did:plc:a", handle: "a" }, record: { text: "root" } } } })!;
+    expect([bare.likeCount, bare.repostCount, bare.replyCount, bare.comments]).toEqual([0, 0, 0, []]);
+  });
+
+  it("breaks like ties by date and stops nesting past six levels", () => {
+    let deep: ReturnType<typeof node> = node(post("at://a/app.bsky.feed.post/d8"));
+    for (let i = 7; i >= 1; i--) deep = node(post(`at://a/app.bsky.feed.post/d${i}`), [deep]);
+    const d = threadToDiscussion({
+      thread: node(post("at://a/app.bsky.feed.post/root"), [
+        node(post("at://a/app.bsky.feed.post/new", { likeCount: 2, record: { text: "new", createdAt: "2026-12-02T00:00:00Z" } })),
+        node(post("at://a/app.bsky.feed.post/old", { likeCount: 2, record: { text: "old", createdAt: "2026-12-01T00:00:00Z" } })),
+        deep,
+      ]) as never,
+    })!;
+    expect(d.comments.slice(0, 2).map((c) => c.segments[0].text)).toEqual(["old", "new"]);
+    // d1 through d6 are kept; d7 and below are cut
+    expect(countComments(d.comments)).toBe(8);
   });
 });

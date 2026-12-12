@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { DiscussionComment, DiscussionResponse } from "@/lib/discussion";
 import { PostDiscussion } from "./post-discussion";
 
@@ -84,5 +84,52 @@ describe("PostDiscussion", () => {
     expect(await screen.findByRole("link", { name: /Share on Bluesky/ })).toBeInTheDocument();
     await vi.waitFor(() => expect(document.querySelector("[aria-busy=true]")).toBeNull());
     expect(screen.queryByText(/replies on Bluesky/)).not.toBeInTheDocument();
+  });
+
+  it("uses singular counts, avatars, and stops indenting deep replies", async () => {
+    const deep = comment(3, { createdAt: "not a date" });
+    const mid = comment(2, { replies: [deep], author: { handle: "b.bsky.social", displayName: "Bea", avatar: "https://cdn.bsky.app/a.jpg", isFrances: false } });
+    respond({
+      bluesky: { url: "https://bsky.app/profile/f/post/root", likeCount: 1, repostCount: 2, replyCount: 1, comments: [comment(1, { replies: [comment(4, { replies: [mid] })] })] },
+      mentions: [],
+    });
+    const { container } = render(<PostDiscussion {...props} />);
+    expect(await screen.findByText("4 replies on Bluesky")).toBeInTheDocument();
+    expect(screen.getByText("1 like")).toBeInTheDocument();
+    expect(screen.getByText("2 reposts")).toBeInTheDocument();
+    expect(container.querySelector('img[src="https://cdn.bsky.app/a.jpg"]')).toBeInTheDocument();
+    expect(container.querySelector('time[datetime="not a date"]')).toHaveTextContent("");
+    cleanup();
+
+    respond({ bluesky: { url: "https://bsky.app/x", likeCount: 0, repostCount: 0, replyCount: 1, comments: [comment(1)] }, mentions: [] });
+    render(<PostDiscussion {...props} />);
+    expect(await screen.findByText("1 reply on Bluesky")).toBeInTheDocument();
+  });
+
+  it("waits until the section is near the screen to load", async () => {
+    let callback: IntersectionObserverCallback = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          callback = cb;
+        }
+        observe() {}
+        disconnect = disconnect;
+      }
+    );
+    const fetchMock = respond({ bluesky: null, mentions: [] });
+    const { unmount } = render(<PostDiscussion {...props} />);
+    const fire = (isIntersecting: boolean) =>
+      act(() => callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver));
+
+    fire(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+    fire(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(disconnect).toHaveBeenCalled();
+    expect(await screen.findByText(/Nobody has started a thread/)).toBeInTheDocument();
+    unmount();
   });
 });
