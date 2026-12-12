@@ -78,4 +78,25 @@ describe("ReadingProgress", () => {
     render(<ReadingProgress />);
     expect(screen.queryByRole("status")).toBeNull();
   });
+
+  it("waves as soon as the end of the post body is on screen", () => {
+    setPage(0, 5000);
+    const end = document.createElement("span");
+    end.setAttribute("data-post-end", "");
+    document.body.appendChild(end);
+    let top = 3000;
+    vi.spyOn(end, "getBoundingClientRect").mockImplementation(() => ({ top }) as DOMRect);
+    render(<ReadingProgress />);
+    setPage(1000, 5000);
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.queryByRole("status")).toBeNull();
+    top = 900;
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("You read the whole thing");
+    end.remove();
+  });
 });

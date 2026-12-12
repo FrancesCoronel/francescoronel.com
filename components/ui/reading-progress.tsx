@@ -7,8 +7,10 @@ const WAVE_MS = 4000;
 
 /**
  * The reading progress bar on posts. Easter egg: the first time someone
- * scrolls to the very end, a small robot waves from the bottom of the screen
- * for a few seconds.
+ * scrolls to the end of the post itself (the `data-post-end` marker after the
+ * body, so tags, related posts and the footer don't have to be scrolled past),
+ * a small robot waves from the bottom of the screen for a few seconds. Pages
+ * without the marker fall back to the end of the page.
  */
 export function ReadingProgress() {
   const [progress, setProgress] = useState(0);
@@ -22,8 +24,12 @@ export function ReadingProgress() {
       setProgress(next);
       return next;
     };
+    const reachedEnd = (progress: number) => {
+      const end = document.querySelector("[data-post-end]");
+      return end ? end.getBoundingClientRect().top <= window.innerHeight : progress >= 99;
+    };
     const onScroll = () => {
-      if (measure() >= 99 && !waved) {
+      if (reachedEnd(measure()) && !waved) {
         waved = true;
         trackEvent("easter_egg", { name: "robot", trigger: "post_end" });
         setWaving(true);
