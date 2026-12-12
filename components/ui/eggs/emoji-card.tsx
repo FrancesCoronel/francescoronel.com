@@ -43,12 +43,12 @@ export function EmojiCard({ emoji, name }: { emoji: string; name: string }) {
       {open && (
         <span
           role="status"
-          className="absolute bottom-full left-1/2 z-40 mb-2 flex w-max max-w-[16rem] -translate-x-1/2 flex-col items-center whitespace-normal rounded-2xl border border-line bg-surface-raised px-4 py-3 text-center shadow-lg"
+          className="absolute bottom-full left-1/2 z-40 mb-2 flex w-max max-w-[11rem] -translate-x-1/2 flex-col items-center whitespace-normal rounded-2xl border border-line bg-surface-raised px-3 py-2 text-center shadow-lg"
         >
-          <span aria-hidden="true" className="text-4xl leading-none">
+          <span aria-hidden="true" className="text-3xl leading-none">
             {emoji}
           </span>
-          <span className="mt-2 text-sm font-semibold text-ink">{name}</span>
+          <span className="mt-1 text-2xs font-semibold leading-snug text-ink">{name}</span>
           <span className="font-mono text-2xs text-ink-muted">{codePoints(emoji)}</span>
         </span>
       )}
