@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
+import { OrangeTree } from "@/components/ui/eggs/orange-tree";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { PageHeader } from "@/components/ui/page-header";
 import { RightNow } from "@/components/ui/right-now";
@@ -68,8 +69,8 @@ const entries = [
         label: "Personal",
         items: [
           <>
-            Learning to grow two <strong>Washington navel orange trees</strong> 🍊
-            with Andrew. Still working on that green thumb.
+            Learning to grow two <strong>Washington navel orange trees</strong>{" "}
+            <OrangeTree /> with Andrew. Still working on that green thumb.
           </>,
           <>
             Spending most of my free time with Andrew and my corgis{" "}
