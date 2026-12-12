@@ -134,9 +134,9 @@ export function Footer() {
           >
             {footerNav.map((group) => (
               <div key={group.heading}>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-horchata-500">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-horchata-500">
                   {group.heading}
-                </h3>
+                </h2>
                 <ul className="mt-4 flex flex-col gap-3">
                   {group.links.map((link) => (
                     <li key={link.href}>
@@ -159,9 +159,9 @@ export function Footer() {
             so a page never asks for an email twice. */}
         <div className="[body:has(#newsletter)_&]:hidden mt-12 border-t border-horchata-200 pt-8 dark:border-navy-700 sm:mt-16 lg:mt-20 lg:flex lg:items-center lg:justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-navy-900 dark:text-horchata-100">
+            <h2 className="text-sm font-semibold text-navy-900 dark:text-horchata-100">
               Subscribe to my newsletter
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-navy-600 dark:text-white/60">
               Notes on building with AI agents, plus new essays and talks. No spam.
             </p>

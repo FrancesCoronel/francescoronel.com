@@ -103,11 +103,13 @@ Sentry org `fvcproductions`, project `fvcproductions`. Events are tagged with th
 - **Issue spiking in production**: one issue passes 25 events in an hour
 - **Site down or error surge**: the homepage uptime check fails twice in a row (checked every 5 minutes), or the whole site passes 50 errors in an hour
 
+The browser SDK loads only when a page throws (`lib/lazy-sentry.ts`, like Sentry's Loader Script in lazy mode): errors are buffered until it's ready, so pages that never throw skip its ~78 KB. Client performance traces are off as a result; Speed Insights covers Core Web Vitals.
+
 Noise from browser extensions and link scanners is filtered in `sentry.client.config.ts` (`ignoreErrors`, `denyUrls`). Add to that list rather than muting alerts.
 
 ### Analytics 📊
 
-Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vitals), loaded in `components/layout/analytics.tsx` only on Vercel. There is no Google Analytics; it was removed to save ~190 KB of script per page. The one exception is the Google tag for the Google Ads mentoring campaign (`components/layout/google-ads-tag.tsx`): it loads only on `/mentoring` and `/mentoring/thank-you`, only on the production deployment, and those two paths get a wider Content-Security-Policy in `next.config.ts`. Custom events go through `trackEvent()` in `lib/analytics.ts`, which queues them until Vercel's script loads and never throws.
+Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vitals), loaded in `components/layout/analytics.tsx` only on Vercel. There is no Google Analytics; it was removed to save ~190 KB of script per page. The Google Ads tag that ran on the mentoring pages was removed too (the campaign ended). `/mentoring/thank-you` still strips the attendee details cal.com puts in its URL before any script runs (`components/layout/booking-params-scrub.tsx`). Custom events go through `trackEvent()` in `lib/analytics.ts`, which queues them until Vercel's script loads and never throws.
 
 | Event | Fired by |
 |---|---|

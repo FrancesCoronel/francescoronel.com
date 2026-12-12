@@ -45,11 +45,16 @@ describe("ZoomableImage", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("opens with the Enter key only", () => {
+  it("opens with Enter or Space, like a native button", () => {
     const trigger = setup();
-    fireEvent.keyDown(trigger, { key: " " });
+    fireEvent.keyDown(trigger, { key: "a" });
     expect(screen.queryByRole("dialog")).toBeNull();
-    fireEvent.keyDown(trigger, { key: "Enter" });
+    fireEvent.keyDown(trigger, { key: " " });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("opens with the Enter key", () => {
+    fireEvent.keyDown(setup(), { key: "Enter" });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
