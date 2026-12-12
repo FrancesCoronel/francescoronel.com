@@ -2,6 +2,7 @@ import Image from "next/image";
 import { HolaGreeting } from "@/components/ui/eggs/hola-greeting";
 import { HEADSHOT } from "@/lib/metadata";
 import { EggButton } from "@/components/ui/egg-button";
+import { EmojiCard } from "@/components/ui/eggs/emoji-card";
 import type { Egg } from "@/lib/eggs";
 import { RightNow } from "@/components/ui/right-now";
 import { ActionCards } from "./action-cards";
@@ -11,20 +12,22 @@ type Descriptor = {
   emoji: string;
   /** Makes the emoji a button that starts an Easter egg. */
   egg?: { egg: Egg; trigger: string; label: string };
+  /** The emoji's Unicode name, shown with its code points when the emoji is pressed (unless it starts an egg). */
+  name: string;
 };
 
 const EGG_BUTTON = "inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none";
 
 const descriptors: Descriptor[] = [
-  { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻" },
-  { text: "Writer & Speaker on AI Adoption", emoji: "🎤" },
-  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭" },
-  { text: "Proud Peruvian-American", emoji: "🇵🇪", egg: { egg: "peru", trigger: "hero_flag", label: "Celebrate Peru" } },
-  { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉" },
+  { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻", name: "Woman technologist: medium skin tone" },
+  { text: "Writer & Speaker on AI Adoption", emoji: "🎤", name: "Microphone" },
+  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭", name: "Compass" },
+  { text: "Proud Peruvian-American", emoji: "🇵🇪", name: "Flag: Peru", egg: { egg: "peru", trigger: "hero_flag", label: "Celebrate Peru" } },
+  { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉", name: "Bridge at night" },
 ];
 
 /** Keeps the emoji on the same line as the last word, so it never wraps alone. */
-function withTrailingEmoji({ text, emoji, egg }: Descriptor) {
+function withTrailingEmoji({ text, emoji, egg, name }: Descriptor) {
   const i = text.lastIndexOf(" ");
   return (
     <>
@@ -36,9 +39,7 @@ function withTrailingEmoji({ text, emoji, egg }: Descriptor) {
             {emoji}
           </EggButton>
         ) : (
-          <span className="inline-block" aria-hidden="true">
-            {emoji}
-          </span>
+          <EmojiCard emoji={emoji} name={name} />
         )}
       </span>
     </>
