@@ -29,7 +29,7 @@ describe("OrangeTree", () => {
     render(<OrangeTree />);
     tap();
     expect(oranges()).toBe(1);
-    expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges. Keep tapping");
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges");
     tap();
     expect(oranges()).toBe(2);
     expect(trackEvent).toHaveBeenCalledTimes(1);

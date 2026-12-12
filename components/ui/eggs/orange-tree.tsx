@@ -58,7 +58,7 @@ export function OrangeTree() {
             ))}
           </span>
           <span role="status" className="mt-2 whitespace-nowrap text-sm font-semibold text-ink">
-            {oranges >= FULL ? "Harvest time 🧺" : `${oranges} of ${FULL} oranges. Keep tapping`}
+            {oranges >= FULL ? "Harvest time 🧺" : `${oranges} of ${FULL} oranges`}
           </span>
         </span>
       )}
