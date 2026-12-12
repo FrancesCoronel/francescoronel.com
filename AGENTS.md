@@ -118,19 +118,16 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
-| `easter_egg` | Any Easter egg (`components/ui/easter-eggs.tsx`), once each time it opens, with `name` (`corgis`, `peru`, `emoji`) and `trigger` (`konami`, `typed_name`, `paw_button`, `hero_flag`, `hero_wave`) |
+| `easter_egg` | The Peru confetti (`components/ui/easter-eggs.tsx`), once each time it opens, with `name` (`peru`) and `trigger` (`konami`, `typed_name`, `hero_flag`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 
 Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
 
 ### Easter Eggs 🐾
 
-`components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`) renders nothing until someone finds an egg, and each egg's code loads only then. Every egg has a button as well as a keyboard trigger, so all of them work on a phone: `<EggButton egg trigger>` (`components/ui/egg-button.tsx`) calls `triggerEgg()` from `lib/eggs.ts`.
+`components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`) renders nothing until someone finds an egg, and the egg's code loads only then. Every egg needs a button as well as a keyboard trigger so it works on a phone: `<EggButton egg trigger>` (`components/ui/egg-button.tsx`) calls `triggerEgg()` from `lib/eggs.ts`.
 - A one-time console greeting that points developers at the repo and agents at `/llms.txt`
-- **Corgis**: the Konami code, typing "luna" or "sueño" outside a form field, or the "Supervised by Luna and Sueño" button in the footer makes the illustrated portrait of Luna and Sueño pop up from the bottom of the screen (`components/ui/corgi-hello.tsx`; art by @alyssamariag, credited in the pop-up). Escape sends them home
-- **Peru**: tapping the 🇵🇪 flag in the homepage hero or typing "peru" drops red and white confetti with "¡Arriba Perú!" (`components/ui/shower.tsx`)
-- **Emoji**: tapping the 👋🏽 wave in the homepage hero or typing "emoji" drops a shower of emoji (same component)
-- The 404 page shows a cutout photo of Luna looking up
+- **Peru**: tapping the 🇵🇪 flag in the homepage hero, typing "peru" outside a form field, or the Konami code drops red and white confetti with "¡Arriba Perú!" (`components/ui/peru-confetti.tsx`)
 
 The "right now" chips (`components/ui/right-now.tsx`, on the homepage hero and `/now`) show Frances's local time and what the pups are probably doing at that hour, plus a Fiestas Patrias chip on July 28 and 29. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes.
 

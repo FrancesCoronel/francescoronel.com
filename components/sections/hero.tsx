@@ -56,12 +56,7 @@ export function Hero() {
           {/* Text content */}
           <div className="w-full flex-1 text-left">
             <h1 className="text-2xl font-black leading-[1.1] tracking-tight text-navy-900 dark:text-horchata-100 sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
-              Hi, I&apos;m <span className="whitespace-nowrap">
-                Frances!{" "}
-                <EggButton egg="emoji" trigger="hero_wave" label="Wave back" className={EGG_BUTTON}>
-                  👋🏽
-                </EggButton>
-              </span>
+              Hi, I&apos;m <span className="whitespace-nowrap">Frances! 👋🏽</span>
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">
