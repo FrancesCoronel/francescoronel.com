@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./orange-tree.module.css";
 
@@ -12,12 +12,23 @@ const SPOTS = [
 ];
 
 /**
- * Easter egg on /now: the 🍊 next to the orange trees line is a button. Each
+ * Easter egg on /now: the 🍊 next to the orange trees line (and the orange
+ * trees "right now" chip, which passes its own children and label) is a button. Each
  * press grows one more orange on a small tree at the bottom of the screen, and
  * the fifth is harvest time. The tree is decorative; a polite status line says
  * how many oranges there are.
  */
-export function OrangeTree() {
+export function OrangeTree({
+  children = "🍊",
+  label = "Grow an orange",
+  trigger = "now_orange",
+  className = "inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none",
+}: {
+  children?: ReactNode;
+  label?: string;
+  trigger?: string;
+  className?: string;
+}) {
   const [oranges, setOranges] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -34,15 +45,15 @@ export function OrangeTree() {
     <>
       <button
         type="button"
-        aria-label="Grow an orange"
-        className="inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none"
+        aria-label={label}
+        className={className}
         onClick={() => {
-          if (!open) trackEvent("easter_egg", { name: "orange_tree", trigger: "now_orange" });
+          if (!open) trackEvent("easter_egg", { name: "orange_tree", trigger });
           setOpen(true);
           setOranges((n) => (n >= FULL ? 1 : n + 1));
         }}
       >
-        🍊
+        {children}
       </button>
       {open && (
         <span

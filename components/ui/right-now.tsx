@@ -1,7 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { RIGHT_NOW, pupChip, timeChip, type NowChip } from "@/lib/right-now";
+import { OrangeTree } from "@/components/ui/eggs/orange-tree";
+
+const CHIP = "inline-flex items-center gap-1.5 rounded-2xl border border-line bg-surface-raised px-3 py-1 text-2xs text-ink";
+const EGG_CHIP = `${CHIP} transition-transform hover:-translate-y-0.5 hover:border-horchata-700 dark:hover:border-accent-light active:scale-95 motion-reduce:transition-none`;
+
+/** Chips that are also Easter eggs, keyed by their emoji. */
+const EGG_CHIPS: Record<string, (content: ReactNode, text: string) => ReactNode> = {
+  "🍊": (content, text) => (
+    <OrangeTree label={`${text}. Grow an orange`} trigger="now_chip" className={EGG_CHIP}>
+      {content}
+    </OrangeTree>
+  ),
+};
 
 /**
  * Small "right now" chips: Frances's local time, what the pups are doing and
@@ -26,15 +39,24 @@ export function RightNow({ compact = false, className = "" }: { compact?: boolea
 
   return (
     <ul aria-label="Right now" className={`flex flex-wrap gap-2 ${className}`}>
-      {chips.map((chip) => (
-        <li
-          key={chip.text}
-          className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-surface-raised px-3 py-1 text-2xs text-ink"
-        >
-          <span aria-hidden="true">{chip.emoji}</span>
-          {chip.text}
-        </li>
-      ))}
+      {chips.map((chip) => {
+        const content = (
+          <>
+            <span aria-hidden="true">{chip.emoji}</span>
+            {chip.text}
+          </>
+        );
+        const egg = EGG_CHIPS[chip.emoji];
+        return egg ? (
+          <li key={chip.text} className="inline-flex">
+            {egg(content, chip.text)}
+          </li>
+        ) : (
+          <li key={chip.text} className={CHIP}>
+            {content}
+          </li>
+        );
+      })}
     </ul>
   );
 }

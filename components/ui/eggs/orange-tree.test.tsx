@@ -59,4 +59,17 @@ describe("OrangeTree", () => {
     tap();
     expect(oranges()).toBe(1);
   });
+
+  it("can wrap a chip with its own label and trigger", () => {
+    render(
+      <OrangeTree label="Oranges. Grow an orange" trigger="now_chip" className="chip">
+        Oranges
+      </OrangeTree>
+    );
+    const button = screen.getByRole("button", { name: "Oranges. Grow an orange" });
+    expect(button).toHaveClass("chip");
+    expect(button).toHaveTextContent("Oranges");
+    fireEvent.click(button);
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "orange_tree", trigger: "now_chip" });
+  });
 });
