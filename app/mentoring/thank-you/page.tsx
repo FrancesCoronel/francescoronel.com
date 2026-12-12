@@ -4,7 +4,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
-import { BookingParamsScrub, GoogleAdsTag, googleAdsTagEnabled } from "@/components/layout/google-ads-tag";
+import { BookingParamsScrub } from "@/components/layout/booking-params-scrub";
 import { buttonClasses } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -110,8 +110,6 @@ export default function MentoringThankYouPage() {
       </section>
 
       <ConnectCTA variant="follow" />
-      {/* Reports the booking to Google Ads at the price of the session that was booked */}
-      <GoogleAdsTag enabled={googleAdsTagEnabled()} purchase={{ halfHour: 30, hour: 65 }} />
     </div>
   );
 }
