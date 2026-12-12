@@ -48,7 +48,9 @@ export function discussionLinks(frontmatter: Partial<Record<keyof DiscussionLink
 
 /** `https://bsky.app/profile/<handle or did>/post/<rkey>` to an at:// URI, or null */
 export function blueskyUrlToAtUri(url: string): string | null {
-  const m = url.match(/^https:\/\/bsky\.app\/profile\/([A-Za-z0-9.:_-]+)\/post\/([A-Za-z0-9]+)\/?$/);
+  // Accept what isPlatformUrl accepts: www.bsky.app, a query string or a fragment
+  if (!isPlatformUrl("bluesky", url)) return null;
+  const m = new URL(url).pathname.match(/^\/profile\/([A-Za-z0-9.:_-]+)\/post\/([A-Za-z0-9]+)\/?$/);
   return m ? `at://${m[1]}/app.bsky.feed.post/${m[2]}` : null;
 }
 

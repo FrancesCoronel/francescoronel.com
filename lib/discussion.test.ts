@@ -60,6 +60,9 @@ describe("Bluesky URLs", () => {
     expect(blueskyUrlToAtUri("https://bsky.app/profile/francescoronel.bsky.social/post/3abc")).toBe(
       "at://francescoronel.bsky.social/app.bsky.feed.post/3abc"
     );
+    expect(blueskyUrlToAtUri("https://www.bsky.app/profile/a.bsky.social/post/3abc?ref=share#x")).toBe(
+      "at://a.bsky.social/app.bsky.feed.post/3abc"
+    );
     expect(blueskyUrlToAtUri("https://bsky.app/profile/x")).toBeNull();
     expect(blueskyUrlToAtUri("https://evil.example/profile/a/post/b")).toBeNull();
     expect(atUriToBlueskyUrl("at://did:plc:a/app.bsky.feed.post/3x", "a.bsky.social")).toBe(
