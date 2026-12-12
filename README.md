@@ -17,7 +17,7 @@ My personal website, fully self-owned and prompt-driven: a Next.js site with MDX
 | Content | MDX posts in [`content/posts/`](./content/posts/) and JSON data in [`content/`](./content/) |
 | Search | Pagefind, built from the rendered pages after each build |
 | Images | Vercel Blob |
-| Email | Resend (newsletter with double opt-in, contact and invite forms) |
+| Forms and email | Resend for the newsletter (double opt-in) and the speaking invite form; Formspree for the contact form |
 | Analytics and errors | Vercel Analytics, Speed Insights and Sentry |
 | Tests | Vitest, Storybook, Playwright, axe and Lighthouse |
 
