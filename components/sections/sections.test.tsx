@@ -10,6 +10,7 @@ import { ConnectCTA } from "./connect-cta";
 import { CredentialsMarquee } from "./credentials-marquee";
 import { Hero } from "./hero";
 import { LanguagesSection } from "./languages-section";
+import { LIFE_PHOTOS, LifeSection } from "./life-section";
 import { MemojiSection } from "./memoji-section";
 import { NewsletterCTA } from "./newsletter-cta";
 import { OrganizationsPreview } from "./organizations-preview";
@@ -188,6 +189,30 @@ describe("LanguagesSection", () => {
     expect(screen.getByText("French")).toBeInTheDocument();
     expect(screen.getByText("Basic")).toBeInTheDocument();
     expect(screen.queryByText("English")).toBeNull();
+  });
+});
+
+describe("LifeSection", () => {
+  it("renders every photo of Frances and Andrew with a caption, in a scrollable list keyboard users can reach", () => {
+    render(<LifeSection />);
+    const list = screen.getByRole("list", { name: "Photos of Frances and Andrew" });
+    expect(list).toHaveAttribute("tabindex", "0");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(LIFE_PHOTOS.length);
+    expect(screen.getByText("Pride with Luna 🏳️‍🌈")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Andrew & Me ❤️" })).toBeInTheDocument();
+  });
+
+  it("only sets an object position when a photo has a focus point", () => {
+    render(
+      <LifeSection
+        photos={[
+          { src: "/a.jpg", alt: "A", caption: "A", width: 10, height: 10, focus: "10% 20%" },
+          { src: "/b.jpg", alt: "B", caption: "B", width: 10, height: 10 },
+        ]}
+      />,
+    );
+    expect(screen.getByAltText("A")).toHaveStyle({ objectPosition: "10% 20%" });
+    expect(screen.getByAltText("B").getAttribute("style") ?? "").not.toContain("object-position");
   });
 });
 
