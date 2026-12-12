@@ -32,7 +32,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 ### Content System 📝
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
-- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source
+- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
@@ -49,7 +49,7 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 - **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/mentoring/thank-you` (noindex page cal.com redirects to after a paid booking), `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`
 - **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
-- **Route handlers**: `/feed` (RSS), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
+- **Route handlers**: `/feed` (RSS), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
 
@@ -79,6 +79,15 @@ Zero client-side content payload — works great even on 3G
 ### Link Preview Cards 🔗
 
 A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
+
+### Discussion Under Posts 💬
+
+Every article post ends with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once a reader scrolls near it, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN), which shows:
+- **Bluesky replies**: the thread under Frances's own Bluesky post that links to the blog post, found through Constellation's backlinks index (`constellation.microcosm.blue`, data from January 2025 on), or the post named in `bluesky:` frontmatter, which wins. Replies she hid with Bluesky's "hide reply" and posts with moderation labels stay off the site
+- **Shared on Bluesky by**: other people's posts that link to it
+- **LinkedIn and Substack** as links only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. Add `linkedin:` and `substack:` frontmatter with the post's URL there after sharing; without them the section offers share links instead
+
+Link the full `francescoronel.com/posts/<slug>` URL when sharing on Bluesky (not a shortener like lnkd.in) so the thread is found automatically. `lib/discussion.ts` holds the parsing and moderation logic.
 
 ### MDX Sanitization 🧹
 

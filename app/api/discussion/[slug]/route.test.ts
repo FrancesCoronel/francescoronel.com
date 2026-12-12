@@ -1,0 +1,87 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { BLUESKY_DID } from "@/lib/discussion";
+import { GET } from "./route";
+
+
+function reply(uri: string, text: string) {
+  return {
+    $type: "app.bsky.feed.defs#threadViewPost",
+    post: { uri, author: { did: "did:plc:a", handle: "a.bsky.social" }, record: { text, createdAt: "2026-12-01T00:00:00Z" }, likeCount: 0 },
+    replies: [],
+  };
+}
+
+function mockFetch({ linking = [] as { did: string; rkey: string }[], fail = false } = {}) {
+  const calls: string[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      calls.push(url);
+      if (fail) throw new Error("network");
+      const u = new URL(url);
+      if (u.hostname === "constellation.microcosm.blue") {
+        // Only the first variant and path has records, like real data
+        const first = u.searchParams.get("target") === "https://francescoronel.com/posts/hello" && u.searchParams.get("path") === ".embed.external.uri";
+        return Response.json({ linking_records: first ? linking.map((l) => ({ ...l, collection: "app.bsky.feed.post" })) : [] });
+      }
+      if (u.pathname.endsWith("getPostThread")) {
+        return Response.json({
+          thread: {
+            $type: "app.bsky.feed.defs#threadViewPost",
+            post: { uri: u.searchParams.get("uri"), author: { did: BLUESKY_DID, handle: "francescoronel.bsky.social" }, record: { text: "new post" }, likeCount: 3 },
+            replies: [reply("at://did:plc:a/app.bsky.feed.post/r1", "great read")],
+          },
+        });
+      }
+      if (u.pathname.endsWith("getPosts")) {
+        return Response.json({
+          posts: u.searchParams.getAll("uris").map((uri) => ({ uri, author: { did: "did:plc:b", handle: "b.bsky.social" }, record: { text: "sharing this", createdAt: "2026-12-02T00:00:00Z" } })),
+        });
+      }
+      return new Response("not found", { status: 404 });
+    })
+  );
+  return calls;
+}
+
+const call = (slug: string, qs = "") =>
+  GET(new Request(`https://francescoronel.com/api/discussion/${slug}${qs}`), { params: Promise.resolve({ slug }) });
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("GET /api/discussion/[slug]", () => {
+  it("rejects slugs that aren't post slugs", async () => {
+    mockFetch();
+    expect((await call("../etc")).status).toBe(400);
+  });
+
+  it("finds Frances's own Bluesky post by its link and returns its replies, with other shares as mentions", async () => {
+    mockFetch({ linking: [{ did: "did:plc:b", rkey: "share" }, { did: BLUESKY_DID, rkey: "root" }] });
+    const res = await call("hello");
+    expect(res.headers.get("Cache-Control")).toContain("s-maxage=600");
+    const body = await res.json();
+    expect(body.bluesky.url).toBe("https://bsky.app/profile/francescoronel.bsky.social/post/root");
+    expect(body.bluesky.comments.map((c: { uri: string }) => c.uri)).toEqual(["at://did:plc:a/app.bsky.feed.post/r1"]);
+    expect(body.mentions.map((c: { uri: string }) => c.uri)).toEqual(["at://did:plc:b/app.bsky.feed.post/share"]);
+  });
+
+  it("uses the Bluesky post named in frontmatter", async () => {
+    const calls = mockFetch();
+    const body = await (await call("hello", `?bsky=${encodeURIComponent("https://bsky.app/profile/francescoronel.bsky.social/post/pinned")}`)).json();
+    expect(calls.some((u) => u.includes(encodeURIComponent("at://francescoronel.bsky.social/app.bsky.feed.post/pinned")))).toBe(true);
+    expect(body.bluesky.comments).toHaveLength(1);
+    expect(body.mentions).toEqual([]);
+  });
+
+  it("returns an empty discussion when nothing links to the post", async () => {
+    mockFetch();
+    expect(await (await call("hello")).json()).toEqual({ bluesky: null, mentions: [] });
+  });
+
+  it("stays up when Bluesky and Constellation are down", async () => {
+    mockFetch({ fail: true });
+    const res = await call("hello", `?bsky=${encodeURIComponent("https://bsky.app/profile/x/post/y")}`);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ bluesky: null, mentions: [] });
+  });
+});

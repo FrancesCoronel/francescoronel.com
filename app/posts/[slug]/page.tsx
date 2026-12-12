@@ -36,6 +36,7 @@ import nailedItContestants from "@/content/nailed-it-contestants.json";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 import { LogoImage } from "@/components/ui/logo-image";
+import { PostDiscussion } from "@/components/ui/post-discussion";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -711,6 +712,14 @@ export default async function PostPage({ params }: PageProps) {
             </svg>
           </Link>
         </div>
+
+        {/* Bluesky replies and where the post was shared */}
+        <PostDiscussion
+          slug={post.slug}
+          title={post.title}
+          url={`${siteConfig.siteUrl}/posts/${post.slug}`}
+          links={post.discussion}
+        />
 
         {/* Prev / Next */}
         <div className="mt-10">
