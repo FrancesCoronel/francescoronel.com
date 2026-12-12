@@ -200,6 +200,7 @@ describe("LifeSection", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(LIFE_PHOTOS.length);
     expect(screen.getByText("Pride with Luna 🏳️‍🌈")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Andrew & Me ❤️" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Andrew" })).toHaveAttribute("href", "https://andrewtrodriguez.com/");
   });
 
   it("only sets an object position when a photo has a focus point", () => {

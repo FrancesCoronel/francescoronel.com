@@ -15,7 +15,7 @@ export const LIFE_PHOTOS: LifePhoto[] = [
   { src: "/images/life/sunset-beach.jpg", alt: "Frances and Andrew smiling on the beach at sunset", caption: "Sunset on the coast 🌅", width: 1200, height: 859, focus: "70% 60%" },
   { src: "/images/life/pride-luna.jpg", alt: "Frances in a rainbow flower crown next to Andrew, who is holding Luna the corgi at Pride", caption: "Pride with Luna 🏳️‍🌈", width: 1200, height: 801, focus: "50% 40%" },
   { src: "/images/life/yosemite.jpg", alt: "Frances and Andrew in winter jackets in front of El Capitan in Yosemite", caption: "Yosemite in winter 🏔️", width: 1200, height: 1200, focus: "50% 70%" },
-  { src: "/images/life/usc-commencement.jpg", alt: "Frances with Andrew in his USC doctoral cap and gown", caption: "USC commencement 🎓", width: 1200, height: 1200 },
+  { src: "/images/life/usc-commencement.jpg", alt: "Frances with Andrew in his USC doctoral cap and gown", caption: "Andrew's Ph.D. at USC 🎓", width: 1200, height: 1200 },
   { src: "/images/life/central-park.jpg", alt: "Frances and Andrew by the lake in Central Park with the Manhattan skyline behind them", caption: "Central Park, New York 🗽", width: 1200, height: 904, focus: "50% 70%" },
   { src: "/images/life/wine-country.jpg", alt: "Andrew and Frances at a vineyard picnic table, Frances holding a bottle of grape juice", caption: "Grape juice in wine country 🍇", width: 1200, height: 900, focus: "40% 50%" },
   { src: "/images/life/gala.jpg", alt: "Andrew in a tuxedo and Frances in a navy gown, dressed up for a night out", caption: "Dressed up for a gala ✨", width: 900, height: 1200, focus: "50% 30%" },
@@ -35,7 +35,16 @@ export function LifeSection({ photos = LIFE_PHOTOS }: LifeSectionProps) {
       <div className="mx-auto max-w-[var(--container-max)] px-6">
         <SectionHeader label="Outside Work" title="Andrew & Me ❤️" />
         <p className="mt-3 max-w-2xl text-ink-muted">
-          My partner Andrew and I, out exploring together.
+          My partner{" "}
+          <a
+            href="https://andrewtrodriguez.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-horchata-700 underline underline-offset-2 hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300"
+          >
+            Andrew
+          </a>{" "}
+          and I, out exploring together.
         </p>
       </div>
       <ul
