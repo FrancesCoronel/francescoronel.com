@@ -1,0 +1,13 @@
+# Known gitleaks findings in old commits, listed by fingerprint (commit:file:rule:line).
+# Two Vercel Blob read-write tokens hardcoded in the April 2026 blob migration
+# scripts. The old store was deleted, and the current store's token was rotated on
+# 2026-11-29. New leaks still fail the scan.
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/check-missing-blobs.mjs:generic-api-key:2
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/check-missing-blobs.mjs:generic-api-key:3
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/copy-gap-blobs.mjs:generic-api-key:5
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/copy-gap-blobs.mjs:generic-api-key:6
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/copy-remaining-blobs.mjs:generic-api-key:7
+589db6ebca27812e1882ab0782df53681e2b6bf8:scripts/delete-old-store.mjs:generic-api-key:3
+7327f0bb9fc1fffa6eb0bf850623a6d676eec467:scripts/fix-remaining-blobs.mjs:generic-api-key:5
+7327f0bb9fc1fffa6eb0bf850623a6d676eec467:scripts/migrate-blob-store.mjs:generic-api-key:16
+7327f0bb9fc1fffa6eb0bf850623a6d676eec467:scripts/migrate-blob-store.mjs:generic-api-key:17
