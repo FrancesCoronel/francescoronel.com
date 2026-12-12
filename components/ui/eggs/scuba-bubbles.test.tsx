@@ -36,4 +36,17 @@ describe("ScubaBubbles", () => {
     act(() => vi.advanceTimersByTime(3600));
     expect(screen.queryByTestId("scuba-bubbles")).toBeNull();
   });
+
+  it("can wrap a chip with its own label and trigger", () => {
+    render(
+      <ScubaBubbles label="Diving. Blow bubbles" trigger="now_chip" className="chip">
+        Diving
+      </ScubaBubbles>
+    );
+    const button = screen.getByRole("button", { name: "Diving. Blow bubbles" });
+    expect(button).toHaveClass("chip");
+    expect(button).toHaveTextContent("Diving");
+    fireEvent.click(button);
+    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "scuba", trigger: "now_chip" });
+  });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./scuba-bubbles.module.css";
 
@@ -8,12 +8,23 @@ const SHOW_MS = 3600;
 const BUBBLES = 18;
 
 /**
- * Easter egg on /now: the 🤿 next to the Divemaster line is a button, and
+ * Easter egg on /now: the 🤿 next to the Divemaster line (and the Divemaster
+ * "right now" chip, which passes its own children and label) is a button, and
  * pressing it sends bubbles up the screen. Decorative: the bubbles are hidden
  * from screen readers and from people who prefer reduced motion, who get only
  * the short message.
  */
-export function ScubaBubbles() {
+export function ScubaBubbles({
+  children = "🤿",
+  label = "Blow bubbles",
+  trigger = "now_mask",
+  className = "inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none",
+}: {
+  children?: ReactNode;
+  label?: string;
+  trigger?: string;
+  className?: string;
+}) {
   const [diving, setDiving] = useState(false);
 
   useEffect(() => {
@@ -26,15 +37,15 @@ export function ScubaBubbles() {
     <>
       <button
         type="button"
-        aria-label="Blow bubbles"
-        className="inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none"
+        aria-label={label}
+        className={className}
         onClick={() => {
           if (diving) return;
-          trackEvent("easter_egg", { name: "scuba", trigger: "now_mask" });
+          trackEvent("easter_egg", { name: "scuba", trigger });
           setDiving(true);
         }}
       >
-        🤿
+        {children}
       </button>
       {diving && (
         <span className="pointer-events-none fixed inset-0 z-50 block overflow-hidden" data-testid="scuba-bubbles">

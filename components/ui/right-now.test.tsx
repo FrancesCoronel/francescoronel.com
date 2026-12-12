@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RightNow } from "./right-now";
+
+vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -39,5 +41,12 @@ describe("RightNow", () => {
     render(<RightNow compact />);
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.queryByText("Growing two navel orange trees")).toBeNull();
+  });
+
+  it("turns the Divemaster chip into the scuba bubbles button", () => {
+    render(<RightNow />);
+    const chip = screen.getByRole("button", { name: "Working toward PADI Divemaster. Blow bubbles" });
+    fireEvent.click(chip);
+    expect(screen.getByRole("status")).toHaveTextContent("Blub blub");
   });
 });
