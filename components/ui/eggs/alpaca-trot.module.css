@@ -1,0 +1,64 @@
+/* Easter egg on /speaking: an alpaca with a mic trots across the bottom of the screen. Only transform and opacity animate. */
+@keyframes trot {
+  from {
+    transform: translate3d(-6rem, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 2rem), 0, 0);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translate3d(0, -0.5rem, 0) rotate(-4deg);
+  }
+}
+
+@keyframes fade {
+  0%, 100% {
+    opacity: 0;
+  }
+  10%, 85% {
+    opacity: 1;
+  }
+}
+
+.runner {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  font-size: 3.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  animation: trot 4s linear forwards;
+  will-change: transform;
+}
+
+.hop {
+  display: inline-block;
+  animation: hop 0.4s ease-in-out infinite;
+}
+
+.flip {
+  /* The alpaca emoji faces left, so flip it to face the way it runs */
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.mic {
+  margin-left: -0.75rem;
+  font-size: 1.5rem;
+}
+
+.message {
+  animation: fade 4s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    display: none;
+  }
+  .message {
+    animation: none;
+  }
+}
