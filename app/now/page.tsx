@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { PageHeader } from "@/components/ui/page-header";
 import { RightNow } from "@/components/ui/right-now";
+import { ScubaBubbles } from "@/components/ui/eggs/scuba-bubbles";
 
 export const metadata: Metadata = buildMetadata({
   title: "Now",
@@ -77,7 +78,8 @@ const entries = [
             the house.
           </>,
           <>
-            Still working toward my <strong>PADI Divemaster</strong> 🤿, with the
+            Still working toward my <strong>PADI Divemaster</strong>{" "}
+            <ScubaBubbles />, with the
             instructor development course (IDC) on deck for next year.
           </>,
         ],
