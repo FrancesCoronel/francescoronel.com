@@ -74,13 +74,14 @@ export function ThemeToggle() {
         )}
       </button>
       {bedtime &&
-        // In a portal so the mobile menu, which has its own stacking context, can't trap it
+        // In a portal so the mobile menu, which has its own stacking context, can't trap it.
+        // It wraps on narrow phones and stays clear of the iPhone home bar.
         createPortal(
           <p
             role="status"
-            className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
+            className="pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl text-center text-balance border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
           >
-            Luna says it&apos;s late. Go to bed 🌙
+            Luna says it&apos;s late. <span className="inline-block">Go to bed 🌙</span>
           </p>,
           document.body,
         )}
