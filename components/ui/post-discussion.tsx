@@ -290,7 +290,7 @@ export function PostDiscussion({ slug, links = {} }: { slug: string; links?: Dis
   const hasLinks = Boolean(blueskyUrl || shown.linkedin || shown.substack);
 
   return (
-    <section id={DISCUSSION_ID} aria-labelledby="discussion-heading" className="mt-10 scroll-mt-24">
+    <section id={DISCUSSION_ID} aria-labelledby="discussion-heading" className="mt-10">
       <SectionHeader id="discussion-heading" label="Discussion" title="Join the Conversation 💬" size="sm" />
       <p className="mt-3 text-base leading-relaxed text-ink-muted">
         {hasLinks
