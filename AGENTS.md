@@ -82,12 +82,14 @@ A bare URL on its own line in a post renders as a preview card (`components/ui/l
 
 ### Discussion Under Posts 💬
 
-Every article post ends with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once a reader scrolls near it, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN), which shows:
+Article posts end with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once a reader scrolls near it, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN), which shows:
 - **Bluesky replies**: the thread under Frances's own Bluesky post that links to the blog post, found through Constellation's backlinks index (`constellation.microcosm.blue`, data from January 2025 on), or the post named in `bluesky:` frontmatter, which wins. Replies she hid with Bluesky's "hide reply" and posts with moderation labels stay off the site
 - **Shared on Bluesky by**: other people's posts that link to it
-- **LinkedIn and Substack** as links only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. Add `linkedin:` and `substack:` frontmatter with the post's URL there after sharing; without them the section offers share links instead
+- **LinkedIn and Substack** as buttons only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. A button appears only once `linkedin:` or `substack:` frontmatter points at the live post there; there are no generic share buttons
 
-Link the full `francescoronel.com/posts/<slug>` URL when sharing on Bluesky (not a shortener like lnkd.in) so the thread is found automatically. `lib/discussion.ts` holds the parsing and moderation logic.
+A post with no Bluesky thread, no shares and no links renders nothing. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
+
+**Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
 ### MDX Sanitization 🧹
 
@@ -237,7 +239,7 @@ npm run chromatic        # upload to Chromatic for visual regression
    - Claude will (`/publish-post`): fill missing frontmatter (excerpt, slug, date), suggest categories/tags, upload any local images to Vercel Blob, ensure MDX is valid
 3. **Commit** with `/commit`
 4. **Deploy** with `/deploy` (pushes to main → Vercel auto-deploys)
-5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to and Buffer drafts for LinkedIn and Substack
+5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to, a Bluesky post, and Buffer drafts for LinkedIn and Substack
    - A Slack reminder lists the manual steps: review the Buffer drafts, republish flagship essays as a LinkedIn Newsletter issue, share on Reddit by hand
 
 ### Cross-posting setup
@@ -247,6 +249,11 @@ Each platform is skipped when its secret isn't set, and one failing doesn't bloc
 **dev.to**
 - Secret: `DEVTO_API_KEY` (dev.to → Settings → Extensions → DEV Community API Keys)
 - Script: `scripts/crosspost-devto.js` — strips MDX syntax, sets canonical URL, maps tags
+
+**Bluesky**
+- Secret: `BLUESKY_APP_PASSWORD` (bsky.app → Settings → Privacy and security → App passwords). Optional variable `BLUESKY_HANDLE` (default `francescoronel.bsky.social`)
+- Script: `scripts/crosspost-bluesky.js` — waits for the post to go live, then posts the intro (`social:` or the excerpt) plus the full post URL with a link card and the featured image as its thumbnail. Posts right away, no draft step, so its replies show under the blog post
+- Preview without posting: `node scripts/crosspost-bluesky.js content/posts/<slug>.mdx --dry-run`
 
 **LinkedIn and Substack (via Buffer)**
 - Secret: `BUFFER_API_KEY` (publish.buffer.com/settings/api); connect the channels in Buffer once

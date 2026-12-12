@@ -141,6 +141,8 @@ export interface DiscussionResponse {
   bluesky: BlueskyDiscussion | null;
   /** Other people's Bluesky posts that link to the blog post */
   mentions: DiscussionComment[];
+  /** Share links that override the post's frontmatter (only the preview mock sets these) */
+  links?: DiscussionLinks;
 }
 
 /* The parts of Bluesky's API responses this file reads */
@@ -230,12 +232,4 @@ export function threadToDiscussion(res: BskyThreadResponse): BlueskyDiscussion |
 /** Total comments in a tree, replies included */
 export function countComments(comments: DiscussionComment[]): number {
   return comments.reduce((n, c) => n + 1 + countComments(c.replies), 0);
-}
-
-/** Share links for when a post hasn't been discussed anywhere yet */
-export function shareLinks(title: string, url: string) {
-  return {
-    bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-  };
 }

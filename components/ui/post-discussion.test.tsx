@@ -29,18 +29,46 @@ function respond(data: DiscussionResponse | null) {
   return fetchMock;
 }
 
-const props = { slug: "hello", title: "Hello", url: "https://francescoronel.com/posts/hello" };
+const props = { slug: "hello" };
 
 describe("PostDiscussion", () => {
-  it("offers share links when nobody has discussed the post", async () => {
+  it("renders nothing when the post hasn't been shared anywhere", async () => {
     const fetchMock = respond({ bluesky: null, mentions: [] });
-    render(<PostDiscussion {...props} />);
+    const { container } = render(<PostDiscussion {...props} />);
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/discussion/hello"));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shows only the platforms with a live post, and invites the first reply", async () => {
+    respond({ bluesky: { url: "https://bsky.app/profile/f/post/root", likeCount: 0, repostCount: 0, replyCount: 0, comments: [] }, mentions: [] });
+    render(<PostDiscussion {...props} links={{ linkedin: "https://www.linkedin.com/feed/update/1" }} />);
     expect(screen.getByRole("heading", { name: /Join the Conversation/ })).toBeInTheDocument();
-    expect(await screen.findByText(/Nobody has started a thread/)).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith("/api/discussion/hello");
-    expect(screen.getByRole("link", { name: /Share on Bluesky/ })).toHaveAttribute("href", expect.stringContaining("bsky.app/intent/compose"));
-    expect(screen.getByRole("link", { name: /Share on LinkedIn/ })).toHaveAttribute("href", expect.stringContaining("share-offsite"));
+    expect(await screen.findByText("No replies yet. Be the first on Bluesky!")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Reply on Bluesky/ })).toHaveAttribute("href", "https://bsky.app/profile/f/post/root");
+    expect(screen.getByRole("link", { name: /Comment on LinkedIn/ })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Substack/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/replies on Bluesky/)).not.toBeInTheDocument();
+  });
+
+  it("shows other people's shares even without a thread", async () => {
+    respond({ bluesky: null, mentions: [comment(7)] });
+    render(<PostDiscussion {...props} />);
+    expect(await screen.findByText("People are sharing this one on Bluesky.")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Reply on Bluesky/ })).not.toBeInTheDocument();
+  });
+
+  it("asks for the sample discussion with ?discussion=mock and uses its links", async () => {
+    window.history.replaceState(null, "", "/posts/hello?discussion=mock");
+    const fetchMock = respond({ bluesky: null, mentions: [], links: { substack: "https://substack.com/@f" } });
+    render(<PostDiscussion {...props} links={{ bluesky: "https://bsky.app/profile/f/post/x" }} />);
+    expect(await screen.findByRole("link", { name: /Comment on Substack/ })).toHaveAttribute("href", "https://substack.com/@f");
+    expect(fetchMock).toHaveBeenCalledWith(
+      `/api/discussion/hello?bsky=${encodeURIComponent("https://bsky.app/profile/f/post/x")}&mock=1`
+    );
+    window.history.replaceState(null, "", "/");
   });
 
   it("shows Bluesky replies, nested replies, mentions and the platform links", async () => {
@@ -80,8 +108,8 @@ describe("PostDiscussion", () => {
 
   it("keeps the links when the discussion fails to load", async () => {
     respond(null);
-    render(<PostDiscussion {...props} />);
-    expect(await screen.findByRole("link", { name: /Share on Bluesky/ })).toBeInTheDocument();
+    render(<PostDiscussion {...props} links={{ substack: "https://substack.com/@f/note/c-1" }} />);
+    expect(screen.getByRole("link", { name: /Comment on Substack/ })).toBeInTheDocument();
     await vi.waitFor(() => expect(document.querySelector("[aria-busy=true]")).toBeNull());
     expect(screen.queryByText(/replies on Bluesky/)).not.toBeInTheDocument();
   });
@@ -129,7 +157,7 @@ describe("PostDiscussion", () => {
     fire(true);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(disconnect).toHaveBeenCalled();
-    expect(await screen.findByText(/Nobody has started a thread/)).toBeInTheDocument();
+    await vi.waitFor(() => expect(document.querySelector("[aria-busy=true]")).toBeNull());
     unmount();
   });
 });

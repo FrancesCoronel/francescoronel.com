@@ -8,7 +8,6 @@ import {
   discussionLinks,
   isPlatformUrl,
   postUrlVariants,
-  shareLinks,
   textSegments,
   threadToDiscussion,
   toComment,
@@ -78,11 +77,6 @@ describe("Bluesky URLs", () => {
     ]);
   });
 
-  it("builds share intents", () => {
-    const s = shareLinks("My post", "https://francescoronel.com/posts/x");
-    expect(s.bluesky).toBe("https://bsky.app/intent/compose?text=My%20post%20https%3A%2F%2Ffrancescoronel.com%2Fposts%2Fx");
-    expect(s.linkedin).toContain("url=https%3A%2F%2Ffrancescoronel.com%2Fposts%2Fx");
-  });
 });
 
 describe("textSegments", () => {

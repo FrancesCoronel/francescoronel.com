@@ -11,6 +11,7 @@ import {
   type DiscussionComment,
   type DiscussionResponse,
 } from "@/lib/discussion";
+import { MOCK_DISCUSSION } from "@/lib/discussion-mock";
 
 /** How long Vercel's CDN and the fetch cache keep a post's discussion */
 const CACHE_SECONDS = 600;
@@ -62,8 +63,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     return NextResponse.json({ error: "Unknown post" }, { status: 400 });
   }
 
+  const searchParams = new URL(request.url).searchParams;
+
+  // Sample replies for previewing the section; production never serves them
+  if (searchParams.get("mock") === "1" && process.env.VERCEL_ENV !== "production") {
+    return NextResponse.json(MOCK_DISCUSSION, { headers: { "Cache-Control": "no-store" } });
+  }
+
   // A Bluesky post named in the post's frontmatter wins over one found by its link
-  const bskyParam = new URL(request.url).searchParams.get("bsky");
+  const bskyParam = searchParams.get("bsky");
   const chosenRoot = bskyParam ? blueskyUrlToAtUri(bskyParam) : null;
 
   const linking = await findLinkingPosts(slug);

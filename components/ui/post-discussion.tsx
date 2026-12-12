@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import {
   countComments,
-  shareLinks,
   type DiscussionComment,
   type DiscussionResponse,
   type TextSegment,
@@ -15,8 +14,8 @@ import type { DiscussionLinks } from "@/lib/types";
 const INITIAL_COMMENTS = 8;
 /** Start loading this far before the section scrolls into view */
 const PRELOAD_MARGIN = "600px";
-/** Replies deeper than this stop indenting, so threads stay readable on a phone */
-const MAX_INDENT = 2;
+/** Replies to replies line up with their parent instead of indenting again, so threads stay readable on a phone */
+const MAX_INDENT = 1;
 
 type State = { status: "idle" | "loading" | "error" } | { status: "ready"; data: DiscussionResponse };
 
@@ -99,7 +98,8 @@ function shortDate(iso: string) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-function Avatar({ src, name }: { src?: string; name: string }) {
+function Avatar({ src, name, small = false }: { src?: string; name: string; small?: boolean }) {
+  const size = small ? "h-8 w-8" : "h-10 w-10";
   if (src) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element -- Bluesky's CDN, loaded only once someone scrolls here */
@@ -110,14 +110,14 @@ function Avatar({ src, name }: { src?: string; name: string }) {
         height={40}
         loading="lazy"
         decoding="async"
-        className="h-10 w-10 shrink-0 rounded-full bg-horchata-100 object-cover dark:bg-navy-700"
+        className={`${size} shrink-0 rounded-full bg-horchata-100 object-cover dark:bg-navy-700`}
       />
     );
   }
   return (
     <span
       aria-hidden="true"
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-horchata-100 text-sm font-bold text-horchata-800 dark:bg-navy-700 dark:text-horchata-200"
+      className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-horchata-100 text-sm font-bold text-horchata-800 dark:bg-navy-700 dark:text-horchata-200`}
     >
       {name.charAt(0).toUpperCase()}
     </span>
@@ -128,8 +128,8 @@ function Comment({ comment, depth }: { comment: DiscussionComment; depth: number
   const { author } = comment;
   return (
     <li>
-      <article className="flex gap-3" aria-label={`Reply from ${author.displayName}`}>
-        <Avatar src={author.avatar} name={author.displayName} />
+      <article className={depth > 0 ? "flex gap-2 sm:gap-3" : "flex gap-3"} aria-label={`Reply from ${author.displayName}`}>
+        <Avatar src={author.avatar} name={author.displayName} small={depth > 0} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
             <a
@@ -172,7 +172,7 @@ function Comment({ comment, depth }: { comment: DiscussionComment; depth: number
             <ol
               className={
                 depth < MAX_INDENT
-                  ? "mt-4 space-y-5 border-l-2 border-horchata-200 pl-4 dark:border-navy-700"
+                  ? "mt-4 space-y-5 border-l-2 border-horchata-200 pl-3 sm:pl-4 dark:border-navy-700"
                   : "mt-4 space-y-5"
               }
             >
@@ -209,20 +209,11 @@ function Skeleton() {
 /**
  * "Join the conversation" under a blog post. Replies to the Bluesky post that
  * shared it load from /api/discussion once the reader scrolls near; LinkedIn
- * and Substack have no public comments API, so they show as links.
+ * and Substack have no public comments API, so they show as links, and only
+ * once the post's `linkedin` / `substack` frontmatter points at the live post.
  */
-export function PostDiscussion({
-  slug,
-  title,
-  url,
-  links = {},
-}: {
-  slug: string;
-  title: string;
-  url: string;
-  links?: DiscussionLinks;
-}) {
-  const ref = useRef<HTMLElement>(null);
+export function PostDiscussion({ slug, links = {} }: { slug: string; links?: DiscussionLinks }) {
+  const ref = useRef<HTMLElement & HTMLDivElement>(null);
   const [state, setState] = useState<State>({ status: "idle" });
   const [showAll, setShowAll] = useState(false);
 
@@ -233,7 +224,11 @@ export function PostDiscussion({
 
     function load() {
       setState({ status: "loading" });
-      const qs = links.bluesky ? `?${new URLSearchParams({ bsky: links.bluesky })}` : "";
+      const params = new URLSearchParams();
+      if (links.bluesky) params.set("bsky", links.bluesky);
+      // `?discussion=mock` previews the section with sample replies (not in production)
+      if (new URLSearchParams(window.location.search).get("discussion") === "mock") params.set("mock", "1");
+      const qs = params.size > 0 ? `?${params}` : "";
       fetch(`/api/discussion/${slug}${qs}`)
         .then((res) => (res.ok ? (res.json() as Promise<DiscussionResponse>) : Promise.reject(res.status)))
         .then((data) => !cancelled && setState({ status: "ready", data }))
@@ -263,53 +258,54 @@ export function PostDiscussion({
   }, [slug, links.bluesky]);
 
   const data = state.status === "ready" ? state.data : null;
+  const shown = { ...links, ...data?.links };
   const thread = data?.bluesky ?? null;
-  const blueskyUrl = thread?.url ?? links.bluesky;
-  const share = shareLinks(title, url);
+  const blueskyUrl = thread?.url ?? shown.bluesky;
   const comments = thread?.comments ?? [];
   const visible = showAll ? comments : comments.slice(0, INITIAL_COMMENTS);
   const total = countComments(comments);
   const mentions = data?.mentions ?? [];
 
-  const intro = blueskyUrl || links.linkedin || links.substack
-    ? "I share every post on social. Replies from Bluesky show up right here, so jump in wherever you follow me."
-    : "Nobody has started a thread on this one yet. Share it and your Bluesky replies will show up right here.";
+  // Buttons only link to posts that exist. With none of those and nothing
+  // found on Bluesky, the section stays empty: just the marker that triggers loading.
+  const hasLinks = Boolean(blueskyUrl || shown.linkedin || shown.substack);
+  if (!hasLinks && mentions.length === 0) {
+    return <div ref={ref} aria-hidden="true" />;
+  }
 
   return (
     <section ref={ref} aria-labelledby="discussion-heading" className="mt-10">
       <SectionHeader id="discussion-heading" label="Discussion" title="Join the Conversation 💬" size="sm" />
-      <p className="mt-3 text-base leading-relaxed text-ink-muted">{intro}</p>
+      <p className="mt-3 text-base leading-relaxed text-ink-muted">
+        {hasLinks
+          ? "I share every post on social. Replies from Bluesky show up right here, so jump in wherever you follow me."
+          : "People are sharing this one on Bluesky."}
+      </p>
 
-      <div className="mt-5 flex flex-wrap gap-3">
-        {blueskyUrl ? (
-          <PlatformLink href={blueskyUrl} icon={<BlueskyIcon />}>
-            Reply on Bluesky
-          </PlatformLink>
-        ) : (
-          <PlatformLink href={share.bluesky} icon={<BlueskyIcon />}>
-            Share on Bluesky
-          </PlatformLink>
-        )}
-        {links.linkedin ? (
-          <PlatformLink href={links.linkedin} icon={<LinkedInIcon />}>
-            Comment on LinkedIn
-          </PlatformLink>
-        ) : (
-          <PlatformLink href={share.linkedin} icon={<LinkedInIcon />}>
-            Share on LinkedIn
-          </PlatformLink>
-        )}
-        {links.substack && (
-          <PlatformLink href={links.substack} icon={<SubstackIcon />}>
-            Comment on Substack
-          </PlatformLink>
-        )}
-      </div>
+      {hasLinks && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {blueskyUrl && (
+            <PlatformLink href={blueskyUrl} icon={<BlueskyIcon />}>
+              Reply on Bluesky
+            </PlatformLink>
+          )}
+          {shown.linkedin && (
+            <PlatformLink href={shown.linkedin} icon={<LinkedInIcon />}>
+              Comment on LinkedIn
+            </PlatformLink>
+          )}
+          {shown.substack && (
+            <PlatformLink href={shown.substack} icon={<SubstackIcon />}>
+              Comment on Substack
+            </PlatformLink>
+          )}
+        </div>
+      )}
 
       <div aria-live="polite" aria-busy={state.status === "loading"}>
         {(state.status === "idle" || state.status === "loading") && <Skeleton />}
 
-        {thread && (
+        {thread && comments.length > 0 && (
           <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
             <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
               <BlueskyIcon />
@@ -320,6 +316,10 @@ export function PostDiscussion({
               <span>{thread.repostCount === 1 ? "1 repost" : `${thread.repostCount} reposts`}</span>
             )}
           </p>
+        )}
+
+        {thread && comments.length === 0 && (
+          <p className="mt-3 text-sm text-ink-muted">No replies yet. Be the first on Bluesky!</p>
         )}
 
         {comments.length > 0 && (
@@ -345,7 +345,7 @@ export function PostDiscussion({
             <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Shared on Bluesky by</p>
             <ol className="mt-4 space-y-6">
               {mentions.map((m) => (
-                <Comment key={m.uri} comment={m} depth={MAX_INDENT} />
+                <Comment key={m.uri} comment={m} depth={0} />
               ))}
             </ol>
           </div>

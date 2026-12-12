@@ -52,6 +52,18 @@ const call = (slug: string, qs = "") =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe("GET /api/discussion/[slug]", () => {
+  it("serves sample replies for previews, but never in production", async () => {
+    const calls = mockFetch();
+    const body = await (await call("hello", "?mock=1")).json();
+    expect(body.bluesky.comments.length).toBeGreaterThan(0);
+    expect(body.links.linkedin).toContain("linkedin.com");
+    expect(calls).toEqual([]);
+
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await (await call("hello", "?mock=1")).json()).toEqual({ bluesky: null, mentions: [] });
+    vi.unstubAllEnvs();
+  });
+
   it("rejects slugs that aren't post slugs", async () => {
     mockFetch();
     expect((await call("../etc")).status).toBe(400);

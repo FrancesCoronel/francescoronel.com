@@ -714,12 +714,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
 
         {/* Bluesky replies and where the post was shared */}
-        <PostDiscussion
-          slug={post.slug}
-          title={post.title}
-          url={`${siteConfig.siteUrl}/posts/${post.slug}`}
-          links={post.discussion}
-        />
+        <PostDiscussion slug={post.slug} links={post.discussion} />
 
         {/* Prev / Next */}
         <div className="mt-10">
