@@ -49,4 +49,10 @@ describe("RightNow", () => {
     fireEvent.click(chip);
     expect(screen.getByRole("status")).toHaveTextContent("Blub blub");
   });
+
+  it("turns the orange trees chip into the orange tree button", () => {
+    render(<RightNow />);
+    fireEvent.click(screen.getByRole("button", { name: "Growing two navel orange trees. Grow an orange" }));
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges");
+  });
 });
