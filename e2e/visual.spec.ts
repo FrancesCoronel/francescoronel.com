@@ -36,6 +36,9 @@ async function open(page: Page, path: string) {
   await page.goto(path);
   await page.waitForLoadState("load");
   await page.evaluate(() => document.fonts.ready);
+  // The GitHub stars bar on /work only renders when the build could reach the
+  // GitHub API, so hide it to keep the screenshot the same either way
+  await page.addStyleTag({ content: "[data-live-github-stats] { display: none !important; }" });
   // Images on screen have finished loading (or failed), so nothing shifts mid-capture
   await page.waitForFunction(() =>
     Array.from(document.images)
