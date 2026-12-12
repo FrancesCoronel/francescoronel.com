@@ -156,9 +156,9 @@ describe("threadToDiscussion", () => {
     expect(countComments(d.comments)).toBe(4);
   });
 
-  it("falls back to the handle when there's no display name", () => {
-    const c = toComment(post("at://a/app.bsky.feed.post/1", { author: { did: "did:plc:x", handle: "x.bsky.social", displayName: " " } }))!;
-    expect(c.author.displayName).toBe("x.bsky.social");
+  it("keeps only the handle, never the display name", () => {
+    const c = toComment(post("at://a/app.bsky.feed.post/1", { author: { did: "did:plc:x", handle: "x.bsky.social", displayName: "X Person" } }))!;
+    expect(c.author).toEqual({ handle: "x.bsky.social", avatar: undefined, isFrances: false });
   });
 
   it("keeps going when fields are missing", () => {

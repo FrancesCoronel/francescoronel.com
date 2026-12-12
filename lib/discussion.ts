@@ -124,7 +124,7 @@ export function textSegments(text: string, facets: Facet[] = []): TextSegment[] 
 export interface DiscussionComment {
   uri: string;
   url: string;
-  author: { handle: string; displayName: string; avatar?: string; isFrances: boolean };
+  author: { handle: string; avatar?: string; isFrances: boolean };
   segments: TextSegment[];
   createdAt: string;
   likeCount: number;
@@ -186,7 +186,6 @@ export function toComment(post: BskyPostView): DiscussionComment | null {
     url: atUriToBlueskyUrl(post.uri, post.author.handle),
     author: {
       handle: post.author.handle,
-      displayName: post.author.displayName?.trim() || post.author.handle,
       avatar: post.author.avatar,
       isFrances: post.author.did === BLUESKY_DID,
     },

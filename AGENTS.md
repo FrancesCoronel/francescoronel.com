@@ -82,12 +82,12 @@ A bare URL on its own line in a post renders as a preview card (`components/ui/l
 
 ### Discussion Under Posts 💬
 
-Article posts end with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once a reader scrolls near it, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN), which shows:
+Article posts end with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once the browser is idle after the post loads, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN) once per page, which shows:
 - **Bluesky replies**: the thread under Frances's own Bluesky post that links to the blog post, found through Constellation's backlinks index (`constellation.microcosm.blue`, data from January 2025 on), or the post named in `bluesky:` frontmatter, which wins. Replies she hid with Bluesky's "hide reply" and posts with moderation labels stay off the site
 - **Shared on Bluesky by**: other people's posts that link to it
 - **LinkedIn and Substack** as buttons only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. A button appears only once `linkedin:` or `substack:` frontmatter points at the live post there; there are no generic share buttons
 
-A post with no Bluesky thread, no shares and no links renders nothing. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
+The section stays hidden until there is at least one reply or share, even when the buttons have somewhere to go. Once there is, a "💬 N replies" link next to the date at the top of the post jumps down to it (`#discussion`, `DiscussionJumpLink`). Commenters show as their Bluesky handle linking to their profile, with their Bluesky avatar; display names are never stored or shown. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 

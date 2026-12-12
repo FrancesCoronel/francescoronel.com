@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import {
   countComments,
@@ -12,12 +12,66 @@ import type { DiscussionLinks } from "@/lib/types";
 
 /** Top-level replies shown before "Show all" */
 const INITIAL_COMMENTS = 8;
-/** Start loading this far before the section scrolls into view */
-const PRELOAD_MARGIN = "600px";
+/** The section's anchor, for the jump link at the top of the post */
+export const DISCUSSION_ID = "discussion";
 /** Replies to replies line up with their parent instead of indenting again, so threads stay readable on a phone */
 const MAX_INDENT = 1;
 
-type State = { status: "idle" | "loading" | "error" } | { status: "ready"; data: DiscussionResponse };
+// ── Data ─────────────────────────────────────────────────────────────
+
+/** One request per page: the jump link at the top and the section at the bottom share it */
+const requests = new Map<string, Promise<DiscussionResponse | null>>();
+
+/** For tests */
+export function resetDiscussionCache() {
+  requests.clear();
+}
+
+function discussionUrl(slug: string, bluesky?: string) {
+  const params = new URLSearchParams();
+  if (bluesky) params.set("bsky", bluesky);
+  // `?discussion=mock` previews the section with sample replies (not in production)
+  if (new URLSearchParams(window.location.search).get("discussion") === "mock") params.set("mock", "1");
+  const qs = params.size > 0 ? `?${params}` : "";
+  return `/api/discussion/${slug}${qs}`;
+}
+
+function loadDiscussion(url: string) {
+  let request = requests.get(url);
+  if (!request) {
+    request = fetch(url)
+      .then((res) => (res.ok ? (res.json() as Promise<DiscussionResponse>) : null))
+      .catch(() => null);
+    requests.set(url, request);
+  }
+  return request;
+}
+
+/**
+ * The post's Bluesky discussion, fetched once the browser is idle so it never
+ * competes with the post itself. Null until it loads, or if it fails.
+ */
+function useDiscussion(slug: string, bluesky?: string) {
+  const [data, setData] = useState<DiscussionResponse | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const url = discussionUrl(slug, bluesky);
+    const start = () => loadDiscussion(url).then((d) => !cancelled && setData(d));
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const id = window.setTimeout(start, 1);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(id);
+    };
+  }, [slug, bluesky]);
+  return data;
+}
 
 // ── Icons ────────────────────────────────────────────────────────────
 
@@ -98,7 +152,7 @@ function shortDate(iso: string) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-function Avatar({ src, name, small = false }: { src?: string; name: string; small?: boolean }) {
+function Avatar({ src, handle, small = false }: { src?: string; handle: string; small?: boolean }) {
   const size = small ? "h-8 w-8" : "h-10 w-10";
   if (src) {
     return (
@@ -119,7 +173,7 @@ function Avatar({ src, name, small = false }: { src?: string; name: string; smal
       aria-hidden="true"
       className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-horchata-100 text-sm font-bold text-horchata-800 dark:bg-navy-700 dark:text-horchata-200`}
     >
-      {name.charAt(0).toUpperCase()}
+      {handle.charAt(0).toUpperCase()}
     </span>
   );
 }
@@ -128,24 +182,24 @@ function Comment({ comment, depth }: { comment: DiscussionComment; depth: number
   const { author } = comment;
   return (
     <li>
-      <article className={depth > 0 ? "flex gap-2 sm:gap-3" : "flex gap-3"} aria-label={`Reply from ${author.displayName}`}>
-        <Avatar src={author.avatar} name={author.displayName} small={depth > 0} />
+      <article className={depth > 0 ? "flex gap-2 sm:gap-3" : "flex gap-3"} aria-label={`Reply from @${author.handle}`}>
+        <Avatar src={author.avatar} handle={author.handle} small={depth > 0} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
             <a
               href={`https://bsky.app/profile/${author.handle}`}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="font-semibold text-ink hover:underline"
+              className="min-w-0 break-all font-semibold text-ink hover:underline"
             >
-              {author.displayName}
+              @{author.handle}
+              <span className="sr-only"> on Bluesky (opens in a new tab)</span>
             </a>
             {author.isFrances && (
               <span className="rounded-full bg-horchata-100 px-2 py-0.5 text-xs font-semibold text-horchata-800 dark:bg-navy-700 dark:text-horchata-100">
                 Author
               </span>
             )}
-            <span className="min-w-0 truncate text-ink-muted">@{author.handle}</span>
           </p>
           <p className="mt-1 whitespace-pre-line break-words text-base leading-relaxed text-navy-800 dark:text-horchata-200">
             <Segments segments={comment.segments} />
@@ -187,94 +241,56 @@ function Comment({ comment, depth }: { comment: DiscussionComment; depth: number
   );
 }
 
-function Skeleton() {
+// ── Section ──────────────────────────────────────────────────────────
+
+function summarize(data: DiscussionResponse | null) {
+  const comments = data?.bluesky?.comments ?? [];
+  return { comments, total: countComments(comments), mentions: data?.mentions ?? [] };
+}
+
+/**
+ * "💬 11 replies" next to the date at the top of a post, jumping down to the
+ * discussion. Shows only once there's something to jump to.
+ */
+export function DiscussionJumpLink({ slug, links = {} }: { slug: string; links?: DiscussionLinks }) {
+  const { total, mentions } = summarize(useDiscussion(slug, links.bluesky));
+  if (total === 0 && mentions.length === 0) return null;
   return (
-    <div aria-hidden="true" className="mt-6 space-y-5">
-      {[0, 1].map((i) => (
-        <div key={i} className="flex gap-3 motion-safe:animate-pulse">
-          <span className="h-10 w-10 shrink-0 rounded-full bg-horchata-200 dark:bg-navy-700" />
-          <div className="flex-1 space-y-2 pt-1">
-            <span className="block h-3 w-1/3 rounded bg-horchata-200 dark:bg-navy-700" />
-            <span className="block h-3 w-full rounded bg-horchata-200 dark:bg-navy-700" />
-            <span className="block h-3 w-2/3 rounded bg-horchata-200 dark:bg-navy-700" />
-          </div>
-        </div>
-      ))}
-    </div>
+    <>
+      <span aria-hidden="true">&middot;</span>
+      <a
+        href={`#${DISCUSSION_ID}`}
+        className="font-medium text-horchata-700 hover:text-horchata-800 hover:underline dark:text-horchata-400 dark:hover:text-horchata-300"
+      >
+        <span aria-hidden="true">💬 </span>
+        {total === 0 ? "Shared on Bluesky" : total === 1 ? "1 reply" : `${total} replies`}
+      </a>
+    </>
   );
 }
 
-// ── Section ──────────────────────────────────────────────────────────
-
 /**
- * "Join the conversation" under a blog post. Replies to the Bluesky post that
- * shared it load from /api/discussion once the reader scrolls near; LinkedIn
- * and Substack have no public comments API, so they show as links, and only
- * once the post's `linkedin` / `substack` frontmatter points at the live post.
+ * "Join the conversation" under a blog post: replies to the Bluesky post that
+ * shared it, and other people's shares. Hidden until there's at least one.
+ * LinkedIn and Substack have no public comments API, so they show as links,
+ * and only once the post's `linkedin` / `substack` frontmatter points at the live post.
  */
 export function PostDiscussion({ slug, links = {} }: { slug: string; links?: DiscussionLinks }) {
-  const ref = useRef<HTMLElement & HTMLDivElement>(null);
-  const [state, setState] = useState<State>({ status: "idle" });
+  const data = useDiscussion(slug, links.bluesky);
   const [showAll, setShowAll] = useState(false);
 
-  useEffect(() => {
-    // The section always renders, so the ref is set by the time effects run
-    const el = ref.current!;
-    let cancelled = false;
+  const { comments, total, mentions } = summarize(data);
+  // No replies and no shares yet: nothing to show
+  if (total === 0 && mentions.length === 0) return null;
 
-    function load() {
-      setState({ status: "loading" });
-      const params = new URLSearchParams();
-      if (links.bluesky) params.set("bsky", links.bluesky);
-      // `?discussion=mock` previews the section with sample replies (not in production)
-      if (new URLSearchParams(window.location.search).get("discussion") === "mock") params.set("mock", "1");
-      const qs = params.size > 0 ? `?${params}` : "";
-      fetch(`/api/discussion/${slug}${qs}`)
-        .then((res) => (res.ok ? (res.json() as Promise<DiscussionResponse>) : Promise.reject(res.status)))
-        .then((data) => !cancelled && setState({ status: "ready", data }))
-        .catch(() => !cancelled && setState({ status: "error" }));
-    }
-
-    if (typeof IntersectionObserver === "undefined") {
-      load();
-      return () => {
-        cancelled = true;
-      };
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer.disconnect();
-          load();
-        }
-      },
-      { rootMargin: PRELOAD_MARGIN }
-    );
-    observer.observe(el);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
-  }, [slug, links.bluesky]);
-
-  const data = state.status === "ready" ? state.data : null;
   const shown = { ...links, ...data?.links };
   const thread = data?.bluesky ?? null;
   const blueskyUrl = thread?.url ?? shown.bluesky;
-  const comments = thread?.comments ?? [];
   const visible = showAll ? comments : comments.slice(0, INITIAL_COMMENTS);
-  const total = countComments(comments);
-  const mentions = data?.mentions ?? [];
-
-  // Buttons only link to posts that exist. With none of those and nothing
-  // found on Bluesky, the section stays empty: just the marker that triggers loading.
   const hasLinks = Boolean(blueskyUrl || shown.linkedin || shown.substack);
-  if (!hasLinks && mentions.length === 0) {
-    return <div ref={ref} aria-hidden="true" />;
-  }
 
   return (
-    <section ref={ref} aria-labelledby="discussion-heading" className="mt-10">
+    <section id={DISCUSSION_ID} aria-labelledby="discussion-heading" className="mt-10 scroll-mt-24">
       <SectionHeader id="discussion-heading" label="Discussion" title="Join the Conversation 💬" size="sm" />
       <p className="mt-3 text-base leading-relaxed text-ink-muted">
         {hasLinks
@@ -302,55 +318,47 @@ export function PostDiscussion({ slug, links = {} }: { slug: string; links?: Dis
         </div>
       )}
 
-      <div aria-live="polite" aria-busy={state.status === "loading"}>
-        {(state.status === "idle" || state.status === "loading") && <Skeleton />}
+      {thread && total > 0 && (
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+            <BlueskyIcon />
+            {total === 1 ? "1 reply" : `${total} replies`} on Bluesky
+          </span>
+          {thread.likeCount > 0 && <span>{thread.likeCount === 1 ? "1 like" : `${thread.likeCount} likes`}</span>}
+          {thread.repostCount > 0 && (
+            <span>{thread.repostCount === 1 ? "1 repost" : `${thread.repostCount} reposts`}</span>
+          )}
+        </p>
+      )}
 
-        {thread && comments.length > 0 && (
-          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
-              <BlueskyIcon />
-              {total === 1 ? "1 reply" : `${total} replies`} on Bluesky
-            </span>
-            {thread.likeCount > 0 && <span>{thread.likeCount === 1 ? "1 like" : `${thread.likeCount} likes`}</span>}
-            {thread.repostCount > 0 && (
-              <span>{thread.repostCount === 1 ? "1 repost" : `${thread.repostCount} reposts`}</span>
-            )}
-          </p>
-        )}
+      {comments.length > 0 && (
+        <ol className="mt-6 space-y-6">
+          {visible.map((c) => (
+            <Comment key={c.uri} comment={c} depth={0} />
+          ))}
+        </ol>
+      )}
 
-        {thread && comments.length === 0 && (
-          <p className="mt-3 text-sm text-ink-muted">No replies yet. Be the first on Bluesky!</p>
-        )}
+      {comments.length > INITIAL_COMMENTS && !showAll && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-6 text-sm font-semibold text-horchata-700 hover:text-horchata-800 hover:underline dark:text-horchata-400 dark:hover:text-horchata-300"
+        >
+          Show all {comments.length} replies
+        </button>
+      )}
 
-        {comments.length > 0 && (
-          <ol className="mt-6 space-y-6">
-            {visible.map((c) => (
-              <Comment key={c.uri} comment={c} depth={0} />
+      {mentions.length > 0 && (
+        <div className="mt-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Shared on Bluesky by</p>
+          <ol className="mt-4 space-y-6">
+            {mentions.map((m) => (
+              <Comment key={m.uri} comment={m} depth={0} />
             ))}
           </ol>
-        )}
-
-        {comments.length > INITIAL_COMMENTS && !showAll && (
-          <button
-            type="button"
-            onClick={() => setShowAll(true)}
-            className="mt-6 text-sm font-semibold text-horchata-700 hover:text-horchata-800 hover:underline dark:text-horchata-400 dark:hover:text-horchata-300"
-          >
-            Show all {comments.length} replies
-          </button>
-        )}
-
-        {mentions.length > 0 && (
-          <div className="mt-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Shared on Bluesky by</p>
-            <ol className="mt-4 space-y-6">
-              {mentions.map((m) => (
-                <Comment key={m.uri} comment={m} depth={0} />
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }
