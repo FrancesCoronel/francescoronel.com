@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
+import { HOME_TIME_ZONE } from "@/lib/right-now";
+import styles from "./sky-clock.module.css";
+
+const HIDE_MS = 4500;
+
+/** Hours and minutes past midnight in a time zone, as a fraction of a day's hours (0 to 24). */
+function hoursIn(date: Date, timeZone?: string) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(date);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return get("hour") + get("minute") / 60;
+}
+
+function clock(date: Date, timeZone?: string) {
+  return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit" }).format(date);
+}
+
+/**
+ * Where the sun (6 AM to 6 PM) or moon (the rest) sits on a half-circle sky,
+ * as left/top percentages: rising on the left, highest at midday or midnight.
+ */
+export function skyPosition(hours: number) {
+  const day = hours >= 6 && hours < 18;
+  const progress = (((hours - (day ? 6 : 18)) % 24) + 24) % 24 / 12;
+  const angle = Math.PI * progress;
+  return {
+    emoji: day ? "☀️" : "🌙",
+    left: (1 - Math.cos(angle)) * 50,
+    top: (1 - Math.sin(angle)) * 100,
+  };
+}
+
+/**
+ * Easter egg on the "right now" time chip: pressing it shows a little sky with
+ * the sun or moon where it is for Frances right now, and her time next to the
+ * visitor's. The sky is decorative; a polite status line has both times.
+ */
+export function SkyClock({
+  children,
+  label = "Show the sky",
+  trigger = "time_chip",
+  className,
+  visitorTimeZone,
+}: {
+  children: ReactNode;
+  /** The visitor's time zone; their device's when left out. */
+  visitorTimeZone?: string;
+  label?: string;
+  trigger?: string;
+  className?: string;
+}) {
+  const [shownAt, setShownAt] = useState<Date | null>(null);
+
+  useEffect(() => {
+    if (!shownAt) return;
+    const timer = window.setTimeout(() => setShownAt(null), HIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [shownAt]);
+
+  const sky = shownAt && skyPosition(hoursIn(shownAt, HOME_TIME_ZONE));
+  const mine = shownAt && clock(shownAt, HOME_TIME_ZONE);
+  const yours = shownAt && clock(shownAt, visitorTimeZone);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={label}
+        className={className}
+        onClick={() => {
+          if (!shownAt) trackEvent("easter_egg", { name: "sky_clock", trigger });
+          setShownAt(new Date());
+        }}
+      >
+        {children}
+      </button>
+      {sky && (
+        <span
+          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-6 pb-4 pt-8 shadow-lg`}
+          data-testid="sky-clock"
+        >
+          <span aria-hidden="true" className={`${styles.sky} border-x border-t border-dashed border-line`}>
+            <span className={styles.body} style={{ left: `${sky.left}%`, top: `${sky.top}%` }}>
+              {sky.emoji}
+            </span>
+          </span>
+          <span role="status" className="mt-3 text-center text-sm font-semibold text-ink">
+            <span className="block">{mine} for me</span>{" "}
+            <span className="block">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
+          </span>
+        </span>
+      )}
+    </>
+  );
+}

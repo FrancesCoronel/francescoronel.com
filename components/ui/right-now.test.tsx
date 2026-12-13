@@ -48,4 +48,19 @@ describe("RightNow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Growing two navel orange trees. Grow an orange" }));
     expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges");
   });
+
+  it("turns the time chip into the sky clock button, at any hour", () => {
+    vi.setSystemTime(new Date("2026-12-12T21:52:00Z")); // 1:52 PM Pacific
+    render(<RightNow compact />);
+    fireEvent.click(screen.getByRole("button", { name: "1:52 PM in the Bay Area. Show the sky" }));
+    expect(screen.getByTestId("sky-clock")).toHaveTextContent("☀️");
+    cleanup();
+    vi.setSystemTime(new Date("2026-12-13T02:00:00Z")); // 6:00 PM Pacific
+    render(<RightNow compact />);
+    expect(screen.getByRole("button", { name: "6:00 PM in the Bay Area. Show the sky" })).toHaveTextContent("🌇");
+    cleanup();
+    vi.setSystemTime(new Date("2026-12-13T07:00:00Z")); // 11:00 PM Pacific
+    render(<RightNow compact />);
+    expect(screen.getByRole("button", { name: "11:00 PM in the Bay Area. Show the sky" })).toHaveTextContent("🌙");
+  });
 });

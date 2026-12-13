@@ -1,0 +1,49 @@
+/* Easter egg on the time chip: the sun or moon rises to where it is in Frances's sky. Only transform and opacity animate. */
+@keyframes rise {
+  from {
+    transform: translate3d(-50%, 120%, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes arc {
+  from {
+    transform: translate3d(-50%, 40%, 0) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.card {
+  transform: translate3d(-50%, 0, 0);
+  animation: rise 0.35s ease-out;
+}
+
+.sky {
+  position: relative;
+  width: 12rem;
+  height: 6rem;
+  border-top-left-radius: 6rem;
+  border-top-right-radius: 6rem;
+  overflow: visible;
+}
+
+.body {
+  position: absolute;
+  font-size: 2rem;
+  line-height: 1;
+  transform: translate3d(-50%, -50%, 0);
+  animation: arc 0.6s ease-out 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .body {
+    animation: none;
+  }
+}
