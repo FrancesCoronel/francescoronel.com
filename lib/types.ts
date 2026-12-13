@@ -12,8 +12,17 @@ export interface BlogPost {
   skills: string[];
   externalUrl?: string;
   source?: "webflow" | "wordpress" | "nextjs";
+  /** Where the post was shared, from optional `bluesky`, `linkedin` and `substack` frontmatter */
+  discussion?: DiscussionLinks;
   readingTime: string;
   content: string;
+}
+
+/** Social posts that shared a blog post, shown as "join the conversation" links under it */
+export interface DiscussionLinks {
+  bluesky?: string;
+  linkedin?: string;
+  substack?: string;
 }
 
 export interface BlogPostFrontmatter {
@@ -29,6 +38,12 @@ export interface BlogPostFrontmatter {
   skills: string[];
   externalUrl?: string;
   source?: "webflow" | "wordpress" | "nextjs";
+  /** URL of the Bluesky post that shared this post; its replies show under the post */
+  bluesky?: string;
+  /** URL of the LinkedIn post that shared this post */
+  linkedin?: string;
+  /** URL of the Substack Note or post that shared this post */
+  substack?: string;
   draft?: boolean;
   // Project fields — present when type === "project"
   type?: "project";
