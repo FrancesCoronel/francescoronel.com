@@ -17,6 +17,12 @@ afterEach(() => {
 
 const tap = () => fireEvent.click(screen.getByRole("button", { name: /Supervised by Luna & Sueño/ }));
 const peek = () => screen.queryByTestId("pups-peek");
+// next/image calls onLoad after a decode promise, so let that settle.
+const load = async () => {
+  await act(async () => {
+    fireEvent.load(peek()!.querySelector("img")!);
+  });
+};
 
 describe("PupsPeek", () => {
   it("shows only the credit, with no sticker loaded, until it is pressed", () => {
@@ -35,9 +41,29 @@ describe("PupsPeek", () => {
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "pups_peek", trigger: "footer_pups" });
   });
 
-  it("ducks back down after a pause and can be called again", () => {
+  it("waits for the sticker before peeking and starting the timer", async () => {
     render(<PupsPeek />);
     tap();
+    expect(peek()?.className).toContain("waiting");
+    act(() => vi.advanceTimersByTime(4000));
+    expect(peek()).not.toBeNull();
+    await load();
+    expect(peek()?.className).not.toContain("waiting");
+  });
+
+  it("still shows if the sticker fails to load", async () => {
+    render(<PupsPeek />);
+    tap();
+    await act(async () => {
+      fireEvent.error(peek()!.querySelector("img")!);
+    });
+    expect(peek()?.className).not.toContain("waiting");
+  });
+
+  it("ducks back down after a pause once shown and can be called again", async () => {
+    render(<PupsPeek />);
+    tap();
+    await load();
     act(() => vi.advanceTimersByTime(4000));
     expect(peek()).toBeNull();
     tap();

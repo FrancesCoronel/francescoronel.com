@@ -15,12 +15,18 @@ const HIDE_MS = 4000;
  */
 export function PupsPeek() {
   const [open, setOpen] = useState(false);
+  // The sticker loads on the first tap, so the peek waits for it and the
+  // timer starts once it's shown.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    const timer = window.setTimeout(() => setOpen(false), HIDE_MS);
+    if (!open || !ready) return;
+    const timer = window.setTimeout(() => {
+      setOpen(false);
+      setReady(false);
+    }, HIDE_MS);
     return () => window.clearTimeout(timer);
-  }, [open]);
+  }, [open, ready]);
 
   return (
     <>
@@ -36,13 +42,24 @@ export function PupsPeek() {
       </button>
       {open && (
         <span
-          className={`${styles.peek} pointer-events-none fixed left-1/2 z-50 flex w-80 max-w-[85vw] flex-col items-center`}
+          className={`${ready ? styles.peek : styles.waiting} pointer-events-none fixed left-1/2 z-50 flex w-80 max-w-[85vw] flex-col items-center`}
           data-testid="pups-peek"
         >
-          <span role="status" className="mb-1 whitespace-nowrap rounded-full border border-line bg-surface-raised px-3 py-1 text-xs font-semibold sm:text-sm text-ink shadow-md">
+          <span role="status" className="mb-1 max-w-full rounded-2xl border border-line bg-surface-raised px-3 py-1 text-center text-xs font-semibold text-balance text-ink shadow-md sm:text-sm">
             Luna and Sueño say hi! 🐾
           </span>
-          <Image src="/images/eggs/pups-peek.webp" alt="" aria-hidden="true" width={640} height={460} sizes="320px" className="h-auto w-full" />
+          <Image
+            src="/images/eggs/pups-peek.webp"
+            alt=""
+            aria-hidden="true"
+            width={640}
+            height={460}
+            sizes="320px"
+            className="h-auto w-full"
+            loading="eager"
+            onLoad={() => setReady(true)}
+            onError={() => setReady(true)}
+          />
         </span>
       )}
     </>
