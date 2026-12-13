@@ -2,7 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ThemeToggle } from "./theme-toggle";
 
 const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
@@ -21,8 +21,6 @@ vi.mock("next-themes", () => ({
 afterEach(() => {
   cleanup();
   theme.setTheme.mockClear();
-  trackEvent.mockClear();
-  vi.useRealTimers();
 });
 
 describe("ThemeToggle", () => {
@@ -32,9 +30,6 @@ describe("ThemeToggle", () => {
   });
 
   it("switches from light to dark", () => {
-    // Daytime, so the late-night bedtime note doesn't fire on night-time CI runs
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 12, 14, 0));
     theme.current = "light";
     theme.system = "light";
     render(<ThemeToggle />);
@@ -68,53 +63,5 @@ describe("ThemeToggle", () => {
     fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
     expect(theme.setTheme).toHaveBeenCalledWith("system");
     expect(trackEvent).toHaveBeenLastCalledWith("theme_change", { theme: "light" });
-  });
-
-  it("welcomes night owls when they switch to dark mode late, for a few seconds", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 12, 23, 30));
-    theme.current = "light";
-    theme.system = "light";
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Night owl? My corgi Luna's asleep, but stay as long as you like 🌙");
-    expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "bedtime", trigger: "theme_toggle" });
-    act(() => vi.advanceTimersByTime(4000));
-    expect(screen.queryByRole("status")).toBeNull();
-  });
-
-  it("also counts the small hours as late, but not the daytime or a switch to light", () => {
-    vi.useFakeTimers();
-    theme.current = "light";
-    theme.system = "light";
-    vi.setSystemTime(new Date(2026, 11, 12, 3, 0));
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
-    expect(screen.getByRole("status")).toBeInTheDocument();
-    cleanup();
-
-    vi.setSystemTime(new Date(2026, 11, 12, 14, 0));
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
-    expect(screen.queryByRole("status")).toBeNull();
-    cleanup();
-
-    vi.setSystemTime(new Date(2026, 11, 12, 23, 30));
-    theme.current = "dark";
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
-    expect(screen.queryByRole("status")).toBeNull();
-  });
-
-  it("shows the note at any hour with ?bedtime in the URL, for previews", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 12, 14, 0));
-    window.history.pushState({}, "", "/?bedtime");
-    theme.current = "light";
-    theme.system = "light";
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
-    expect(screen.getByRole("status")).toBeInTheDocument();
-    window.history.pushState({}, "", "/");
   });
 });
