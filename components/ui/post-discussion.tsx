@@ -283,7 +283,8 @@ export function PostDiscussion({ slug, links = {} }: { slug: string; links?: Dis
   // No replies and no shares yet: nothing to show
   if (total === 0 && mentions.length === 0) return null;
 
-  const shown = { ...links, ...data?.links };
+  // Frontmatter wins over the links found through Buffer
+  const shown = { ...data?.links, ...links };
   const thread = data?.bluesky ?? null;
   const blueskyUrl = thread?.url ?? shown.bluesky;
   const visible = showAll ? comments : comments.slice(0, INITIAL_COMMENTS);

@@ -143,7 +143,7 @@ export interface DiscussionResponse {
   bluesky: BlueskyDiscussion | null;
   /** Other people's Bluesky posts that link to the blog post */
   mentions: DiscussionComment[];
-  /** Share links that override the post's frontmatter (only the preview mock sets these) */
+  /** Live LinkedIn and Substack posts found through Buffer (or the preview mock's); the post's own frontmatter wins */
   links?: DiscussionLinks;
 }
 
