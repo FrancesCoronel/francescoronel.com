@@ -85,17 +85,18 @@ export function SkyClock({
       </button>
       {sky && (
         <span
-          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-6 pb-4 pt-8 shadow-lg`}
+          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 pb-4 pt-6 shadow-lg`}
           data-testid="sky-clock"
         >
           <span aria-hidden="true" className={`${styles.sky} border-x border-t border-dashed border-line`}>
+            <span className="absolute -inset-x-3 bottom-0 h-px bg-line" />
             <span className={styles.body} style={{ left: `${sky.left}%`, top: `${sky.top}%` }}>
               {sky.emoji}
             </span>
           </span>
-          <span role="status" className="mt-3 text-center text-sm font-semibold text-ink">
+          <span role="status" className="mt-3 text-center text-sm font-semibold leading-snug text-ink">
             <span className="block">{mine} for me</span>{" "}
-            <span className="block">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
+            <span className="block whitespace-nowrap">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
           </span>
         </span>
       )}

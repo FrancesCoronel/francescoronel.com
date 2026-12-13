@@ -26,16 +26,16 @@
 
 .sky {
   position: relative;
-  width: 12rem;
-  height: 6rem;
-  border-top-left-radius: 6rem;
-  border-top-right-radius: 6rem;
+  width: 10rem;
+  height: 5rem;
+  border-top-left-radius: 5rem;
+  border-top-right-radius: 5rem;
   overflow: visible;
 }
 
 .body {
   position: absolute;
-  font-size: 2rem;
+  font-size: 1.75rem;
   line-height: 1;
   transform: translate3d(-50%, -50%, 0);
   animation: arc 0.6s ease-out 0.1s both;
