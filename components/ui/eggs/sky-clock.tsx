@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { HOME_TIME_ZONE } from "@/lib/right-now";
+import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
 import styles from "./sky-clock.module.css";
 
 const HIDE_MS = 4500;
@@ -18,13 +18,17 @@ function clock(date: Date, timeZone?: string) {
   return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit" }).format(date);
 }
 
+const DAY_HOURS = SUNSET_HOUR - SUNRISE_HOUR;
+
 /**
- * Where the sun (6 AM to 6 PM) or moon (the rest) sits on a half-circle sky,
- * as left/top percentages: rising on the left, highest at midday or midnight.
+ * Where the sun (while the time chip shows ☀️ or 🌇) or moon (🌙) sits on a
+ * half-circle sky, as left/top percentages: rising on the left, highest
+ * halfway through the day or night.
  */
 export function skyPosition(hours: number) {
-  const day = hours >= 6 && hours < 18;
-  const progress = (((hours - (day ? 6 : 18)) % 24) + 24) % 24 / 12;
+  const day = isDaytime(hours);
+  const since = (((hours - (day ? SUNRISE_HOUR : SUNSET_HOUR)) % 24) + 24) % 24;
+  const progress = since / (day ? DAY_HOURS : 24 - DAY_HOURS);
   const angle = Math.PI * progress;
   return {
     emoji: day ? "☀️" : "🌙",
@@ -71,7 +75,9 @@ export function SkyClock({
         aria-label={label}
         className={className}
         onClick={() => {
-          if (!shownAt) trackEvent("easter_egg", { name: "sky_clock", trigger });
+          // Repeat taps while it's up keep the same card and timer.
+          if (shownAt) return;
+          trackEvent("easter_egg", { name: "sky_clock", trigger });
           setShownAt(new Date());
         }}
       >

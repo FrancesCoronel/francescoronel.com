@@ -70,4 +70,14 @@ describe("RightNow", () => {
     render(<RightNow compact />);
     expect(screen.getByRole("button", { name: "11:00 PM in the Bay Area. Show the sky" })).toHaveTextContent("🌙");
   });
+
+  it("keeps the sky open when the clock ticks over to the next minute", () => {
+    vi.setSystemTime(new Date("2026-12-12T21:52:00Z"));
+    render(<RightNow compact />);
+    act(() => vi.advanceTimersByTime(58_000));
+    fireEvent.click(screen.getByRole("button", { name: "1:52 PM in the Bay Area. Show the sky" }));
+    act(() => vi.advanceTimersByTime(2_000));
+    expect(screen.getByRole("button", { name: "1:53 PM in the Bay Area. Show the sky" })).toBeInTheDocument();
+    expect(screen.getByTestId("sky-clock")).toBeInTheDocument();
+  });
 });

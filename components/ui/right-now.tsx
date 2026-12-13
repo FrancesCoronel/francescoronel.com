@@ -55,7 +55,9 @@ export function RightNow({ compact = false, className = "" }: { compact?: boolea
 
   return (
     <ul aria-label="Right now" className={`flex flex-wrap gap-2 ${className}`}>
-      {chips.map((chip) => {
+      {chips.map((chip, i) => {
+        // The clock chips change text every minute; a stable key keeps an open egg mounted.
+        const key = i < 2 ? `clock-${i}` : chip.text;
         const content = (
           <>
             <span aria-hidden="true">{chip.emoji}</span>
@@ -64,11 +66,11 @@ export function RightNow({ compact = false, className = "" }: { compact?: boolea
         );
         const egg = EGG_CHIPS[chip.emoji];
         return egg ? (
-          <li key={chip.text} className="inline-flex">
+          <li key={key} className="inline-flex">
             {egg(content, chip.text)}
           </li>
         ) : (
-          <li key={chip.text} className={CHIP}>
+          <li key={key} className={CHIP}>
             {content}
           </li>
         );

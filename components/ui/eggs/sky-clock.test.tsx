@@ -19,18 +19,18 @@ const tap = () => fireEvent.click(screen.getByRole("button", { name: "Show the s
 const sky = () => screen.queryByTestId("sky-clock");
 
 describe("skyPosition", () => {
-  it("rises on the left, peaks at noon and sets on the right", () => {
+  it("rises on the left, peaks midway and sets on the right at 8 PM", () => {
     expect(skyPosition(6)).toMatchObject({ emoji: "☀️", left: 0, top: 100 });
-    const noon = skyPosition(12);
-    expect(noon.left).toBeCloseTo(50);
-    expect(noon.top).toBeCloseTo(0);
-    expect(skyPosition(17.99).left).toBeGreaterThan(99);
+    expect(skyPosition(13).left).toBeCloseTo(50); // halfway from 6 AM to 8 PM
+    expect(skyPosition(13).top).toBeCloseTo(0);
+    expect(skyPosition(19.99).left).toBeGreaterThan(99);
+    expect(skyPosition(19).emoji).toBe("☀️");
   });
 
   it("uses the moon at night, highest at midnight", () => {
-    expect(skyPosition(18)).toMatchObject({ emoji: "🌙", left: 0 });
-    expect(skyPosition(0).left).toBeCloseTo(50);
-    expect(skyPosition(0).top).toBeCloseTo(0);
+    expect(skyPosition(20)).toMatchObject({ emoji: "🌙", left: 0 });
+    expect(skyPosition(1).left).toBeCloseTo(50);
+    expect(skyPosition(1).top).toBeCloseTo(0);
     expect(skyPosition(3).emoji).toBe("🌙");
   });
 });
@@ -48,10 +48,11 @@ describe("SkyClock", () => {
     tap();
     expect(sky()).toHaveTextContent("☀️");
     expect(screen.getByRole("status")).toHaveTextContent("1:52 PM for me 4:52 PM for you");
-    tap();
+    act(() => vi.advanceTimersByTime(4000));
+    tap(); // a second tap doesn't keep it up longer
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "sky_clock", trigger: "time_chip" });
-    act(() => vi.advanceTimersByTime(4500));
+    act(() => vi.advanceTimersByTime(500));
     expect(sky()).toBeNull();
   });
 
