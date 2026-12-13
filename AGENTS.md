@@ -23,7 +23,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 | Analytics | Vercel Analytics + Speed Insights (custom events via `lib/analytics.ts`) |
 | Hosting | Vercel |
 | Fonts | Latina Essential via `next/font/local` (`public/fonts/`) |
-| Perf/A11y | axe-core and Lighthouse via the shared `web-quality.yml` (URLs in `.github/workflows/pr.yml`) |
+| Perf/A11y | Lighthouse via the shared `web-quality.yml` (URLs in `.github/workflows/pr.yml`), axe-core via Playwright (`e2e/a11y.spec.ts`) |
 | Errors | Sentry (`instrumentation.ts`, `instrumentation-client.ts`, `sentry.*.config.ts`) |
 | Tests | Playwright (`e2e/`, including visual regression against `e2e/visual.spec.ts-snapshots/`), Storybook + Vitest component tests (`*.stories.tsx`) |
 
@@ -198,7 +198,7 @@ New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `r
 - To accept an intentional change (or add a new screenshot), add the `update-visual-baselines` label to the PR. `visual-baselines.yml` commits the new baselines and re-runs the PR checks
 - Keep the Docker image tag in both workflows equal to the installed `@playwright/test` version
 
-`e2e/a11y-dark.spec.ts` runs axe in dark mode on the same pages as the `web-quality` gate in `pr.yml` (which only checks light mode). Keep the two lists in step.
+`e2e/a11y.spec.ts` is the axe gate: zero WCAG AA violations in light and dark mode, at desktop and phone sizes, on the same pages as the `web-quality` Lighthouse gate in `pr.yml`. Keep the two lists in step.
 
 ## Commands 💻
 

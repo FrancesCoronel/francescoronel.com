@@ -83,7 +83,7 @@ jobs:
           CI: true
           BASE_URL: http://localhost:3000
 
-      - name: Run theme, table of contents and dark mode accessibility tests
+      - name: Run theme, table of contents and accessibility (axe) tests
         run: npm run test:e2e:theme
         env:
           CI: true
