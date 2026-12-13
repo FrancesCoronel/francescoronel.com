@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
+import { ConcordScene } from "./concord-scene";
 import { scene, season, skyTone } from "./concord-sky";
 import styles from "./sky-clock.module.css";
 
@@ -97,20 +98,17 @@ export function SkyClock({
           data-testid="sky-clock"
         >
           {view && (
-            <span
-              aria-hidden="true"
-              className={`${styles.sky} ${styles[when]}`}
-              data-tone={sky.tone}
-              data-season={when}
-              style={{ background: `linear-gradient(${view.top}, ${view.horizon})` }}
-            >
-              {sky.emoji === "🌙" && <span className={styles.stars} />}
+            <span aria-hidden="true" className={styles.sky} data-tone={sky.tone} data-season={when}>
+              <ConcordScene
+                view={view}
+                tone={sky.tone}
+                when={when}
+                glow={{ x: 12 + sky.left * 0.76, y: 18 + sky.top * 0.5, sun: sky.emoji === "☀️" }}
+              />
               {/* Keep the sun or moon inside the window: map the 0-100% arc onto its middle. */}
               <span className={styles.body} style={{ left: `${12 + sky.left * 0.76}%`, top: `${18 + sky.top * 0.5}%` }}>
                 {sky.emoji}
               </span>
-              <span className={styles.diablo} style={{ background: view.diablo }} />
-              <span className={styles.hill} style={{ background: view.hill }} />
             </span>
           )}
           <span role="status" className="mt-3 px-5 text-center text-sm font-semibold leading-snug text-ink">

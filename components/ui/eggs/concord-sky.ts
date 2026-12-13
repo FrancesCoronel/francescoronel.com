@@ -82,3 +82,13 @@ export function contrast(a: string, b: string) {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
+
+/** Blend two #rrggbb colors: t = 0 gives a, t = 1 gives b. Used for shading. */
+export function mix(a: string, b: string, t: number) {
+  const ch = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+  return `#${[1, 3, 5]
+    .map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+export const isDark = (tone: Tone) => DARK_TONES.has(tone);
