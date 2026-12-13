@@ -23,7 +23,7 @@ describe("crosspost-bluesky", () => {
   it("tries a card-sized image first, then the original", () => {
     expect(thumbnailSources("/images/blog/a.jpg")).toEqual([
       "https://francescoronel.com/_next/image?url=%2Fimages%2Fblog%2Fa.jpg&w=1200&q=70",
-      "https://www.francescoronel.com/images/blog/a.jpg",
+      "https://francescoronel.com/images/blog/a.jpg",
     ]);
     expect(thumbnailSources("https://cdn.example.com/a.png")[1]).toBe("https://cdn.example.com/a.png");
     expect(thumbnailSources("")).toEqual([]);
