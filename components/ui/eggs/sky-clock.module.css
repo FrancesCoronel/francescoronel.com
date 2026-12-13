@@ -24,48 +24,72 @@
   animation: rise 0.35s ease-out;
 }
 
-/* A little window onto Frances's sky: daytime blue, sunset peach, or a starry night, over a dark hill. */
+/* A little window onto Concord: the sky for the hour, Mount Diablo's twin peaks, and hills that are green in winter and spring and gold in summer and fall. Colors come from concord-sky.ts. */
 .sky {
   position: relative;
   display: block;
   width: 100%;
-  height: 7.5rem;
+  height: 8rem;
   overflow: hidden;
 }
 
-.day {
-  background: linear-gradient(#5fb4ec, #cdeafb);
-}
-
-.dusk {
-  background: linear-gradient(#f08a5d, #ffd7a8);
-}
-
-.night {
-  background:
-    radial-gradient(1.5px 1.5px at 18% 30%, #fff 99%, transparent),
-    radial-gradient(1.5px 1.5px at 42% 14%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 63% 38%, #fff 99%, transparent),
-    radial-gradient(1.5px 1.5px at 82% 20%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 30% 55%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 90% 52%, #fff 99%, transparent),
-    linear-gradient(#0b1838, #2b4170);
-}
-
-.ground {
+.stars {
   position: absolute;
-  inset: auto -10% -1.25rem;
-  height: 2.5rem;
-  border-radius: 50% 50% 0 0;
-  background: #2f4a3a;
+  inset: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 18% 22%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 42% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 63% 30%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 16%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 30% 42%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 92% 40%, #fff 99%, transparent);
 }
 
-.night .ground {
-  background: #1d3024;
+/* Mount Diablo from Concord: the main summit with North Peak to its left. */
+.diablo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  clip-path: polygon(0 100%, 0 78%, 14% 66%, 26% 44%, 33% 36%, 39% 46%, 47% 34%, 56% 12%, 61% 9%, 68% 22%, 80% 44%, 92% 60%, 100% 66%, 100% 100%);
+}
+
+.hill {
+  position: absolute;
+  inset: auto -10% -1.5rem;
+  height: 3rem;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Winter: low clouds over the ridge. */
+.winter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(2.2rem 0.8rem at 22% 30%, rgb(255 255 255 / 0.55) 60%, transparent 62%),
+    radial-gradient(1.6rem 0.6rem at 30% 26%, rgb(255 255 255 / 0.55) 60%, transparent 62%),
+    radial-gradient(2.4rem 0.8rem at 78% 22%, rgb(255 255 255 / 0.45) 60%, transparent 62%);
+}
+
+/* Spring: California poppies on the green hill. */
+.spring .hill {
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, #f7821b 99%, transparent),
+    radial-gradient(3px 3px at 34% 22%, #f7821b 99%, transparent),
+    radial-gradient(3px 3px at 52% 18%, #f7821b 99%, transparent),
+    radial-gradient(3px 3px at 66% 26%, #f7821b 99%, transparent),
+    radial-gradient(3px 3px at 80% 34%, #f7821b 99%, transparent) !important;
 }
 
 .body {
   position: absolute;
+  z-index: 1;
+  /* A dark rim keeps the sun or moon visible on every sky. */
+  text-shadow:
+    0 0 1px rgb(0 0 0 / 0.7),
+    0 0 3px rgb(0 0 0 / 0.45);
   font-size: 1.75rem;
   line-height: 1;
   transform: translate3d(-50%, -50%, 0);

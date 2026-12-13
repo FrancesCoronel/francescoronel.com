@@ -29,8 +29,8 @@ describe("skyPosition", () => {
 
   it("uses the moon at night, highest at midnight", () => {
     expect(skyPosition(20)).toMatchObject({ emoji: "🌙", left: 0, tone: "night" });
-    expect(skyPosition(9).tone).toBe("day");
-    expect(skyPosition(18).tone).toBe("dusk");
+    expect(skyPosition(9).tone).toBe("morning");
+    expect(skyPosition(18).tone).toBe("sunset");
     expect(skyPosition(1).left).toBeCloseTo(50);
     expect(skyPosition(1).top).toBeCloseTo(0);
     expect(skyPosition(3).emoji).toBe("🌙");
@@ -49,6 +49,7 @@ describe("SkyClock", () => {
     render(<SkyClock visitorTimeZone="America/New_York">time</SkyClock>);
     tap();
     expect(sky()).toHaveTextContent("☀️");
+    expect(screen.getByRole("status")).toHaveTextContent("Winter midday in Concord, CA");
     expect(screen.getByRole("status")).toHaveTextContent("1:52 PM for me 4:52 PM for you");
     act(() => vi.advanceTimersByTime(4000));
     tap(); // a second tap doesn't keep it up longer

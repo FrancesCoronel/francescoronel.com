@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
+import { scene, season, skyTone } from "./concord-sky";
 import styles from "./sky-clock.module.css";
 
 const HIDE_MS = 4500;
@@ -12,6 +13,10 @@ function hoursIn(date: Date, timeZone?: string) {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(date);
   const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
   return get("hour") + get("minute") / 60;
+}
+
+function monthIn(date: Date, timeZone?: string) {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone, month: "numeric" }).format(date));
 }
 
 function clock(date: Date, timeZone?: string) {
@@ -32,7 +37,7 @@ export function skyPosition(hours: number) {
   const angle = Math.PI * progress;
   return {
     emoji: day ? "☀️" : "🌙",
-    tone: (!day ? "night" : hours >= 17 ? "dusk" : "day") as "day" | "dusk" | "night",
+    tone: skyTone(hours),
     left: (1 - Math.cos(angle)) * 50,
     top: (1 - Math.sin(angle)) * 100,
   };
@@ -66,6 +71,8 @@ export function SkyClock({
   }, [shownAt]);
 
   const sky = shownAt && skyPosition(hoursIn(shownAt, HOME_TIME_ZONE));
+  const when = shownAt && season(monthIn(shownAt, HOME_TIME_ZONE));
+  const view = sky && when && scene(sky.tone, when);
   const mine = shownAt && clock(shownAt, HOME_TIME_ZONE);
   const yours = shownAt && clock(shownAt, visitorTimeZone);
 
@@ -89,14 +96,25 @@ export function SkyClock({
           className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface-raised pb-4 shadow-lg`}
           data-testid="sky-clock"
         >
-          <span aria-hidden="true" className={`${styles.sky} ${styles[sky.tone]}`} data-tone={sky.tone}>
-            <span className={styles.ground} />
-            {/* Keep the sun or moon inside the window: map the 0-100% arc onto its middle. */}
-            <span className={styles.body} style={{ left: `${12 + sky.left * 0.76}%`, top: `${22 + sky.top * 0.56}%` }}>
-              {sky.emoji}
+          {view && (
+            <span
+              aria-hidden="true"
+              className={`${styles.sky} ${styles[when]}`}
+              data-tone={sky.tone}
+              data-season={when}
+              style={{ background: `linear-gradient(${view.top}, ${view.horizon})` }}
+            >
+              {sky.emoji === "🌙" && <span className={styles.stars} />}
+              {/* Keep the sun or moon inside the window: map the 0-100% arc onto its middle. */}
+              <span className={styles.body} style={{ left: `${12 + sky.left * 0.76}%`, top: `${18 + sky.top * 0.5}%` }}>
+                {sky.emoji}
+              </span>
+              <span className={styles.diablo} style={{ background: view.diablo }} />
+              <span className={styles.hill} style={{ background: view.hill }} />
             </span>
-          </span>
+          )}
           <span role="status" className="mt-3 px-5 text-center text-sm font-semibold leading-snug text-ink">
+            {view && <span className="mb-1 block text-xs font-normal text-ink-muted">{view.caption}</span>}{" "}
             <span className="block">{mine} for me</span>{" "}
             <span className="block whitespace-nowrap">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
           </span>
