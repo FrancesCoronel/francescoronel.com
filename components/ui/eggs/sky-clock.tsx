@@ -32,6 +32,7 @@ export function skyPosition(hours: number) {
   const angle = Math.PI * progress;
   return {
     emoji: day ? "☀️" : "🌙",
+    tone: (!day ? "night" : hours >= 17 ? "dusk" : "day") as "day" | "dusk" | "night",
     left: (1 - Math.cos(angle)) * 50,
     top: (1 - Math.sin(angle)) * 100,
   };
@@ -85,16 +86,17 @@ export function SkyClock({
       </button>
       {sky && (
         <span
-          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 pb-4 pt-6 shadow-lg`}
+          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface-raised pb-4 shadow-lg`}
           data-testid="sky-clock"
         >
-          <span aria-hidden="true" className={`${styles.sky} border-x border-t border-dashed border-line`}>
-            <span className="absolute -inset-x-3 bottom-0 h-px bg-line" />
-            <span className={styles.body} style={{ left: `${sky.left}%`, top: `${sky.top}%` }}>
+          <span aria-hidden="true" className={`${styles.sky} ${styles[sky.tone]}`} data-tone={sky.tone}>
+            <span className={styles.ground} />
+            {/* Keep the sun or moon inside the window: map the 0-100% arc onto its middle. */}
+            <span className={styles.body} style={{ left: `${12 + sky.left * 0.76}%`, top: `${22 + sky.top * 0.56}%` }}>
               {sky.emoji}
             </span>
           </span>
-          <span role="status" className="mt-3 text-center text-sm font-semibold leading-snug text-ink">
+          <span role="status" className="mt-3 px-5 text-center text-sm font-semibold leading-snug text-ink">
             <span className="block">{mine} for me</span>{" "}
             <span className="block whitespace-nowrap">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
           </span>
