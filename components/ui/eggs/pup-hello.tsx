@@ -24,12 +24,14 @@ export function PupHello({
   className?: string;
 }) {
   const [boops, setBoops] = useState(0);
+  const open = boops > 0;
 
+  // Boops don't restart the timer, so the card always leaves after HIDE_MS.
   useEffect(() => {
-    if (!boops) return;
+    if (!open) return;
     const timer = window.setTimeout(() => setBoops(0), HIDE_MS);
     return () => window.clearTimeout(timer);
-  }, [boops]);
+  }, [open]);
 
   return (
     <>
@@ -38,13 +40,13 @@ export function PupHello({
         aria-label={label}
         className={className}
         onClick={() => {
-          if (!boops) trackEvent("easter_egg", { name: "pup_hello", trigger });
+          if (!open) trackEvent("easter_egg", { name: "pup_hello", trigger });
           setBoops((n) => n + 1);
         }}
       >
         {children}
       </button>
-      {boops > 0 && (
+      {open && (
         <span
           className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-6 py-4 shadow-lg`}
           data-testid="pup-hello"

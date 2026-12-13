@@ -43,7 +43,9 @@ describe("PupHello", () => {
     const button = screen.getByRole("button", { name: "Pups. Say hi" });
     expect(button).toHaveClass("chip");
     fireEvent.click(button);
-    act(() => vi.advanceTimersByTime(4000));
+    act(() => vi.advanceTimersByTime(3500));
+    fireEvent.click(button); // a boop doesn't keep them around longer
+    act(() => vi.advanceTimersByTime(500));
     expect(pups()).toBeNull();
     fireEvent.click(button);
     expect(screen.getByRole("status")).toHaveTextContent("say hi");
