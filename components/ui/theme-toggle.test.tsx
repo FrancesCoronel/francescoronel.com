@@ -70,7 +70,7 @@ describe("ThemeToggle", () => {
     expect(trackEvent).toHaveBeenLastCalledWith("theme_change", { theme: "light" });
   });
 
-  it("sends night owls to bed when they switch to dark mode late, for a few seconds", () => {
+  it("welcomes night owls when they switch to dark mode late, for a few seconds", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 11, 12, 23, 30));
     theme.current = "light";
