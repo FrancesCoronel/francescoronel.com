@@ -160,7 +160,7 @@ New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `r
 | `e2e/agent-indexing.spec.ts` | Every sitemap URL opens and isn't noindex, JSON-LD parses everywhere, llms.txt site links open, and the home, post and org pages have the structured data Google needs |
 | `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Old known-broken images are listed in it |
 | `e2e/page-weight.spec.ts` | Page weight budgets (JS, CSS, fonts, images, total) for key pages at phone size. Raise a budget in the same PR when a page has to grow |
-| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of 2 or 3 pages |
+| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of up to 2 pages |
 
 ## Where Things Live 🗂️
 

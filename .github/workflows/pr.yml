@@ -71,8 +71,8 @@ jobs:
   #
   # Split into parallel shards because one job checking every page took about
   # 16 minutes. Each shard builds the site itself (~1 min), then runs
-  # Lighthouse on 2 or 3 pages (~45s each), so the gate finishes in about
-  # 3 minutes. Add a new page to the shard with the fewest.
+  # Lighthouse on at most 2 pages (~45s each), so the gate finishes in under
+  # 3 minutes. Add a new page to the shard with only one, or add a shard.
   web-quality:
     name: web-quality (${{ matrix.shard }})
     needs: changes
@@ -87,24 +87,28 @@ jobs:
             urls: |
               /
               /about
-              /giving
-          - shard: pages
+          - shard: giving
             urls: |
+              /giving
               /contact
+          - shard: speaking
+            urls: |
               /speaking
               /mentoring
           - shard: orgs
             urls: |
               /organizations
               /organizations/slack
-              /posts
           - shard: posts
             urls: |
+              /posts
               /posts/i-think-im-becoming-a-cracked-engineer
+          - shard: post
+            urls: |
               /posts/ai-engineer-conference-2026
+              /tags/yearly-reflection
           - shard: taxonomy
             urls: |
-              /tags/yearly-reflection
               /categories/awards
     uses: FrancesCoronel/workflows/.github/workflows/web-quality.yml@v1
     with:
