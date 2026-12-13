@@ -76,7 +76,9 @@ jobs:
   web-quality:
     name: web-quality (${{ matrix.shard }})
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    # Not on pushes to main: the PR already passed it. Keeps runners free
+    # for open PRs.
+    if: needs.changes.outputs.site == 'true' && github.event_name != 'push'
     strategy:
       fail-fast: false
       matrix:

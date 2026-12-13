@@ -104,6 +104,8 @@ jobs:
   # (see visual-baselines.yml).
   visual:
     name: Visual regression
+    # Not on pushes to main: the PR already compared these screenshots
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.65.1-noble
     permissions:
