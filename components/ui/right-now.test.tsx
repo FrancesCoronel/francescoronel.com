@@ -43,6 +43,13 @@ describe("RightNow", () => {
     expect(screen.queryByText("Growing two navel orange trees")).toBeNull();
   });
 
+  it("turns the Divemaster chip into the scuba bubbles button", () => {
+    render(<RightNow />);
+    const chip = screen.getByRole("button", { name: "Working toward PADI Divemaster. Blow bubbles" });
+    fireEvent.click(chip);
+    expect(screen.getByRole("status")).toHaveTextContent("Blub blub");
+  });
+
   it("turns the orange trees chip into the orange tree button", () => {
     render(<RightNow />);
     fireEvent.click(screen.getByRole("button", { name: "Growing two navel orange trees. Grow an orange" }));

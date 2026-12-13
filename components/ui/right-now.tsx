@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { RIGHT_NOW, pupChip, timeChip, type NowChip } from "@/lib/right-now";
 import { OrangeTree } from "@/components/ui/eggs/orange-tree";
+import { ScubaBubbles } from "@/components/ui/eggs/scuba-bubbles";
 
 const CHIP = "inline-flex items-center gap-1.5 rounded-2xl border border-line bg-surface-raised px-3 py-1 text-2xs text-ink";
 const EGG_CHIP = `${CHIP} transition-transform hover:-translate-y-0.5 hover:border-horchata-700 dark:hover:border-accent-light active:scale-95 motion-reduce:transition-none`;
@@ -13,6 +14,11 @@ const EGG_CHIPS: Record<string, (content: ReactNode, text: string) => ReactNode>
     <OrangeTree label={`${text}. Grow an orange`} trigger="now_chip" className={EGG_CHIP}>
       {content}
     </OrangeTree>
+  ),
+  "🤿": (content, text) => (
+    <ScubaBubbles label={`${text}. Blow bubbles`} trigger="now_chip" className={EGG_CHIP}>
+      {content}
+    </ScubaBubbles>
   ),
 };
 
