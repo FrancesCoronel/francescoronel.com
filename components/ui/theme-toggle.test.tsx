@@ -77,7 +77,7 @@ describe("ThemeToggle", () => {
     theme.system = "light";
     render(<ThemeToggle />);
     fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Luna says it's late. Go to bed 🌙");
+    expect(screen.getByRole("status")).toHaveTextContent("Night owl? My corgi Luna's asleep, but stay as long as you like 🌙");
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "bedtime", trigger: "theme_toggle" });
     act(() => vi.advanceTimersByTime(4000));
     expect(screen.queryByRole("status")).toBeNull();
