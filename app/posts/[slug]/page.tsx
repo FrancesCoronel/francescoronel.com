@@ -594,6 +594,7 @@ export default async function PostPage({ params }: PageProps) {
         <Lightbox className="prose prose-base max-w-none dark:prose-invert [&_li]:text-base [&_p]:text-base">
           {mdxContent}
         </Lightbox>
+        <span data-post-end aria-hidden="true" />
 
         <hr className="mt-10 border-horchata-200 dark:border-navy-700" />
 

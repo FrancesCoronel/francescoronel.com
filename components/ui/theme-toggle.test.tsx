@@ -32,6 +32,9 @@ describe("ThemeToggle", () => {
   });
 
   it("switches from light to dark", () => {
+    // Daytime, so the late-night bedtime note doesn't fire on night-time CI runs
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 12, 14, 0));
     theme.current = "light";
     theme.system = "light";
     render(<ThemeToggle />);
