@@ -22,7 +22,7 @@ describe("crosspost-social", () => {
     expect(buildAssets({ featuredImage: "/images/blog/a.jpg", title: "A title" })).toEqual([
       {
         image: {
-          url: "https://www.francescoronel.com/images/blog/a.jpg",
+          url: "https://francescoronel.com/images/blog/a.jpg",
           metadata: { altText: "A title" },
         },
       },
