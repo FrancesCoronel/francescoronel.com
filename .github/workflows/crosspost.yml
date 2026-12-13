@@ -14,7 +14,7 @@ on:
         description: "Where to send it. Pick only the ones that failed, since the others would get a duplicate."
         type: choice
         required: true
-        options: [devto, buffer, slack, all]
+        options: [devto, bluesky, buffer, slack, all]
 
 jobs:
   crosspost:
@@ -64,6 +64,20 @@ jobs:
           for file in $FILES; do
             echo "→ Processing $file"
             node scripts/crosspost-devto.js "$file"
+          done
+
+      - name: Post to Bluesky
+        if: steps.new-posts.outputs.files != '' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'bluesky' || inputs.platform == 'all')
+        continue-on-error: true
+        env:
+          FILES: ${{ steps.new-posts.outputs.files }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE || 'francescoronel.bsky.social' }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          if [ -z "$BLUESKY_APP_PASSWORD" ]; then echo "BLUESKY_APP_PASSWORD not set, skipping"; exit 0; fi
+          for file in $FILES; do
+            echo "→ Processing $file"
+            node scripts/crosspost-bluesky.js "$file"
           done
 
       - name: Share on social via Buffer
