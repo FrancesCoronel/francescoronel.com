@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
+import { OrangeTree } from "@/components/ui/eggs/orange-tree";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { MemojiMoods } from "@/components/ui/eggs/memoji-moods";
 import { PageHeader } from "@/components/ui/page-header";
 import { RightNow } from "@/components/ui/right-now";
+import { ScubaBubbles } from "@/components/ui/eggs/scuba-bubbles";
 
 export const metadata: Metadata = buildMetadata({
   title: "Now",
@@ -68,8 +70,8 @@ const entries = [
         label: "Personal",
         items: [
           <>
-            Learning to grow two <strong>Washington navel orange trees</strong> 🍊
-            with Andrew. Still working on that green thumb.
+            Learning to grow two <strong>Washington navel orange trees</strong>{" "}
+            <OrangeTree /> with Andrew. Still working on that green thumb.
           </>,
           <>
             Spending most of my free time with Andrew and my corgis{" "}
@@ -77,7 +79,8 @@ const entries = [
             the house.
           </>,
           <>
-            Still working toward my <strong>PADI Divemaster</strong> 🤿, with the
+            Still working toward my <strong>PADI Divemaster</strong>{" "}
+            <ScubaBubbles />, with the
             instructor development course (IDC) on deck for next year.
           </>,
         ],

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolaGreeting } from "@/components/ui/eggs/hola-greeting";
 import { HEADSHOT } from "@/lib/metadata";
 import { EggButton } from "@/components/ui/egg-button";
 import { EmojiCard } from "@/components/ui/eggs/emoji-card";
@@ -57,7 +58,7 @@ export function Hero() {
           {/* Text content */}
           <div className="w-full flex-1 text-left">
             <h1 className="text-2xl font-black leading-[1.1] tracking-tight text-navy-900 dark:text-horchata-100 sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
-              Hi, I&apos;m <span className="whitespace-nowrap">Frances! 👋🏽</span>
+              <HolaGreeting />
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">

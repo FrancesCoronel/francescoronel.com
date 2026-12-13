@@ -1,0 +1,48 @@
+/* Easter egg on /now: a small tree grows an orange per tap. Only transform and opacity animate. */
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.3);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(-50%, 120%, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.card {
+  transform: translate3d(-50%, 0, 0);
+  animation: rise 0.35s ease-out;
+}
+
+.tree {
+  position: relative;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.orange {
+  position: absolute;
+  font-size: 1.25rem;
+  line-height: 1;
+  animation: pop 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .orange {
+    animation: none;
+  }
+}
