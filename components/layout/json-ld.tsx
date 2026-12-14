@@ -315,7 +315,8 @@ export function TalkEventsJsonLd({ events }: { events: TalkEvent[] }) {
       name: event.name,
       description: event.description,
       startDate: event.startDate,
-      ...(event.endDate && { endDate: event.endDate }),
+      // Google recommends an end date; a one-day talk ends the day it starts
+      endDate: event.endDate ?? event.startDate,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: {

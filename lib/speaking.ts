@@ -152,7 +152,7 @@ export interface TalkEvent {
   /** Session title, as the event listed it */
   name: string;
   description: string;
-  /** ISO dates. Multi-day sessions need both */
+  /** ISO dates. endDate defaults to startDate for one-day talks */
   startDate: string;
   endDate?: string;
   venue: {

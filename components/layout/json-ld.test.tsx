@@ -212,6 +212,7 @@ describe("TalkEventsJsonLd", () => {
         },
         performer: { "@type": "Person", "@id": "https://francescoronel.com/#person" },
       });
+      expect(event.endDate >= event.startDate).toBe(true);
       expect(event.image[0]).toMatch(/^https:\/\//);
     }
   });
