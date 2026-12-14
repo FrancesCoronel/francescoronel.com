@@ -54,7 +54,7 @@ export function PupHello({
       </button>
       {open && (
         <span
-          className={`${ready ? styles.card : styles.waiting} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-6 py-4 shadow-lg`}
+          className={`${ready ? styles.card : styles.waiting} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-72 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 py-3 shadow-lg`}
           data-testid="pup-hello"
         >
           <span aria-hidden="true" className="relative block w-56 max-w-full">
