@@ -111,7 +111,7 @@ export const SPEAKER_BIO_SHORT =
   "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team and has spoken at 100+ events, including GitHub Universe, Dreamforce and Stanford.";
 
 export const SPEAKER_BIO =
-  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, where she brings AI agents into every step of how software gets built. She has spoken at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinx professionals in tech, is an Aspen Institute Fellow, and was named one of the 40 Under 40 Latino Leaders in the Bay Area.";
+  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, where she brings AI agents into every step of how software gets built. She has spoken at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinos in tech, is an Aspen Institute Fellow, and was named one of the 40 Under 40 Latino Leaders in the Bay Area.";
 
 /** Plain-text speaker kit served at /speaker-kit.txt */
 export function speakerKitText(siteUrl: string) {

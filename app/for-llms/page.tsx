@@ -72,7 +72,7 @@ export default function ForLlmsPage() {
         </p>
         <p>
           Frances previously served as Executive Director of Techqueria, the
-          largest community of Latinx professionals in tech. She was recognized
+          largest community of Latinos in tech. She was recognized
           as an Aspen Institute Fellow through the Latinos and Society Program
           (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay
           Area.
