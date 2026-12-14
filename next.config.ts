@@ -160,6 +160,9 @@ const nextConfig: NextConfig = {
       { source: "/posts/a-vegas-tale-2", destination: "/posts/a-vegas-tale", permanent: true },
       { source: "/posts/girl-develop-it-2", destination: "/posts/girl-develop-it", permanent: true },
       { source: "/posts/fullstack-academy-summer-of-code", destination: "/posts/fullstack-academy-3", permanent: true },
+      { source: "/posts/giving-back", destination: "/posts/becoming-an-open-source-project-sponsor", permanent: true },
+      { source: "/posts/giving-back-2", destination: "/posts/giving-back-to-the-pirate-bay", permanent: true },
+      { source: "/posts/im-obsessed-with-labs", destination: "/posts/im-obsessed-with-labs-f3e5b", permanent: true },
       // duplicate post merged in the 2026-12 Search Console audit
       { source: "/posts/ai-dev-tools-night-salesforce-tower", destination: "/posts/bringing-builders-together-ai-dev-tools-night-at-salesforce-tower", permanent: true },
 
