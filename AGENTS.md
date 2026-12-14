@@ -91,6 +91,10 @@ The section stays hidden until there is at least one reply or share, even when t
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
+### Code Blocks 🧑🏽‍💻
+
+Fenced code blocks in posts are highlighted at build time by rehype-pretty-code (Shiki), so no highlighter ships to the browser. The theme in `lib/code-highlighting.ts` colors tokens with `--code-*` CSS variables, which `.code-block` in `app/globals.css` points at design tokens (brand for keywords and tags, `success` for strings, `warning` for numbers, `info` for functions and attributes, `ink-muted` for comments), so the colors follow the palette, flip with dark mode and pass AA. `components/mdx/code-block.tsx` adds a bar with the language and a Copy button. On phones the block goes full width and long lines wrap, with the wrapped part indented, instead of scrolling sideways. Give fences a language (` ```html `) so they get colors and a label; fences without one render as plain text.
+
 ### MDX Sanitization 🧹
 
 `lib/sanitize-mdx.ts` escapes bare `<` characters outside code blocks/inline code to prevent JSX parse errors — blog post rendering has a try/catch fallback to raw text if MDX compilation fails
@@ -136,6 +140,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
 | `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
+| `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
 
 **Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
 
