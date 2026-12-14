@@ -227,4 +227,39 @@ export const talkEvents: TalkEvent[] = [
     postSlug: "celebrating-community-and-career-growth-with-techqueria-at-salesforce-tower",
     image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/techqueria-salesforce-tower.jpeg",
   },
+  {
+    name: "Leadership Without Permission",
+    description:
+      "A panel at Futura Fest 2026, hosted by the Latina Coalition of Silicon Valley, on Latinas leading without waiting to be invited.",
+    startDate: "2026-05-30",
+    venue: {
+      name: "Santa Clara University",
+      streetAddress: "500 El Camino Real",
+      addressLocality: "Santa Clara",
+      addressRegion: "CA",
+      postalCode: "95053",
+      addressCountry: "US",
+    },
+    organizer: { name: "Latina Coalition of Silicon Valley", url: "https://www.latinacoalition.org" },
+    postSlug: "futura-fest-2026",
+    image: "/images/speaking/futura-fest-2026.jpeg",
+  },
+  {
+    name: "Leveling Up on LinkedIn for Software Engineers",
+    description:
+      "An hour-long session at the 2023 Tech Intersections conference on telling your career story on LinkedIn, with live profile reviews.",
+    startDate: "2023-01-28",
+    venue: {
+      name: "Mills College at Northeastern University",
+      streetAddress: "5000 MacArthur Blvd",
+      addressLocality: "Oakland",
+      addressRegion: "CA",
+      postalCode: "94613",
+      addressCountry: "US",
+    },
+    organizer: { name: "Tech Intersections", url: "https://techintersections.org" },
+    postSlug: "leveling-up-on-linkedin-for-software-engineers",
+    image:
+      "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/671454e57654fb325395a200_LinkedIn%252520Leveling%252520Up.png",
+  },
 ];
