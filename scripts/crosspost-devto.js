@@ -23,7 +23,7 @@ const path = require("path");
 const matter = require("gray-matter");
 const { absoluteUrl, absolutizeMarkdown } = require("./site-url");
 
-const SITE_URL = "https://www.francescoronel.com";
+const SITE_URL = "https://francescoronel.com";
 const DEVTO_API = "https://dev.to/api/articles";
 
 // Map site categories/tags to dev.to-compatible tags (max 4, lowercase, no spaces, max 30 chars)
