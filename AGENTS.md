@@ -92,6 +92,10 @@ The section stays hidden until there is at least one reply or share, even when t
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
+### Code Blocks 🧑🏽‍💻
+
+Fenced code blocks in posts are highlighted at build time by rehype-pretty-code (Shiki), so no highlighter ships to the browser. The theme in `lib/code-highlighting.ts` colors tokens with `--code-*` CSS variables, which `.code-block` in `app/globals.css` points at design tokens (brand for keywords and tags, `success` for strings, `warning` for numbers, `info` for functions and attributes, `ink-muted` for comments), so the colors follow the palette, flip with dark mode and pass AA. `components/mdx/code-block.tsx` adds a bar with the language and a Copy button. On phones the block goes full width and long lines wrap, with the wrapped part indented, instead of scrolling sideways. Give fences a language (` ```html `) so they get colors and a label; fences without one render as plain text.
+
 ### MDX Sanitization 🧹
 
 `lib/sanitize-mdx.ts` escapes bare `<` characters outside code blocks/inline code to prevent JSX parse errors — blog post rendering has a try/catch fallback to raw text if MDX compilation fails
@@ -134,6 +138,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
 | `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
+| `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
 
 Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
 
@@ -174,6 +179,7 @@ Rules for eggs, old and new:
 - `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it
 - `/llms-full.txt` — every essay in full; `/posts/<slug>.md` — any post as Markdown
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
+- **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
 
 ## Key Files 📁
