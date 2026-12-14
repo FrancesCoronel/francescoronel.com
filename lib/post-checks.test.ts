@@ -112,6 +112,15 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a title of 70 characters or less, so search results show it whole", () => {
+    expect(
+      failures(posts, ({ data }) => {
+        const title = String(data.title ?? "");
+        return title.length > 70 ? [`title is ${title.length} characters; shorten it (the URL stays the same)`] : [];
+      })
+    ).toEqual([]);
+  });
+
   it("only uses categories, tags and organizations that exist in content/*.json", () => {
     const known = {
       categories: new Set(categories.map((c) => c.slug)),
@@ -197,15 +206,11 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
     ).toEqual([]);
   });
 
-  it("has a 50 to 200 character excerpt and a title of 70 characters or less", () => {
+  it("has a 50 to 200 character excerpt", () => {
     expect(
       failures(newPosts, ({ data }) => {
-        const problems: string[] = [];
         const excerpt = String(data.excerpt ?? "").trim();
-        if (excerpt.length < 50 || excerpt.length > 200) problems.push(`excerpt is ${excerpt.length} characters`);
-        const title = String(data.title ?? "");
-        if (title.length > 70) problems.push(`title is ${title.length} characters, so search results cut it off`);
-        return problems;
+        return excerpt.length < 50 || excerpt.length > 200 ? [`excerpt is ${excerpt.length} characters`] : [];
       })
     ).toEqual([]);
   });
