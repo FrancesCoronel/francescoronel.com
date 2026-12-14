@@ -170,7 +170,7 @@ Rules for eggs, old and new:
 
 - `generateMetadata()` on every page
 - JSON-LD: Person (with employer, alumni, knowsAbout), WebSite, BlogPosting, BreadcrumbList
-- `/llms.txt` — structured text for AI agents
+- `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
 - **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
@@ -206,8 +206,9 @@ Rules for eggs, old and new:
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
+| `content/llms.md` | Hand-written part of `/llms.txt` (bio, flagship posts, offers, links); keep the `<!-- recent-writing -->` marker |
 | `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
-| `public/` | Static assets and fonts; `public/llms.txt` is hand-maintained |
+| `public/` | Static assets and fonts |
 | `e2e/` | Playwright specs |
 | `.storybook/` | Storybook config; stories sit next to their components |
 | `scripts/` | Scripts that CI, `package.json` or a scheduled job runs (`build-search-index.mjs`, `crosspost-*.js`, `notify-slack.js`, `check-broken-links.js`, `suggest-page-updates.js`, `sync-claude-config.mjs`), maintenance tools you run by hand (`sync-calendly.mjs`, `sync-github-projects.js`, `audit-orgs.js`, `validate-orgs.js`, `generate-project-mdx.js`) and `dedup-redirects.json`, which `next.config.ts` imports |

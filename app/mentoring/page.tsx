@@ -9,6 +9,8 @@ import { CalEmbed } from "@/components/ui/cal-embed";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { MentoringSessionsFeed } from "@/components/ui/mentoring-sessions-feed";
+import { ButtonLink } from "@/components/ui/button";
+import { inviteHref } from "@/lib/speaking";
 
 export const metadata: Metadata = buildMetadata({
   title: "Work With Me",
@@ -143,13 +145,23 @@ export default function MentoringPage() {
         label="Coaching & Talks"
         heading="Work With Me 🤝🏽"
         description={`${totalSessions}+ sessions and ${hoursDisplay}+ hours of coaching so far. I coach women in software engineering, especially early in their careers, through interviews, promotions, job searches and working with AI agents. You get honest, practical advice from a Latina engineer who has been coding since 2012 and builds AI developer tools every day.`}
+        actions={
+          <>
+            <ButtonLink href="#book" size="lg">
+              Book a call
+            </ButtonLink>
+            <ButtonLink href={inviteHref("mentoring_hero")} variant="secondary" size="lg">
+              Invite me to speak
+            </ButtonLink>
+          </>
+        }
         aside={
           <Image
             src="/images/assets/speaking-hero-image.webp"
             alt="Speech bubbles illustration"
             width={400}
             height={400}
-            className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
+            className="h-auto w-[140px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
             priority
             fetchPriority="high"
           />
@@ -167,7 +179,7 @@ export default function MentoringPage() {
       </PageHeader>
 
       {/* Pricing Tiers — dark */}
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+      <section id="book" className="scroll-mt-20 border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-center text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
             Career Coaching
