@@ -112,6 +112,19 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a title no other post uses", () => {
+    // Same-title posts were usually one post imported twice (Webflow and WordPress):
+    // merge them with a redirect, or retitle the one that is really different.
+    const byTitle = new Map<string, string[]>();
+    for (const post of posts) {
+      const title = String(post.data.title ?? "").trim().toLowerCase();
+      if (title) byTitle.set(title, [...(byTitle.get(title) ?? []), post.file]);
+    }
+    expect(
+      [...byTitle.values()].filter((files) => files.length > 1).map((files) => `${files.join(", ")} share a title`)
+    ).toEqual([]);
+  });
+
   it("only uses categories, tags and organizations that exist in content/*.json", () => {
     const known = {
       categories: new Set(categories.map((c) => c.slug)),
