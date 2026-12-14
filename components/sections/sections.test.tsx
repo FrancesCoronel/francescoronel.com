@@ -173,7 +173,10 @@ describe("Hero", () => {
       screen.getByText((_, el) => el?.tagName === "P" && el.textContent?.startsWith("Proud Peruvian-American") === true),
     ).toBeInTheDocument();
     expect(screen.getByAltText("Frances Coronel")).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(4);
+    // 4 action cards plus the phone-only Book a call and Invite me buttons
+    expect(screen.getAllByRole("link")).toHaveLength(6);
+    expect(screen.getByRole("link", { name: "Book a call" })).toHaveAttribute("href", "/mentoring#book");
+    expect(screen.getByRole("link", { name: "Invite me to speak" })).toHaveAttribute("href", "/speaking?ref=home_hero#invite");
   });
 });
 
