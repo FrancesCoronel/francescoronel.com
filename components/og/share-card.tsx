@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { HEADSHOT } from "@/lib/metadata";
 import { SHARE_CARD_SIZE, shareCardTitle, shareCardTitleSize } from "@/lib/share-card";
 
@@ -27,11 +28,80 @@ async function loadAssets() {
 }
 
 /**
- * The 1200x630 share card: a small brick label, the title, Frances's name and
- * her headshot on the right. Posts and /speaking render it from their
- * opengraph-image files, so LinkedIn and X show the whole card uncropped.
+ * The 1200x630 JPEG share card that posts and /speaking render from their
+ * opengraph-image files, so LinkedIn and X show it whole instead of cropping.
+ * Posts with a featured image show that image; the rest get a title card
+ * (brick label, title, Frances's name and headshot).
  */
-export async function renderShareCard({ label, title: rawTitle }: { label: string; title: string }) {
+export async function renderShareCard({
+  label,
+  title,
+  image,
+}: {
+  label: string;
+  title: string;
+  /** A post's featured image (site path or URL). When it loads, the card shows it instead. */
+  image?: string;
+}): Promise<Response> {
+  const photo = image ? await renderPhotoCard(image) : null;
+  const card = photo ?? (await toJpeg(await renderTitleCard({ label, title })));
+  return new Response(new Uint8Array(card), {
+    headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable" },
+  });
+}
+
+const QUALITY = 82;
+// A 600px-wide or 400px-tall image is the smallest that still looks sharp on the card
+const MAX_UPSCALE = 1.6;
+
+async function toJpeg(png: Response): Promise<Buffer> {
+  return sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: QUALITY, mozjpeg: true }).toBuffer();
+}
+
+async function loadImage(src: string): Promise<Buffer> {
+  if (src.startsWith("/")) return readFile(join(process.cwd(), "public", decodeURI(src)));
+  const res = await fetch(src, { signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) throw new Error(`${res.status} ${src}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/**
+ * The featured image, shown whole: scaled to fit 1200x630 over a blurred,
+ * slightly dimmed copy of itself that fills the rest. A wide image fills
+ * nearly the whole card; a tall one sits in the middle. Null when the image
+ * can't be loaded, so the caller falls back to the title card.
+ */
+async function renderPhotoCard(src: string): Promise<Buffer | null> {
+  try {
+    const input = await loadImage(src);
+    const { width, height } = SHARE_CARD_SIZE;
+    const meta = await sharp(input).metadata();
+    // Logos and thumbnails would come out blurry when scaled up to the card
+    const scale = Math.min(width / (meta.width || 1), height / (meta.height || 1));
+    if (scale > MAX_UPSCALE) return null;
+    const backdrop = await sharp(input)
+      .flatten({ background: PAGE })
+      .resize(Math.round(width / 8), Math.round(height / 8), { fit: "cover" })
+      .blur(3)
+      .modulate({ brightness: 0.85 })
+      .resize(width, height)
+      .toBuffer();
+    const photo = await sharp(input)
+      .flatten({ background: PAGE })
+      .resize(width, height, { fit: "inside" })
+      .toBuffer();
+    return await sharp(backdrop)
+      .composite([{ input: photo, gravity: "center" }])
+      .jpeg({ quality: QUALITY, mozjpeg: true })
+      .toBuffer();
+  } catch (error) {
+    console.warn(`Share card: using the title card, featured image failed (${String(error)})`);
+    return null;
+  }
+}
+
+/** The title card for posts without a featured image, and for /speaking. */
+async function renderTitleCard({ label, title: rawTitle }: { label: string; title: string }) {
   const { heavy, medium, headshot } = await loadAssets();
   const title = shareCardTitle(rawTitle);
   return new ImageResponse(
