@@ -36,6 +36,7 @@ import nailedItContestants from "@/content/nailed-it-contestants.json";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 import { LogoImage } from "@/components/ui/logo-image";
+import { DiscussionJumpLink, PostDiscussion } from "@/components/ui/post-discussion";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -529,7 +530,7 @@ export default async function PostPage({ params }: PageProps) {
       <article>
         {/* Header */}
         <header className="mb-10">
-          <div className="mb-4 flex items-center gap-3 text-sm text-navy-600 dark:text-horchata-400">
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-navy-600 dark:text-horchata-400">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.updated && post.updated !== post.date && (
               <>
@@ -541,6 +542,7 @@ export default async function PostPage({ params }: PageProps) {
             )}
             <span>&middot;</span>
             <span>{post.readingTime}</span>
+            <DiscussionJumpLink slug={post.slug} links={post.discussion} />
           </div>
           <h1 className="text-2xl font-bold leading-tight text-navy-900 dark:text-horchata-100 md:text-3xl">
             {post.title}
@@ -712,6 +714,9 @@ export default async function PostPage({ params }: PageProps) {
             </svg>
           </Link>
         </div>
+
+        {/* Bluesky replies and where the post was shared */}
+        <PostDiscussion slug={post.slug} links={post.discussion} />
 
         {/* Prev / Next */}
         <div className="mt-10">

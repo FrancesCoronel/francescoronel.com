@@ -28,7 +28,7 @@ describe("buildMetadata", () => {
     expect(meta.metadataBase).toEqual(new URL("https://francescoronel.com"));
     expect(meta.title).toEqual({ default: "Frances Coronel", template: "%s | Frances Coronel" });
     expect(meta.description).toBe(siteConfig.description);
-    expect(meta.alternates).toBeUndefined();
+    expect(meta.alternates).toEqual({ types: { "application/rss+xml": "/feed" } });
     expect(meta.openGraph).toEqual({
       type: "website",
       locale: "en_US",
@@ -66,7 +66,10 @@ describe("buildMetadata", () => {
     const image = { url: "https://example.com/og.png", width: 1200, height: 630, alt: "My Post" };
     expect(meta.title).toBe("My Post");
     expect(meta.description).toBe("About my post");
-    expect(meta.alternates).toEqual({ canonical: "https://francescoronel.com/posts/my-post" });
+    expect(meta.alternates).toEqual({
+      canonical: "https://francescoronel.com/posts/my-post",
+      types: { "application/rss+xml": "/feed" },
+    });
     expect(meta.openGraph).toEqual({
       type: "article",
       locale: "en_US",

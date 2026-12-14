@@ -30,9 +30,14 @@ export function homeClock(date: Date) {
   return { hour: get("hour"), time };
 }
 
+/** Daytime in Frances's sky, sunset included: the sun is up from SUNRISE_HOUR until SUNSET_HOUR. */
+export const SUNRISE_HOUR = 6;
+export const SUNSET_HOUR = 20;
+export const isDaytime = (hours: number) => hours >= SUNRISE_HOUR && hours < SUNSET_HOUR;
+
 export function timeChip(date: Date): NowChip {
   const { hour, time } = homeClock(date);
-  const emoji = hour >= 6 && hour < 17 ? "☀️" : hour >= 17 && hour < 20 ? "🌇" : "🌙";
+  const emoji = !isDaytime(hour) ? "🌙" : hour < 17 ? "☀️" : "🌇";
   return { emoji, text: `${time} in ${HOME_PLACE}` };
 }
 
