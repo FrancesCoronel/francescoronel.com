@@ -27,11 +27,6 @@ const IMAGE_URL = /(?:https?:\/\/[^\s"')<>\[\]]+|\/images\/[^\s"')<>\[\]]+)\.(?:
 const KNOWN_BROKEN = new Set([
   // A "!" before a link reads as an image
   "https://ifttt.com/",
-  // WordPress staging URL that now answers with an HTML page
-  "https://atomic-temporary-176054289.wpcomstaging.com/0dd3cd0e-17f6-41a9-ac04-6164ce5cc519",
-  // Squarespace removed these; no copy found
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57d6f14d59cc683d257687ef/1473704279091/?format=1500w",
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57894c6920099eb5a807d43b/1468615801024/?format=1500w",
   // A Hugo template example that renders as a real <img>
   "/assets/img/logos/logo-square.png",
 ]);
