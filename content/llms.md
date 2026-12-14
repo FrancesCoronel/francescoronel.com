@@ -18,6 +18,8 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 - I think I'm becoming a "cracked" engineer: https://francescoronel.com/posts/i-think-im-becoming-a-cracked-engineer
 - How Claude Helped Me Navigate a Travel Nightmare: https://francescoronel.com/posts/how-claude-helped-me-navigate-a-travel-nightmare
 
+<!-- recent-writing -->
+
 ## Work With Frances
 
 - Career and AI workflow coaching for women in software engineering, especially early in their careers: interviews, promotions, job searches and working with coding agents. 30-minute call $30, 1-hour call $65: https://francescoronel.com/mentoring
