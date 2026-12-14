@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
   },
+  // Vercel previews skip the type check (about 4s of a ~25s build): the ci job
+  // runs `npm run typecheck` on every PR, and production builds still check.
+  typescript: { ignoreBuildErrors: process.env.VERCEL_ENV === "preview" },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
@@ -520,6 +523,8 @@ export default withSentryConfig(nextConfig, {
   // Only production deploys upload source maps. Previews, CI and local builds
   // skip it, which saves ~6s per Vercel preview build.
   sourcemaps: { disable: process.env.VERCEL_ENV !== "production" },
+  // No build telemetry to Sentry: it added ~2s to every Vercel build
+  telemetry: false,
   // Automatically tree-shake Sentry logger statements
   bundleSizeOptimizations: { excludeDebugStatements: true },
 });
