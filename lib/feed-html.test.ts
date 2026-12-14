@@ -33,6 +33,11 @@ describe("renderFeedHtml", () => {
     expect(html).toContain('<iframe src="https://www.youtube.com/embed/x" allowfullscreen></iframe>');
   });
 
+  it("drops spread and expression attributes but keeps literal ones", async () => {
+    const html = await render('<label htmlFor="x" {...props} style={{ color: "red" }} hidden>Name</label>');
+    expect(html).toBe('<p><label for="x" hidden>Name</label></p>');
+  });
+
   it("keeps the content of site components and links LinkedIn embeds", async () => {
     const html = await render(
       '<CardList label="insult">\n\n- One\n- Two\n\n</CardList>\n\n<LinkedInEmbed shareId="1" url="https://www.linkedin.com/posts/x" />\n\n<LinkedInEmbed shareId="2" />'

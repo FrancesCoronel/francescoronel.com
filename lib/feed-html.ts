@@ -47,9 +47,6 @@ function literalAttributes(node: JsxNode): Record<string, string | true> {
 function jsxToHast(state: State, node: JsxNode): ElementContent | ElementContent[] | undefined {
   const name = node.name;
   const children = state.all(node) as ElementContent[];
-  // Fragments (<>...</>) and unknown components keep their content.
-  if (!name) return children;
-
   if (name === "LinkedInEmbed") {
     const { url } = literalAttributes(node);
     if (typeof url !== "string") return undefined;
@@ -68,8 +65,8 @@ function jsxToHast(state: State, node: JsxNode): ElementContent | ElementContent
     };
   }
 
-  // Site components (<CardList>, ...) render their children as-is.
-  if (/^[A-Z]/.test(name) || name.includes(".")) return children;
+  // Fragments and site components (<CardList>, ...) render their children as-is.
+  if (!name || /^[A-Z]/.test(name) || name.includes(".")) return children;
 
   const tagName = name.toLowerCase();
   if (DROPPED_TAGS.has(tagName)) return undefined;
@@ -92,18 +89,13 @@ function absolutize(value: string, siteUrl: string, postUrl: string): string {
   return value;
 }
 
-/** Drops `javascript:` URLs and makes the rest absolute. */
+/**
+ * Drops `javascript:` URLs and makes the rest absolute. Scripts and event
+ * handlers never get this far: `jsxToHast` already left them out.
+ */
 function rewriteUrls(tree: HastRoot, siteUrl: string, postUrl: string) {
-  visit(tree, "element", (node: Element, index, parent) => {
-    if (DROPPED_TAGS.has(node.tagName) && parent && index !== undefined) {
-      parent.children.splice(index, 1);
-      return [SKIP, index];
-    }
+  visit(tree, "element", (node: Element) => {
     for (const [key, value] of Object.entries(node.properties)) {
-      if (/^on/i.test(key)) {
-        delete node.properties[key];
-        continue;
-      }
       if (typeof value !== "string") continue;
       if (URL_ATTRIBUTES.has(key)) {
         if (/^\s*javascript:/i.test(value)) delete node.properties[key];
