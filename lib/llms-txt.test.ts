@@ -43,13 +43,18 @@ describe("recentWritingSection", () => {
 });
 
 describe("llmsText", () => {
-  it("fills the marker and keeps the rest of the template", () => {
-    const text = llmsText("https://x.dev", "# Hi\n\n<!-- recent-writing -->\n\n## Links\n");
+  const template = "# Hi\n\n<!-- recent-writing -->\n\n<!-- book-a-call -->\n\n## Links\n";
+
+  it("fills the markers and keeps the rest of the template", () => {
+    const text = llmsText("https://x.dev", template);
     expect(text).toMatch(/^# Hi\n\n## Recent Writing\n\n- \[/);
+    expect(text).toContain("\n## Book a Call (for AI agents)\n");
     expect(text).toContain("\n\n## Links\n");
+    expect(text).not.toContain("<!--");
   });
 
-  it("fails loudly when the marker is missing", () => {
+  it("fails loudly when a marker is missing", () => {
     expect(() => llmsText("https://x.dev", "# Hi\n")).toThrow(/marker/);
+    expect(() => llmsText("https://x.dev", "# Hi\n<!-- recent-writing -->\n")).toThrow(/book-a-call/);
   });
 });

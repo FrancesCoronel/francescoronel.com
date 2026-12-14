@@ -32,6 +32,13 @@ describe("app/for-llms/page", () => {
     expect(html).toContain(`<strong>${experiences[0].title}</strong> at ${experiences[0].company}`);
   });
 
+  it("tells agents how to book a coaching call", () => {
+    const html = renderToStaticMarkup(<ForLlmsPage />);
+    expect(html).toContain('href="https://cal.com/francescoronel/mentoring-hour.md"');
+    expect(html).toContain('href="https://cal.com/francescoronel/llms.txt"');
+    expect(html).toContain("Payment is collected on the booking page");
+  });
+
   it("lists every skill name", () => {
     const html = renderToStaticMarkup(<ForLlmsPage />);
     expect(html).toContain(`<p>${getSkills().map((s) => s.name).join(", ")}</p>`);
