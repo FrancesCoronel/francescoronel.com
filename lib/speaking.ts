@@ -337,7 +337,7 @@ export const talkEvents: TalkEvent[] = [
   {
     name: "SHPE x Slack x Stanford: Latine Voices in Tech",
     description:
-      "An evening with Stanford SOLE and SHPE at Salesforce Tower on breaking into industry, early career decisions and how AI tooling is changing engineering work.",
+      "A SHPE x Slack x Stanford panel at Salesforce Tower on identity, momentum and keeping going as Latinos in tech.",
     startDate: "2026-01-29",
     venue: {
       name: "Salesforce Tower",
@@ -348,7 +348,7 @@ export const talkEvents: TalkEvent[] = [
       addressCountry: "US",
     },
     organizer: { name: "SHPE San Francisco Bay Area", url: "https://shpe.org" },
-    postSlug: "speaking-for-stanford-sole-2026",
-    image: "/images/speaking/stanford-sole-2026.png",
+    postSlug: "shpe-slack-panel-2026",
+    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/shpe-slack-panel-2026.jpg",
   },
 ];

@@ -160,3 +160,17 @@ test("speaking page: talks as Events with a venue and Frances as performer", asy
     });
   }
 });
+
+test("post: Markdown version at /posts/<slug>.md, advertised on the page", async ({ request }) => {
+  const slug = "i-think-im-becoming-a-cracked-engineer";
+  const html = await (await request.get(`/posts/${slug}`)).text();
+  expect(html).toMatch(new RegExp(`<link rel="alternate" type="text/markdown" href="https://francescoronel\\.com/posts/${slug}\\.md"`));
+
+  const res = await request.get(`/posts/${slug}.md`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
+  const text = await res.text();
+  expect(text).toMatch(/^# .+\n\n- Author: Frances Coronel\n- Published: \d{4}-\d{2}-\d{2}/);
+  expect(text).toContain(`- Canonical URL: https://francescoronel.com/posts/${slug}`);
+  expect(text).not.toMatch(/<\/?[A-Z][\w.]*[\s/>]/);
+});

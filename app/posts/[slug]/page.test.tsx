@@ -121,39 +121,23 @@ describe("app/posts/[slug]/page", () => {
       expect(await generateMetadata(params("nope"))).toEqual({});
     });
 
-    it("uses the project logo as the og image", async () => {
+    it("leaves the og image to opengraph-image.tsx for a project", async () => {
       const meta = await generateMetadata(params("slack-lists-files-column"));
       expect(meta.alternates?.canonical).toBe("https://francescoronel.com/posts/slack-lists-files-column");
       expect(meta.openGraph).toEqual(expect.objectContaining({ type: "website" }));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "/images/organizations/slack.png" }),
-      ]);
+      expect(meta.openGraph).not.toHaveProperty("images");
+      expect(meta.twitter).not.toHaveProperty("images");
     });
 
-    it("falls back to the default image for a project without a logo", async () => {
-      const meta = await generateMetadata(params("wordpress-website"));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
-      ]);
-    });
-
-    it("builds article metadata with the featured image for a blog post", async () => {
+    it("builds article metadata and leaves the og image to opengraph-image.tsx for a blog post", async () => {
       const post = content.getPost("reflecting-on-2025-looking-ahead-to-2026")!;
       const meta = await generateMetadata(params(post.slug));
       expect(meta.title).toBe(post.title);
       expect(meta.openGraph).toEqual(
         expect.objectContaining({ type: "article", publishedTime: post.date }),
       );
-      expect(meta.openGraph?.images).toEqual([expect.objectContaining({ url: post.featuredImage })]);
-    });
-
-    it("uses the default image for a blog post without a featured image", async () => {
-      const post = content.getPost("techquerias-job-board")!;
-      vi.mocked(content.getPost).mockReturnValueOnce({ ...post, featuredImage: "" });
-      const meta = await generateMetadata(params(post.slug));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
-      ]);
+      expect(meta.openGraph).not.toHaveProperty("images");
+      expect(meta.twitter).not.toHaveProperty("images");
     });
   });
 

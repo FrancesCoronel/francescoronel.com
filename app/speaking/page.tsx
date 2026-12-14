@@ -36,7 +36,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
-  ogImage: "/images/og/speaking.jpg",
+  ogImage: false, // opengraph-image.tsx renders the share card
 });
 
 const upcomingEvents: { org: string; talk: string; date: string; url: string; description: string; links?: { label: string; url: string }[] }[] = [];
