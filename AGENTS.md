@@ -49,7 +49,7 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 - **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/mentoring/thank-you` (noindex page cal.com redirects to after a paid booking), `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`
 - **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
-- **Route handlers**: `/feed` (RSS), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
+- **Route handlers**: `/feed` (RSS with the full text of the 50 newest posts, rendered by `lib/feed-html.ts` with absolute image and link URLs), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
 
@@ -170,7 +170,7 @@ Rules for eggs, old and new:
 
 - `generateMetadata()` on every page
 - JSON-LD: Person (with employer, alumni, knowsAbout), WebSite, BlogPosting, BreadcrumbList
-- `/llms.txt` — structured text for AI agents
+- `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
 
@@ -205,8 +205,9 @@ Rules for eggs, old and new:
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
+| `content/llms.md` | Hand-written part of `/llms.txt` (bio, flagship posts, offers, links); keep the `<!-- recent-writing -->` marker |
 | `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
-| `public/` | Static assets and fonts; `public/llms.txt` is hand-maintained |
+| `public/` | Static assets and fonts |
 | `e2e/` | Playwright specs |
 | `.storybook/` | Storybook config; stories sit next to their components |
 | `scripts/` | Scripts that CI, `package.json` or a scheduled job runs (`build-search-index.mjs`, `crosspost-*.js`, `notify-slack.js`, `check-broken-links.js`, `suggest-page-updates.js`, `sync-claude-config.mjs`), maintenance tools you run by hand (`sync-calendly.mjs`, `sync-github-projects.js`, `audit-orgs.js`, `validate-orgs.js`, `generate-project-mdx.js`) and `dedup-redirects.json`, which `next.config.ts` imports |

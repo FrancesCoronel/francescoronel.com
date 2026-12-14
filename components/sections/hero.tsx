@@ -6,6 +6,8 @@ import { EmojiCard } from "@/components/ui/eggs/emoji-card";
 import type { Egg } from "@/lib/eggs";
 import { RightNow } from "@/components/ui/right-now";
 import { ActionCards } from "./action-cards";
+import { ButtonLink } from "@/components/ui/button";
+import { inviteHref } from "@/lib/speaking";
 
 type Descriptor = {
   text: string;
@@ -70,6 +72,14 @@ export function Hero() {
                 </span>
               </span>
             </p>
+
+            {/* Phones: the booking and invite links sit below the photo and cards, so bring them up here */}
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row md:hidden">
+              <ButtonLink href="/mentoring#book">Book a call</ButtonLink>
+              <ButtonLink href={inviteHref("home_hero")} variant="secondary">
+                Invite me to speak
+              </ButtonLink>
+            </div>
 
             {/* Emoji descriptors */}
             <div className="mt-6 flex flex-col gap-2">
