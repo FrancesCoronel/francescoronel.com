@@ -20,7 +20,7 @@ const GREETING = [
   "%cHola, curious human (or agent) 👋🏽",
   "%cThis site is open source: https://github.com/FrancesCoronel/francescoronel.com",
   "Agents, start at https://www.francescoronel.com/llms.txt",
-  "Humans, try typing peru on any page. 🇵🇪",
+  "Humans, click anywhere on the page and type p-e-r-u, or tap the 🇵🇪 on the homepage.",
 ].join("\n");
 
 let greeted = false;
