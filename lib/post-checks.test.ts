@@ -166,6 +166,17 @@ describe("every post", () => {
       )
     ).toEqual([]);
   });
+
+  it("has no em dashes outside code and quotes", () => {
+    // Words in “curly quotes” belong to someone else, so they keep their punctuation.
+    expect(
+      failures(posts, ({ data, prose }) =>
+        [JSON.stringify(data), prose.replace(/“[^”]*”/g, "")].some((text) => text.includes("—"))
+          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
+          : []
+      )
+    ).toEqual([]);
+  });
 });
 
 describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
@@ -193,16 +204,6 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
         ];
         return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
       })
-    ).toEqual([]);
-  });
-
-  it("has no em dashes", () => {
-    expect(
-      failures(newPosts, ({ data, prose }) =>
-        [String(data.title ?? ""), String(data.excerpt ?? ""), prose].some((text) => text.includes("—"))
-          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
-          : []
-      )
     ).toEqual([]);
   });
 
