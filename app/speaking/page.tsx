@@ -27,7 +27,9 @@ import {
   pastJudging,
   proofOrgSlugs,
   speakingOffers,
+  talkEvents,
 } from "@/lib/speaking";
+import { TalkEventsJsonLd } from "@/components/layout/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
@@ -101,6 +103,7 @@ export default function SpeakingPage() {
 
   return (
     <>
+      <TalkEventsJsonLd events={talkEvents} />
       {/* Hero */}
       <PageHeader
         label="Events"
