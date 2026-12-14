@@ -147,6 +147,18 @@ export default function ForLlmsPage() {
             View all {getAllBlogPosts().length}+ posts
           </a>
         </p>
+        <p>
+          Every post is also available as plain Markdown: add <code>.md</code> to its URL, for
+          example{" "}
+          <a href={`${siteConfig.siteUrl}/posts/${encodeURIComponent(recentPosts[0].slug)}.md`}>
+            /posts/{recentPosts[0].slug}.md
+          </a>
+          . The Markdown starts with the title, dates and canonical URL.
+        </p>
+        <p>
+          All essays in full, in one Markdown file:{" "}
+          <a href={`${siteConfig.siteUrl}/llms-full.txt`}>/llms-full.txt</a>.
+        </p>
       </section>
 
       <section>
