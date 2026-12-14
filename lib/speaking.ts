@@ -351,4 +351,21 @@ export const talkEvents: TalkEvent[] = [
     postSlug: "shpe-slack-panel-2026",
     image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/shpe-slack-panel-2026.jpg",
   },
+  {
+    name: "Speaking for Stanford SOLE",
+    description:
+      "A talk with Celeste Zepeda for Stanford's Society of Latinx Engineers on breaking into industry, early career decisions and how AI tooling is changing engineering work.",
+    startDate: "2026-05-07",
+    venue: {
+      name: "Toyon Hall, Stanford University",
+      streetAddress: "455 Arguello Way",
+      addressLocality: "Stanford",
+      addressRegion: "CA",
+      postalCode: "94305",
+      addressCountry: "US",
+    },
+    organizer: { name: "Stanford SOLE (Society of Latinx Engineers)", url: "https://www.stanford.edu" },
+    postSlug: "speaking-for-stanford-sole-2026",
+    image: "/images/speaking/stanford-sole-2026.png",
+  },
 ];
