@@ -8,7 +8,7 @@ Frances Coronel (she/her) is a Senior Software Engineer on the Agentic SDLC team
 
 Her thesis: AI is fertilizer. Agents make codebases grow faster than teams can maintain them, so companies need "orchard engineering," pairing every growth loop with a pruning loop so code stays healthy at agent scale.
 
-Frances is a tech speaker who has presented at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinx professionals in tech. She was recognized as an Aspen Institute Fellow through the Latinos and Society Program (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay Area.
+Frances is a tech speaker who has presented at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinos in tech. She was recognized as an Aspen Institute Fellow through the Latinos and Society Program (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay Area.
 
 She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 

@@ -108,7 +108,7 @@ const expertiseAreas = [
     title: "Latinas & Community in Tech 🌎",
     topics: [
       "Navigating tech as a Latina or first-gen engineer",
-      "Building and scaling Latinx ERGs",
+      "Building and scaling Latino ERGs",
       "Community building in the tech industry",
       "Finding mentors, sponsors and peers through Latina Dev",
     ],
