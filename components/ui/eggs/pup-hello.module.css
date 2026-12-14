@@ -1,50 +1,10 @@
-/* Easter egg on the pups chip: Luna and Sueño trot in and meet in the middle. Only transform and opacity animate. */
+/* Easter egg on the pups chip: Luna and Sueño rise up with a heart. Only transform and opacity animate. */
 @keyframes rise {
   from {
     transform: translate3d(-50%, 120%, 0);
   }
   to {
     transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes trot-left {
-  from {
-    transform: translate3d(-3rem, 0, 0);
-    opacity: 0;
-  }
-  25% {
-    transform: translate3d(-2.25rem, -0.4rem, 0);
-  }
-  50% {
-    transform: translate3d(-1.5rem, 0, 0);
-  }
-  75% {
-    transform: translate3d(-0.75rem, -0.4rem, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-
-@keyframes trot-right {
-  from {
-    transform: translate3d(3rem, 0, 0);
-    opacity: 0;
-  }
-  25% {
-    transform: translate3d(2.25rem, -0.4rem, 0);
-  }
-  50% {
-    transform: translate3d(1.5rem, 0, 0);
-  }
-  75% {
-    transform: translate3d(0.75rem, -0.4rem, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
   }
 }
 
@@ -67,29 +27,32 @@
   animation: rise 0.35s ease-out;
 }
 
-.pup {
-  font-size: 3rem;
-  line-height: 1;
+/* Hidden below the screen until the sticker has loaded. */
+.waiting {
+  opacity: 0;
+  transform: translate3d(-50%, 120%, 0);
 }
 
-/* The dog emoji faces left on most platforms, so Luna (on the left) turns to face Sueño */
-.luna {
-  animation: trot-left 0.7s ease-out both;
+@keyframes hop {
+  from,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
 }
 
-.luna > span:first-child {
-  display: inline-block;
-  transform: scaleX(-1);
-}
-
-.sueno {
-  animation: trot-right 0.7s ease-out both;
+/* Each boop makes the pups hop */
+.boopPups {
+  animation: hop 0.3s ease-out;
 }
 
 .heart {
   display: inline-block;
+  margin-left: -0.75rem;
   font-size: 1.5rem;
-  animation: pop 0.4s ease-out 0.65s both;
+  animation: pop 0.4s ease-out 0.3s both;
 }
 
 .boop {
@@ -99,8 +62,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .luna,
-  .sueno,
+  .boopPups,
   .heart,
   .boop {
     animation: none;
