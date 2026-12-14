@@ -33,7 +33,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
 - Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
-- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), name a language on code blocks, use known categories/tags/orgs, link only to posts that exist and use 🏽 on skin-tone emoji. Posts dated from its `NEW_POST_CUTOFF` on also need a real hosted featured image, alt text on images, no em dashes, a 50 to 200 character excerpt and a title of 70 characters or less
+- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), name a language on code blocks, use known categories/tags/orgs, link only to posts that exist, use 🏽 on skin-tone emoji and have a 50 to 200 character excerpt. Posts dated from its `NEW_POST_CUTOFF` on also need a real hosted featured image, alt text on images, no em dashes and a title of 70 characters or less
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 

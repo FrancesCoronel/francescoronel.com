@@ -130,6 +130,17 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a 50 to 200 character excerpt for cards, search results and share previews", () => {
+    expect(
+      failures(posts, ({ data }) => {
+        const excerpt = String(data.excerpt ?? "").trim();
+        return excerpt.length < 50 || excerpt.length > 200
+          ? [`excerpt is ${excerpt.length} characters; write one or two sentences (50 to 200) from the post`]
+          : [];
+      })
+    ).toEqual([]);
+  });
+
   it("links only to posts that exist", () => {
     const link = /(?:\]\(|href=["'])(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s])/g;
     expect(
@@ -192,15 +203,11 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
     ).toEqual([]);
   });
 
-  it("has a 50 to 200 character excerpt and a title of 70 characters or less", () => {
+  it("has a title of 70 characters or less", () => {
     expect(
       failures(newPosts, ({ data }) => {
-        const problems: string[] = [];
-        const excerpt = String(data.excerpt ?? "").trim();
-        if (excerpt.length < 50 || excerpt.length > 200) problems.push(`excerpt is ${excerpt.length} characters`);
         const title = String(data.title ?? "");
-        if (title.length > 70) problems.push(`title is ${title.length} characters, so search results cut it off`);
-        return problems;
+        return title.length > 70 ? [`title is ${title.length} characters, so search results cut it off`] : [];
       })
     ).toEqual([]);
   });
