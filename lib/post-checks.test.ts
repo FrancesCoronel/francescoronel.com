@@ -44,10 +44,9 @@ const posts: PostFile[] = fs
     return { file, slug: file.replace(/\.mdx$/, ""), data, content, prose };
   });
 
-const dateOf = (post: PostFile) => {
-  const date = post.data.date as unknown;
-  return date instanceof Date ? date.toISOString().slice(0, 10) : String(date ?? "");
-};
+/** YAML dates come back as Date objects when unquoted and strings when quoted. */
+const toDay = (value: unknown) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? ""));
+const dateOf = (post: PostFile) => toDay(post.data.date);
 const newPosts = posts.filter((post) => dateOf(post) >= NEW_POST_CUTOFF);
 
 /** Lists `${file}: ${problem}` for every post where `check` returns problems. */
@@ -107,7 +106,7 @@ describe("every post", () => {
         if (typeof post.data.title !== "string" || !post.data.title.trim()) problems.push("missing title");
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOf(post))) problems.push(`date "${dateOf(post)}" is not YYYY-MM-DD`);
         if (post.data.slug && post.data.slug !== post.slug) problems.push(`slug "${post.data.slug}" differs from the file name`);
-        if (post.data.updated && String(post.data.updated) < dateOf(post)) problems.push("updated is before date");
+        if (post.data.updated && toDay(post.data.updated) < dateOf(post)) problems.push("updated is before date");
         return problems;
       })
     ).toEqual([]);
@@ -131,7 +130,8 @@ describe("every post", () => {
   });
 
   it("links only to posts that exist", () => {
-    const link = /(?:\]\(|href=["'])(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s])/g;
+    // Inline links, href attributes, reference definitions ([x]: /posts/...) and <autolinks>
+    const link = /(?:\]\(\s*<?|href=["']|^\s*\[[^\]]+\]:\s*<?|<)(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s>]|$)/gm;
     expect(
       failures(posts, ({ prose }) =>
         [...prose.matchAll(link)].map((m) => m[1]).filter((slug) => !linkResolves(slug)).map((slug) => `links to missing post "${slug}"`)
