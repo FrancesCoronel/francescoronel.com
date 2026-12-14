@@ -67,6 +67,7 @@ const validRoutes = new Set([
   "/categories",
   "/tags",
   "/uses",
+  "/work",
   "/feed",
   "/sitemap.xml",
   "/for-llms",
@@ -92,6 +93,8 @@ validRoutes.add("/projects");
 // content consolidation. Links in old posts pointing to these will be skipped
 // rather than flagged as errors so they don't block CI.
 const KNOWN_MISSING_SLUGS = new Set([
+  // Old WordPress portfolio page; no copy found
+  "/portfolio/designlab-submissions",
   "/blog/interview-fullstack-academy",
   "/blog/interview-coding-dojo",
   "/blog/interview-devleague",
