@@ -119,7 +119,7 @@ jobs:
             app/contact/page.tsx
             app/mentoring/page.tsx
             content/projects.json
-            public/llms.txt
+            content/llms.md
           # Don't fail the job — let the issue + Slack do the alerting
           fail: false
           token: ${{ secrets.GITHUB_TOKEN }}
