@@ -33,7 +33,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
 - Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
-- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), name a language on code blocks, use known categories/tags/orgs, link only to posts that exist, use 🏽 on skin-tone emoji and have no em dashes outside code and “curly-quoted” words from other people. Posts dated from its `NEW_POST_CUTOFF` on also need a real hosted featured image, alt text on images, a 50 to 200 character excerpt and a title of 70 characters or less
+- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), name a language on code blocks, use known categories/tags/orgs, link only to posts that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji and have no em dashes outside code and “curly-quoted” words from other people. Posts dated from its `NEW_POST_CUTOFF` on also need a real hosted featured image, images hosted on Vercel Blob, a 50 to 200 character excerpt and a title of 70 characters or less
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
@@ -129,6 +129,9 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 
 | Event | Fired by |
 |---|---|
+| `ui_click` | Every button, `role="button"`, `<summary>`, same-page `#` link and `[data-track]` element, with `label`, `element` and `page` (`components/layout/analytics-events.tsx`). A form's submit button counts as `form_submit` instead, unless the browser's validation stops the submit |
+| `form_submit` | Every form, with `form` (its label, id, action or submit button text) and `page`; never field values |
+| `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
 | `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
@@ -140,7 +143,9 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 | `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
 
-Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
+**Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
+
+Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. `e2e/analytics.spec.ts` checks the events in a real browser, and the axe gate (`e2e/a11y.spec.ts`) makes sure every control has the accessible name its label comes from.
 
 ### Easter Eggs 🐾
 
