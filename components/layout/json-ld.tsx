@@ -3,10 +3,14 @@ import type { Organization } from "@/lib/types";
 import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 import { speakingOffers } from "@/lib/speaking";
 
+/** One id for Frances, so posts and the site point at the same Person entity */
+export const PERSON_ID = `${siteConfig.siteUrl}/#person`;
+
 export function PersonJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: siteConfig.author,
     givenName: "Frances",
     familyName: "Coronel",
@@ -150,11 +154,13 @@ export function BlogPostJsonLd({
     url,
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: siteConfig.author,
       url: siteConfig.siteUrl,
     },
     publisher: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: siteConfig.author,
       url: siteConfig.siteUrl,
     },
@@ -206,6 +212,7 @@ export function WebSiteJsonLd() {
     url: siteConfig.siteUrl,
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: siteConfig.author,
     },
     description: siteConfig.description,

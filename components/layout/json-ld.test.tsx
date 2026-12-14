@@ -20,6 +20,7 @@ describe("PersonJsonLd", () => {
     expect(data).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://francescoronel.com/#person",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
       image: "https://francescoronel.com/images/frances-coronel-headshot-square.jpg",
@@ -84,8 +85,8 @@ describe("BlogPostJsonLd", () => {
       datePublished: "2024-01-01",
       dateModified: "2024-01-01",
       url: "https://francescoronel.com/posts/hello",
-      author: { "@type": "Person", name: "Frances Coronel", url: "https://francescoronel.com" },
-      publisher: { "@type": "Person", name: "Frances Coronel", url: "https://francescoronel.com" },
+      author: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel", url: "https://francescoronel.com" },
+      publisher: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel", url: "https://francescoronel.com" },
       mainEntityOfPage: { "@type": "WebPage", "@id": "https://francescoronel.com/posts/hello" },
       image: "https://x.y/a.png",
     });
@@ -133,7 +134,7 @@ describe("WebSiteJsonLd", () => {
       "@type": "WebSite",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
-      author: { "@type": "Person", name: "Frances Coronel" },
+      author: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel" },
       description: siteConfig.description,
     });
   });
