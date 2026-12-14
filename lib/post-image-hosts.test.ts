@@ -12,6 +12,7 @@ const LEGACY_IMAGE_HOSTS: { name: string; pattern: RegExp }[] = [
   { name: "Amazon S3", pattern: /(^|\.)amazonaws\.com$/i },
   { name: "CloudFront", pattern: /(^|\.)cloudfront\.net$/i },
   { name: "Squarespace", pattern: /(^|\.)squarespace(-cdn)?\.com$/i },
+  { name: "imgix", pattern: /(^|\.)imgix\.net$/i },
   { name: "the deleted Blob store", pattern: /^ktebrbhzg9wasky1\.public\.blob\.vercel-storage\.com$/i },
 ];
 
@@ -52,6 +53,7 @@ describe("legacyHostName", () => {
     expect(legacyHostName("https://bucket.s3.amazonaws.com/a.png")).toBe("Amazon S3");
     expect(legacyHostName("https://d1.cloudfront.net/a.png")).toBe("CloudFront");
     expect(legacyHostName("https://static1.squarespace.com/static/a")).toBe("Squarespace");
+    expect(legacyHostName("https://example.imgix.net/a.png")).toBe("imgix");
   });
 
   it("allows the current Blob store, local images and other hosts", () => {
