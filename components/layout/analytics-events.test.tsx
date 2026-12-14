@@ -115,6 +115,14 @@ describe("AnalyticsEvents", () => {
     expect(trackEvent).not.toHaveBeenCalledWith("ui_click", expect.anything());
   });
 
+  it("logs a submit button the browser's validation stops, since no submit follows", () => {
+    click('<form><input type="email" required /><button data-target type="submit">Subscribe</button></form>');
+    click('<form novalidate><input required /><button data-target type="submit">Send</button></form>');
+    click('<form><input required /><button data-target type="submit" formnovalidate>Save</button></form>');
+    const clicks = trackEvent.mock.calls.filter(([name]) => name === "ui_click");
+    expect(clicks).toEqual([["ui_click", { label: "Subscribe", element: "button", page: "/" }]]);
+  });
+
   it("logs form submits by label, without field values", () => {
     document.body.innerHTML =
       '<form aria-label="Newsletter signup"><input name="email" value="a@b.co" /></form><form><button>Send my invite</button></form><form action="/api/newsletter/confirm"></form>';

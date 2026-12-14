@@ -44,8 +44,12 @@ export function AnalyticsEvents() {
 
       const el = e.target.closest(CLICKABLE);
       if (!el || el.matches(":disabled")) return;
-      // A submit button's click is logged as the form's submit instead
-      if ((el as HTMLButtonElement).type === "submit" && (el as HTMLButtonElement).form) return;
+      // A submit button's click is logged as the form's submit instead, unless
+      // the browser's validation will stop the submit (a blank required email)
+      const button = el as HTMLButtonElement;
+      if (button.type === "submit" && button.form) {
+        if (button.form.noValidate || button.formNoValidate || button.form.checkValidity()) return;
+      }
       trackEvent("ui_click", {
         label: interactionLabel(el),
         element: el.tagName === "A" ? "link" : (el.getAttribute("role") ?? el.tagName.toLowerCase()),

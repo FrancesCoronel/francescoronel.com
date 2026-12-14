@@ -128,7 +128,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 
 | Event | Fired by |
 |---|---|
-| `ui_click` | Every button, `role="button"`, `<summary>`, same-page `#` link and `[data-track]` element, with `label`, `element` and `page` (`components/layout/analytics-events.tsx`). A form's submit button counts as `form_submit` instead |
+| `ui_click` | Every button, `role="button"`, `<summary>`, same-page `#` link and `[data-track]` element, with `label`, `element` and `page` (`components/layout/analytics-events.tsx`). A form's submit button counts as `form_submit` instead, unless the browser's validation stops the submit |
 | `form_submit` | Every form, with `form` (its label, id, action or submit button text) and `page`; never field values |
 | `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
