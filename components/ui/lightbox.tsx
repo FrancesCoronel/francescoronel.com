@@ -124,6 +124,7 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
                   ? "m-auto max-w-none shrink-0 cursor-zoom-out rounded-lg shadow-2xl"
                   : "m-auto max-h-[90vh] max-w-[90vw] cursor-zoom-in rounded-lg object-contain shadow-2xl"
               }
+              data-track={lb.zoomed ? "Zoom out photo" : "Zoom in photo"}
               onClick={(e) => { e.stopPropagation(); toggleZoom(); }}
             />
           </div>

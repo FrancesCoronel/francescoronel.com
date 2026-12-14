@@ -124,6 +124,9 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 
 | Event | Fired by |
 |---|---|
+| `ui_click` | Every button, `role="button"`, `<summary>`, same-page `#` link and `[data-track]` element, with `label`, `element` and `page` (`components/layout/analytics-events.tsx`). A form's submit button counts as `form_submit` instead |
+| `form_submit` | Every form, with `form` (its label, id, action or submit button text) and `page`; never field values |
+| `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
 | `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
@@ -134,7 +137,9 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 
-Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
+**Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
+
+Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. `e2e/analytics.spec.ts` checks the events in a real browser, and the axe gate (`e2e/a11y.spec.ts`) makes sure every control has the accessible name its label comes from.
 
 ### Easter Eggs 🐾
 
