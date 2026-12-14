@@ -119,7 +119,7 @@ export async function generateMetadata({
       description: post.excerpt,
       path: `/posts/${slug}`,
       markdownPath: postMarkdownPath(slug),
-      ogImage: post.logo || undefined,
+      ogImage: false, // opengraph-image.tsx renders the share card
     });
   }
 
@@ -131,7 +131,7 @@ export async function generateMetadata({
     ogType: "article",
     publishedTime: post.date,
     modifiedTime: post.updated,
-    ogImage: post.featuredImage ? post.featuredImage : undefined,
+    ogImage: false, // opengraph-image.tsx renders the share card
   });
 }
 

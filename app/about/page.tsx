@@ -16,7 +16,7 @@ import {
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { buildMetadata, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, pageOgImage, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
 import { Timeline } from "@/components/ui/timeline";
@@ -39,7 +39,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Former engineering manager and proud Peruvian-American. 👩🏽‍💻",
   path: "/about",
-  ogImage: "/images/og/about.jpg",
+  ogImage: pageOgImage("/images/og/about.jpg"),
 });
 
 const awardBlogPosts: Record<string, string> = {

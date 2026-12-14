@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { BookingParamsScrub } from "@/components/layout/booking-params-scrub";
@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Your mentoring session with Frances Coronel is booked. Here's what happens next and how to get the most out of our time.",
   path: "/mentoring/thank-you",
-  ogImage: "/images/og/mentoring.jpg",
+  ogImage: pageOgImage("/images/og/mentoring.jpg"),
   robots: { index: false, follow: false },
 });
 
