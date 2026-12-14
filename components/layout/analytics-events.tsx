@@ -56,12 +56,8 @@ export function AnalyticsEvents() {
     function onSubmit(e: SubmitEvent) {
       if (!(e.target instanceof HTMLFormElement)) return;
       const form = e.target;
-      let action: string | undefined;
-      try {
-        action = form.getAttribute("action") ? new URL(form.action).pathname : undefined;
-      } catch {
-        // leave it out
-      }
+      // form.action is always an absolute URL, so this can't throw
+      const action = form.getAttribute("action") ? new URL(form.action).pathname : undefined;
       trackEvent("form_submit", {
         form: interactionLabel(form) ?? action ?? (e.submitter ? interactionLabel(e.submitter) : undefined),
         page: page(),

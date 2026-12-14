@@ -78,6 +78,37 @@ describe("AnalyticsEvents", () => {
     expect(trackEvent).toHaveBeenCalledWith("ui_click", { label, element, page: "/" });
   });
 
+  it("names things by aria-labelledby, title, name or id when they have no text", () => {
+    document.body.innerHTML = `
+      <h2 id="sessions-heading">Mentoring sessions</h2>
+      <button aria-labelledby="sessions-heading"></button>
+      <button title="Close"></button>
+      <button name="next"></button>
+      <button id="prev"></button>
+      <button aria-labelledby="missing"></button>`;
+    for (const b of document.querySelectorAll("button")) b.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(trackEvent.mock.calls.map(([, props]) => props.label)).toEqual([
+      "Mentoring sessions",
+      "Close",
+      "next",
+      "prev",
+      undefined,
+    ]);
+  });
+
+  it("ignores change events from things that aren't fields", () => {
+    document.body.innerHTML = "<div contenteditable>Hi</div>";
+    document.querySelector("div")!.dispatchEvent(new Event("change", { bubbles: true }));
+    document.dispatchEvent(new Event("submit", { bubbles: true }));
+    expect(trackEvent).not.toHaveBeenCalled();
+  });
+
+  it("still logs a form with no name at all", () => {
+    document.body.innerHTML = "<form></form>";
+    document.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true }));
+    expect(trackEvent).toHaveBeenCalledWith("form_submit", { form: undefined, page: "/" });
+  });
+
   it("skips disabled buttons, and leaves submit buttons to the form's submit", () => {
     click("<button disabled>Send</button>");
     click('<form><button data-target type="submit">Send</button></form>');
