@@ -67,7 +67,7 @@ describe("PersonJsonLd", () => {
   });
 
   it("keeps llms.txt prices in step with the coaching calls", () => {
-    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const llms = readFileSync(join(process.cwd(), "content/llms.md"), "utf8");
     for (const call of COACHING_CALLS) expect(llms).toContain(`$${call.price}`);
   });
 });
