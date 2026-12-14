@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PostsListClient } from "@/components/ui/posts-list-client";
 import { getBlogPostsByCategory, getCategoryMaps } from "@/lib/content";
 import { PageHeader } from "@/components/ui/page-header";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Essays by Frances Coronel on how teams adopt agentic AI across the software lifecycle, and on building a career in tech with intention.",
   path: "/essays",
-  ogImage: "/images/og/blog.jpg",
+  ogImage: pageOgImage("/images/og/blog.jpg"),
 });
 
 export default function EssaysPage() {
