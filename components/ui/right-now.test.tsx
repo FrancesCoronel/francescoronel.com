@@ -47,20 +47,20 @@ describe("RightNow", () => {
     render(<RightNow />);
     const chip = screen.getByRole("button", { name: "Working toward PADI Divemaster. Blow bubbles" });
     fireEvent.click(chip);
-    expect(screen.getByRole("status")).toHaveTextContent("Blub blub");
+    expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("Blub blub");
   });
 
   it("turns the orange trees chip into the orange tree button", () => {
     render(<RightNow />);
     fireEvent.click(screen.getByRole("button", { name: "Growing two navel orange trees. Grow an orange" }));
-    expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges");
+    expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("1 of 5 oranges");
   });
 
   it("turns the pups chip into a hello from Luna and Sueño", () => {
     vi.setSystemTime(new Date("2026-12-11T18:59:30Z")); // 10:59 AM Pacific
     render(<RightNow compact />);
     fireEvent.click(screen.getByRole("button", { name: "Luna and Sueño are supervising me. Say hi" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Luna and Sueño say hi 🐾");
+    expect(screen.getAllByRole("status").map((s) => s.textContent)).toContain("Luna and Sueño say hi");
   });
 
   it("turns the time chip into the sky clock button, at any hour", () => {

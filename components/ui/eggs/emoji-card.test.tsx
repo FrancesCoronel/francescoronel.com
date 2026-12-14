@@ -26,7 +26,7 @@ describe("EmojiCard", () => {
     render(<EmojiCard emoji="🎤" name="Microphone" />);
     expect(button()).toHaveTextContent("🎤");
     expect(button()).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("opens a card with the Unicode name and code points, and closes on a second press", () => {
@@ -37,7 +37,7 @@ describe("EmojiCard", () => {
     expect(screen.getByRole("status")).toHaveTextContent("U+1F3A4");
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "emoji_card", trigger: "hero_emoji" });
     fireEvent.click(button());
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(trackEvent).toHaveBeenCalledTimes(1);
   });
 
@@ -47,9 +47,9 @@ describe("EmojiCard", () => {
     fireEvent.keyDown(window, { key: "a" });
     expect(screen.getByRole("status")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     fireEvent.click(button());
     fireEvent.blur(button());
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 });

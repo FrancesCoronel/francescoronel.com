@@ -52,16 +52,17 @@ describe("EasterEggs", () => {
     log.mockRestore();
   });
 
-  it("renders nothing until the egg is found", () => {
-    const { container } = render(<EasterEggs />);
-    expect(container).toBeEmptyDOMElement();
+  it("renders only an empty status line until the egg is found", () => {
+    render(<EasterEggs />);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    expect(screen.queryByTestId("peru-confetti")).toBeNull();
   });
 
   it("drops red and white confetti with the Konami code and clears it after a few seconds", () => {
     render(<EasterEggs />);
     press("ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a");
     const shower = screen.getByTestId("peru-confetti");
-    expect(screen.getByRole("status")).toHaveTextContent("¡Arriba Perú! 🇵🇪");
+    expect(screen.getByRole("status")).toHaveTextContent("¡Arriba Perú!");
     expect(shower.querySelectorAll(".confetti-red")).toHaveLength(18);
     expect(shower.querySelectorAll(".confetti-white")).toHaveLength(18);
     expect(shower.querySelector("[aria-hidden='true']")).toContainElement(shower.querySelector(".confetti-red") as HTMLElement);

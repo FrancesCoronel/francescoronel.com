@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 import styles from "./scuba-bubbles.module.css";
 
 const SHOW_MS = 3600;
@@ -47,6 +48,7 @@ export function ScubaBubbles({
       >
         {children}
       </button>
+      <EggStatus>{diving && "Blub blub"}</EggStatus>
       {diving && (
         <span className="pointer-events-none fixed inset-0 z-50 block overflow-hidden" data-testid="scuba-bubbles">
           <span aria-hidden="true">
@@ -69,7 +71,7 @@ export function ScubaBubbles({
             })}
           </span>
           <span
-            role="status"
+            aria-hidden="true"
             className={`${styles.message} absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg`}
           >
             Blub blub 🫧
