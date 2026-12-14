@@ -21,6 +21,7 @@ import { getDarkLogoSrc } from "@/lib/logo-variants";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
+import { postMarkdownPath } from "@/lib/post-markdown";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/layout/json-ld";
 import { PrevNextNav } from "@/components/ui/prev-next-nav";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -96,6 +97,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       path: `/posts/${slug}`,
+      markdownPath: postMarkdownPath(slug),
       ogImage: post.logo || undefined,
     });
   }
@@ -104,6 +106,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.title,
     description: post.excerpt,
     path: `/posts/${slug}`,
+    markdownPath: postMarkdownPath(slug),
     ogType: "article",
     publishedTime: post.date,
     modifiedTime: post.updated,

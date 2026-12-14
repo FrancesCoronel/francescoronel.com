@@ -88,4 +88,15 @@ describe("buildMetadata", () => {
     const meta = buildMetadata({ path: "/posts/p", ogType: "article", publishedTime: "2024-01-01", modifiedTime: "2024-06-01" });
     expect(meta.openGraph).toMatchObject({ publishedTime: "2024-01-01", modifiedTime: "2024-06-01" });
   });
+
+  it("advertises a Markdown twin as a text/markdown alternate", () => {
+    const meta = buildMetadata({ title: "My Post", path: "/posts/my-post", markdownPath: "/posts/my-post.md" });
+    expect(meta.alternates).toEqual({
+      canonical: "https://francescoronel.com/posts/my-post",
+      types: {
+        "application/rss+xml": "/feed",
+        "text/markdown": "https://francescoronel.com/posts/my-post.md",
+      },
+    });
+  });
 });
