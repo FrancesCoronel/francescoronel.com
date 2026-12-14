@@ -110,4 +110,15 @@ describe("buildMetadata", () => {
     expect(meta.openGraph).not.toHaveProperty("images");
     expect(meta.twitter).not.toHaveProperty("images");
   });
+
+  it("advertises a Markdown twin as a text/markdown alternate", () => {
+    const meta = buildMetadata({ title: "My Post", path: "/posts/my-post", markdownPath: "/posts/my-post.md" });
+    expect(meta.alternates).toEqual({
+      canonical: "https://francescoronel.com/posts/my-post",
+      types: {
+        "application/rss+xml": "/feed",
+        "text/markdown": "https://francescoronel.com/posts/my-post.md",
+      },
+    });
+  });
 });

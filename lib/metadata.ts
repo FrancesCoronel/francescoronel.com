@@ -55,6 +55,8 @@ interface BuildMetadataOptions {
   publishedTime?: string;
   modifiedTime?: string;
   robots?: Metadata["robots"];
+  /** Path of the page's Markdown twin, advertised as <link rel="alternate" type="text/markdown"> */
+  markdownPath?: string;
 }
 
 export function buildMetadata({
@@ -66,6 +68,7 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
   robots,
+  markdownPath,
 }: BuildMetadataOptions = {}): Metadata {
   const url = path ? `${siteConfig.siteUrl}${path}` : siteConfig.siteUrl;
   const metaTitle = title || siteConfig.title;
@@ -87,7 +90,10 @@ export function buildMetadata({
     // RSS autodiscovery link has to be repeated here or it drops off every page.
     alternates: {
       ...(path ? { canonical: url } : {}),
-      types: { "application/rss+xml": "/feed" },
+      types: {
+        "application/rss+xml": "/feed",
+        ...(markdownPath ? { "text/markdown": `${siteConfig.siteUrl}${markdownPath}` } : {}),
+      },
     },
     openGraph: {
       type: ogType,
