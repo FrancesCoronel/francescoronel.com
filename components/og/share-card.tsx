@@ -77,7 +77,7 @@ async function renderPhotoCard(src: string): Promise<Buffer | null> {
     const { width, height } = SHARE_CARD_SIZE;
     const meta = await sharp(input).metadata();
     // Logos and thumbnails would come out blurry when scaled up to the card
-    const scale = Math.min(width / (meta.width || 1), height / (meta.height || 1));
+    const scale = Math.min(width / meta.width, height / meta.height);
     if (scale > MAX_UPSCALE) return null;
     const backdrop = await sharp(input)
       .flatten({ background: PAGE })

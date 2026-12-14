@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import Image, { alt, contentType, generateStaticParams, size } from "./opengraph-image";
 import SpeakingImage from "../../speaking/opengraph-image";
@@ -50,6 +52,30 @@ describe("post share card", () => {
     for (const featuredImage of ["/images/does-not-exist.jpg", "/images/organizations/stanford-university.png"]) {
       vi.spyOn(content, "getPost").mockReturnValueOnce({ ...post, featuredImage });
       expect(await jpegSize(await Image(params(post.slug)))).toEqual(title);
+    }
+  }, 30_000);
+
+  it("fetches a remote featured image, and falls back when the fetch fails", async () => {
+    const post = localPost();
+    const file = await readFile(join(process.cwd(), "public", post.featuredImage));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(new Uint8Array(file)))
+      .mockResolvedValueOnce(new Response("gone", { status: 404 }));
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const remote = { ...post, featuredImage: "https://example.com/cover.jpeg" };
+      vi.spyOn(content, "getPost").mockReturnValueOnce(remote);
+      const photo = await jpegSize(await Image(params(post.slug)));
+      vi.spyOn(content, "getPost").mockReturnValueOnce(remote);
+      const fallback = await jpegSize(await Image(params(post.slug)));
+      vi.spyOn(content, "getPost").mockReturnValueOnce({ ...post, featuredImage: "" });
+      const title = await jpegSize(await Image(params(post.slug)));
+      expect(fetchMock).toHaveBeenCalledWith("https://example.com/cover.jpeg", expect.anything());
+      expect(photo.bytes).not.toBe(title.bytes);
+      expect(fallback).toEqual(title);
+    } finally {
+      vi.unstubAllGlobals();
     }
   }, 30_000);
 
