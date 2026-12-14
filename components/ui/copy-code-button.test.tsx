@@ -71,4 +71,44 @@ describe("CopyCodeButton", () => {
     expect(screen.getByText("Copy")).toBeInTheDocument();
     expect(track).not.toHaveBeenCalled();
   });
+
+  it("counts one copy while Copied shows, and says plaintext when there's no language", async () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
+    render(
+      <div data-code-block>
+        <CopyCodeButton />
+        <pre>
+          <code>{"hi"}</code>
+        </pre>
+      </div>,
+    );
+    for (let i = 0; i < 2; i++) {
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button"));
+      });
+    }
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith("code_copy", { language: "plaintext" });
+  });
+
+  it("does nothing outside a code block or when the block has no code", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(
+      <>
+        <CopyCodeButton language="js" />
+        <div data-code-block>
+          <CopyCodeButton language="js" />
+        </div>
+      </>,
+    );
+    for (const button of screen.getAllByRole("button")) {
+      await act(async () => {
+        fireEvent.click(button);
+      });
+    }
+    expect(writeText).not.toHaveBeenCalled();
+  });
 });

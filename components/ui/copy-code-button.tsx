@@ -12,14 +12,14 @@ export function CopyCodeButton({ language }: { language?: string }) {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = async () => {
-    const code = ref.current
-      ?.closest("[data-code-block]")
+    const code = ref
+      .current!.closest("[data-code-block]")
       ?.querySelector("code");
     if (!code) return;
     // textContent keeps the newlines between lines exactly as written.
     // rehype-pretty-code puts a space in empty lines so they keep their
     // height; take it back out.
-    const text = (code.textContent ?? "")
+    const text = String(code.textContent)
       .replace(/\n$/, "")
       .split("\n")
       .map((line) => (line === " " ? "" : line))
