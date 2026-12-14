@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAR_LIMITS, DEFAULT_SERVICES, buildAssets, buildText } from "./crosspost-social.js";
+import { CHAR_LIMITS, DEFAULT_SERVICES, buildAssets, buildText, servicesFor } from "./crosspost-social.js";
 
 describe("crosspost-social", () => {
   it("defaults to LinkedIn and Substack", () => {
@@ -22,7 +22,7 @@ describe("crosspost-social", () => {
     expect(buildAssets({ featuredImage: "/images/blog/a.jpg", title: "A title" })).toEqual([
       {
         image: {
-          url: "https://www.francescoronel.com/images/blog/a.jpg",
+          url: "https://francescoronel.com/images/blog/a.jpg",
           metadata: { altText: "A title" },
         },
       },
@@ -37,5 +37,19 @@ describe("crosspost-social", () => {
   it("sends no assets without a featured image", () => {
     expect(buildAssets({ featuredImage: "", title: "T" })).toEqual([]);
     expect(buildAssets({ featuredImage: undefined, title: "T" })).toEqual([]);
+  });
+
+  it("posts to every configured network by default", () => {
+    expect(servicesFor({})).toEqual(["linkedin", "substack"]);
+    expect(servicesFor({}, " LinkedIn, Bluesky ")).toEqual(["linkedin", "bluesky"]);
+  });
+
+  it("skips a network the post turns off in frontmatter", () => {
+    expect(servicesFor({ linkedin: false })).toEqual(["substack"]);
+    expect(servicesFor({ linkedin: false, substack: false })).toEqual([]);
+  });
+
+  it("only skips on an explicit false", () => {
+    expect(servicesFor({ linkedin: true, substack: undefined })).toEqual(["linkedin", "substack"]);
   });
 });

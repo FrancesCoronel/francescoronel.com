@@ -36,8 +36,6 @@ const KNOWN_BROKEN = new Set([
   "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57894c6920099eb5a807d43b/1468615801024/?format=1500w",
   // A Hugo template example that renders as a real <img>
   "/assets/img/logos/logo-square.png",
-  // Webflow URL with a space in it; the Blob copy right after it shows the photo
-  "https://uploads-ssl.webflow.com/63b0b035359373d0cc473202/63b28f485808d340dc5b365b_PXL_20220726_200634774.",
 ]);
 
 /** url -> files that use it */

@@ -87,9 +87,17 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
     })();
   }, []);
 
-  // Focus input on mount
+  // Focus input on mount, and give focus back to whatever opened the
+  // search (usually the nav button) when it closes, so keyboard users
+  // don't land back at the top of the page
   useEffect(() => {
-    setTimeout(() => inputRef.current?.focus(), 50);
+    // Never null while the document has focus: it's <body> when nothing else is
+    const opener = document.activeElement as HTMLElement;
+    const timer = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => {
+      clearTimeout(timer);
+      opener.focus();
+    };
   }, []);
 
   // Close on Escape

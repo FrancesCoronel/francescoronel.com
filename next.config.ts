@@ -2,30 +2,20 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import dedupRedirects from "./scripts/dedup-redirects.json";
 
-// The Google tag (Google Ads conversion tracking) only runs on the mentoring pages,
-// so only those pages get the extra Google hosts.
-const GOOGLE_TAG_HOSTS = {
-  script: " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net",
-  connect:
-    " https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com",
-  frame: " https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net",
-};
-
-function contentSecurityPolicy({ googleTag = false } = {}) {
-  const google = googleTag ? GOOGLE_TAG_HOSTS : { script: "", connect: "", frame: "" };
+function contentSecurityPolicy() {
   return [
     "default-src 'self'",
     // Next.js requires unsafe-inline for hydration scripts; wasm-unsafe-eval lets Pagefind
     // search compile its WebAssembly; full unsafe-eval only for dev HMR
-    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://app.cal.com https://va.vercel-scripts.com${google.script}`,
+    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://app.cal.com https://va.vercel-scripts.com`,
     "style-src 'self' 'unsafe-inline'",
     // Images come from many external CDNs across 665 blog posts
     "img-src 'self' data: https:",
     "font-src 'self'",
     // API calls: Vercel Analytics/Speed Insights, Buttondown newsletter
-    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://formspree.io https://o188643.ingest.us.sentry.io${google.connect}`,
+    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://formspree.io https://o188643.ingest.us.sentry.io`,
     // Cal.com booking embed + YouTube/Instagram MDX embeds
-    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com${google.frame}`,
+    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com`,
     "object-src 'none'",
     "base-uri 'self'",
   ].join("; ");
@@ -53,14 +43,12 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
   },
+  // Vercel previews skip the type check (about 4s of a ~25s build): the ci job
+  // runs `npm run typecheck` on every PR, and production builds still check.
+  typescript: { ignoreBuildErrors: process.env.VERCEL_ENV === "preview" },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
-      // Later entries win, so the mentoring pages get the policy that allows the Google tag
-      ...["/mentoring", "/mentoring/thank-you"].map((source) => ({
-        source,
-        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy({ googleTag: true }) }],
-      })),
       // Font files never change in place; rename the file if a font is ever updated
       {
         source: "/fonts/:file*",
@@ -274,6 +262,8 @@ const nextConfig: NextConfig = {
       // programs + philanthropy merged into community
       { source: "/categories/programs", destination: "/categories/community", permanent: true },
       { source: "/categories/philanthropy", destination: "/categories/community", permanent: true },
+      // Webflow spelled this slug "philanthrophy"
+      { source: "/categories/philanthrophy", destination: "/categories/community", permanent: true },
 
       // ── Tag consolidation redirects ────────────────────────
       // canonical: latinx-in-tech
@@ -295,6 +285,27 @@ const nextConfig: NextConfig = {
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },
+      // empty Webflow tags that were still published when Webflow was retired
+      { source: "/tags/webinars", destination: "/categories/events", permanent: true },
+      { source: "/tags/linkedin-audio", destination: "/categories/events", permanent: true },
+      { source: "/tags/company-retreat", destination: "/categories/events", permanent: true },
+      { source: "/tags/nonprofit", destination: "/categories/community", permanent: true },
+      { source: "/tags/elementary-school", destination: "/categories/community", permanent: true },
+      { source: "/tags/latinas", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/latinx-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/first-generation", destination: "/tags/diversity-and-inclusion", permanent: true },
+      { source: "/tags/remote-work", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/layoffs", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/day-in-the-life", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/technical-interview", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/executive-coaching", destination: "/tags/mentoring", permanent: true },
+      { source: "/tags/fellowship", destination: "/tags/scholarships", permanent: true },
+      { source: "/tags/judge", destination: "/tags/hackathon", permanent: true },
+      { source: "/tags/components", destination: "/tags/design-systems", permanent: true },
+      { source: "/tags/forms", destination: "/tags/growth-engineering", permanent: true },
+      { source: "/tags/lead-generation", destination: "/tags/growth-engineering", permanent: true },
+      { source: "/tags/enterprise", destination: "/tags/growth-engineering", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
@@ -414,19 +425,20 @@ const nextConfig: NextConfig = {
 
       // ── Blog posts migrated to projects ──────────────────
       { source: "/blog/fullstack-academy-3", destination: "/projects/fullstack-academy", permanent: true },
-      // Slack work projects
+      // Slack work projects. /blog/:slug above already forwards to /posts/:slug,
+      // so renamed ones match on /posts (the /blog entries here never fire).
       { source: "/blog/contact-sales-form", destination: "/projects/contact-sales-form", permanent: true },
       { source: "/blog/slack-interactive-demo-homepage", destination: "/projects/slack-interactive-demo-homepage", permanent: true },
       { source: "/blog/slack-native-app-homepage", destination: "/projects/slack-native-app-homepage", permanent: true },
       { source: "/blog/slack-immersive-homepage", destination: "/projects/slack-immersive-homepage", permanent: true },
       { source: "/blog/slack-simplified-homepage", destination: "/projects/slack-simplified-homepage", permanent: true },
       { source: "/blog/university-recruiting-page", destination: "/projects/university-recruiting-page", permanent: true },
-      { source: "/blog/new-enterprise-page", destination: "/projects/slack-enterprise-page", permanent: true },
-      { source: "/blog/refreshed-downloads-experience-on-slack-com", destination: "/projects/slack-downloads-page", permanent: true },
+      { source: "/posts/new-enterprise-page", destination: "/posts/slack-enterprise-page", permanent: true },
+      { source: "/posts/refreshed-downloads-experience-on-slack-com", destination: "/posts/slack-downloads-page", permanent: true },
       { source: "/blog/slack-partner-referral-form", destination: "/projects/slack-partner-referral-form", permanent: true },
-      { source: "/blog/consent-updates-on-slack-com-forms", destination: "/projects/slack-com-consent-updates", permanent: true },
-      { source: "/blog/slack-com-webinar-form-registration", destination: "/projects/slack-com-webinar-form", permanent: true },
-      { source: "/blog/lists-feature-launch-files-column", destination: "/projects/slack-lists-files-column", permanent: true },
+      { source: "/posts/consent-updates-on-slack-com-forms", destination: "/posts/slack-com-consent-updates", permanent: true },
+      { source: "/posts/slack-com-webinar-form-registration", destination: "/posts/slack-com-webinar-form", permanent: true },
+      { source: "/posts/lists-feature-launch-files-column", destination: "/posts/slack-lists-files-column", permanent: true },
       // Byteboard work projects
       { source: "/blog/skills-report-redesign", destination: "/projects/byteboard-skills-report-redesign", permanent: true },
       { source: "/blog/client-platform-candidate-actions", destination: "/projects/byteboard-candidate-actions", permanent: true },
@@ -512,6 +524,12 @@ const nextConfig: NextConfig = {
       // ── Missing organization redirects ───────────────────
       { source: "/organizations/apprenticeships-me", destination: "/posts/apprenticeships-me", permanent: true },
       { source: "/organizations/onramp", destination: "/mentoring", permanent: true },
+      // orgs that were on Webflow but have no page here
+      { source: "/organizations/wellfound", destination: "/organizations", permanent: true },
+      { source: "/organizations/chenmed", destination: "/organizations", permanent: true },
+      { source: "/organizations/center-for-excellence-in-nonprofits", destination: "/organizations", permanent: true },
+      { source: "/organizations/accelerated-growth", destination: "/organizations", permanent: true },
+      { source: "/organizations/gobeyondresumes", destination: "/organizations", permanent: true },
 
       // ── Podcast (Tech Queens) route ──────────────────────
       { source: "/podcast/:slug", destination: "/posts/:slug", permanent: true },
@@ -520,6 +538,10 @@ const nextConfig: NextConfig = {
       // ── Old Webflow AI writing tool pages ────────────────
       { source: "/tone-voice", destination: "/", permanent: true },
       { source: "/slack-summary", destination: "/", permanent: true },
+      // Webflow newsletter landing pages and site search
+      { source: "/lp/newsletter-subscribed", destination: "/", permanent: true },
+      { source: "/lp/newsletter-error", destination: "/", permanent: true },
+      { source: "/search", destination: "/posts", permanent: true },
       { source: "/pr-description", destination: "/", permanent: true },
       { source: "/slack-message", destination: "/", permanent: true },
       { source: "/code-review", destination: "/", permanent: true },
@@ -542,6 +564,8 @@ export default withSentryConfig(nextConfig, {
   // Only production deploys upload source maps. Previews, CI and local builds
   // skip it, which saves ~6s per Vercel preview build.
   sourcemaps: { disable: process.env.VERCEL_ENV !== "production" },
+  // No build telemetry to Sentry: it added ~2s to every Vercel build
+  telemetry: false,
   // Automatically tree-shake Sentry logger statements
   bundleSizeOptimizations: { excludeDebugStatements: true },
 });

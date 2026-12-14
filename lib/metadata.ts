@@ -67,12 +67,15 @@ export function buildMetadata({
       ? title
       : { default: siteConfig.title, template: `%s | ${siteConfig.title}` },
     description: metaDescription,
-    alternates: path
-      ? {
-          canonical: url,
-          ...(markdownPath ? { types: { "text/markdown": `${siteConfig.siteUrl}${markdownPath}` } } : {}),
-        }
-      : undefined,
+    // Pages that set a canonical replace the layout's whole `alternates`, so the
+    // RSS autodiscovery link has to be repeated here or it drops off every page.
+    alternates: {
+      ...(path ? { canonical: url } : {}),
+      types: {
+        "application/rss+xml": "/feed",
+        ...(markdownPath ? { "text/markdown": `${siteConfig.siteUrl}${markdownPath}` } : {}),
+      },
+    },
     openGraph: {
       type: ogType,
       locale: "en_US",

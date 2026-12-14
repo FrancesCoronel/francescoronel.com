@@ -13,7 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 
-const SITE_URL = "https://www.francescoronel.com";
+const SITE_URL = "https://francescoronel.com";
 
 function buildMessage(filePath) {
   const { data } = matter(fs.readFileSync(filePath, "utf8"));

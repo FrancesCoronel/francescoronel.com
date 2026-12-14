@@ -37,9 +37,29 @@ import nailedItContestants from "@/content/nailed-it-contestants.json";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 import { LogoImage } from "@/components/ui/logo-image";
+import { DiscussionJumpLink, PostDiscussion } from "@/components/ui/post-discussion";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+/** Compiles a post's MDX body, falling back to the raw text if it doesn't compile. */
+async function renderPostBody(content: string): Promise<React.ReactNode> {
+  try {
+    const result = await compileMDX({
+      source: sanitizeMdxContent(content),
+      components: mdxComponents,
+      options: {
+        mdxOptions: {
+          remarkPlugins: [remarkGfm],
+          rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+        },
+      },
+    });
+    return result.content;
+  } catch {
+    return <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">{content}</div>;
+  }
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -122,6 +142,7 @@ export default async function PostPage({ params }: PageProps) {
     const repoName = post.github?.split("/")[1] ?? post.github;
 
     const realHighlights = (post.highlights ?? []).filter((h) => !h.startsWith("GitHub:"));
+    const writeUp = post.content.trim() ? await renderPostBody(post.content) : null;
     const githubHighlights: string[] = [];
     if (repoData) {
       if (repoData.language) githubHighlights.push(`Written in ${repoData.language}`);
@@ -262,6 +283,18 @@ export default async function PostPage({ params }: PageProps) {
               )}
 
               {/* Nailed It! tables */}
+              {/* Write-up */}
+              {writeUp && (
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-horchata-600 dark:text-horchata-500">
+                    Write-up
+                  </p>
+                  <Lightbox className="prose prose-base mt-4 max-w-none dark:prose-invert [&_li]:text-base [&_p]:text-base">
+                    {writeUp}
+                  </Lightbox>
+                </div>
+              )}
+
               {slug === "nailed-it-tracker" && (
                 <div className="space-y-10">
                   <div>
@@ -453,25 +486,7 @@ export default async function PostPage({ params }: PageProps) {
 
   // ── Blog post layout ────────────────────────────────────────
   const headings = extractHeadings(post.content);
-  const sanitized = sanitizeMdxContent(post.content);
-  let mdxContent: React.ReactNode;
-  try {
-    const result = await compileMDX({
-      source: sanitized,
-      components: mdxComponents,
-      options: {
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
-        },
-      },
-    });
-    mdxContent = result.content;
-  } catch {
-    mdxContent = (
-      <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">{post.content}</div>
-    );
-  }
+  const mdxContent = await renderPostBody(post.content);
 
   // Related posts scored by shared categories (3pts), tags (2pts), orgs (2pts), recency (1pt)
   const postDate = new Date(post.date).getTime();
@@ -532,7 +547,7 @@ export default async function PostPage({ params }: PageProps) {
       <article>
         {/* Header */}
         <header className="mb-10">
-          <div className="mb-4 flex items-center gap-3 text-sm text-navy-600 dark:text-horchata-400">
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-navy-600 dark:text-horchata-400">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.updated && post.updated !== post.date && (
               <>
@@ -544,6 +559,7 @@ export default async function PostPage({ params }: PageProps) {
             )}
             <span>&middot;</span>
             <span>{post.readingTime}</span>
+            <DiscussionJumpLink slug={post.slug} links={post.discussion} />
           </div>
           <h1 className="text-2xl font-bold leading-tight text-navy-900 dark:text-horchata-100 md:text-3xl">
             {post.title}
@@ -597,6 +613,7 @@ export default async function PostPage({ params }: PageProps) {
         <Lightbox className="prose prose-base max-w-none dark:prose-invert [&_li]:text-base [&_p]:text-base">
           {mdxContent}
         </Lightbox>
+        <span data-post-end aria-hidden="true" />
 
         <hr className="mt-10 border-horchata-200 dark:border-navy-700" />
 
@@ -714,6 +731,9 @@ export default async function PostPage({ params }: PageProps) {
             </svg>
           </Link>
         </div>
+
+        {/* Bluesky replies and where the post was shared */}
+        <PostDiscussion slug={post.slug} links={post.discussion} />
 
         {/* Prev / Next */}
         <div className="mt-10">

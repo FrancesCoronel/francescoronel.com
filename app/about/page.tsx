@@ -23,6 +23,7 @@ import { Timeline } from "@/components/ui/timeline";
 import { TimelineSection } from "@/components/sections/timeline-section";
 import { LanguagesSection } from "@/components/sections/languages-section";
 import { MemojiSection } from "@/components/sections/memoji-section";
+import { LifeSection } from "@/components/sections/life-section";
 import { SkillIcon, getSkillUrl, getSkillEmoji, hasSkillIcon } from "@/components/ui/skill-icon";
 import { AwardsSection } from "@/components/sections/awards-section";
 import { PressSection } from "@/components/sections/press-section";
@@ -283,6 +284,7 @@ export default function AboutPage() {
           { id: "bio", label: "Bio" },
           { id: "experience", label: "Experience" },
           { id: "education", label: "Education" },
+          { id: "life", label: "Life" },
           { id: "awards", label: "Awards" },
           { id: "skills", label: "Skills" },
           { id: "testimonials", label: "Testimonials" },
@@ -329,6 +331,9 @@ export default function AboutPage() {
 
       {/* Languages */}
       <LanguagesSection />
+
+      {/* Photos with Andrew (same light band as Languages) */}
+      <LifeSection />
 
       {/* Memoji */}
       <MemojiSection />
