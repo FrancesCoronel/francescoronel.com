@@ -56,6 +56,13 @@ describe("RightNow", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1 of 5 oranges");
   });
 
+  it("turns the pups chip into a hello from Luna and Sueño", () => {
+    vi.setSystemTime(new Date("2026-12-11T18:59:30Z")); // 10:59 AM Pacific
+    render(<RightNow compact />);
+    fireEvent.click(screen.getByRole("button", { name: "Luna and Sueño are supervising me. Say hi" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Luna and Sueño say hi 🐾");
+  });
+
   it("turns the time chip into the sky clock button, at any hour", () => {
     vi.setSystemTime(new Date("2026-12-12T21:52:00Z")); // 1:52 PM Pacific
     render(<RightNow compact />);
