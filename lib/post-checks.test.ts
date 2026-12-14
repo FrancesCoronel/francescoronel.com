@@ -139,6 +139,17 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("gives every image alt text that says what it shows", () => {
+    expect(
+      failures(posts, ({ prose }) => [
+        ...[...prose.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)].filter(([, alt]) => !alt.trim()).map(([, , src]) => `image ${src} has no alt text`),
+        ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)]
+          .filter(([tag]) => !/\balt=["{]+[^"'}\s]/.test(tag))
+          .map(([tag]) => `image ${tag.match(/src=["{]+([^"'}]+)/)?.[1] ?? ""} has no alt text`),
+      ])
+    ).toEqual([]);
+  });
+
   it("gives every skin-tone emoji the medium-brown tone (🏽)", () => {
     expect(
       failures(posts, ({ data, prose }) =>
@@ -163,21 +174,15 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
     ).toEqual([]);
   });
 
-  it("gives every image alt text and hosts it on Vercel Blob or in public/images", () => {
+  it("hosts every image on Vercel Blob or in public/images", () => {
     const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
     expect(
       failures(newPosts, ({ prose }) => {
-        const problems: string[] = [];
-        for (const [, alt, src] of prose.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)) {
-          if (!alt.trim()) problems.push(`image ${src} has no alt text`);
-          if (!hosted(src)) problems.push(`image ${src} is hotlinked; upload it to Vercel Blob`);
-        }
-        for (const [tag] of prose.matchAll(/<(?:img|Image)\b[^>]*>/g)) {
-          const src = tag.match(/src=["{]+([^"'}]+)/)?.[1] ?? "";
-          if (!/\balt=["{]+[^"'}\s]/.test(tag)) problems.push(`image ${src} has no alt text`);
-          if (src && !hosted(src)) problems.push(`image ${src} is hotlinked; upload it to Vercel Blob`);
-        }
-        return problems;
+        const sources = [
+          ...[...prose.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)].map((m) => m[1]),
+          ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)].map((m) => m[0].match(/src=["{]+([^"'}]+)/)?.[1] ?? ""),
+        ];
+        return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
       })
     ).toEqual([]);
   });
