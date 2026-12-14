@@ -147,3 +147,84 @@ export function speakerKitText(siteUrl: string) {
     "",
   ].join("\n");
 }
+
+export interface TalkEvent {
+  /** Session title, as the event listed it */
+  name: string;
+  description: string;
+  /** ISO dates. Multi-day sessions need both */
+  startDate: string;
+  endDate?: string;
+  venue: {
+    name: string;
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
+  organizer: { name: string; url: string };
+  /** The post about the talk, which is the event's page on this site */
+  postSlug: string;
+  image: string;
+}
+
+/**
+ * Past in-person talks marked up as schema.org Events on /speaking. Only talks
+ * whose post confirms the date and venue: Google wants a physical address and
+ * skips virtual-only events.
+ */
+export const talkEvents: TalkEvent[] = [
+  {
+    name: "How a shared AI config became Slack's internal tool platform",
+    description:
+      "A Ship & Tell session at GitHub Universe 2026 on how a personal AI setup shared in one Slack channel grew into the front door to AI tooling for everyone at Slack.",
+    startDate: "2026-10-28",
+    venue: {
+      name: "Fort Mason Center, Firehouse Pavilion",
+      streetAddress: "2 Marina Blvd",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94123",
+      addressCountry: "US",
+    },
+    organizer: { name: "GitHub", url: "https://github.com" },
+    postSlug: "github-universe-2026-ship-and-tell",
+    image: "/images/speaking/github-universe-2026.jpeg",
+  },
+  {
+    name: "Exploring AI Agents in Slack",
+    description:
+      "Four sessions at the Basecamp Theater in Dreamforce 2025's Trailblazer Forest on AI agents in Slack and how Slack becomes the conversational interface for work.",
+    startDate: "2025-10-14",
+    endDate: "2025-10-16",
+    venue: {
+      name: "Moscone Center",
+      streetAddress: "747 Howard St",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94103",
+      addressCountry: "US",
+    },
+    organizer: { name: "Salesforce", url: "https://www.salesforce.com" },
+    postSlug: "speaking-at-dreamforce-exploring-ai-agents-in-slack",
+    image: "/images/speaking/dreamforce.jpg",
+  },
+  {
+    name: "Techqueria x Slack career fireside chat",
+    description:
+      "A panel for Latiné professionals on future-proofing your career, navigating transitions and job searching in an AI-powered market, hosted by Techqueria with Slack and Salesforce's Fuego ERG.",
+    startDate: "2025-01-16",
+    venue: {
+      name: "Salesforce Tower",
+      streetAddress: "415 Mission St",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94105",
+      addressCountry: "US",
+    },
+    organizer: { name: "Techqueria", url: "https://techqueria.org" },
+    postSlug: "celebrating-community-and-career-growth-with-techqueria-at-salesforce-tower",
+    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/techqueria-salesforce-tower.jpeg",
+  },
+];

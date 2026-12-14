@@ -139,3 +139,24 @@ test("organization page: the organization with a name and link", async ({ reques
   expect(org, "Slack's structured data").toBeTruthy();
   expect(org).toMatchObject({ "@type": expect.any(String), url: expect.any(String) });
 });
+
+test("about page: ProfilePage about the site Person", async ({ request }) => {
+  const items = await structuredData(request, "/about");
+  const profile = ofType(items, "ProfilePage");
+  expect(profile, "ProfilePage").toBeTruthy();
+  expect(profile!.mainEntity).toMatchObject({ "@type": "Person", "@id": expect.stringMatching(/#person$/), name: "Frances Coronel" });
+});
+
+test("speaking page: talks as Events with a venue and Frances as performer", async ({ request }) => {
+  const items = await structuredData(request, "/speaking");
+  const events = items.filter((i) => i["@type"] === "Event");
+  expect(events.length).toBeGreaterThan(0);
+  for (const event of events) {
+    expect(event).toMatchObject({
+      name: expect.any(String),
+      startDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}/),
+      location: expect.objectContaining({ address: expect.objectContaining({ streetAddress: expect.any(String) }) }),
+      performer: expect.objectContaining({ name: "Frances Coronel" }),
+    });
+  }
+});
