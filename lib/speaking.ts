@@ -262,4 +262,76 @@ export const talkEvents: TalkEvent[] = [
     image:
       "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/671454e57654fb325395a200_LinkedIn%252520Leveling%252520Up.png",
   },
+  {
+    name: "Techqueria Presents: The Power of Community",
+    description:
+      "A Day 4 panel at LTX Fest 2019 where the Techqueria leads shared how the community grew and how members can get involved.",
+    startDate: "2019-10-11",
+    venue: {
+      name: "Esports Arena Oakland",
+      streetAddress: "255 2nd St",
+      addressLocality: "Oakland",
+      addressRegion: "CA",
+      postalCode: "94607",
+      addressCountry: "US",
+    },
+    organizer: { name: "Techqueria", url: "https://techqueria.org" },
+    postSlug: "ltx-fest-power-of-community",
+    image:
+      "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f486095cbba852ce7d3_Image-from-iOS-3-scaled.jpeg",
+  },
+  {
+    name: "Grow Into Your Executive Self",
+    description:
+      "A Day 3 panel at LTX Fest 2019 with alumni of the Kapor Center's Latinx Level Up program on growing into leadership.",
+    startDate: "2019-10-10",
+    venue: {
+      name: "Esports Arena Oakland",
+      streetAddress: "255 2nd St",
+      addressLocality: "Oakland",
+      addressRegion: "CA",
+      postalCode: "94607",
+      addressCountry: "US",
+    },
+    organizer: { name: "Kapor Center", url: "https://www.kaporcenter.org" },
+    postSlug: "grow-into-your-executive-self-panel",
+    image:
+      "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f47e03dc52a062996e4_Image-from-iOS-8-e1664583212602.jpeg",
+  },
+  {
+    name: "Rising Stars in Engineering",
+    description:
+      "A panel at the 2019 Latinas in Tech Summit, Day 2 of LTX Fest, with Latina engineers on growing a career in engineering.",
+    startDate: "2019-10-09",
+    venue: {
+      name: "Hibernia Bank Building",
+      streetAddress: "1 Jones St",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94102",
+      addressCountry: "US",
+    },
+    organizer: { name: "Latinas in Tech", url: "https://www.latinasintech.org" },
+    postSlug: "rising-stars-in-engineering",
+    image:
+      "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f476c21e6dba41857c8_img_38-scaled.jpeg",
+  },
+  {
+    name: "Real Talk: Finding Your Voice in Tech",
+    description:
+      "A Hispanic Heritage Month panel hosted by Asana and BeVisible on how identity shapes a career in tech.",
+    startDate: "2018-10-16",
+    venue: {
+      name: "Asana",
+      streetAddress: "1550 Bryant St, Suite 200",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94103",
+      addressCountry: "US",
+    },
+    organizer: { name: "Asana", url: "https://asana.com" },
+    postSlug: "real-talk-finding-your-voice-in-tech",
+    image:
+      "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f2259086b93428415ee_KE1OJdt.png",
+  },
 ];
