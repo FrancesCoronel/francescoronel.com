@@ -1,7 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildMetadata, HEADSHOT, siteConfig, YEARS_OF_EXPERIENCE } from "./metadata";
+import { buildMetadata, HEADSHOT, pageOgImage, siteConfig, YEARS_OF_EXPERIENCE } from "./metadata";
 
 describe("siteConfig", () => {
   it("computes years of experience from 2017", () => {
@@ -12,12 +12,20 @@ describe("siteConfig", () => {
     expect(existsSync(path.join(process.cwd(), "public", HEADSHOT.src))).toBe(true);
   });
 
-  it("ships share cards at the size the metadata declares", () => {
-    for (const name of ["home", "mentoring"]) {
-      const buf = readFileSync(path.join(process.cwd(), "public/images/og", `${name}.jpg`));
-      // JPEG SOF0 marker holds height then width
-      const sof = buf.indexOf(Buffer.from([0xff, 0xc0]));
-      expect([buf.readUInt16BE(sof + 7), buf.readUInt16BE(sof + 5)]).toEqual([1200, 630]);
+  it("ships every page share image at the 1200x630 pageOgImage() declares", () => {
+    const dir = path.join(process.cwd(), "public/images/og");
+    const files = readdirSync(dir);
+    expect(files.length).toBeGreaterThan(0);
+    for (const name of files) {
+      expect(name).toMatch(/\.jpg$/);
+      const buf = readFileSync(path.join(dir, name));
+      // JPEG SOF marker holds height then width;
+      // progressive JPEGs use SOF2 instead
+      const sof = [0xc0, 0xc2]
+        .map((m) => buf.indexOf(Buffer.from([0xff, m])))
+        .filter((i) => i >= 0)
+        .sort((a, b) => a - b)[0];
+      expect([buf.readUInt16BE(sof + 7), buf.readUInt16BE(sof + 5)], name).toEqual([1200, 630]);
     }
   });
 });
@@ -63,7 +71,8 @@ describe("buildMetadata", () => {
       publishedTime: "2024-01-01",
       robots: { index: false, follow: false },
     });
-    const image = { url: "https://example.com/og.png", width: 1200, height: 630, alt: "My Post" };
+    // A bare URL's size is unknown, so no width/height is declared for it
+    const image = { url: "https://example.com/og.png", alt: "My Post" };
     expect(meta.title).toBe("My Post");
     expect(meta.description).toBe("About my post");
     expect(meta.alternates).toEqual({
@@ -87,5 +96,18 @@ describe("buildMetadata", () => {
   it("adds modifiedTime to article metadata when given", () => {
     const meta = buildMetadata({ path: "/posts/p", ogType: "article", publishedTime: "2024-01-01", modifiedTime: "2024-06-01" });
     expect(meta.openGraph).toMatchObject({ publishedTime: "2024-01-01", modifiedTime: "2024-06-01" });
+  });
+
+  it("declares 1200x630 for pageOgImage() files", () => {
+    const meta = buildMetadata({ title: "About", ogImage: pageOgImage("/images/og/about.jpg") });
+    const image = { url: "/images/og/about.jpg", width: 1200, height: 630, alt: "About" };
+    expect(meta.openGraph?.images).toEqual([image]);
+    expect(meta.twitter).toMatchObject({ images: [image] });
+  });
+
+  it("leaves images out with ogImage: false so an opengraph-image file supplies them", () => {
+    const meta = buildMetadata({ title: "Post", ogImage: false });
+    expect(meta.openGraph).not.toHaveProperty("images");
+    expect(meta.twitter).not.toHaveProperty("images");
   });
 });

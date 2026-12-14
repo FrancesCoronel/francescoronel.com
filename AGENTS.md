@@ -172,6 +172,7 @@ Rules for eggs, old and new:
 - JSON-LD: Person (with employer, alumni, knowsAbout), WebSite, BlogPosting, BreadcrumbList
 - `/llms.txt` — structured text for AI agents
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
+- **Share cards**: every post and `/speaking` get a generated 1200x630 card (title, headshot, brick accent) from their `opengraph-image.tsx` and `twitter-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
 
 ## Key Files 📁

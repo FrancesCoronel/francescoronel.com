@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { COACHING_CALLS } from "@/lib/offers";
 import { CalEmbed } from "@/components/ui/cal-embed";
 import { PageHeader } from "@/components/ui/page-header";
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Work with Frances Coronel: career and AI coaching for women in software engineering, especially early in their careers, plus talks and panels.",
   path: "/mentoring",
-  ogImage: "/images/og/mentoring.jpg",
+  ogImage: pageOgImage("/images/og/mentoring.jpg"),
 });
 
 type PricingTier = {

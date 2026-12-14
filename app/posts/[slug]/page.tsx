@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       path: `/posts/${slug}`,
-      ogImage: post.logo || undefined,
+      ogImage: false, // opengraph-image.tsx renders the share card
     });
   }
 
@@ -107,9 +107,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ogType: "article",
     publishedTime: post.date,
     modifiedTime: post.updated,
-    ogImage: post.featuredImage
-      ? post.featuredImage
-      : undefined,
+    ogImage: false, // opengraph-image.tsx renders the share card
   });
 }
 
