@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mdxToMarkdown, postMarkdownPath, postToMarkdown } from "./post-markdown";
+import { llmsFullText, mdxToMarkdown, postMarkdownPath, postToMarkdown } from "./post-markdown";
 import type { Post } from "./types";
 
 const post = (overrides: Partial<Post> = {}): Post => ({
@@ -105,5 +105,16 @@ describe("postToMarkdown", () => {
 
   it("handles a project post with nothing but a title", () => {
     expect(postToMarkdown(post({ postType: "project", content: "", excerpt: "" }))).toMatch(/Tags: ai\n\n\n$/);
+  });
+});
+
+describe("llmsFullText", () => {
+  it("puts an intro first, then each essay in full, separated by rules", () => {
+    const text = llmsFullText([post({ slug: "a", title: "A" }), post({ slug: "b", title: "B" })]);
+    expect(text.startsWith("# Frances Coronel: essays in full\n")).toBe(true);
+    expect(text).toContain("https://francescoronel.com/llms.txt");
+    expect(text.split("\n---\n")).toHaveLength(3);
+    expect(text.indexOf("# A\n")).toBeLessThan(text.indexOf("# B\n"));
+    expect(text).toContain("- Canonical URL: https://francescoronel.com/posts/b");
   });
 });

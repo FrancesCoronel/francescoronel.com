@@ -155,6 +155,10 @@ export default function ForLlmsPage() {
           </a>
           . The Markdown starts with the title, dates and canonical URL.
         </p>
+        <p>
+          All essays in full, in one Markdown file:{" "}
+          <a href={`${siteConfig.siteUrl}/llms-full.txt`}>/llms-full.txt</a>.
+        </p>
       </section>
 
       <section>

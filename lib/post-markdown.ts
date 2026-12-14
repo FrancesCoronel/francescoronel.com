@@ -80,3 +80,18 @@ export function postToMarkdown(post: Post): string {
     "",
   ].join("\n");
 }
+
+/**
+ * Served at /llms-full.txt: the essays in full, newest first, each with its
+ * own title, dates and canonical URL, so an agent can read and quote them
+ * from one fetch.
+ */
+export function llmsFullText(essays: Post[]): string {
+  const intro = [
+    `# ${siteConfig.author}: essays in full`,
+    "",
+    `> Every essay by ${siteConfig.author} on ${siteConfig.siteUrl}, newest first, as Markdown. Quote with the canonical URL under each title. The site overview is at ${siteConfig.siteUrl}/llms.txt, and any post is available as Markdown by adding .md to its URL.`,
+    "",
+  ].join("\n");
+  return [intro, ...essays.map(postToMarkdown)].join("\n---\n\n");
+}
