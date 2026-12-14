@@ -201,6 +201,15 @@ New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `r
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
 - When you rename a script or move a file, run `npm run docs:check`. README.md stays evergreen: no versions, counts or feature lists, just links to the file that owns each fact.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
+- Write the PR body with the headings in `.github/PULL_REQUEST_TEMPLATE.md` (agents opening PRs through the API don't get it filled in for them). Keep any attribution lines your instructions put first. Say what the diff can't: why, what visitors notice, what to look at. Don't list changed files or restate the code, and don't tick off checks CI already runs.
+- Every PR has before and after screenshots, including CI, test and docs PRs (show the output or rendered doc that changed).
+
+### Screenshots in PRs 🖼️
+
+- Before from production (`https://www.francescoronel.com`), after from the PR's Vercel preview or a local `npm run build && npm run start`. Same page, scroll position and viewport in both: phone 390×844 and desktop 1280×800, plus dark mode when colors, backgrounds or images change. Shoot the part that changed, not the whole page.
+- Humans: paste or drag the images into the PR description on GitHub.
+- Agents: GitHub has no API to attach images, so upload each one with `/api/social-upload` (see Image Hosting) using a `pr-` name, like `?name=pr-discussion-after-phone-dark`, and embed the returned URL in a table: `| | Before | After |`. Send `-H "content-type: application/octet-stream"` with the upload (curl's default form type makes Vercel reject some PNGs with a 400) and keep each file under 4 MB. Don't commit screenshots to `main`.
+- No upload token in your environment (the upload returns 401)? Commit the images on the PR branch in a commit of their own, embed them by that commit's SHA (`https://raw.githubusercontent.com/FrancesCoronel/francescoronel.com/<sha>/<path>`), then delete them in the next commit. Squash merge that PR (the usual way here) so they never reach `main`.
 
 ## Visual Regression 📸
 
