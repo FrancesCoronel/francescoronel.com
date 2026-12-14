@@ -34,7 +34,7 @@ export function PeruConfetti({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <p
-        role="status"
+        aria-hidden="true"
         className="confetti-fade absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
       >
         ¡Arriba Perú! 🇵🇪

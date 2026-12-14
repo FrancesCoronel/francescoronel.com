@@ -131,20 +131,40 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
-| `easter_egg` | The Peru confetti (`components/ui/easter-eggs.tsx`), once each time it opens, with `name` (`peru`) and `trigger` (`konami`, `typed_name`, `hero_flag`) |
+| `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 
 Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
 
 ### Easter Eggs 🐾
 
-`components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`) renders nothing until someone finds an egg, and the egg's code loads only then. Every egg needs a button as well as a keyboard trigger so it works on a phone: `<EggButton egg trigger>` (`components/ui/egg-button.tsx`) calls `triggerEgg()` from `lib/eggs.ts`.
-- A one-time console greeting that points developers at the repo and agents at `/llms.txt`
-- **Peru**: tapping the 🇵🇪 flag in the homepage hero, typing "peru" outside a form field, or the Konami code drops red and white confetti with "¡Arriba Perú!" (`components/ui/peru-confetti.tsx`)
+Small surprises found by tapping things. Each one is a client component in `components/ui/eggs/` (with a CSS module and a test) that wraps its own trigger, except where noted. Every one works by tap, since most visitors are on phones.
 
-The "right now" chips (`components/ui/right-now.tsx`, on the homepage hero and `/now`) show Frances's local time and what the pups are probably doing at that hour. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes.
+| Egg | Found by | Code |
+|---|---|---|
+| Peru confetti: red and white confetti with "¡Arriba Perú!" | The 🇵🇪 in the homepage hero, typing "peru" anywhere outside a form field, or the Konami code | `components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`; `<EggButton>` and `triggerEgg()` in `lib/eggs.ts` start it, and `peru-confetti.tsx` loads only then) |
+| Emoji cards: the emoji's Unicode name and code points | The other emoji in the homepage hero bullets | `emoji-card.tsx` |
+| Hola: the headline flips to "¡Hola, soy Frances!" | The 👋🏽 in the homepage headline | `hola-greeting.tsx` |
+| Sky clock: Concord, CA at Frances's time of day and season, with her time and yours | The time "right now" chip (homepage and `/now`) | `sky-clock.tsx`, scene in `concord-scene.tsx` and `concord-sky.ts` |
+| Pup hello: Luna and Sueño sitting, and a boop counter | The pups "right now" chip | `pup-hello.tsx` |
+| Orange tree: one more orange per tap, harvest at five | The orange trees chip or the 🍊 on `/now` | `orange-tree.tsx` |
+| Scuba bubbles | The Divemaster chip or the 🤿 on `/now` | `scuba-bubbles.tsx` |
+| Memoji moods: the header memoji cycles through eight moods | The memoji on `/now` | `memoji-moods.tsx` |
+| Alpaca with a mic trots across the screen | The 🎤 in the `/speaking` heading or the big microphone picture | `alpaca-trot.tsx` |
+| Robot waves "You read the whole thing" | Scrolling to the end of a post body (the `data-post-end` marker) | `components/ui/reading-progress.tsx` |
+| Pups peek up from the bottom of the screen | "Supervised by Luna & Sueño" in the footer | `pups-peek.tsx` |
 
-New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `role="status"` message at most), respect `prefers-reduced-motion`, work by tap, and add no JS until triggered.
+Not eggs, but the same spirit: a one-time console greeting that points developers at the repo and agents at `/llms.txt` (`easter-eggs.tsx`), the 404 page's sploot sticker of the pups, and the "right now" chips themselves (`components/ui/right-now.tsx`), which show Frances's local time and what the pups are probably doing at that hour. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes. The pup stickers in `public/images/eggs/` were made in Gemini from Frances's photos; keep Luna on the left.
+
+Rules for eggs, old and new:
+- **One egg per PR**, so each can be previewed and kept or dropped on its own.
+- **Tap first.** The trigger is a real `<button>` with an `aria-label`, and a bigger picture or chip makes a better trigger than a small emoji. Keyboard and typed triggers are a bonus.
+- **Decorative.** The animation is `aria-hidden` and `pointer-events-none`, and repeat taps while it shows don't restart it.
+- **Screen readers hear one short message.** Render `<EggStatus>` (`components/ui/eggs/egg-status.tsx`) next to the button all the time and pass the message only while the egg shows; keep the visible bubble `aria-hidden` so it isn't read twice. A live region that mounts with its text already in it is often not announced.
+- **Reduced motion** gets the message without the movement.
+- **No cost until found.** Images load on the first tap (wait for `onLoad` before animating), heavy code loads with `next/dynamic`, and nothing runs on page load.
+- **Phones.** Fixed cards stay within `max-w-[calc(100vw-2rem)]` and above `env(safe-area-inset-bottom)`, and stay small on a laptop too.
+- Fire `trackEvent("easter_egg", { name, trigger })` once per opening.
 
 ### SEO & AI Discoverability 🤖
 

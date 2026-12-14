@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 import styles from "./pups-peek.module.css";
 
 const HIDE_MS = 4000;
@@ -40,12 +41,13 @@ export function PupsPeek() {
       >
         Supervised by Luna &amp; Sueño 🐾
       </button>
+      <EggStatus>{open && "Luna and Sueño say hi!"}</EggStatus>
       {open && (
         <span
           className={`${ready ? styles.peek : styles.waiting} pointer-events-none fixed left-1/2 z-50 flex w-80 max-w-[85vw] flex-col items-center`}
           data-testid="pups-peek"
         >
-          <span role="status" className="mb-1 max-w-full rounded-2xl border border-line bg-surface-raised px-3 py-1 text-center text-xs font-semibold text-balance text-ink shadow-md sm:text-sm">
+          <span aria-hidden="true" className="mb-1 max-w-full rounded-2xl border border-line bg-surface-raised px-3 py-1 text-center text-xs font-semibold text-balance text-ink shadow-md sm:text-sm">
             Luna and Sueño say hi! 🐾
           </span>
           <Image

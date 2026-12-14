@@ -54,11 +54,11 @@ describe("PupHello", () => {
     render(<PupHello>pups</PupHello>);
     tap();
     expect(pups()?.querySelector("img")).toHaveAttribute("src", expect.stringContaining("pups-sitting.webp"));
-    expect(screen.getByRole("status")).toHaveTextContent("Luna and Sueño say hi 🐾");
+    expect(screen.getByRole("status")).toHaveTextContent("Luna and Sueño say hi");
     tap();
-    expect(screen.getByRole("status")).toHaveTextContent("1 boop 🐾");
+    expect(screen.getByRole("status")).toHaveTextContent("1 boop");
     tap();
-    expect(screen.getByRole("status")).toHaveTextContent("2 boops 🐾");
+    expect(screen.getByRole("status")).toHaveTextContent("2 boops");
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "pup_hello", trigger: "pups_chip" });
   });

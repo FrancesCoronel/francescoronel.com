@@ -29,7 +29,7 @@ describe("AlpacaTrot", () => {
     const overlay = screen.getByTestId("alpaca-trot");
     expect(overlay).toHaveClass("pointer-events-none");
     expect(overlay.querySelector("[aria-hidden='true']")).toHaveTextContent("🦙🎤");
-    expect(screen.getByRole("status")).toHaveTextContent("Mic check. Uno, dos 🦙");
+    expect(screen.getByRole("status")).toHaveTextContent("Mic check. Uno, dos");
     fireEvent.click(button);
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "alpaca", trigger: "speaking_mic" });

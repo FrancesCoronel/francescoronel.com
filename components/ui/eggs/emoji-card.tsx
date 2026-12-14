@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 
 /** "U+1F469 U+1F3FD U+200D U+1F4BB" for an emoji made of several code points. */
 export function codePoints(emoji: string) {
@@ -40,12 +41,13 @@ export function EmojiCard({ emoji, name }: { emoji: string; name: string }) {
       >
         {emoji}
       </button>
+      <EggStatus>{open && `${name}, ${codePoints(emoji)}`}</EggStatus>
       {open && (
         <span
-          role="status"
+          aria-hidden="true"
           className="absolute bottom-full left-1/2 z-40 mb-2 flex w-max max-w-[11rem] -translate-x-1/2 flex-col items-center whitespace-normal rounded-2xl border border-line bg-surface-raised px-3 py-2 text-center shadow-lg"
         >
-          <span aria-hidden="true" className="text-3xl leading-none">
+          <span className="text-3xl leading-none">
             {emoji}
           </span>
           <span className="mt-1 text-2xs font-semibold leading-snug text-ink">{name}</span>

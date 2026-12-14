@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 import styles from "./pup-hello.module.css";
 
 const HIDE_MS = 4000;
@@ -52,6 +53,9 @@ export function PupHello({
       >
         {children}
       </button>
+      <EggStatus>
+        {open && (boops === 1 ? "Luna and Sueño say hi" : `${boops - 1} ${boops === 2 ? "boop" : "boops"}`)}
+      </EggStatus>
       {open && (
         <span
           className={`${ready ? styles.card : styles.waiting} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-72 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 py-3 shadow-lg`}
@@ -72,7 +76,7 @@ export function PupHello({
             />
             <span className={`${styles.heart} absolute -top-2 left-1/2`}>❤️</span>
           </span>
-          <span role="status" className="mt-2 text-center text-sm font-semibold text-ink">
+          <span aria-hidden="true" className="mt-2 text-center text-sm font-semibold text-ink">
             {boops === 1 ? (
               "Luna and Sueño say hi 🐾"
             ) : (

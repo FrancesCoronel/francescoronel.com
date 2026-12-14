@@ -51,7 +51,7 @@ describe("OrangeTree", () => {
     render(<OrangeTree />);
     for (let i = 0; i < 5; i++) tap();
     expect(oranges()).toBe(5);
-    expect(screen.getByRole("status")).toHaveTextContent("Harvest time 🧺");
+    expect(screen.getByRole("status")).toHaveTextContent("Harvest time");
     tap();
     expect(oranges()).toBe(1);
     for (let i = 0; i < 4; i++) tap();

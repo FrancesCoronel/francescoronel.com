@@ -55,7 +55,7 @@ describe("ReadingProgress", () => {
     vi.useFakeTimers();
     setPage(0, 3000);
     render(<ReadingProgress />);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     const scrollTo = (y: number) => {
       setPage(y, 3000);
       act(() => {
@@ -66,17 +66,17 @@ describe("ReadingProgress", () => {
     expect(screen.getByRole("status")).toHaveTextContent("You read the whole thing");
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "robot", trigger: "post_end" });
     act(() => vi.advanceTimersByTime(4000));
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     scrollTo(1000);
     scrollTo(2000);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(trackEvent).toHaveBeenCalledTimes(1);
   });
 
   it("does not wave on a page that opens already at the end", () => {
     setPage(2000, 3000);
     render(<ReadingProgress />);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("waves as soon as the end of the post body is on screen", () => {
@@ -91,7 +91,7 @@ describe("ReadingProgress", () => {
     act(() => {
       window.dispatchEvent(new Event("scroll"));
     });
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     top = 900;
     act(() => {
       window.dispatchEvent(new Event("scroll"));

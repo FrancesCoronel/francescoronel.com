@@ -5,6 +5,7 @@ import { trackEvent } from "@/lib/analytics";
 import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
 import { ConcordScene } from "./concord-scene";
 import { scene, season, skyTone } from "./concord-sky";
+import { EggStatus } from "./egg-status";
 import styles from "./sky-clock.module.css";
 
 const HIDE_MS = 4500;
@@ -92,6 +93,9 @@ export function SkyClock({
       >
         {children}
       </button>
+      <EggStatus>
+        {view && `${view.caption}. ${mine} for me, ${mine === yours ? "same time for you" : `${yours} for you`}.`}
+      </EggStatus>
       {sky && (
         <span
           className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface-raised pb-4 shadow-lg`}
@@ -111,7 +115,7 @@ export function SkyClock({
               </span>
             </span>
           )}
-          <span role="status" className="mt-3 px-5 text-center text-sm font-semibold leading-snug text-ink">
+          <span aria-hidden="true" className="mt-3 px-5 text-center text-sm font-semibold leading-snug text-ink">
             {view && <span className="mb-1 block text-xs font-normal text-ink-muted">{view.caption}</span>}{" "}
             <span className="block">{mine} for me</span>{" "}
             <span className="block whitespace-nowrap">{mine === yours ? "Same time for you 🤝🏽" : `${yours} for you`}</span>
