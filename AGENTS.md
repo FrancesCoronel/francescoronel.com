@@ -32,7 +32,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 ### Content System 📝
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
-- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source
+- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
@@ -49,7 +49,7 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 - **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/mentoring/thank-you` (noindex page cal.com redirects to after a paid booking), `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`
 - **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
-- **Route handlers**: `/feed` (RSS), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
+- **Route handlers**: `/feed` (RSS), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
 
@@ -79,6 +79,17 @@ Zero client-side content payload — works great even on 3G
 ### Link Preview Cards 🔗
 
 A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
+
+### Discussion Under Posts 💬
+
+Article posts end with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once the browser is idle after the post loads, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN) once per page, which shows:
+- **Bluesky replies**: the thread under Frances's own Bluesky post that links to the blog post, found through Constellation's backlinks index (`constellation.microcosm.blue`, data from January 2025 on), or the post named in `bluesky:` frontmatter, which wins. Replies she hid with Bluesky's "hide reply" and posts with moderation labels stay off the site
+- **Shared on Bluesky by**: other people's posts that link to it
+- **LinkedIn and Substack** as buttons only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. A button appears only once `linkedin:` or `substack:` frontmatter points at the live post there; there are no generic share buttons
+
+The section stays hidden until there is at least one reply or share, even when the buttons have somewhere to go. Once there is, a "💬 N replies" link next to the date at the top of the post jumps down to it (`#discussion`, `DiscussionJumpLink`). Commenters show by first name only (the first word of their Bluesky display name, or of their handle when they have none), linking to their Bluesky profile, with their Bluesky avatar. The API never returns full names. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
+
+**Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
 ### MDX Sanitization 🧹
 
@@ -188,7 +199,17 @@ New eggs must stay decorative (`aria-hidden`, `pointer-events-none`, a polite `r
 
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
+- When you rename a script or move a file, run `npm run docs:check`. README.md stays evergreen: no versions, counts or feature lists, just links to the file that owns each fact.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
+- Write the PR body with the headings in `.github/PULL_REQUEST_TEMPLATE.md` (agents opening PRs through the API don't get it filled in for them). Keep any attribution lines your instructions put first. Say what the diff can't: why, what visitors notice, what to look at. Don't list changed files or restate the code, and don't tick off checks CI already runs.
+- Every PR has before and after screenshots, including CI, test and docs PRs (show the output or rendered doc that changed).
+
+### Screenshots in PRs 🖼️
+
+- Before from production (`https://www.francescoronel.com`), after from the PR's Vercel preview or a local `npm run build && npm run start`. Same page, scroll position and viewport in both: phone 390×844 and desktop 1280×800, plus dark mode when colors, backgrounds or images change. Shoot the part that changed, not the whole page.
+- Humans: paste or drag the images into the PR description on GitHub.
+- Agents: GitHub has no API to attach images, so upload each one with `/api/social-upload` (see Image Hosting) using a `pr-` name, like `?name=pr-discussion-after-phone-dark`, and embed the returned URL in a table: `| | Before | After |`. Send `-H "content-type: application/octet-stream"` with the upload (curl's default form type makes Vercel reject some PNGs with a 400) and keep each file under 4 MB. Don't commit screenshots to `main`.
+- No upload token in your environment (the upload returns 401)? Commit the images on the PR branch in a commit of their own, embed them by that commit's SHA (`https://raw.githubusercontent.com/FrancesCoronel/francescoronel.com/<sha>/<path>`), then delete them in the next commit. Squash merge that PR (the usual way here) so they never reach `main`.
 
 ## Visual Regression 📸
 
@@ -211,6 +232,7 @@ npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
+npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)
@@ -237,16 +259,21 @@ npm run chromatic        # upload to Chromatic for visual regression
    - Claude will (`/publish-post`): fill missing frontmatter (excerpt, slug, date), suggest categories/tags, upload any local images to Vercel Blob, ensure MDX is valid
 3. **Commit** with `/commit`
 4. **Deploy** with `/deploy` (pushes to main → Vercel auto-deploys)
-5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to and Buffer drafts for LinkedIn and Substack
+5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to, a Bluesky post, and Buffer drafts for LinkedIn and Substack
    - A Slack reminder lists the manual steps: review the Buffer drafts, republish flagship essays as a LinkedIn Newsletter issue, share on Reddit by hand
 
 ### Cross-posting setup
 
-Each platform is skipped when its secret isn't set, and one failing doesn't block the others. Set `crosspost: false` in a post's frontmatter to skip it everywhere. To retry a post, run the **Cross-post new posts** workflow by hand (Actions → Run workflow) with the post's path, and pick only the platform that failed (the others would get a duplicate). Image paths like `/images/...` are turned into full site URLs before sending (`scripts/site-url.js`).
+Each platform is skipped when its secret isn't set, and one failing doesn't block the others. Set `crosspost: false` in a post's frontmatter to skip it everywhere. To skip one Buffer network, set it to false, e.g. `linkedin: false` for a post you already shared on LinkedIn before blogging it (the Substack draft still goes out). To retry a post, run the **Cross-post new posts** workflow by hand (Actions → Run workflow) with the post's path, and pick only the platform that failed (the others would get a duplicate). Image paths like `/images/...` are turned into full site URLs before sending (`scripts/site-url.js`).
 
 **dev.to**
 - Secret: `DEVTO_API_KEY` (dev.to → Settings → Extensions → DEV Community API Keys)
 - Script: `scripts/crosspost-devto.js` — strips MDX syntax, sets canonical URL, maps tags
+
+**Bluesky**
+- Secret: `BLUESKY_APP_PASSWORD` (bsky.app → Settings → Privacy and security → App passwords). Optional variable `BLUESKY_HANDLE` (default `francescoronel.bsky.social`)
+- Script: `scripts/crosspost-bluesky.js` — waits for the post to go live, then posts the intro (`social:` or the excerpt) plus the full post URL with a link card and the featured image as its thumbnail. Posts right away, no draft step, so its replies show under the blog post
+- Preview without posting: `node scripts/crosspost-bluesky.js content/posts/<slug>.mdx --dry-run`
 
 **LinkedIn and Substack (via Buffer)**
 - Secret: `BUFFER_API_KEY` (publish.buffer.com/settings/api); connect the channels in Buffer once
