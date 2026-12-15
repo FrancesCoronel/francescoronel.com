@@ -37,6 +37,23 @@ function calAnswer(attendeeEmail: string | null) {
   return { ok: true, json: async () => ({ data }) } as unknown as Response;
 }
 
+function jsonRequest(path: string) {
+  return new Request(`https://francescoronel.com${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-forwarded-for": "10.2.0.1" },
+    body: "{}",
+  });
+}
+
+describe("requests that aren't forms", () => {
+  it("are treated as missing input", async () => {
+    configure();
+    vi.stubGlobal("fetch", vi.fn());
+    expect((await signIn(jsonRequest("/api/portal/sign-in"))).headers.get("location")).toContain("status=invalid");
+    expect((await startSession(jsonRequest("/api/portal/session"))).headers.get("location")).toContain("status=invalid");
+  });
+});
+
 describe("POST /api/portal/sign-in", () => {
   it("emails a 30-minute sign-in link to someone who has booked", async () => {
     configure();

@@ -151,6 +151,12 @@ describe("fetchGeminiNotes", () => {
     );
     expect(await fresh(SESSION, CONFIG)).toBeNull();
 
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL) => (String(url).includes("oauth2") ? json({ access_token: "t" }) : json({})))
+    );
+    expect(await fresh(SESSION, CONFIG)).toBeNull();
+
     vi.stubGlobal("fetch", vi.fn(async () => json({}, false)));
     expect(await fresh(SESSION, CONFIG)).toBeNull();
   });

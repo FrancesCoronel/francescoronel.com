@@ -69,6 +69,12 @@ describe("app/mentoring/portal/page", () => {
     expect(await render("invalid")).toContain("more than 30 minutes old");
   });
 
+  it("shows the sign-in form when the portal has no signing key", async () => {
+    cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
+    vi.stubEnv("RESEND_API_KEY", "");
+    expect(await render()).toContain('action="/api/portal/sign-in"');
+  });
+
   it("treats a tampered or link-purpose cookie as signed out", async () => {
     cookieValue.current = createPortalToken(EMAIL, "link", portalKey()!);
     expect(await render()).toContain('action="/api/portal/sign-in"');
@@ -81,6 +87,7 @@ describe("app/mentoring/portal/page", () => {
     cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
     stubApis([
       booking("future", "2099-01-05T16:00:00Z"),
+      booking("later", "2099-02-05T16:00:00Z", "pending"),
       booking("past", "2026-01-05T18:00:00Z"),
       booking("gone", "2026-02-05T18:00:00Z", "cancelled"),
     ]);

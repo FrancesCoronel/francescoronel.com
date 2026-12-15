@@ -60,9 +60,8 @@ function validTimeZone(zone: string | undefined): string {
   }
 }
 
-function statusOf(booking: CalBooking, now: number): MenteeSessionStatus | null {
-  const ended = Date.parse(booking.end ?? "") <= now;
-  switch (booking.status) {
+function statusOf(status: string | undefined, ended: boolean): MenteeSessionStatus | null {
+  switch (status) {
     case "accepted":
       return ended ? "past" : "upcoming";
     case "pending":
@@ -83,11 +82,10 @@ export function toMenteeSessions(bookings: CalBooking[], email: string, now = Da
     if (!booking.uid || !booking.start || !booking.end) continue;
     const attendee = booking.attendees?.find((a) => a.email?.trim().toLowerCase() === email);
     if (!attendee) continue;
-    const status = statusOf(booking, now);
-    if (!status) continue;
-
     const start = Date.parse(booking.start);
     const end = Date.parse(booking.end);
+    const status = statusOf(booking.status, end <= now);
+    if (!status) continue;
     const reason = booking.bookingFieldsResponses?.reason ?? booking.bookingFieldsResponses?.notes;
     const meetingUrl =
       status === "upcoming" && booking.meetingUrl?.startsWith("https://") ? booking.meetingUrl : null;
