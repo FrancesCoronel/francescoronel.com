@@ -834,7 +834,7 @@
     "slug": "slack-front-end",
     "tagline": "Sampling of Slack FE engineers in Bay Area.",
     "logo": "",
-    "url": "https://slack-front-end.netlify.app",
+    "url": "https://github.com/FrancesCoronel/slack-front-end",
     "startDate": "2018-04-13T16:55:27Z",
     "endDate": "2022-03-15T02:22:55Z",
     "category": "open-source",
@@ -937,7 +937,7 @@
     "slug": "docsify-starter",
     "tagline": "A boilerplate for docsify projects. 📝️",
     "logo": "",
-    "url": "https://docsify.fvcproductions.com",
+    "url": "https://docsify-starter.netlify.app",
     "startDate": "2017-11-13T04:12:02Z",
     "endDate": "2018-11-08T00:07:38Z",
     "category": "open-source",
@@ -1352,20 +1352,18 @@
     "slug": "cornell-tech-logos",
     "tagline": "Easily view and download all the Cornell Tech logos 🎓 🎨",
     "logo": "",
-    "url": "https://cornell-tech-logos.netlify.app",
+    "url": "",
     "startDate": "2016-10-03T18:39:00Z",
     "endDate": "2022-03-15T02:19:46Z",
     "category": "open-source",
     "status": "archived",
     "description": "Easily view and download all the Cornell Tech logos 🎓 🎨",
     "highlights": [
-      "8+ GitHub stars",
-      "GitHub: github.com/FrancesCoronel/cornell-tech-logos"
+      "8+ GitHub stars"
     ],
     "skills": [
       "open-source"
     ],
-    "github": "FrancesCoronel/cornell-tech-logos",
     "emoji": "🎓"
   },
   {
@@ -1943,5 +1941,141 @@
       "tailwind"
     ],
     "github": "FrancesCoronel/francescoronel.com"
+  },
+  {
+    "title": "LARA (Los Alamos Research App)",
+    "slug": "los-alamos-research-app",
+    "tagline": "Decentralized research collaboration app built on Web5, DIDs and DWNs",
+    "logo": "",
+    "url": "",
+    "startDate": "2023-08-09T00:00:00.000Z",
+    "endDate": "2023-08-10T00:00:00.000Z",
+    "category": "side-project",
+    "status": "archived",
+    "description": "Decentralized research collaboration app built on Web5, DIDs and DWNs.",
+    "highlights": [
+      "Built in August 2023 to try out the Web5 developer tools",
+      "Sign in with decentralized identifiers (DIDs), mocked for now",
+      "Research documents stored in decentralized web nodes (DWNs) using Web5",
+      "Built in about 5 hours with Next.js, React and TypeScript"
+    ],
+    "skills": [
+      "next",
+      "react",
+      "typescript",
+      "vercel"
+    ],
+    "github": "FrancesCoronel/los-alamos-research-app",
+    "emoji": "⚛️"
+  },
+  {
+    "title": "Wildfire Incidents Dashboard",
+    "slug": "wildfire-incidents-dashboard",
+    "tagline": "React table of active wildfire incidents from the InciWeb feed",
+    "logo": "",
+    "url": "",
+    "startDate": "2023-08-07T00:00:00.000Z",
+    "endDate": "2023-08-07T00:00:00.000Z",
+    "category": "side-project",
+    "status": "archived",
+    "description": "React table of active wildfire incidents from the InciWeb feed.",
+    "highlights": [
+      "Built in a two hour session in August 2023",
+      "Turned the InciWeb RSS feed into JSON and showed it in a React table",
+      "Newest incidents first, with a loading state",
+      "Next.js and Tailwind CSS"
+    ],
+    "skills": [
+      "next",
+      "react",
+      "typescript",
+      "tailwind",
+      "vercel"
+    ],
+    "github": "FrancesCoronel/wildfire-incidents-dashboard",
+    "emoji": "🔥"
+  },
+  {
+    "title": "Community Mate",
+    "slug": "community-mate",
+    "tagline": "Participatory budgeting prototype with AI-written expert comments",
+    "logo": "",
+    "url": "",
+    "startDate": "2023-08-22T00:00:00.000Z",
+    "endDate": "2023-08-24T00:00:00.000Z",
+    "category": "side-project",
+    "status": "archived",
+    "description": "Participatory budgeting prototype with AI-written expert comments.",
+    "highlights": [
+      "Built as a quick prototype in August 2023",
+      "Submit, discuss and upvote community budget requests",
+      "OpenAI writes an expert comment on every new request",
+      "Next.js, Tailwind CSS and Supabase for auth and data"
+    ],
+    "skills": [
+      "next",
+      "react",
+      "typescript",
+      "tailwind",
+      "vercel"
+    ],
+    "github": "FrancesCoronel/community-mate",
+    "emoji": "🗳️"
+  },
+  {
+    "title": "Have You Been Pwned Checker",
+    "slug": "have-you-been-pwned-checker",
+    "tagline": "Email breach checker built on the Have I Been Pwned API",
+    "logo": "",
+    "url": "",
+    "startDate": "2023-01-14T00:00:00.000Z",
+    "endDate": "2023-01-14T00:00:00.000Z",
+    "category": "side-project",
+    "status": "archived",
+    "description": "Email breach checker built on the Have I Been Pwned API.",
+    "highlights": [
+      "Built in January 2023",
+      "Server route calls the Have I Been Pwned API; React client shows the results",
+      "Sortable, searchable breach table built without a table library",
+      "Deployed to the web and checked with Lighthouse and axe"
+    ],
+    "skills": [
+      "next",
+      "react",
+      "typescript",
+      "nodejs",
+      "mui",
+      "vercel",
+      "web-accessibility"
+    ],
+    "github": "FrancesCoronel/have-you-been-pwned-checker",
+    "emoji": "🪐",
+    "organization": "jupiterone"
+  },
+  {
+    "title": "Netlify Navbar Refactor",
+    "slug": "netlify-navbar-refactor",
+    "tagline": "Accessible rebuild of the Netlify app navigation bar",
+    "logo": "",
+    "url": "",
+    "startDate": "2019-11-27T00:00:00.000Z",
+    "endDate": "2022-12-24T00:00:00.000Z",
+    "category": "side-project",
+    "status": "archived",
+    "description": "Accessible rebuild of the Netlify app navigation bar.",
+    "highlights": [
+      "Built in 2019",
+      "One navbar with three views: root, team and site level",
+      "Semantic HTML, keyboard and screen reader friendly",
+      "Planned checks with axe, Lighthouse and the W3C validator"
+    ],
+    "skills": [
+      "html",
+      "css",
+      "javascript",
+      "web-accessibility"
+    ],
+    "github": "FrancesCoronel/netlify-navbar-refactor",
+    "emoji": "🧭"
   }
 ]
