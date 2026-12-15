@@ -117,6 +117,7 @@ export function InviteForm() {
         ask_type: values.askType,
         format: values.format,
         audience: values.audience || "unknown",
+        travel: values.travel || "unknown",
         ref,
       });
 
