@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllPosts } from "./content";
 import { getAllTalks, getTalk, mdxToPlainText, parseTalk, splitSlides } from "./talks";
 
@@ -35,6 +35,16 @@ describe("parseTalk", () => {
     expect(talk.slides[3].text).toBe("Two\n\nbold link");
   });
 
+  it("reads optional fields, unquoted dates and decks with only HTML slides", () => {
+    const talk = parseTalk(
+      "html",
+      '---\ntitle: "Only HTML"\ndate: 2024-05-01\nlocation: "Oakland"\nvideo: "https://youtu.be/x"\npost: "p"\noriginalUrl: "https://speakerdeck.com/x"\nexcerpt: "Hi"\n---\n# Hello\n',
+    )!;
+    expect(talk).toMatchObject({ date: "2024-05-01", location: "Oakland", video: "https://youtu.be/x", post: "p", originalUrl: "https://speakerdeck.com/x", excerpt: "Hi" });
+    expect(talk.cover).toBeUndefined();
+    expect(talk.slides).toEqual([{ number: 1, text: "Hello", mdx: "# Hello" }]);
+  });
+
   it("skips drafts", () => {
     expect(parseTalk("demo", deck().replace('title: "Demo"', 'title: "Demo"\ndraft: true'))).toBeNull();
   });
@@ -52,12 +62,29 @@ describe("mdxToPlainText", () => {
   });
 });
 
+describe("getAllTalks", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("lists published decks newest first", () => {
+    const files: Record<string, string> = {
+      "old.mdx": '---\ntitle: "Old"\ndate: "2019-01-01"\n---\nHi\n',
+      "new.mdx": '---\ntitle: "New"\ndate: "2024-01-01"\n---\nHi\n',
+      "draft.mdx": '---\ntitle: "Draft"\ndate: "2025-01-01"\ndraft: true\n---\nHi\n',
+    };
+    vi.spyOn(fs, "readdirSync").mockReturnValue([...Object.keys(files), "notes.txt"] as unknown as ReturnType<typeof fs.readdirSync>);
+    vi.spyOn(fs, "existsSync").mockReturnValue(true);
+    vi.spyOn(fs, "readFileSync").mockImplementation(((file: string) => files[path.basename(file)]) as unknown as typeof fs.readFileSync);
+    expect(getAllTalks().map((t) => t.slug)).toEqual(["new", "old"]);
+  });
+});
+
 describe("talk files", () => {
   const talks = getAllTalks();
   const postSlugs = new Set(getAllPosts().map((p) => p.slug));
 
-  it("rejects slugs that aren't file-safe", () => {
+  it("rejects slugs that aren't file-safe or don't exist", () => {
     expect(getTalk("../posts/x")).toBeNull();
+    expect(getTalk("no-such-talk")).toBeNull();
   });
 
   it.each(talks.map((t) => [t.slug, t] as const))("%s has a title, date, slides and only real posts and pictures", (_slug, talk) => {

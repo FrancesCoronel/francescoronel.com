@@ -30,12 +30,11 @@ export function slideFromHash(hash: string, count: number): number | null {
 /** Swipes shorter than this (px) count as taps. */
 const SWIPE_MIN = 40;
 
-function SlidePicture({ slide, priority }: { slide: ViewerSlide; priority?: boolean }) {
-  if (!slide.image) return null;
-  return canOptimize(slide.image) ? (
+function SlidePicture({ image, alt, priority }: { image: string; alt: string; priority?: boolean }) {
+  return canOptimize(image) ? (
     <Image
-      src={slide.image}
-      alt={slide.alt}
+      src={image}
+      alt={alt}
       fill
       sizes="(min-width: 1248px) 1200px, 100vw"
       className="object-contain"
@@ -44,7 +43,7 @@ function SlidePicture({ slide, priority }: { slide: ViewerSlide; priority?: bool
     />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={slide.image} alt={slide.alt} className="absolute inset-0 h-full w-full object-contain" draggable={false} />
+    <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-contain" draggable={false} />
   );
 }
 
@@ -76,7 +75,7 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
       const n = slideFromHash(location.hash, count);
       if (n === null) return;
       setIndex(n);
-      if (scroll) rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (scroll) rootRef.current!.scrollIntoView({ behavior: "smooth", block: "center" });
     };
     fromHash(false);
     const onHash = () => fromHash(true);
@@ -98,7 +97,7 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
         go(0);
       } else if (e.key === "End" && fullscreen) {
         go(count - 1);
-      } else if (e.key === "f" || e.key === "F") {
+      } else if (e.key.toLowerCase() === "f") {
         void toggleFullscreen();
       }
     };
@@ -113,11 +112,9 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
   }, []);
 
   async function toggleFullscreen() {
-    const root = rootRef.current;
-    if (!root) return;
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await root.requestFullscreen();
+      else await rootRef.current!.requestFullscreen();
     } catch {
       // Full screen isn't allowed here (an iframe, or iPhone Safari); the deck still works inline
     }
@@ -173,7 +170,7 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
           className="absolute inset-0"
         >
           {slide.image ? (
-            <SlidePicture slide={slide} priority={index === 0} />
+            <SlidePicture image={slide.image} alt={slide.alt} priority={index === 0} />
           ) : (
             <div className="slide-html prose prose-lg flex h-full flex-col justify-center overflow-hidden p-[6%] text-navy-900 prose-headings:text-navy-900 md:prose-2xl">
               {slide.html}
@@ -182,7 +179,7 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
         </div>
         {/* Load the slides on either side so moving is instant */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0">
-          {neighbors.map((s) => (s.image ? <SlidePicture key={s.number} slide={{ ...s, alt: "" }} /> : null))}
+          {neighbors.map((s) => (s.image ? <SlidePicture key={s.number} image={s.image} alt="" /> : null))}
         </div>
       </div>
 

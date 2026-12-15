@@ -131,15 +131,6 @@ export function parseTalk(slug: string, raw: string): Talk | null {
   };
 }
 
-export function getTalkSlugs(): string[] {
-  if (!fs.existsSync(TALKS_DIR)) return [];
-  return fs
-    .readdirSync(TALKS_DIR)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.mdx$/, ""))
-    .filter((slug) => getTalk(slug));
-}
-
 export function getTalk(slug: string): Talk | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const file = path.join(TALKS_DIR, `${slug}.mdx`);
@@ -149,16 +140,10 @@ export function getTalk(slug: string): Talk | null {
 
 /** Every published talk, newest first. */
 export function getAllTalks(): Talk[] {
-  if (!fs.existsSync(TALKS_DIR)) return [];
   return fs
     .readdirSync(TALKS_DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => getTalk(f.replace(/\.mdx$/, "")))
     .filter((t): t is Talk => t !== null)
     .sort((a, b) => b.date.localeCompare(a.date));
-}
-
-/** The talk whose `post:` points at a blog post, if any. */
-export function getTalkForPost(postSlug: string): Talk | undefined {
-  return getAllTalks().find((t) => t.post === postSlug);
 }
