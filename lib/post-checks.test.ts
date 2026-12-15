@@ -126,6 +126,19 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a title no other post uses", () => {
+    // Same-title posts were usually one post imported twice (Webflow and WordPress):
+    // merge them with a redirect, or retitle the one that is really different.
+    const byTitle = new Map<string, string[]>();
+    for (const post of posts) {
+      const title = String(post.data.title ?? "").trim().toLowerCase();
+      if (title) byTitle.set(title, [...(byTitle.get(title) ?? []), post.file]);
+    }
+    expect(
+      [...byTitle.values()].filter((files) => files.length > 1).map((files) => `${files.join(", ")} share a title`)
+    ).toEqual([]);
+  });
+
   it("has a title of 70 characters or less, so search results show it whole", () => {
     expect(
       failures(posts, ({ data }) => {
@@ -205,6 +218,17 @@ describe("every post", () => {
       )
     ).toEqual([]);
   });
+
+  it("has no em dashes outside code and quotes", () => {
+    // Words in “curly quotes” belong to someone else, so they keep their punctuation.
+    expect(
+      failures(posts, ({ data, prose }) =>
+        [JSON.stringify(data), prose.replace(/“[^”]*”/g, "")].some((text) => text.includes("—"))
+          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
+          : []
+      )
+    ).toEqual([]);
+  });
 });
 
 describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
@@ -232,16 +256,6 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
         ];
         return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
       })
-    ).toEqual([]);
-  });
-
-  it("has no em dashes", () => {
-    expect(
-      failures(newPosts, ({ data, prose }) =>
-        [String(data.title ?? ""), String(data.excerpt ?? ""), prose].some((text) => text.includes("—"))
-          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
-          : []
-      )
     ).toEqual([]);
   });
 
