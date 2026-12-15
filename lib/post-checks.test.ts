@@ -57,6 +57,20 @@ function failures(list: PostFile[], check: (post: PostFile) => string[]): string
 const postSlugs = new Set([...posts.map((p) => p.slug), ...projects.map((p) => p.slug)]);
 const redirectSources = new Set(dedupRedirects.map((r) => r.source.replace(/^\/(blog|posts)\//, "")));
 
+/** True when a file starts like an image, so a web page saved as .jpg is caught. */
+function isImageFile(file: string): boolean {
+  const head = fs.readFileSync(file).subarray(0, 256);
+  const text = head.toString("latin1");
+  return (
+    (head[0] === 0xff && head[1] === 0xd8) ||
+    text.startsWith("\x89PNG") ||
+    text.startsWith("GIF8") ||
+    (text.startsWith("RIFF") && text.slice(8, 12) === "WEBP") ||
+    text.slice(4, 12) === "ftypavif" ||
+    /^\s*<(\?xml|svg)/i.test(text)
+  );
+}
+
 /** A /posts/ or /blog/ link opens a page if the slug is a post or something next.config.ts redirects. */
 function linkResolves(slug: string): boolean {
   return postSlugs.has(slug) || redirectSources.has(slug) || NEXT_CONFIG.includes(`"${slug}"`) || NEXT_CONFIG.includes(`/${slug}"`);
@@ -229,6 +243,31 @@ describe("every post", () => {
           .filter(([tag]) => !/\balt=["{]+[^"'}\s]/.test(tag))
           .map(([tag]) => `image ${tag.match(/src=["{]+([^"'}]+)/)?.[1] ?? ""} has no alt text`),
       ])
+    ).toEqual([]);
+  });
+
+  it("shows only images that exist and are real image files", () => {
+    const IMAGE_FILE = /\.(png|jpe?g|gif|webp|svg|avif)$/i;
+    const problems = (src: string): string[] => {
+      const file = src.split(/[?#]/)[0];
+      if (/image-placeholder\.svg$/.test(file)) return [`image ${src} is a Webflow placeholder; restore or replace the picture`];
+      // "![text](link)" to a page is a typo for "! [text](link)" and renders as a broken image
+      if (!IMAGE_FILE.test(file)) return [`image ${src} doesn't point at an image file; is the "!" before a link a typo?`];
+      if (!file.startsWith("/")) return [];
+      const local = path.join(process.cwd(), "public", decodeURIComponent(file));
+      if (!fs.existsSync(local)) return [`image ${src} is not in public/`];
+      return isImageFile(local) ? [] : [`image ${src} is not an image (a saved web page?)`];
+    };
+    expect(
+      failures(posts, ({ data, prose }) =>
+        [
+          String(data.featuredImage ?? ""),
+          ...[...prose.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)].map((m) => m[1]),
+          ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)].map((m) => m[0].match(/src=["{]+([^"'}]+)/)?.[1] ?? ""),
+        ]
+          .filter(Boolean)
+          .flatMap(problems)
+      )
     ).toEqual([]);
   });
 

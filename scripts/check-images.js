@@ -22,15 +22,6 @@ const root = path.join(__dirname, "..");
 const contentDir = path.join(root, "content");
 const IMAGE_URL = /(?:https?:\/\/[^\s"')<>\[\]]+|\/images\/[^\s"')<>\[\]]+)\.(?:png|jpe?g|gif|webp|svg|avif)(?:\?[^\s"')<>\[\]]*)?/gi;
 
-// Known broken images in old posts, left as they are until the posts are
-// edited. Remove an entry once its post is fixed. New breaks still fail.
-const KNOWN_BROKEN = new Set([
-  // A "!" before a link reads as an image
-  "https://ifttt.com/",
-  // A Hugo template example that renders as a real <img>
-  "/assets/img/logos/logo-square.png",
-]);
-
 /** url -> files that use it */
 const uses = new Map();
 const add = (url, file) => {
@@ -54,6 +45,23 @@ const SKIPPED_JSON = new Set(["link-previews.json"]);
 for (const name of fs.readdirSync(contentDir).filter((f) => f.endsWith(".json") && !SKIPPED_JSON.has(f))) {
   const file = path.join(contentDir, name);
   for (const [url] of fs.readFileSync(file, "utf8").matchAll(IMAGE_URL)) add(url, file);
+}
+
+/** True when the file starts like an image (a page saved as .jpg doesn't render). */
+function isImageFile(file) {
+  const head = Buffer.alloc(16);
+  const fd = fs.openSync(file, "r");
+  fs.readSync(fd, head, 0, 16, 0);
+  fs.closeSync(fd);
+  const ascii = head.toString("latin1");
+  return (
+    head[0] === 0xff && head[1] === 0xd8 || // JPEG
+    ascii.startsWith("\x89PNG") ||
+    ascii.startsWith("GIF8") ||
+    (ascii.startsWith("RIFF") && ascii.slice(8, 12) === "WEBP") ||
+    ascii.slice(4, 12) === "ftypavif" ||
+    /^\s*<(\?xml|svg)/i.test(fs.readFileSync(file, "utf8").slice(0, 200))
+  );
 }
 
 async function loads(url) {
@@ -82,10 +90,10 @@ async function main() {
   const remote = [];
 
   for (const url of uses.keys()) {
-    if (KNOWN_BROKEN.has(url)) continue;
     if (url.startsWith("/")) {
       const local = path.join(root, "public", decodeURIComponent(url.split("?")[0]));
       if (!fs.existsSync(local)) broken.push([url, "not in public/"]);
+      else if (!isImageFile(local)) broken.push([url, "not an image file (a saved web page?)"]);
     } else {
       remote.push(url);
     }
