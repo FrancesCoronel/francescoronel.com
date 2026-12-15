@@ -41,7 +41,7 @@ describe("POST /api/portal/sign-in", () => {
   it("emails a 30-minute sign-in link to someone who has booked", async () => {
     configure();
     const fetchMock = vi.fn(async (url: string | URL) =>
-      String(url).includes("cal.com") ? calAnswer("ana@example.com") : ({ ok: true } as Response)
+      new URL(url).hostname === "api.cal.com" ? calAnswer("ana@example.com") : ({ ok: true } as Response)
     );
     vi.stubGlobal("fetch", fetchMock);
 
@@ -78,7 +78,7 @@ describe("POST /api/portal/sign-in", () => {
 
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string | URL) => (String(url).includes("cal.com") ? calAnswer("a@b.co") : ({ ok: false } as Response)))
+      vi.fn(async (url: string | URL) => (new URL(url).hostname === "api.cal.com" ? calAnswer("a@b.co") : ({ ok: false } as Response)))
     );
     expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=error");
   });

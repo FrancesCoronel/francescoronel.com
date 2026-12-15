@@ -33,7 +33,7 @@ function stubApis(bookings: unknown[] | null) {
     "fetch",
     vi.fn(async (url: string | URL) => {
       const u = String(url);
-      if (u.includes("cal.com")) {
+      if (new URL(u).hostname === "api.cal.com") {
         return bookings ? ({ ok: true, json: async () => ({ data: bookings }) } as unknown as Response) : ({ ok: false, status: 500 } as Response);
       }
       if (u.includes("oauth2")) return { ok: true, json: async () => ({ access_token: "t", expires_in: 3600 }) } as unknown as Response;
