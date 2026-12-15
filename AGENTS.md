@@ -135,7 +135,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
 | `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
-| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience` and `ref` (which "Invite me" link brought them) |
+| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
@@ -181,7 +181,7 @@ Rules for eggs, old and new:
 
 - `generateMetadata()` on every page
 - JSON-LD: Person (with employer, alumni, knowsAbout), WebSite, BlogPosting, BreadcrumbList
-- `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it
+- `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it. It also fills in "Book a Call (for AI agents)" from `lib/offers.ts`: steps that point agents at Cal.com's Markdown booking docs (`cal.com/francescoronel/<event>.md`, with a public no-key slots request) and send the person to the booking page to pay, since paid calls can't be finished through the API
 - `/llms-full.txt` — every essay in full; `/posts/<slug>.md` — any post as Markdown
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
 - **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly

@@ -144,7 +144,11 @@ describe("AnalyticsEvents", () => {
       <select id="topic"><option>All</option><option selected>Career</option></select>
       <input type="search" placeholder="Filter posts" value="secret words" />
       <input type="checkbox" aria-label="Only GitHub" checked />
-      <form><input name="email" value="a@b.co" /></form>`;
+      <form>
+        <input name="email" value="a@b.co" />
+        <input type="radio" name="format" aria-label="Talk" checked />
+        <select aria-label="Audience"><option selected>Students</option></select>
+      </form>`;
     for (const el of document.querySelectorAll("select, input")) {
       el.dispatchEvent(new Event("change", { bubbles: true }));
     }
