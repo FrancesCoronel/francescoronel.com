@@ -12,6 +12,7 @@ import {
   type DiscussionResponse,
 } from "@/lib/discussion";
 import { MOCK_DISCUSSION } from "@/lib/discussion-mock";
+import { bufferDiscussionLinks } from "@/lib/buffer-links";
 
 /** How long Vercel's CDN and the fetch cache keep a post's discussion */
 const CACHE_SECONDS = 600;
@@ -78,7 +79,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const ownPosts = linking.filter((uri) => uri.startsWith(`at://${BLUESKY_DID}/`));
   const root = chosenRoot ?? ownPosts[0] ?? null;
 
-  const [thread, mentionPosts] = await Promise.all([
+  const [thread, mentionPosts, links] = await Promise.all([
     root
       ? getJson<BskyThreadResponse>(
           `${BLUESKY_API}/app.bsky.feed.getPostThread?${new URLSearchParams({ uri: root, depth: "6", parentHeight: "0" })}`
@@ -94,6 +95,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       );
       return res?.posts ?? [];
     })(),
+    // Where it went live on LinkedIn and Substack, from Buffer
+    bufferDiscussionLinks(slug),
   ]);
 
   const bluesky = thread ? threadToDiscussion(thread) : null;
@@ -111,7 +114,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     .filter((c): c is DiscussionComment => c != null && !inThread.has(c.uri))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-  const body: DiscussionResponse = { bluesky, mentions };
+  const body: DiscussionResponse = { bluesky, mentions, ...(Object.keys(links).length > 0 && { links }) };
   return NextResponse.json(body, {
     headers: { "Cache-Control": `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` },
   });
