@@ -202,6 +202,39 @@ function Callout({
   );
 }
 
+/**
+ * A grid of screenshots or photos. Put each image on its own line with a
+ * blank line between them, so each one becomes its own tile:
+ *
+ *   <Gallery label="Job board pages">
+ *
+ *   ![Alt text](/images/a.jpg)
+ *
+ *   ![Alt text](/images/b.jpg)
+ *
+ *   </Gallery>
+ *
+ * Tiles crop to the top of the image at 4:3 so tall full-page captures line
+ * up; tapping one opens the whole image.
+ */
+function Gallery({
+  children,
+  label,
+}: {
+  children: React.ReactNode;
+  label?: string;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="not-prose my-6 grid gap-4 sm:grid-cols-2 [&_.group]:my-0 [&_.group]:block [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:object-cover [&_img]:object-top [&>p]:my-0"
+    >
+      {children}
+    </div>
+  );
+}
+
 function MdxParagraph({
   children,
   ...props
@@ -238,6 +271,7 @@ export const mdxComponents: MDXComponents = {
   a: MdxLink,
   p: MdxParagraph,
   Callout,
+  Gallery,
   Image: MdxImage,
   Tweet: SafeTweet,
   LinkedInEmbed,
