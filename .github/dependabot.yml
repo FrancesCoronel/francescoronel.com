@@ -9,10 +9,10 @@ updates:
     open-pull-requests-limit: 5
     groups:
       # Storybook packages peer-depend on the exact same version, so a major
-      # bump split into one PR per package can never install. Keep them
-      # together (listed first so it wins over minor-and-patch).
+      # bump of one alone can't install (npm ERESOLVE). Listed first so every
+      # Storybook update, major or not, lands in this one PR.
       storybook:
-        patterns: ["storybook", "@storybook/*", "eslint-plugin-storybook"]
+        patterns: ["storybook", "@storybook/*", "@chromatic-com/storybook", "eslint-plugin-storybook"]
       minor-and-patch:
         update-types: [minor, patch]
       react:

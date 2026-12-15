@@ -29,15 +29,8 @@ const KNOWN_BROKEN = new Set([
   "/blog/impact-leadership-communication-program#and-compare-those-to-the-videos-taken-from-day-2-of-training-what-a-difference",
   "https://francescoronel.com/2017/10/22/pwa-roadshow/",
   "https://ifttt.com/",
-  // WordPress staging URL that now answers with an HTML page
-  "https://atomic-temporary-176054289.wpcomstaging.com/0dd3cd0e-17f6-41a9-ac04-6164ce5cc519",
-  // Squarespace removed these; no copy found
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57d6f14d59cc683d257687ef/1473704279091/?format=1500w",
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57894c6920099eb5a807d43b/1468615801024/?format=1500w",
   // A Hugo template example that renders as a real <img>
   "/assets/img/logos/logo-square.png",
-  // Webflow URL with a space in it; the Blob copy right after it shows the photo
-  "https://uploads-ssl.webflow.com/63b0b035359373d0cc473202/63b28f485808d340dc5b365b_PXL_20220726_200634774.",
 ]);
 
 /** url -> files that use it */

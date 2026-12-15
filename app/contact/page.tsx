@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { ContactForm } from "@/components/ui/contact-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { getAllBlogPosts, getBlogPostsByCategory, getAwards, getTestimonials } from "@/lib/content";
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Get in touch with Frances Coronel for speaking, mentoring, or collaboration.",
   path: "/contact",
-  ogImage: "/images/og/contact.jpg",
+  ogImage: pageOgImage("/images/og/contact.jpg"),
 });
 
 const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;

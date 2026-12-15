@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { siteConfig } from "@/lib/metadata";
 import { COACHING_CALLS } from "@/lib/offers";
-import { BlogPostJsonLd, BreadcrumbJsonLd, OrganizationJsonLd, PersonJsonLd, WebSiteJsonLd } from "./json-ld";
+import { talkEvents } from "@/lib/speaking";
+import { BlogPostJsonLd, BreadcrumbJsonLd, OrganizationJsonLd, PersonJsonLd, ProfilePageJsonLd, TalkEventsJsonLd, WebSiteJsonLd } from "./json-ld";
 
 function readJsonLd(element: ReactElement) {
   const html = renderToStaticMarkup(element);
@@ -20,6 +21,7 @@ describe("PersonJsonLd", () => {
     expect(data).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://francescoronel.com/#person",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
       image: "https://francescoronel.com/images/frances-coronel-headshot-square.jpg",
@@ -66,7 +68,7 @@ describe("PersonJsonLd", () => {
   });
 
   it("keeps llms.txt prices in step with the coaching calls", () => {
-    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const llms = readFileSync(join(process.cwd(), "content/llms.md"), "utf8");
     for (const call of COACHING_CALLS) expect(llms).toContain(`$${call.price}`);
   });
 });
@@ -84,8 +86,8 @@ describe("BlogPostJsonLd", () => {
       datePublished: "2024-01-01",
       dateModified: "2024-01-01",
       url: "https://francescoronel.com/posts/hello",
-      author: { "@type": "Person", name: "Frances Coronel", url: "https://francescoronel.com" },
-      publisher: { "@type": "Person", name: "Frances Coronel", url: "https://francescoronel.com" },
+      author: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel", url: "https://francescoronel.com" },
+      publisher: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel", url: "https://francescoronel.com" },
       mainEntityOfPage: { "@type": "WebPage", "@id": "https://francescoronel.com/posts/hello" },
       image: "https://x.y/a.png",
     });
@@ -133,7 +135,7 @@ describe("WebSiteJsonLd", () => {
       "@type": "WebSite",
       name: "Frances Coronel",
       url: "https://francescoronel.com",
-      author: { "@type": "Person", name: "Frances Coronel" },
+      author: { "@type": "Person", "@id": "https://francescoronel.com/#person", name: "Frances Coronel" },
       description: siteConfig.description,
     });
   });
@@ -167,5 +169,57 @@ describe("OrganizationJsonLd", () => {
     expect(data.logo).toBe("https://cdn.test/b.svg");
     expect(data).not.toHaveProperty("url");
     expect(data).not.toHaveProperty("description");
+  });
+});
+
+describe("ProfilePageJsonLd", () => {
+  it("makes the About page a ProfilePage about the site Person", () => {
+    const data = readJsonLd(<ProfilePageJsonLd description="About Frances" />);
+    const person = readJsonLd(<PersonJsonLd />);
+    expect(data).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: "https://francescoronel.com/about",
+      mainEntity: {
+        "@type": "Person",
+        "@id": "https://francescoronel.com/#person",
+        name: "Frances Coronel",
+        description: "About Frances",
+        image: person.image,
+        jobTitle: person.jobTitle,
+      },
+    });
+    expect(data.mainEntity.sameAs).toEqual(person.sameAs);
+  });
+});
+
+describe("TalkEventsJsonLd", () => {
+  it("marks up each talk as an in-person Event with Frances as performer", () => {
+    const data = readJsonLd(<TalkEventsJsonLd events={talkEvents} />);
+    expect(data).toHaveLength(talkEvents.length);
+    for (const event of data) {
+      expect(event).toMatchObject({
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: expect.any(String),
+        startDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}/),
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        url: expect.stringMatching(/^https:\/\/francescoronel\.com\/posts\//),
+        location: {
+          "@type": "Place",
+          name: expect.any(String),
+          address: { "@type": "PostalAddress", streetAddress: expect.any(String), addressCountry: "US" },
+        },
+        performer: { "@type": "Person", "@id": "https://francescoronel.com/#person" },
+      });
+      expect(event.endDate >= event.startDate).toBe(true);
+      expect(event.image[0]).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("only links to posts that exist", () => {
+    for (const event of talkEvents) {
+      expect(() => readFileSync(join(process.cwd(), `content/posts/${event.postSlug}.mdx`))).not.toThrow();
+    }
   });
 });
