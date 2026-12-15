@@ -606,6 +606,8 @@ const nextConfig: NextConfig = {
       // ── Missing organization redirects ───────────────────
       { source: "/organizations/apprenticeships-me", destination: "/posts/apprenticeships-me", permanent: true },
       { source: "/organizations/onramp", destination: "/mentoring", permanent: true },
+      // Old post-booking page; cal.com can only redirect there on a Team plan
+      { source: "/mentoring/thank-you", destination: "/mentoring", permanent: true },
       // orgs that were on Webflow but have no page here
       { source: "/organizations/wellfound", destination: "/organizations", permanent: true },
       { source: "/organizations/chenmed", destination: "/organizations", permanent: true },
