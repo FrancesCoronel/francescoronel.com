@@ -397,11 +397,9 @@ const nextConfig: NextConfig = {
       { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf", destination: "/files/web-forms-talk-slides.pdf", permanent: true },
       { source: "/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf", destination: "/files/cen-leadership-bootcamp-certificate.pdf", permanent: true },
       { source: "/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf", destination: "/files/2021-01-21-asana-learning-talk.pdf", permanent: true },
-      { source: "/wp-content/uploads/2021/11/Aspen_Roundtable_on_Latino_Tech_Talent_3_Agenda__.pdf", destination: "/files/aspen-roundtable-on-latino-tech-talent-agenda.pdf", permanent: true },
       { source: "/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf", destination: "/files/2020-09-24-conexion-y-cultura-con-asana.pdf", permanent: true },
       { source: "/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf", destination: "/files/2021-07-16-aspen-acceptance-letter.pdf", permanent: true },
       { source: "/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf", destination: "/files/2021-09-18-aspen-seminar-antigone-screenplay.pdf", permanent: true },
-      { source: "/wp-content/uploads/2022/12/2021-11-10-Customer-Acquisition-Engineering-Hybrid-Team-Gathering.pdf", destination: "/files/2021-11-10-customer-acquisition-team-gathering.pdf", permanent: true },
       { source: "/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf", destination: "/files/fuego-erg-best-practices.pdf", permanent: true },
       { source: "/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf", destination: "/files/techqueria-overview-for-signifyd.pdf", permanent: true },
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
