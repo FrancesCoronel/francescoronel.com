@@ -62,3 +62,29 @@ export function classifyLink(
   }
   return null;
 }
+
+/** Elements a click on counts as an interaction, beyond links (see classifyLink) */
+export const CLICKABLE =
+  'button, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], summary, [data-track], a[href^="#"]';
+
+/**
+ * The name an interaction is logged under: `data-track` when the element
+ * sets one, else what a screen reader would call it (aria-label, its <label>,
+ * its text), else its placeholder, name or id. Never a field's value.
+ */
+export function interactionLabel(el: Element): string | undefined {
+  const tidy = (s: string | null | undefined) => s?.replace(/\s+/g, " ").trim().slice(0, 100) || undefined;
+  const labelledBy = el.getAttribute("aria-labelledby");
+  const fieldLabels = "labels" in el ? (el as HTMLInputElement).labels : null;
+  return (
+    tidy(el.getAttribute("data-track")) ??
+    tidy(el.getAttribute("aria-label")) ??
+    tidy(labelledBy && el.ownerDocument.getElementById(labelledBy)?.textContent) ??
+    tidy(fieldLabels?.[0]?.textContent) ??
+    (/^(INPUT|SELECT|TEXTAREA|FORM)$/.test(el.tagName) ? undefined : tidy(el.textContent)) ??
+    tidy(el.getAttribute("placeholder")) ??
+    tidy(el.getAttribute("title")) ??
+    tidy(el.getAttribute("name")) ??
+    tidy(el.id)
+  );
+}

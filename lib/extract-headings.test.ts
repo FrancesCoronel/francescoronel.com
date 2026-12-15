@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getPost, getPostSlugs } from "./content";
 import { extractHeadings } from "./extract-headings";
 
 describe("extractHeadings", () => {
@@ -50,5 +51,17 @@ describe("extractHeadings", () => {
       "on-the-road-\uFE0F",
       "café-con-leche",
     ]);
+  });
+});
+
+describe("posts", () => {
+  // Posts get the "On this page" rail from their headings, so a table of contents
+  // written into the post body shows the same list twice (and its anchors often break).
+  it("don't carry their own table of contents", () => {
+    const withToc = getPostSlugs().filter((slug) => {
+      const body = (getPost(slug)?.content ?? "").replace(/```[\s\S]*?```/g, "");
+      return /^(#{1,6}\s+)?table of contents\s*\n+\s*[-*]\s+\[[^\]]+\]\(#/im.test(body);
+    });
+    expect(withToc).toEqual([]);
   });
 });

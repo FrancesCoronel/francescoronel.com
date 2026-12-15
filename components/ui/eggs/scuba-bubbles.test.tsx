@@ -29,7 +29,7 @@ describe("ScubaBubbles", () => {
     const overlay = screen.getByTestId("scuba-bubbles");
     expect(overlay).toHaveClass("pointer-events-none");
     expect(overlay.querySelector("[aria-hidden='true']")?.children).toHaveLength(18);
-    expect(screen.getByRole("status")).toHaveTextContent("Blub blub 🫧");
+    expect(screen.getByRole("status")).toHaveTextContent("Blub blub");
     fireEvent.click(button);
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "scuba", trigger: "now_mask" });

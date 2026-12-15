@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { EGG_EVENT, type EggDetail } from "@/lib/eggs";
+import { EggStatus } from "./eggs/egg-status";
 
 const PeruConfetti = dynamic(
   () => import("@/components/ui/peru-confetti").then((m) => m.PeruConfetti),
@@ -20,7 +21,7 @@ const GREETING = [
   "%cHola, curious human (or agent) 👋🏽",
   "%cThis site is open source: https://github.com/FrancesCoronel/francescoronel.com",
   "Agents, start at https://www.francescoronel.com/llms.txt",
-  "Humans, try typing peru on any page. 🇵🇪",
+  "Humans, click anywhere on the page and type p-e-r-u, or tap the 🇵🇪 on the homepage.",
 ].join("\n");
 
 let greeted = false;
@@ -88,5 +89,12 @@ export function EasterEggs() {
     };
   }, [start]);
 
-  return open ? <PeruConfetti onDone={stop} /> : null;
+  // The status stays mounted so screen readers announce the message; the
+  // confetti and its visible bubble are decorative.
+  return (
+    <>
+      <EggStatus>{open && "¡Arriba Perú!"}</EggStatus>
+      {open && <PeruConfetti onDone={stop} />}
+    </>
+  );
 }

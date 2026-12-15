@@ -8,7 +8,7 @@ Frances Coronel (she/her) is a Senior Software Engineer on the Agentic SDLC team
 
 Her thesis: AI is fertilizer. Agents make codebases grow faster than teams can maintain them, so companies need "orchard engineering," pairing every growth loop with a pruning loop so code stays healthy at agent scale.
 
-Frances is a tech speaker who has presented at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinx professionals in tech. She was recognized as an Aspen Institute Fellow through the Latinos and Society Program (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay Area.
+Frances is a tech speaker who has presented at 100+ events, including GitHub Universe, Dreamforce and Stanford. She previously served as Executive Director of Techqueria, the largest community of Latinos in tech. She was recognized as an Aspen Institute Fellow through the Latinos and Society Program (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay Area.
 
 She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 
@@ -18,15 +18,21 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 - I think I'm becoming a "cracked" engineer: https://francescoronel.com/posts/i-think-im-becoming-a-cracked-engineer
 - How Claude Helped Me Navigate a Travel Nightmare: https://francescoronel.com/posts/how-claude-helped-me-navigate-a-travel-nightmare
 
+<!-- recent-writing -->
+
 ## Work With Frances
 
 - Career and AI workflow coaching for women in software engineering, especially early in their careers: interviews, promotions, job searches and working with coding agents. 30-minute call $30, 1-hour call $65: https://francescoronel.com/mentoring
 - Talks and panels on AI agents in the software lifecycle, developer productivity and growing as a Latina in tech. Rates depend on the event: https://francescoronel.com/speaking
 
+<!-- book-a-call -->
+
 ## Links
 
 - Website: https://francescoronel.com
 - Posts: https://francescoronel.com/posts
+- All essays in full, as one Markdown file: https://francescoronel.com/llms-full.txt
+- Any post as Markdown: add .md to its URL, e.g. https://francescoronel.com/posts/ai-is-fertilizer-learn-to-prune.md (title, dates and canonical URL at the top)
 - Speaking: https://francescoronel.com/speaking
 - Speaker kit (bio, headshot, talks): https://francescoronel.com/speaker-kit.txt
 - Invite Frances to speak: https://francescoronel.com/speaking#invite-form

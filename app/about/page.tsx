@@ -16,7 +16,7 @@ import {
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { buildMetadata, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, pageOgImage, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
 import { Timeline } from "@/components/ui/timeline";
@@ -33,13 +33,16 @@ import { ConnectCTA } from "@/components/sections/connect-cta";
 import { buttonClasses } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SectionJumpNav } from "@/components/ui/section-jump-nav";
+import { ProfilePageJsonLd } from "@/components/layout/json-ld";
+
+const ABOUT_DESCRIPTION =
+  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Former engineering manager and proud Peruvian-American.";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
-  description:
-    "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Former engineering manager and proud Peruvian-American. 👩🏽‍💻",
+  description: `${ABOUT_DESCRIPTION} 👩🏽‍💻`,
   path: "/about",
-  ogImage: "/images/og/about.jpg",
+  ogImage: pageOgImage("/images/og/about.jpg"),
 });
 
 const awardBlogPosts: Record<string, string> = {
@@ -246,6 +249,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <ProfilePageJsonLd description={ABOUT_DESCRIPTION} />
       {/* Hero */}
       <PageHeader
         label="Engineer, Writer & Speaker"

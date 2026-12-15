@@ -50,7 +50,7 @@ describe("SkyClock", () => {
     tap();
     expect(sky()).toHaveTextContent("☀️");
     expect(screen.getByRole("status")).toHaveTextContent("Winter midday in Concord, CA");
-    expect(screen.getByRole("status")).toHaveTextContent("1:52 PM for me 4:52 PM for you");
+    expect(screen.getByRole("status")).toHaveTextContent("1:52 PM for me, 4:52 PM for you.");
     act(() => vi.advanceTimersByTime(4000));
     tap(); // a second tap doesn't keep it up longer
     expect(trackEvent).toHaveBeenCalledTimes(1);
@@ -64,6 +64,6 @@ describe("SkyClock", () => {
     render(<SkyClock visitorTimeZone="America/Los_Angeles">time</SkyClock>);
     tap();
     expect(sky()).toHaveTextContent("🌙");
-    expect(screen.getByRole("status")).toHaveTextContent("11:30 PM for me Same time for you 🤝🏽");
+    expect(screen.getByRole("status")).toHaveTextContent("11:30 PM for me, same time for you.");
   });
 });

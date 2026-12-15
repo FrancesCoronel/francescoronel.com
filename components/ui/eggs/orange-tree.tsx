@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 import styles from "./orange-tree.module.css";
 
 const HIDE_MS = 3500;
@@ -55,6 +56,7 @@ export function OrangeTree({
       >
         {children}
       </button>
+      <EggStatus>{open && (oranges >= FULL ? "Harvest time" : `${oranges} of ${FULL} oranges`)}</EggStatus>
       {open && (
         <span
           className={`${styles.card} pointer-events-none fixed bottom-6 left-1/2 z-50 flex flex-col items-center rounded-2xl border border-line bg-surface-raised px-6 py-4 shadow-lg`}
@@ -68,7 +70,7 @@ export function OrangeTree({
               </span>
             ))}
           </span>
-          <span role="status" className="mt-2 whitespace-nowrap text-sm font-semibold text-ink">
+          <span aria-hidden="true" className="mt-2 whitespace-nowrap text-sm font-semibold text-ink">
             {oranges >= FULL ? "Harvest time 🧺" : `${oranges} of ${FULL} oranges`}
           </span>
         </span>

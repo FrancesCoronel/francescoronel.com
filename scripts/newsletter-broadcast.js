@@ -25,7 +25,7 @@ const path = require("path");
 const matter = require("gray-matter");
 const { absoluteUrl } = require("./site-url");
 
-const SITE_URL = "https://www.francescoronel.com";
+const SITE_URL = "https://francescoronel.com";
 const RESEND_API = "https://api.resend.com/broadcasts";
 const LIVE_TIMEOUT_MS = 15 * 60 * 1000;
 const LIVE_POLL_MS = 30 * 1000;

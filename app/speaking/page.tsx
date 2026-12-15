@@ -27,14 +27,16 @@ import {
   pastJudging,
   proofOrgSlugs,
   speakingOffers,
+  talkEvents,
 } from "@/lib/speaking";
+import { TalkEventsJsonLd } from "@/components/layout/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
   description:
     "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
-  ogImage: "/images/og/speaking.jpg",
+  ogImage: false, // opengraph-image.tsx renders the share card
 });
 
 const upcomingEvents: { org: string; talk: string; date: string; url: string; description: string; links?: { label: string; url: string }[] }[] = [];
@@ -101,6 +103,7 @@ export default function SpeakingPage() {
 
   return (
     <>
+      <TalkEventsJsonLd events={talkEvents} />
       {/* Hero */}
       <PageHeader
         label="Events"

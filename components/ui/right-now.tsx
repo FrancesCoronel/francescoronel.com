@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { RIGHT_NOW, pupChip, timeChip, type NowChip } from "@/lib/right-now";
 import { OrangeTree } from "@/components/ui/eggs/orange-tree";
+import { PupHello } from "@/components/ui/eggs/pup-hello";
 import { ScubaBubbles } from "@/components/ui/eggs/scuba-bubbles";
 import { SkyClock } from "@/components/ui/eggs/sky-clock";
 
@@ -17,6 +18,11 @@ const skyChip = (content: ReactNode, text: string) => (
 
 /** Chips that are also Easter eggs, keyed by their emoji. */
 const EGG_CHIPS: Record<string, (content: ReactNode, text: string) => ReactNode> = {
+  "🐕": (content, text) => (
+    <PupHello label={`${text}. Say hi`} className={EGG_CHIP}>
+      {content}
+    </PupHello>
+  ),
   "☀️": skyChip,
   "🌇": skyChip,
   "🌙": skyChip,

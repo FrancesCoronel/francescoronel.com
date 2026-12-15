@@ -5,9 +5,9 @@
  * turn site paths into full URLs.
  */
 
-const SITE_URL = "https://www.francescoronel.com";
+const SITE_URL = "https://francescoronel.com";
 
-// "/images/a.jpeg" -> "https://www.francescoronel.com/images/a.jpeg".
+// "/images/a.jpeg" -> "https://francescoronel.com/images/a.jpeg".
 // Full URLs and protocol-relative "//host/..." URLs are returned unchanged.
 function absoluteUrl(value) {
   if (typeof value !== "string" || !value) return value;

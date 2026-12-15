@@ -7,11 +7,22 @@ on:
 
 jobs:
   # ── Smoke + component tests (fast, every PR) ──────────────────────────────
+  # Split into two parallel groups of about the same length, since one job
+  # running every spec took about 4 minutes and was the slowest PR check.
+  # Each group builds the site itself (~35s), then runs its specs.
   e2e:
-    name: Playwright smoke & component tests
+    name: Playwright ${{ matrix.group }} tests
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: smoke, layout and agent
+            scripts: test:e2e:smoke test:e2e:search test:e2e:analytics test:e2e:agents test:e2e:weight test:e2e:layout
+          - group: component, theme and accessibility
+            scripts: test:e2e:components test:e2e:theme
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -41,61 +52,47 @@ jobs:
       - name: Wait for server
         run: npx wait-on http://localhost:3000 --timeout 60000
 
-      - name: Run smoke tests
-        run: npm run test:e2e:smoke
+      # Runs every script in the group even when one fails, so one run shows
+      # every failure, then fails the step if any did
+      - name: Run tests
         env:
           CI: true
           BASE_URL: http://localhost:3000
-
-      - name: Run search tests
-        run: npm run test:e2e:search
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run analytics tests
-        run: npm run test:e2e:analytics
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run sitemap, llms.txt and structured data tests
-        run: npm run test:e2e:agents
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run page weight budgets
-        run: npm run test:e2e:weight
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run phone layout tests
-        run: npm run test:e2e:layout
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run component tests
-        run: npm run test:e2e:components
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
-
-      - name: Run theme, table of contents and dark mode accessibility tests
-        run: npm run test:e2e:theme
-        env:
-          CI: true
-          BASE_URL: http://localhost:3000
+          SCRIPTS: ${{ matrix.scripts }}
+        run: |
+          failed=""
+          for script in $SCRIPTS; do
+            echo "::group::npm run $script"
+            npm run "$script" || failed="$failed $script"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Failed:$failed"
+            exit 1
+          fi
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-${{ strategy.job-index }}
           path: playwright-report/
           retention-days: 14
+
+  # One result for both groups, under the check name the main branch ruleset
+  # requires ("e2e / Playwright smoke & component tests"), so regrouping the
+  # specs never needs a ruleset change
+  e2e-result:
+    name: Playwright smoke & component tests
+    needs: e2e
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every group passed
+        env:
+          RESULT: ${{ needs.e2e.result }}
+        run: |
+          if [ "$RESULT" = success ]; then echo "e2e: $RESULT"; else echo "::error::An e2e group ended with $RESULT"; exit 1; fi
 
   # ── Visual regression (light and dark, desktop and phone) ────────────────
   # Runs in Playwright's Docker image so fonts render the same as when the
@@ -104,6 +101,8 @@ jobs:
   # (see visual-baselines.yml).
   visual:
     name: Visual regression
+    # Not on pushes to main: the PR already compared these screenshots
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.65.1-noble
     permissions:

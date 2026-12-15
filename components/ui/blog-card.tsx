@@ -33,6 +33,10 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
                 alt={post.title}
                 width={600}
                 height={340}
+                // Cards are full width on phones, two across from sm, three from lg
+                // (container 1200px minus padding and gaps). Without this, every card
+                // fetched the 1200px 2x image.
+                sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, calc(100vw - 48px)"
                 className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
               />
             ) : (

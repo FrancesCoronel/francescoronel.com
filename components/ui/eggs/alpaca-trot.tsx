@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggStatus } from "./egg-status";
 import styles from "./alpaca-trot.module.css";
 
 const SHOW_MS = 4000;
@@ -44,6 +45,7 @@ export function AlpacaTrot({
       >
         {children}
       </button>
+      <EggStatus>{trotting && "Mic check. Uno, dos"}</EggStatus>
       {trotting && (
         <span
           className="pointer-events-none fixed inset-0 z-50 block overflow-hidden text-base font-normal tracking-normal"
@@ -56,7 +58,7 @@ export function AlpacaTrot({
             </span>
           </span>
           <span
-            role="status"
+            aria-hidden="true"
             className={`${styles.message} absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg`}
           >
             Mic check. Uno, dos 🦙
