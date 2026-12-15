@@ -1,0 +1,60 @@
+/* /ideas: idea cards sit like sticky notes, each a little tilted, and straighten on hover or focus. */
+.note {
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.note:hover,
+.note:focus-within,
+.picked {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* The card "Surprise me" lands on gives a little hop */
+@keyframes hop {
+  0% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+  35% {
+    transform: rotate(-2deg) translateY(-14px) scale(1.04);
+  }
+  65% {
+    transform: rotate(1.5deg) translateY(-2px) scale(1.01);
+  }
+  100% {
+    transform: rotate(0deg) translateY(-4px) scale(1);
+  }
+}
+
+.picked {
+  animation: hop 600ms ease-out;
+}
+
+/* The die spins while it rolls */
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rolling {
+  display: inline-block;
+  animation: roll 450ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note,
+  .note:hover,
+  .note:focus-within,
+  .picked {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .rolling {
+    animation: none;
+  }
+}

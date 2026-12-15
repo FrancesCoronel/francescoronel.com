@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "the-balance",
+    "kind": "story",
+    "title": "The Balance",
+    "year": 2023,
+    "emoji": "🤖",
+    "topics": ["ai"],
+    "blurb": "An AI quietly decides how people's lives turn out. To keep the world in balance, it steers some people toward bad choices and nudges others into careers they never would have picked. Nobody notices. If a system chose your path, was it ever your choice?"
+  },
+  {
+    "slug": "1984-at-a-tech-company",
+    "kind": "story",
+    "title": "1984, but at a tech company",
+    "year": 2022,
+    "emoji": "👁️",
+    "topics": ["ai"],
+    "blurb": "A dystopian novel set inside a company like Google, where the place that watches everyone is the office itself."
+  },
+  {
+    "slug": "the-neighbor",
+    "kind": "story",
+    "title": "The Neighbor",
+    "year": 2024,
+    "emoji": "🧪",
+    "topics": ["fun"],
+    "blurb": "The sweet old woman next door was a chemistry major, and she knows exactly what she's doing. She's taking revenge for her mother, her father and her boyfriend."
+  },
+  {
+    "slug": "the-reunion",
+    "kind": "story",
+    "title": "The Reunion",
+    "year": 2023,
+    "emoji": "🎓",
+    "topics": ["fun"],
+    "blurb": "A novel that follows one high school class over many years: who moved on, who never let go of high school, and the gap that grows between them."
+  },
+  {
+    "slug": "made-to-order",
+    "kind": "story",
+    "title": "Made to Order",
+    "year": 2024,
+    "emoji": "🧬",
+    "topics": ["dogs"],
+    "blurb": "A short film. A dog lover becomes a scientist and figures out how to speed up breeding, so anyone can order a custom dog with whatever traits they want. Then she realizes who can actually afford one."
+  },
+  {
+    "slug": "dogs-through-time",
+    "kind": "story",
+    "title": "Dogs Through Time",
+    "year": 2025,
+    "emoji": "🖼️",
+    "topics": ["dogs"],
+    "blurb": "An ad that tells the history of dogs through paintings, showing the same breed at its owners' side across the centuries."
+  },
+  {
+    "slug": "anyone-can-be-a-model",
+    "kind": "startup",
+    "title": "Anyone can be a model",
+    "year": 2023,
+    "emoji": "📸",
+    "topics": ["ai"],
+    "blurb": "Upload your face and body once, and marketers can use your likeness however they want. Then generative AI showed up and made everyone a model anyway."
+  },
+  {
+    "slug": "slides-to-stories",
+    "kind": "startup",
+    "title": "Slides to stories",
+    "year": 2022,
+    "emoji": "🪄",
+    "topics": ["ai", "writing"],
+    "blurb": "Turn a slide deck into a blog post or story, so a talk keeps living after the conference."
+  },
+  {
+    "slug": "personal-sites-for-experts",
+    "kind": "startup",
+    "title": "Personal sites for experts",
+    "year": 2022,
+    "emoji": "🌐",
+    "topics": ["writing"],
+    "blurb": "A website builder for professionals, academics and authors, driven by data: social links, books, talks, press and articles on one timeline."
+  },
+  {
+    "slug": "public-goals-page",
+    "kind": "startup",
+    "title": "Public goals page",
+    "year": 2022,
+    "emoji": "🎯",
+    "topics": ["careers"],
+    "blurb": "A page that shows your goals and progress, pulling from the apps you already use."
+  },
+  {
+    "slug": "dog-training-marketplace",
+    "kind": "startup",
+    "title": "Dog training marketplace",
+    "year": 2021,
+    "emoji": "🐕",
+    "topics": ["dogs"],
+    "blurb": "One place for dog trainers to market classes, take bookings and payments, and sell online courses alongside in-person training. Thumbtack isn't built for them."
+  },
+  {
+    "slug": "rsvp-for-family-and-friends",
+    "kind": "startup",
+    "title": "RSVP for family and friends",
+    "year": 2024,
+    "emoji": "💌",
+    "topics": ["fun"],
+    "blurb": "A simple layer on top of a shared Google Calendar so everyone can RSVP to family events."
+  },
+  {
+    "slug": "tech-for-older-adults",
+    "kind": "startup",
+    "title": "Tech for older adults",
+    "year": 2022,
+    "emoji": "👵🏽",
+    "topics": ["community"],
+    "blurb": "A learning platform that teaches older adults to use technology, built to be easy and accessible."
+  },
+  {
+    "slug": "promo-peer-circles",
+    "kind": "startup",
+    "title": "Promo peer circles",
+    "year": 2024,
+    "emoji": "🤝🏽",
+    "topics": ["careers", "community"],
+    "blurb": "Pair engineers who are working toward the same promotion level so they can push each other, like dev/color."
+  },
+  {
+    "slug": "soft-skills-conference",
+    "kind": "startup",
+    "title": "A soft skills conference for engineers",
+    "year": 2024,
+    "emoji": "🗣️",
+    "topics": ["careers"],
+    "blurb": "A whole conference on the non-technical skills that actually decide careers."
+  },
+  {
+    "slug": "tech-news-podcast",
+    "kind": "startup",
+    "title": "A tech news podcast",
+    "year": 2022,
+    "emoji": "🎙️",
+    "topics": ["latinos"],
+    "blurb": "Two senior Latino engineers talking through the week's tech news."
+  },
+  {
+    "slug": "concerts-on-the-go",
+    "kind": "startup",
+    "title": "Concerts on the go",
+    "year": 2023,
+    "emoji": "🎸",
+    "topics": ["fun"],
+    "blurb": "Small, personal concerts that come to your home."
+  },
+  {
+    "slug": "mood-photo-booth",
+    "kind": "startup",
+    "title": "Mood photo booth",
+    "year": 2022,
+    "emoji": "🎭",
+    "topics": ["fun"],
+    "blurb": "A photo booth where you pose in different moods: sad, angry, laughing."
+  },
+  {
+    "slug": "latin-america-theme-park",
+    "kind": "startup",
+    "title": "A Latin America theme park",
+    "year": 2022,
+    "emoji": "🎢",
+    "topics": ["latinos", "fun"],
+    "blurb": "A Busch Gardens style park with a land for each country, its culture, and rides full of its symbols."
+  },
+  { "slug": "ai-productivity-senior-engineer", "kind": "post", "title": "How I use AI to boost my productivity as a senior engineer", "emoji": "⚡", "topics": ["ai", "careers"] },
+  { "slug": "favorite-ai-tools", "kind": "post", "title": "My favorite AI tools right now", "emoji": "🧰", "topics": ["ai"] },
+  { "slug": "influence-without-a-title", "kind": "post", "title": "Influencing change without a leadership title", "emoji": "📣", "topics": ["careers"] },
+  { "slug": "why-you-didnt-get-promoted", "kind": "post", "title": "Why you didn't get promoted to senior", "emoji": "📈", "topics": ["careers"] },
+  { "slug": "after-senior", "kind": "post", "title": "Getting to senior, and where paths diverge after it", "emoji": "🛤️", "topics": ["careers"] },
+  { "slug": "resources-for-staff", "kind": "post", "title": "Resources for getting to staff", "emoji": "📚", "topics": ["careers"] },
+  { "slug": "being-on-call", "kind": "post", "title": "Being on call as an engineer", "emoji": "📟", "topics": ["careers"] },
+  { "slug": "how-i-manage-my-time", "kind": "post", "title": "How I manage my time", "emoji": "⏰", "topics": ["careers"] },
+  { "slug": "taking-time-off", "kind": "post", "title": "Taking time off for real", "emoji": "🏝️", "topics": ["careers"] },
+  { "slug": "earning-extra-money", "kind": "post", "title": "Earning extra money as an engineer", "emoji": "💸", "topics": ["careers"] },
+  { "slug": "personal-branding", "kind": "post", "title": "Your reputation lasts forever: personal branding", "emoji": "🪪", "topics": ["careers"] },
+  { "slug": "salary-negotiation", "kind": "post", "title": "Negotiating your tech salary", "emoji": "🤑", "topics": ["careers"] },
+  { "slug": "job-search-radical-candor", "kind": "post", "title": "Job search radical candor: if you applied to 100 jobs and heard nothing, the problem is your target or your resume", "emoji": "🔍", "topics": ["careers"] },
+  { "slug": "try-open-source", "kind": "post", "title": "Don't have a good workplace? Try open source", "emoji": "🌱", "topics": ["careers", "community"] },
+  { "slug": "launching-a-feature", "kind": "post", "title": "Launching a new feature, start to finish", "emoji": "🚢", "topics": ["careers"] },
+  { "slug": "round-robin-reviews", "kind": "post", "title": "Round robin code reviews on GitHub", "emoji": "🔁", "topics": ["careers"] },
+  { "slug": "behavioral-interviews-esl", "kind": "post", "title": "Behavioral interview tips for non-native English speakers", "emoji": "💬", "topics": ["interviews"] },
+  { "slug": "interview-no-nos", "kind": "post", "title": "The no-nos of software engineering interviews", "emoji": "🙅🏽", "topics": ["interviews"] },
+  { "slug": "growth-mindset-after-layoff", "kind": "post", "title": "A growth mindset after a layoff", "emoji": "🌤️", "topics": ["careers"] },
+  { "slug": "layoff-advice-women-engineers", "kind": "post", "title": "Layoff advice for women engineers", "emoji": "💪🏽", "topics": ["careers"] },
+  { "slug": "latina-engineers-to-know", "kind": "post", "title": "Latina software engineers you should know", "emoji": "👩🏽‍💻", "topics": ["latinos"] },
+  { "slug": "latino-tech-creators", "kind": "post", "title": "Latino tech creators to follow", "emoji": "📱", "topics": ["latinos"] },
+  { "slug": "latino-cs-majors", "kind": "post", "title": "Resources for Latino CS majors", "emoji": "🎒", "topics": ["latinos"] },
+  { "slug": "latino-k12-students", "kind": "post", "title": "Resources for Latino K-12 students who love tech", "emoji": "🧒🏽", "topics": ["latinos"] },
+  { "slug": "bootcamps-and-apprenticeships", "kind": "post", "title": "Breaking into tech through bootcamps and apprenticeships", "emoji": "🚪", "topics": ["latinos", "careers"] },
+  { "slug": "latinos-in-vc", "kind": "post", "title": "Latinos in venture capital and entrepreneurship", "emoji": "🦄", "topics": ["latinos"] },
+  { "slug": "what-erg-leaders-need", "kind": "post", "title": "What ERG leaders need", "emoji": "🧭", "topics": ["latinos", "community"] },
+  { "slug": "day-in-my-life", "kind": "post", "title": "A day in my life", "emoji": "☕", "topics": ["fun"] },
+  { "slug": "volunteer-vacations", "kind": "post", "title": "Volunteer vacations", "emoji": "🧳", "topics": ["fun", "community"] },
+  { "slug": "remote-social-hours", "kind": "post", "title": "Tools for remote social hours", "emoji": "🎲", "topics": ["fun"] },
+  { "slug": "dev-comic-strip", "kind": "post", "title": "A comic strip for developers", "emoji": "💥", "topics": ["fun"] },
+  { "slug": "engineering-blogs-i-read", "kind": "post", "title": "Engineering blogs I read", "emoji": "📰", "topics": ["writing"] },
+  { "slug": "conferences-worth-it", "kind": "post", "title": "Conferences worth attending, and the ones worth applying to speak at", "emoji": "🎟️", "topics": ["community"] },
+  { "slug": "year-end-reflection", "kind": "post", "title": "My year-end reflection", "emoji": "🎆", "topics": ["fun"] },
+  { "slug": "ergs-measure", "kind": "talk", "title": "ERGs: you can't change what you don't measure", "emoji": "📊", "topics": ["community"] },
+  { "slug": "disrupting-the-technical-interview", "kind": "talk", "title": "Disrupting the technical interview", "emoji": "🧩", "topics": ["interviews"] }
+]
