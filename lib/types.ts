@@ -138,8 +138,8 @@ export interface ExperienceSpotlight {
   title: string;
   paragraphs: string[];
   bullets?: string[];
-  image?: string;
-  imageAlt?: string;
+  /** A photo shown beside the text; alt says what it shows */
+  image?: { src: string; alt: string };
   link: { href: string; label: string };
 }
 

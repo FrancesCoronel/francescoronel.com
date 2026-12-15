@@ -89,8 +89,8 @@ function Spotlight({ spotlight, className }: { spotlight: ExperienceSpotlight; c
         </div>
         {spotlight.image && (
           <Image
-            src={spotlight.image}
-            alt={spotlight.imageAlt ?? ""}
+            src={spotlight.image.src}
+            alt={spotlight.image.alt}
             width={1000}
             height={562}
             sizes="(min-width: 768px) 600px, 100vw"

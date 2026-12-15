@@ -139,6 +139,20 @@ describe("app/experience/[slug]/page", () => {
     expect(backgrounds.slice(2, 6)).toEqual(["light", "dark", "light", "dark"]);
   });
 
+  it("leaves out a project's result line when it has none", async () => {
+    const exp = getExperienceBySlug("senior-software-engineer-agentic-sdlc")!;
+    vi.mocked(getExperienceBySlug).mockReturnValue({
+      ...exp,
+      projects: [{ ...exp.projects![0], result: undefined }],
+      spotlights: [],
+      stack: [],
+    });
+    const html = renderToStaticMarkup(await ExperiencePage(params("whatever")));
+    expect(html).toContain(exp.projects![0].title);
+    expect(html).not.toContain("📈");
+    expect(html).not.toContain("Full Stack, Front to Back");
+  });
+
   it("leaves out the extra sections for a role without them", async () => {
     const html = renderToStaticMarkup(await ExperiencePage(params("slack-lists")));
     expect(html).not.toContain("What I Build");

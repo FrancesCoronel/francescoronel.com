@@ -123,8 +123,10 @@
         "paragraphs": [
           "I led Tidepool Day, a full day of AI tooling with Anthropic at Salesforce Tower. With 25 volunteers, we put on keynotes, hands-on workshops and lightning talks for 350+ people in the room and on the livestream."
         ],
-        "image": "/images/blog/tidepool-day-2026.jpeg",
-        "imageAlt": "Tidepool Day at Salesforce Tower",
+        "image": {
+          "src": "/images/blog/tidepool-day-2026.jpeg",
+          "alt": "Tidepool Day at Salesforce Tower"
+        },
         "link": {
           "href": "/posts/tidepool-day-2026",
           "label": "Read about Tidepool Day"
