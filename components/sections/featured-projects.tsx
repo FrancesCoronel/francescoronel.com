@@ -26,7 +26,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     href: "/posts/splitwise-mcp",
     image: "/images/projects/splitwise-mcp-hero.jpg",
     imageAlt: "Splitwise MCP banner: a chat asks to split a $90 dinner three ways and the connector logs it in Splitwise",
-    imagePosition: "left",
+    imagePosition: "center",
     projectSlug: "splitwise-mcp",
   },
   {
@@ -83,7 +83,7 @@ export function FeaturedProjects({ items = FEATURED_PROJECTS }: { items?: Featur
                 <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                   {item.kind}
                 </p>
-                <h3 className="mt-2 text-xl font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
+                <h3 className="mt-2 text-xl font-bold text-ink [overflow-wrap:anywhere] group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
                   {item.title}
                 </h3>
                 <p className="mt-2 flex-1 text-sm text-ink-muted">{item.description}</p>
