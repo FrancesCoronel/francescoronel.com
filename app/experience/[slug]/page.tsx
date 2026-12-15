@@ -7,6 +7,7 @@ import {
   getExperienceBySlug,
   getExperiences,
   getOrganizationByName,
+  getPost,
   getTagHref,
   getTagName,
 } from "@/lib/content";
@@ -27,6 +28,7 @@ const DARK_SECTION =
 const smallLabel = "text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light";
 
 function ProjectCard({ project }: { project: ExperienceProject }) {
+  const writeUp = project.writeUp ? getPost(project.writeUp) : null;
   return (
     <Card as="article" className="flex flex-col p-6">
       <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">
@@ -36,14 +38,16 @@ function ProjectCard({ project }: { project: ExperienceProject }) {
         {project.title} <span aria-hidden="true">{project.emoji}</span>
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.summary}</p>
-      <p className={`mt-4 ${smallLabel}`}>
-        What I built
-      </p>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink marker:text-horchata-500">
-        {project.built.map((b) => (
-          <li key={b}>{b}</li>
-        ))}
-      </ul>
+      {project.built && (
+        <>
+          <p className={`mt-4 ${smallLabel}`}>What I built</p>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink marker:text-horchata-500">
+            {project.built.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </>
+      )}
       <p className={`mt-4 ${smallLabel}`}>
         With my teammates
       </p>
@@ -53,6 +57,14 @@ function ProjectCard({ project }: { project: ExperienceProject }) {
           <span aria-hidden="true">📈 </span>
           {project.result}
         </p>
+      )}
+      {writeUp && (
+        <Link
+          href={`/posts/${writeUp.slug}`}
+          className="mt-4 text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
+        >
+          Read the full story →
+        </Link>
       )}
     </Card>
   );

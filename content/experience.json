@@ -25,31 +25,17 @@
         "title": "AI Tooling Catalog",
         "role": "Led",
         "period": "Mar 2026 to now",
-        "summary": "Info about AI tools was scattered across canvases, READMEs and threads. Now there's one place to find them, learn to set them up and see who's using them.",
-        "built": [
-          "Started the repo and launched the site in March 2026",
-          "A directory of MCP servers, plugins, skills, agents and setup guides, kept current by scheduled sync jobs",
-          "An MCP server so AI agents can query the catalog, which grew from 8 tools to 26",
-          "Adoption, retention and weekly report views",
-          "A Slack app with link previews, a Home tab and weekly reports",
-          "Error monitoring and blue-green deploys"
-        ],
-        "teammates": "Teammates built the original usage dashboard, several tool-specific dashboards, a rebuilt cost view and a repackaged Python backend, plus many smaller fixes.",
-        "result": "Skills indexed roughly doubled, from 196 to 386. 60 MCP servers listed and 19 talk recordings published."
+        "summary": "One place where people at Slack find AI tools, learn to set them up and see adoption: a site, an MCP server so agents can query it, and a Slack app with weekly reports.",
+        "teammates": "Teammates built the original usage dashboard, tool-specific dashboards, a rebuilt cost view and a repackaged Python backend.",
+        "result": "The MCP server grew from 8 tools to 26, and skills indexed roughly doubled, from 196 to 386."
       },
       {
         "emoji": "🚦",
         "title": "AI Model Gateway",
         "role": "Led",
         "period": "Aug 2026 to now",
-        "summary": "AI clients called the model provider directly, so usage was hard to measure and nothing in the request path could enforce limits or defaults. The gateway sends the team's model traffic through one place for auth, model access, rate limits and spend tracking.",
-        "built": [
-          "Wrote the design spec and took it from an empty repo to production",
-          "Deployment, databases, CI, canary and rollback gates, alerting and runbooks",
-          "Per-key model restrictions, shared rate limits and prompt-cache accounting",
-          "Led the migration of services and the coding CLI onto the gateway"
-        ],
-        "teammates": "Teammates added later auth and attribution work, streaming fixes, more providers and models, safer rollouts and the staged CLI rollout. Client teams onboarded their own services.",
+        "summary": "A self-hosted gateway that sends the team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I wrote the design spec and took it from an empty repo to production.",
+        "teammates": "Teammates added auth and attribution work, streaming fixes, more providers and safer rollouts, and client teams onboarded their own services.",
         "result": "8 services moved off direct provider calls."
       },
       {
@@ -73,12 +59,13 @@
         "period": "May to Dec 2026",
         "summary": "Agents and workflows that take the waiting out of reviews, PR checks and support channels.",
         "built": [
-          "Engineering blog publishing pipeline, as the sole engineer: 11 agent skills, including security, legal, comms and editorial pre-review that comment on the draft, Slack workflows for starting a post, a weekly digest and review intake, and a tracking list the agent keeps in sync",
+          "A blog publishing pipeline, as the sole engineer: 11 agent skills and Slack workflows that move a post from pitch to staged draft",
           "Shared GitHub Actions for running Claude Code in CI, plus checks for review status, PR description quality, PR size and Markdown lint, and workflows for stale PR cleanup and Dependabot auto-merge",
           "AI triage agent for support channels: daily and weekly digests, a settings UI, stored feedback with a weekly sentiment report, error monitoring and low-confidence suppression"
         ],
-        "teammates": "Editors set the blog review order and editing goals, and legal, comms and security own their policies. Teammates improved PR gating. A teammate created the triage agent and its first production version, and another took it over in August.",
-        "result": "11 agent skills shipped. The shared actions replaced 21 copy-pasted workflows and are used by 17 other repos."
+        "teammates": "Editors, legal, comms and security own the review policies the blog skills follow. Teammates improved PR gating. A teammate created the triage agent and its first production version, and another took it over in August.",
+        "result": "11 agent skills shipped. The shared actions replaced 21 copy-pasted workflows and are used by 17 other repos.",
+        "writeUp": "automating-our-engineering-blog-pipeline-with-agent-skills"
       },
       {
         "emoji": "🧱",

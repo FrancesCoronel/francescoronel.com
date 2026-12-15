@@ -126,9 +126,12 @@ export interface ExperienceProject {
   role: string;
   period: string;
   summary: string;
-  built: string[];
+  /** Left out when a write-up covers the details, so the page doesn't repeat it */
+  built?: string[];
   teammates: string;
   result?: string;
+  /** Slug of a post with the full story; linked once that post is published */
+  writeUp?: string;
 }
 
 export interface ExperienceSpotlight {

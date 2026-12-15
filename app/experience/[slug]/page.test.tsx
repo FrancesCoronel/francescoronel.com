@@ -153,6 +153,22 @@ describe("app/experience/[slug]/page", () => {
     expect(html).not.toContain("Full Stack, Front to Back");
   });
 
+  it("links a project's write-up only once that post exists", async () => {
+    const exp = getExperienceBySlug("senior-software-engineer-agentic-sdlc")!;
+    const project = exp.projects![0];
+    vi.mocked(getExperienceBySlug).mockReturnValue({
+      ...exp,
+      projects: [
+        { ...project, title: "Published", writeUp: "tidepool-day-2026" },
+        { ...project, title: "Unpublished", writeUp: "not-a-real-post" },
+      ],
+    });
+    const html = renderToStaticMarkup(await ExperiencePage(params("whatever")));
+    expect(html).toContain('href="/posts/tidepool-day-2026"');
+    expect(html).not.toContain('href="/posts/not-a-real-post"');
+    expect(html.match(/Read the full story/g)).toHaveLength(1);
+  });
+
   it("leaves out the extra sections for a role without them", async () => {
     const html = renderToStaticMarkup(await ExperiencePage(params("slack-lists")));
     expect(html).not.toContain("What I Build");
