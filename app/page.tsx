@@ -17,6 +17,7 @@ import {
   getTestimonials,
 } from "@/lib/content";
 import { formatDateRange } from "@/lib/utils";
+import { blogPostStat, roundDown } from "@/lib/stats";
 import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
@@ -39,7 +40,6 @@ export default async function HomePage() {
     "how-claude-helped-me-navigate-a-travel-nightmare",
   ];
   const featuredEssays = FEATURED_ESSAYS.map((slug) => allPosts.find((p) => p.slug === slug)).filter(Boolean) as typeof allPosts;
-  const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
@@ -226,7 +226,7 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {[
-              { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
+              { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
               { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
               { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },

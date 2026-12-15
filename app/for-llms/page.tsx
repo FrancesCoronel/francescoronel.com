@@ -7,6 +7,7 @@ import {
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { agentBookingDoc, CAL_PROFILE_URL, COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
+import { SKILL_GROUPS } from "@/lib/skill-groups";
 
 export const metadata: Metadata = buildMetadata({
   title: "For LLMs: About Frances Coronel",
@@ -107,7 +108,14 @@ export default function ForLlmsPage() {
 
       <section>
         <h2>Skills</h2>
-        <p>{skills.map((s) => s.name).join(", ")}</p>
+        <ul>
+          {SKILL_GROUPS.map((group) => (
+            <li key={group.category}>
+              <strong>{group.name}:</strong>{" "}
+              {skills.filter((s) => s.category === group.category).map((s) => s.name).join(", ")}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>
