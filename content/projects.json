@@ -1887,8 +1887,10 @@
       "Built in about 5 hours with Next.js, React and TypeScript"
     ],
     "skills": [
+      "next",
       "react",
-      "typescript"
+      "typescript",
+      "vercel"
     ],
     "github": "FrancesCoronel/los-alamos-research-app",
     "emoji": "⚛️"
@@ -1911,8 +1913,11 @@
       "Next.js and Tailwind CSS"
     ],
     "skills": [
+      "next",
       "react",
-      "typescript"
+      "typescript",
+      "tailwind",
+      "vercel"
     ],
     "github": "FrancesCoronel/wildfire-incidents-dashboard",
     "emoji": "🔥"
@@ -1935,8 +1940,11 @@
       "Next.js, Tailwind CSS and Supabase for auth and data"
     ],
     "skills": [
+      "next",
       "react",
-      "typescript"
+      "typescript",
+      "tailwind",
+      "vercel"
     ],
     "github": "FrancesCoronel/community-mate",
     "emoji": "🗳️"
@@ -1959,8 +1967,13 @@
       "Deployed to the web and checked with Lighthouse and axe"
     ],
     "skills": [
+      "next",
       "react",
-      "typescript"
+      "typescript",
+      "nodejs",
+      "mui",
+      "vercel",
+      "web-accessibility"
     ],
     "github": "FrancesCoronel/have-you-been-pwned-checker",
     "emoji": "🪐",
@@ -1983,7 +1996,12 @@
       "Semantic HTML, keyboard and screen reader friendly",
       "Planned checks with axe, Lighthouse and the W3C validator"
     ],
-    "skills": [],
+    "skills": [
+      "html",
+      "css",
+      "javascript",
+      "web-accessibility"
+    ],
     "github": "FrancesCoronel/netlify-navbar-refactor",
     "emoji": "🧭"
   }
