@@ -1,0 +1,107 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Idea } from "@/lib/ideas";
+
+const trackEvent = vi.fn();
+vi.mock("@/lib/analytics", () => ({ trackEvent: (...args: unknown[]) => trackEvent(...args) }));
+
+import { IdeasBoard } from "./ideas-board";
+
+const ideas: Idea[] = [
+  { slug: "robot-story", kind: "story", title: "Robot Story", year: 2023, emoji: "🤖", topics: ["ai"], blurb: "An AI runs everything." },
+  { slug: "dog-app", kind: "startup", title: "Dog App", year: 2021, emoji: "🐕", topics: ["dogs"] },
+  { slug: "ai-tools", kind: "post", title: "My AI tools", emoji: "🧰", topics: ["ai"] },
+  { slug: "erg-talk", kind: "talk", title: "ERG talk", emoji: "📊", topics: ["community"] },
+];
+
+function titles() {
+  return screen.queryAllByRole("article").map((a) => within(a).getByRole("heading").textContent);
+}
+
+afterEach(() => {
+  cleanup();
+  trackEvent.mockReset();
+});
+
+describe("IdeasBoard", () => {
+  it("shows every idea with a count per kind", () => {
+    render(<IdeasBoard ideas={ideas} />);
+    expect(titles()).toEqual(["Robot Story", "Dog App", "My AI tools", "ERG talk"]);
+    expect(screen.getByRole("button", { name: /All 4/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Stories 1/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Robot Story" })).toHaveAttribute("href", "#robot-story");
+  });
+
+  it("filters by kind and by topic, and the topic tags on a card set the topic", async () => {
+    const user = userEvent.setup();
+    render(<IdeasBoard ideas={ideas} />);
+
+    await user.click(screen.getByRole("button", { name: /Startups 1/ }));
+    expect(titles()).toEqual(["Dog App"]);
+
+    await user.click(screen.getByRole("button", { name: /All 4/ }));
+    await user.click(screen.getAllByRole("button", { name: "Show AI ideas" })[0]);
+    expect(titles()).toEqual(["Robot Story", "My AI tools"]);
+    expect(screen.getByRole("group", { name: "Filter by topic" }).querySelector('[aria-pressed="true"]')).toHaveTextContent("AI");
+    expect(screen.getByText("2 ideas")).toBeInTheDocument();
+
+    const topics = screen.getByRole("group", { name: "Filter by topic" });
+    await user.click(within(topics).getByRole("button", { name: "Dogs" }));
+    expect(titles()).toEqual(["Dog App"]);
+    await user.click(within(topics).getByRole("button", { name: "Any topic" }));
+    expect(titles()).toHaveLength(4);
+  });
+
+  it("searches titles, blurbs and topics, and clears from the empty state", async () => {
+    const user = userEvent.setup();
+    render(<IdeasBoard ideas={ideas} />);
+
+    await user.type(screen.getByLabelText("Search ideas"), "runs everything");
+    expect(titles()).toEqual(["Robot Story"]);
+
+    await user.clear(screen.getByLabelText("Search ideas"));
+    await user.type(screen.getByLabelText("Search ideas"), "zzz");
+    expect(screen.getByText("No ideas match that yet.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Surprise me/ })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(titles()).toHaveLength(4);
+  });
+
+  it("Surprise me picks a visible idea, scrolls to it, focuses it and tracks it", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
+    render(<IdeasBoard ideas={ideas} />);
+
+    await user.click(screen.getByRole("button", { name: /Startups 1/ }));
+    await user.click(screen.getByRole("button", { name: /Surprise me/ }));
+
+    const card = document.getElementById("dog-app")!;
+    expect(card).toHaveFocus();
+    expect(screen.getByText(/Picked: Dog App/)).toBeInTheDocument();
+    expect(trackEvent).toHaveBeenCalledWith("idea_surprise", { idea: "dog-app", kind: "startup" });
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "center" });
+    vi.mocked(Math.random).mockRestore();
+  });
+
+  it("does not pick the same idea twice in a row, and jumps without animation for reduced motion", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
+    render(<IdeasBoard ideas={ideas} />);
+
+    await user.click(screen.getByRole("button", { name: /Surprise me/ }));
+    await user.click(screen.getByRole("button", { name: /Surprise me/ }));
+    expect(trackEvent.mock.calls.map((c) => (c[1] as { idea: string }).idea)).toEqual(["robot-story", "dog-app"]);
+    expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "center" });
+    vi.mocked(Math.random).mockRestore();
+  });
+});
