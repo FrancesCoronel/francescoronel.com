@@ -64,6 +64,21 @@ async function renderHtmlSlide(mdx: string) {
   }
 }
 
+/** A slide's words: its first line (the slide title) in bold, then one line per paragraph or list item. */
+function SlideText({ text }: { text: string }) {
+  const [heading, ...rest] = text.split("\n");
+  return (
+    <div className="mt-2 space-y-1 text-sm text-ink">
+      <p className="font-semibold">{heading}</p>
+      {rest.map((line, i) => (
+        <p key={i} className="break-words">
+          {line}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export default async function TalkPage({ params }: PageProps) {
   const { slug } = await params;
   const talk = getTalk(slug);
@@ -146,7 +161,7 @@ export default async function TalkPage({ params }: PageProps) {
                 </a>
                 <div className="p-4">
                   <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">Slide {s.number}</p>
-                  {s.text && <p className="mt-2 whitespace-pre-line text-sm text-ink">{s.text}</p>}
+                  {s.text && <SlideText text={s.text} />}
                   {s.notes && (
                     <p className="mt-3 whitespace-pre-line border-t border-line pt-3 text-sm text-ink-muted">{s.notes}</p>
                   )}

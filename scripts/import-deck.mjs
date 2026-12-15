@@ -9,6 +9,7 @@
  * Usage:
  *   npm run deck:import -- <deck.pdf> --slug <slug> --title "<title>" --date YYYY-MM-DD \
  *     [--event "<event>"] [--location "<city>"] [--post <post-slug>] [--original <url>] [--width 1600]
+ *     [--text-only]
  *
  * Writes:
  *   public/images/talks/<slug>/01.webp, 02.webp, ... (one picture per page)
@@ -17,6 +18,8 @@
  * Running it again on the same slug keeps the frontmatter you edited (title,
  * excerpt, notes) and replaces only the pictures and the extracted text.
  * On a branch push, upload-post-images.yml moves the pictures to Vercel Blob.
+ * --text-only refreshes the slide text and keeps the pictures already listed
+ * (for a deck whose pictures are on Blob by now).
  *
  * Needs poppler (pdftoppm, pdftotext, pdfinfo).
  */
@@ -36,7 +39,9 @@ export function parseArgs(argv) {
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith("--")) {
+    if (a === "--text-only") {
+      args["text-only"] = true;
+    } else if (a.startsWith("--")) {
       const key = a.slice(2);
       const value = argv[++i];
       if (value === undefined) throw new Error(`${a} needs a value`);
@@ -49,14 +54,52 @@ export function parseArgs(argv) {
   return args;
 }
 
-/** Tidies pdftotext output for one page: no blank runs, no page-break characters. */
-export function cleanSlideText(raw) {
-  return raw
-    .replace(/\f/g, "")
-    .split("\n")
-    .map((line) => line.replace(/\s+/g, " ").trim())
-    .filter(Boolean)
-    .join("\n");
+const MARKER = /^(?:[•●○◦▪▫‣⁃∙·\-–—*✓✔✗✘☐☑➢➤►▶→]|\(?[0-9]{1,2}[.)]|\(?[a-zA-Z][.)])$/;
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
+
+function decode(text) {
+  return text.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, name) => ENTITIES[name]);
+}
+
+function attr(tag, name) {
+  return Number(new RegExp(`${name}="([\\d.]+)"`).exec(tag)?.[1] ?? 0);
+}
+
+/**
+ * Slide text from `pdftotext -bbox-layout`, one paragraph or list item per
+ * line. pdftotext's plain output breaks lines where the slide wraps them, so
+ * sentences come out cut in pieces. Its layout output groups lines into
+ * blocks: lines in a block are joined back into sentences, and a new line
+ * starts where the slide has a bullet, check mark or number. Those markers
+ * often sit in a column of their own, so they're matched to the text beside
+ * them by height.
+ */
+export function slideTextFromLayout(xml) {
+  const blocks = [...xml.matchAll(/<block[^>]*>([\s\S]*?)<\/block>/g)].map((b) =>
+    [...b[1].matchAll(/<line([^>]*)>([\s\S]*?)<\/line>/g)].map((l) => ({
+      x: attr(l[1], "xMin"),
+      y: attr(l[1], "yMin"),
+      h: attr(l[1], "yMax") - attr(l[1], "yMin"),
+      text: decode([...l[2].matchAll(/<word[^>]*>([^<]*)<\/word>/g)].map((w) => w[1]).join(" ")).trim(),
+    })),
+  );
+  const markers = blocks.flat().filter((l) => MARKER.test(l.text));
+  const items = [];
+  for (const block of blocks) {
+    let current = null;
+    for (const line of block) {
+      if (!line.text || MARKER.test(line.text)) continue;
+      const marker = markers.find((m) => m.x < line.x && Math.abs(m.y - line.y) < line.h / 2);
+      const startsItem = /^(?:[•●○◦▪‣✓✔➢➤►▶→]|[0-9]{1,2}[.)])\s/.test(line.text);
+      if (current === null || marker || startsItem) {
+        current = { text: marker ? `${marker.text} ${line.text}` : line.text };
+        items.push(current);
+      } else {
+        current.text += /[/-]$/.test(current.text) ? line.text : ` ${line.text}`;
+      }
+    }
+  }
+  return items.map((i) => i.text.replace(/\s+/g, " ")).join("\n");
 }
 
 /** A YAML scalar: plain text as a JSON-style quoted string, multi-line text as a `|-` block. */
@@ -117,13 +160,18 @@ async function main() {
   const slides = [];
   try {
     for (let page = 1; page <= pages; page++) {
-      const out = path.join(tmp, `p${page}`);
-      execFileSync("pdftoppm", ["-f", String(page), "-l", String(page), "-singlefile", "-png", "-scale-to-x", String(args.width), "-scale-to-y", "-1", args.pdf, out]);
-      const name = `${String(page).padStart(pad, "0")}.webp`;
-      await sharp(`${out}.png`).webp({ quality: 82 }).toFile(path.join(imageDir, name));
-      const text = cleanSlideText(execFileSync("pdftotext", ["-f", String(page), "-l", String(page), args.pdf, "-"], { encoding: "utf8" }));
+      let image = oldSlides[page - 1]?.image;
+      if (!args["text-only"] || !image) {
+        const out = path.join(tmp, `p${page}`);
+        execFileSync("pdftoppm", ["-f", String(page), "-l", String(page), "-singlefile", "-png", "-scale-to-x", String(args.width), "-scale-to-y", "-1", args.pdf, out]);
+        const name = `${String(page).padStart(pad, "0")}.webp`;
+        await sharp(`${out}.png`).webp({ quality: 82 }).toFile(path.join(imageDir, name));
+        image = `/images/talks/${args.slug}/${name}`;
+      }
+      const layout = execFileSync("pdftotext", ["-f", String(page), "-l", String(page), "-bbox-layout", args.pdf, "-"], { encoding: "utf8" });
+      const text = slideTextFromLayout(layout);
       const notes = oldSlides[page - 1]?.notes;
-      slides.push({ image: `/images/talks/${args.slug}/${name}`, ...(text ? { text } : {}), ...(notes ? { notes } : {}) });
+      slides.push({ image, ...(text ? { text } : {}), ...(notes ? { notes } : {}) });
       process.stdout.write(`\r${page}/${pages} slides`);
     }
   } finally {

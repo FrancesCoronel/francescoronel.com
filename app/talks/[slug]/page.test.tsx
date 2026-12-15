@@ -73,6 +73,7 @@ describe("app/talks/[slug]/page", () => {
     expect(html).toContain("DemoConf · Oakland · May 1, 2024");
     expect(html).toContain('alt="Slide 1: Welcome"');
     expect(html).toContain("Say hi");
+    expect(html).toContain('<p class="font-semibold">Welcome</p><p class="break-words">to the deck</p>');
     expect(html).toContain('src="https://example.com/2.png"');
     expect(html).toContain("All Slides 🗂️");
     expect(html).toContain('href="#slide-3"');
