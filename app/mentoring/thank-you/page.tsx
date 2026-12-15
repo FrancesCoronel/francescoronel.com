@@ -97,7 +97,14 @@ export default function MentoringThankYouPage() {
             ))}
           </ol>
           <p className="mt-8 text-sm text-navy-600 dark:text-white/70">
-            Need to reschedule? Use the link in your confirmation email. Sessions are non-refundable but can be transferred with written notice. Anything else,{" "}
+            Need to reschedule? Use the link in your confirmation email, or{" "}
+            <Link
+              href="/mentoring/portal"
+              className="font-medium text-horchata-600 underline hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300"
+            >
+              sign in to see your sessions
+            </Link>
+            . Sessions are non-refundable but can be transferred with written notice. Anything else,{" "}
             <Link
               href="/contact"
               className="font-medium text-horchata-600 underline hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300"

@@ -1,0 +1,110 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createPortalToken, portalKey } from "@/lib/portal-auth";
+
+const cookieValue = vi.hoisted(() => ({ current: undefined as string | undefined }));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => (cookieValue.current ? { value: cookieValue.current } : undefined) }),
+}));
+
+import MenteePortalPage, { metadata } from "./page";
+
+const EMAIL = "ana@example.com";
+const TITLE = "1-Hour Mentoring Call — Frances Coronel <> Ana Test";
+const GEMINI_DOC = "### Summary\n\nWe planned the job search.\n\n### Next steps\n\n- Ana: update the resume.\n";
+
+function booking(uid: string, start: string, status = "accepted") {
+  const end = new Date(Date.parse(start) + 3600_000).toISOString();
+  return {
+    uid,
+    title: TITLE,
+    start,
+    end,
+    duration: 60,
+    status,
+    meetingUrl: "https://meet.google.com/abc",
+    attendees: [{ email: EMAIL, timeZone: "America/Chicago" }],
+    bookingFieldsResponses: { reason: "Job search" },
+  };
+}
+
+function stubApis(bookings: unknown[] | null) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string | URL) => {
+      const u = String(url);
+      if (u.includes("cal.com")) {
+        return bookings ? ({ ok: true, json: async () => ({ data: bookings }) } as unknown as Response) : ({ ok: false, status: 500 } as Response);
+      }
+      if (u.includes("oauth2")) return { ok: true, json: async () => ({ access_token: "t", expires_in: 3600 }) } as unknown as Response;
+      if (u.includes("/export")) return { ok: true, text: async () => GEMINI_DOC } as Response;
+      return { ok: true, json: async () => ({ files: [{ id: "d1", name: `${TITLE} - 2026/01/05 10:00 PST - Notes by Gemini` }] }) } as unknown as Response;
+    })
+  );
+}
+
+async function render(status?: string) {
+  const page = await MenteePortalPage({ searchParams: Promise.resolve(status ? { status } : {}) });
+  return renderToStaticMarkup(page);
+}
+
+beforeEach(() => {
+  vi.stubEnv("RESEND_API_KEY", "re-key");
+  vi.stubEnv("MENTEE_PORTAL_SECRET", "");
+  vi.stubEnv("CAL_COM_API_KEY", "cal-key");
+  cookieValue.current = undefined;
+});
+
+describe("app/mentoring/portal/page", () => {
+  it("exports noindex metadata", () => {
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("shows the sign-in form when signed out, with the status message", async () => {
+    const html = await render("sent");
+    expect(html).toContain('action="/api/portal/sign-in"');
+    expect(html).toContain('type="email"');
+    expect(html).toContain("a sign-in link is on its way");
+    expect(await render("bogus")).not.toContain('role="status"');
+    expect(await render("invalid")).toContain("more than 30 minutes old");
+  });
+
+  it("treats a tampered or link-purpose cookie as signed out", async () => {
+    cookieValue.current = createPortalToken(EMAIL, "link", portalKey()!);
+    expect(await render()).toContain('action="/api/portal/sign-in"');
+  });
+
+  it("lists upcoming and past calls with Gemini notes for a signed-in mentee", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("GOOGLE_MEET_REFRESH_TOKEN", "refresh");
+    cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
+    stubApis([
+      booking("future", "2099-01-05T16:00:00Z"),
+      booking("past", "2026-01-05T18:00:00Z"),
+      booking("gone", "2026-02-05T18:00:00Z", "cancelled"),
+    ]);
+    const html = await render();
+    expect(html).toContain(`Signed in as <strong class="break-all font-bold text-ink">${EMAIL}</strong>`);
+    expect(html).toContain("Upcoming Calls 📅");
+    expect(html).toContain("Join the call");
+    expect(html).toContain("https://cal.com/reschedule/future");
+    expect(html).toContain("Past Calls 🗂️");
+    expect(html).toContain("We planned the job search.");
+    expect(html).toContain("Ana: update the resume.");
+    expect(html).toContain("Cancelled calls");
+    expect(html).toContain('action="/api/portal/sign-out"');
+    // Times show in the mentee's booking time zone
+    expect(html).toContain("CST");
+    expect(html).not.toContain("—");
+  });
+
+  it("shows empty states and a load error", async () => {
+    cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
+    stubApis(null);
+    const html = await render();
+    expect(html).toContain("couldn&#x27;t load your calls");
+    expect(html).toContain("Nothing booked right now.");
+    expect(html).not.toContain("Cancelled calls");
+  });
+});
