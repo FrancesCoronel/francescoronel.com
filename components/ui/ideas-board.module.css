@@ -1,15 +1,21 @@
-/* /ideas: idea cards sit like sticky notes, each a little tilted, and straighten on hover or focus. */
+/* /ideas: idea cards sit like sticky notes, each a little tilted on wider screens, and straighten on hover or focus. */
 .note {
-  transform: rotate(var(--tilt, 0deg));
   transition:
     transform 200ms ease-out,
     box-shadow 200ms ease-out;
 }
 
-.note:hover,
-.note:focus-within,
-.picked {
-  transform: rotate(0deg) translateY(-4px);
+/* Tilted notes only where there is room; on phones a tilt just makes the text look crooked */
+@media (min-width: 640px) {
+  .note {
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .note:hover,
+  .note:focus-within,
+  .picked {
+    transform: rotate(0deg) translateY(-4px);
+  }
 }
 
 /* The card "Surprise me" lands on gives a little hop */

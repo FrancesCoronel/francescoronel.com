@@ -45,7 +45,7 @@ export default function IdeasPage() {
                 className={`flex h-28 w-24 flex-col items-center justify-center gap-2 rounded-2xl border border-line shadow-md sm:h-36 sm:w-32 ${note.className}`}
               >
                 <span className="text-4xl sm:text-5xl">{note.emoji}</span>
-                <span className="text-xs font-bold uppercase tracking-widest text-ink">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-ink sm:text-xs sm:tracking-widest">
                   {note.label}
                 </span>
               </div>

@@ -12,13 +12,21 @@ import { IdeasBoard } from "./ideas-board";
 
 const ideas: Idea[] = [
   { slug: "robot-story", kind: "story", title: "Robot Story", year: 2023, emoji: "🤖", topics: ["ai"], blurb: "An AI runs everything." },
-  { slug: "dog-app", kind: "startup", title: "Dog App", year: 2021, emoji: "🐕", topics: ["dogs"] },
+  {
+    slug: "dog-app",
+    kind: "startup",
+    title: "Dog App",
+    year: 2021,
+    emoji: "🐕",
+    topics: ["dogs"],
+    blurb: "An app that matches dog walkers with pups nearby, tracks every walk on a map and sends the owner a photo of a happy dog at the end.",
+  },
   { slug: "ai-tools", kind: "post", title: "My AI tools", emoji: "🧰", topics: ["ai"] },
   { slug: "erg-talk", kind: "talk", title: "ERG talk", emoji: "📊", topics: ["community"] },
 ];
 
 function titles() {
-  return screen.queryAllByRole("article").map((a) => within(a).getByRole("heading").textContent);
+  return screen.queryAllByRole("article").map((a) => within(a).getByRole("link").textContent);
 }
 
 afterEach(() => {
@@ -102,6 +110,50 @@ describe("IdeasBoard", () => {
     await user.click(screen.getByRole("button", { name: /Surprise me/ }));
     expect(trackEvent.mock.calls.map((c) => (c[1] as { idea: string }).idea)).toEqual(["robot-story", "dog-app"]);
     expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "center" });
+    vi.mocked(Math.random).mockRestore();
+  });
+
+  it("cuts long blurbs on phones and expands them with Read more", async () => {
+    const user = userEvent.setup();
+    render(<IdeasBoard ideas={ideas} />);
+
+    expect(screen.getAllByRole("button", { name: /Read more/ })).toHaveLength(1);
+    const more = screen.getByRole("button", { name: "Read more about Dog App" });
+    const blurb = document.getElementById("dog-app-blurb")!;
+    expect(more).toHaveAttribute("aria-controls", "dog-app-blurb");
+    expect(blurb).toHaveClass("line-clamp-3");
+
+    await user.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
+    expect(more).toHaveTextContent("Show less");
+    expect(blurb).not.toHaveClass("line-clamp-3");
+
+    await user.click(more);
+    expect(blurb).toHaveClass("line-clamp-3");
+  });
+
+  it("shows phones 12 cards at a time, and reveals a Surprise pick further down", async () => {
+    const user = userEvent.setup();
+    const many: Idea[] = Array.from({ length: 30 }, (_, n) => ({
+      slug: `idea-${n}`,
+      kind: "post",
+      title: `Idea ${n}`,
+      emoji: "💡",
+      topics: ["writing"],
+    }));
+    render(<IdeasBoard ideas={many} />);
+
+    const hiddenOnPhones = () => document.querySelectorAll("li.hidden").length;
+    expect(titles()).toHaveLength(30);
+    expect(hiddenOnPhones()).toBe(18);
+
+    await user.click(screen.getByRole("button", { name: "Show more ideas (18 left)" }));
+    expect(hiddenOnPhones()).toBe(6);
+
+    vi.spyOn(Math, "random").mockReturnValue(0.99);
+    await user.click(screen.getByRole("button", { name: /Surprise me/ }));
+    expect(hiddenOnPhones()).toBe(0);
+    expect(screen.queryByRole("button", { name: /Show more ideas/ })).not.toBeInTheDocument();
     vi.mocked(Math.random).mockRestore();
   });
 });

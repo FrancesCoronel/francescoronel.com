@@ -30,6 +30,12 @@ const KIND_STRIPES: Record<IdeaKind, string> = {
 };
 
 /** A small, repeating set of tilts so the board looks pinned up by hand */
+/** Phones show this many cards at first, and this many more per "Show more" tap */
+const PHONE_PAGE = 12;
+
+/** Blurbs longer than this get cut to three lines on phones, with a Read more button */
+const LONG_BLURB = 110;
+
 const TILTS = ["-1.2deg", "0.8deg", "-0.4deg", "1.3deg", "-0.9deg", "0.5deg"];
 
 const chipBase =
@@ -58,6 +64,17 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [rolls, setRolls] = useState(0);
   const cardRefs = useRef(new Map<string, HTMLElement>());
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const [phoneShown, setPhoneShown] = useState(PHONE_PAGE);
+
+  function toggleExpanded(slug: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
+      return next;
+    });
+  }
 
   const q = search.trim().toLowerCase();
   const visible = useMemo(
@@ -92,6 +109,8 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
     // The button is disabled when nothing is visible, so the pool is never empty
     const pool = visible.length > 1 ? visible.filter((i) => i.slug !== picked) : visible;
     const idea = pool[Math.floor(Math.random() * pool.length)];
+    // On phones, reveal the cards down to the pick so it can scroll into view
+    setPhoneShown((n) => Math.max(n, visible.indexOf(idea) + 1));
     setPicked(idea.slug);
     setRolls((n) => n + 1);
     trackEvent("idea_surprise", { idea: idea.slug, kind: idea.kind });
@@ -107,8 +126,8 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="w-full md:max-w-sm">
+      <div className="flex items-end gap-3 md:justify-between">
+        <div className="min-w-0 flex-1 md:max-w-sm">
           <label htmlFor="ideas-search" className="text-sm font-semibold text-ink">
             Search ideas
           </label>
@@ -117,7 +136,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Try “AI” or “dogs”"
+            placeholder="Try “AI”"
             className="mt-2 block min-h-11 w-full rounded-xl border border-line bg-surface-raised px-4 py-2 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
         </div>
@@ -126,16 +145,23 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
           onClick={surprise}
           disabled={visible.length === 0}
           data-track="Ideas surprise me"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-fill px-6 py-3 text-base font-bold text-on-brand transition-colors hover:bg-brand-fill-hover disabled:opacity-50"
+          aria-label="Surprise me"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-fill px-4 py-2 text-base font-bold sm:px-6 sm:py-3 text-on-brand transition-colors hover:bg-brand-fill-hover disabled:opacity-50"
         >
           <span key={rolls} aria-hidden="true" className={rolls > 0 ? styles.rolling : undefined}>
             🎲
           </span>
-          Surprise me
+          <span>
+            Surprise<span className="hidden sm:inline"> me</span>
+          </span>
         </button>
       </div>
 
-      <div className="mt-6" role="group" aria-label="Filter by kind">
+      <div
+        className="sticky top-[57px] z-30 -mx-6 mt-6 border-b border-line bg-horchata-100/95 px-6 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none dark:bg-navy-950/95 sm:dark:bg-transparent"
+        role="group"
+        aria-label="Filter by kind"
+      >
         <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <button
             type="button"
@@ -190,12 +216,12 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
         {pickedIdea && visible.includes(pickedIdea) ? `. Picked: ${pickedIdea.title}` : ""}
       </p>
 
-      {visible.length > 0 ? (
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {visible.length > 0 && (
+        <ul className="mt-4 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visible.map((idea, i) => {
             const isPicked = idea.slug === picked;
             return (
-              <li key={idea.slug}>
+              <li key={idea.slug} className={i >= phoneShown ? "hidden sm:block" : undefined}>
                 <article
                   id={idea.slug}
                   tabIndex={-1}
@@ -204,9 +230,9 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                     else cardRefs.current.delete(idea.slug);
                   }}
                   style={{ "--tilt": TILTS[i % TILTS.length] } as React.CSSProperties}
-                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full scroll-mt-24 flex-col rounded-2xl border border-t-8 border-line bg-surface-raised p-6 shadow-sm hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
+                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full scroll-mt-40 flex-col rounded-2xl border border-t-[6px] border-line bg-surface-raised p-4 shadow-sm sm:scroll-mt-24 sm:border-t-8 sm:p-6 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="hidden items-start justify-between gap-3 sm:flex">
                     <span
                       aria-hidden="true"
                       className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-3xl"
@@ -220,13 +246,42 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                       )}
                     </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-ink">
+                  <h3 className="flex items-start gap-2 text-lg font-bold text-ink sm:mt-4 sm:block">
+                    <span aria-hidden="true" className="sm:hidden">
+                      {idea.emoji}
+                    </span>
                     <a href={`#${idea.slug}`} className="hover:text-brand">
                       {idea.title}
                     </a>
                   </h3>
-                  {idea.blurb && <p className="mt-2 text-sm leading-relaxed text-ink-muted">{idea.blurb}</p>}
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                  {idea.blurb && (
+                    <>
+                      <p
+                        id={`${idea.slug}-blurb`}
+                        className={`mt-2 text-sm leading-relaxed text-ink-muted ${expanded.has(idea.slug) ? "" : "line-clamp-3 sm:line-clamp-none"}`}
+                      >
+                        {idea.blurb}
+                      </p>
+                      {idea.blurb.length > LONG_BLURB && (
+                        <button
+                          type="button"
+                          aria-expanded={expanded.has(idea.slug)}
+                          aria-controls={`${idea.slug}-blurb`}
+                          aria-label={`${expanded.has(idea.slug) ? "Show less" : "Read more"} about ${idea.title}`}
+                          onClick={() => toggleExpanded(idea.slug)}
+                          className="mt-1 self-start text-sm font-semibold text-brand underline underline-offset-2 sm:hidden"
+                        >
+                          {expanded.has(idea.slug) ? "Show less" : "Read more"}
+                        </button>
+                      )}
+                    </>
+                  )}
+                  <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 sm:pt-4">
+                    {/* On phones the kind and year move down here, so the card starts with its title */}
+                    <span className="sm:hidden">
+                      <Badge tone={KIND_TONES[idea.kind]}>{KIND_LABELS[idea.kind].singular}</Badge>
+                    </span>
+                    {idea.year && <span className="mr-1 text-xs font-medium text-ink-muted sm:hidden">{idea.year}</span>}
                     {idea.topics.map((t) => (
                       <button
                         key={t}
@@ -244,7 +299,17 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
             );
           })}
         </ul>
-      ) : (
+      )}
+      {visible.length > phoneShown && (
+        <button
+          type="button"
+          onClick={() => setPhoneShown((n) => n + PHONE_PAGE)}
+          className="mt-6 flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface-raised px-6 py-3 text-base font-semibold text-ink sm:hidden"
+        >
+          Show more ideas ({visible.length - phoneShown} left)
+        </button>
+      )}
+      {visible.length === 0 && (
         <div className="mt-12 text-center">
           <p className="text-lg text-ink-muted">No ideas match that yet.</p>
           <button
