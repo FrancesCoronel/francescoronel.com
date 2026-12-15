@@ -2,6 +2,31 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import dedupRedirects from "./scripts/dedup-redirects.json";
 
+/**
+ * Posts that were merged into or renamed to another post: [old slug, kept slug].
+ * Each gets a redirect for the HTML page and for its /posts/<slug>.md Markdown copy.
+ */
+const movedPosts: [string, string][] = [
+  ["byteboard-candidate-actions", "client-platform-candidate-actions"],
+  ["byteboard-interview-hub", "pre-interview-comms-interview-hub-revamp"],
+  ["byteboard-skills-report-redesign", "skills-report-redesign"],
+  ["byteboard-zero-state-dashboard", "zero-state-dashboard"],
+  ["fullstack-academy", "fullstack-academy-3"],
+  // duplicate posts removed in the 2026-11 tag audit
+  ["onward-maintainer-framework", "onward-a-framework-for-maintaining-maintainers"],
+  ["fullstack-academy-alumni-spotlight", "course-report-alumni-spotlight"],
+  ["pacific-shores-shuttle", "pacific-shores-shuttle-app"],
+  // same-title duplicates (Webflow and WordPress imports) merged 2026-12
+  ["a-vegas-tale-2", "a-vegas-tale"],
+  ["girl-develop-it-2", "girl-develop-it"],
+  ["fullstack-academy-summer-of-code", "fullstack-academy-3"],
+  ["giving-back", "becoming-an-open-source-project-sponsor"],
+  ["giving-back-2", "giving-back-to-the-pirate-bay"],
+  ["im-obsessed-with-labs", "im-obsessed-with-labs-f3e5b"],
+  // duplicate post merged in the 2026-12 Search Console audit
+  ["ai-dev-tools-night-salesforce-tower", "bringing-builders-together-ai-dev-tools-night-at-salesforce-tower"],
+];
+
 function contentSecurityPolicy() {
   return [
     "default-src 'self'",
@@ -146,18 +171,11 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/portfolio", destination: "/work", permanent: true },
 
-      // ── Deduped project slug redirects ────────────────────
-      { source: "/posts/byteboard-candidate-actions", destination: "/posts/client-platform-candidate-actions", permanent: true },
-      { source: "/posts/byteboard-interview-hub", destination: "/posts/pre-interview-comms-interview-hub-revamp", permanent: true },
-      { source: "/posts/byteboard-skills-report-redesign", destination: "/posts/skills-report-redesign", permanent: true },
-      { source: "/posts/byteboard-zero-state-dashboard", destination: "/posts/zero-state-dashboard", permanent: true },
-      { source: "/posts/fullstack-academy", destination: "/posts/fullstack-academy-3", permanent: true },
-      // duplicate posts removed in the 2026-11 tag audit
-      { source: "/posts/onward-maintainer-framework", destination: "/posts/onward-a-framework-for-maintaining-maintainers", permanent: true },
-      { source: "/posts/fullstack-academy-alumni-spotlight", destination: "/posts/course-report-alumni-spotlight", permanent: true },
-      { source: "/posts/pacific-shores-shuttle", destination: "/posts/pacific-shores-shuttle-app", permanent: true },
-      // duplicate post merged in the 2026-12 Search Console audit
-      { source: "/posts/ai-dev-tools-night-salesforce-tower", destination: "/posts/bringing-builders-together-ai-dev-tools-night-at-salesforce-tower", permanent: true },
+      // ── Merged and renamed posts (HTML and .md) ──────────
+      ...movedPosts.flatMap(([from, to]) => [
+        { source: `/posts/${from}`, destination: `/posts/${to}`, permanent: true },
+        { source: `/posts/${from}.md`, destination: `/posts/${to}.md`, permanent: true },
+      ]),
 
       // ── /blog and /newsletter → /posts ────────────────────
       { source: "/blog", destination: "/posts", permanent: true },

@@ -1,10 +1,39 @@
 import { HEADSHOT, siteConfig } from "@/lib/metadata";
 import type { Organization } from "@/lib/types";
 import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
-import { speakingOffers } from "@/lib/speaking";
+import { speakingOffers, type TalkEvent } from "@/lib/speaking";
 
 /** One id for Frances, so posts and the site point at the same Person entity */
 export const PERSON_ID = `${siteConfig.siteUrl}/#person`;
+
+/** A short reference to the site Person, for authors, performers and the like */
+const PERSON_REF = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: siteConfig.author,
+  url: siteConfig.siteUrl,
+};
+
+/** Frances's profiles elsewhere, shared by the Person and the About page's ProfilePage */
+const PERSON_SAME_AS = [
+  `https://github.com/${siteConfig.social.github}`,
+  `https://linkedin.com/in/${siteConfig.social.linkedin}`,
+  `https://twitter.com/${siteConfig.social.twitter.replace("@", "")}`,
+  "https://www.youtube.com/c/FrancesVCoronel",
+  "https://bsky.app/profile/francescoronel.bsky.social",
+  "https://reddit.com/user/fvcproductions",
+  "https://www.producthunt.com/@francescoronel",
+  "https://discord.com/users/151169028696571904",
+  "https://indieweb.org/User:Www.francescoronel.com",
+  "https://www.instagram.com/fvcproductions",
+  "https://medium.com/@francescoronel",
+  "https://codepen.io/francescoronel",
+  "https://www.codewars.com/users/fvcproductions",
+  "https://www.deviantart.com/fvcproductions",
+  "https://www.pixilart.com/fvcproductions",
+  "https://forum.freecodecamp.org/u/francescoronel",
+  "https://discourse.gohugo.io/u/fvcproductions",
+];
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -97,25 +126,7 @@ export function PersonJsonLd() {
       "@type": "Country",
       name: "Peru",
     },
-    sameAs: [
-      `https://github.com/${siteConfig.social.github}`,
-      `https://linkedin.com/in/${siteConfig.social.linkedin}`,
-      `https://twitter.com/${siteConfig.social.twitter.replace("@", "")}`,
-      "https://www.youtube.com/c/FrancesVCoronel",
-      "https://bsky.app/profile/francescoronel.bsky.social",
-      "https://reddit.com/user/fvcproductions",
-      "https://www.producthunt.com/@francescoronel",
-      "https://discord.com/users/151169028696571904",
-      "https://indieweb.org/User:Www.francescoronel.com",
-      "https://www.instagram.com/fvcproductions",
-      "https://medium.com/@francescoronel",
-      "https://codepen.io/francescoronel",
-      "https://www.codewars.com/users/fvcproductions",
-      "https://www.deviantart.com/fvcproductions",
-      "https://www.pixilart.com/fvcproductions",
-      "https://forum.freecodecamp.org/u/francescoronel",
-      "https://discourse.gohugo.io/u/fvcproductions",
-    ],
+    sameAs: PERSON_SAME_AS,
   };
 
   return (
@@ -251,6 +262,81 @@ export function OrganizationJsonLd({ org }: { org: Organization }) {
     ...(org.logo && { logo: absoluteUrl(org.logo) }),
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
   };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+/**
+ * Google's ProfilePage markup for /about: the page is about Frances, the same
+ * Person every other page points at. mainEntity repeats the fields Google reads
+ * (name, image, description, sameAs) so it validates on its own.
+ */
+export function ProfilePageJsonLd({ description }: { description: string }) {
+  const pageUrl = `${siteConfig.siteUrl}/about`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#profile`,
+    url: pageUrl,
+    name: `About ${siteConfig.author}`,
+    mainEntity: {
+      ...PERSON_REF,
+      givenName: "Frances",
+      familyName: "Coronel",
+      description,
+      image: `${siteConfig.siteUrl}${HEADSHOT.src}`,
+      jobTitle: "Senior Software Engineer, Agentic SDLC",
+      sameAs: PERSON_SAME_AS,
+    },
+    isPartOf: { "@type": "WebSite", url: siteConfig.siteUrl, name: siteConfig.title },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+/** One schema.org Event per past talk, with Frances as the performer */
+export function TalkEventsJsonLd({ events }: { events: TalkEvent[] }) {
+  const jsonLd = events.map((event) => {
+    const url = `${siteConfig.siteUrl}/posts/${event.postSlug}`;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": `${url}#event`,
+      name: event.name,
+      description: event.description,
+      startDate: event.startDate,
+      // Google recommends an end date; a one-day talk ends the day it starts
+      endDate: event.endDate ?? event.startDate,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: {
+        "@type": "Place",
+        name: event.venue.name,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: event.venue.streetAddress,
+          addressLocality: event.venue.addressLocality,
+          addressRegion: event.venue.addressRegion,
+          postalCode: event.venue.postalCode,
+          addressCountry: event.venue.addressCountry,
+        },
+      },
+      image: [absoluteUrl(event.image)],
+      url,
+      organizer: { "@type": "Organization", name: event.organizer.name, url: event.organizer.url },
+      performer: PERSON_REF,
+    };
+  });
 
   return (
     <script

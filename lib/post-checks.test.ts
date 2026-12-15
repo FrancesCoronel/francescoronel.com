@@ -44,10 +44,9 @@ const posts: PostFile[] = fs
     return { file, slug: file.replace(/\.mdx$/, ""), data, content, prose };
   });
 
-const dateOf = (post: PostFile) => {
-  const date = post.data.date as unknown;
-  return date instanceof Date ? date.toISOString().slice(0, 10) : String(date ?? "");
-};
+/** YAML dates come back as Date objects when unquoted and strings when quoted. */
+const toDay = (value: unknown) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? ""));
+const dateOf = (post: PostFile) => toDay(post.data.date);
 const newPosts = posts.filter((post) => dateOf(post) >= NEW_POST_CUTOFF);
 
 /** Lists `${file}: ${problem}` for every post where `check` returns problems. */
@@ -107,8 +106,30 @@ describe("every post", () => {
         if (typeof post.data.title !== "string" || !post.data.title.trim()) problems.push("missing title");
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOf(post))) problems.push(`date "${dateOf(post)}" is not YYYY-MM-DD`);
         if (post.data.slug && post.data.slug !== post.slug) problems.push(`slug "${post.data.slug}" differs from the file name`);
-        if (post.data.updated && String(post.data.updated) < dateOf(post)) problems.push("updated is before date");
+        if (post.data.updated && toDay(post.data.updated) < dateOf(post)) problems.push("updated is before date");
         return problems;
+      })
+    ).toEqual([]);
+  });
+
+  it("has a title no other post uses", () => {
+    // Same-title posts were usually one post imported twice (Webflow and WordPress):
+    // merge them with a redirect, or retitle the one that is really different.
+    const byTitle = new Map<string, string[]>();
+    for (const post of posts) {
+      const title = String(post.data.title ?? "").trim().toLowerCase();
+      if (title) byTitle.set(title, [...(byTitle.get(title) ?? []), post.file]);
+    }
+    expect(
+      [...byTitle.values()].filter((files) => files.length > 1).map((files) => `${files.join(", ")} share a title`)
+    ).toEqual([]);
+  });
+
+  it("has a title of 70 characters or less, so search results show it whole", () => {
+    expect(
+      failures(posts, ({ data }) => {
+        const title = String(data.title ?? "");
+        return title.length > 70 ? [`title is ${title.length} characters; shorten it (the URL stays the same)`] : [];
       })
     ).toEqual([]);
   });
@@ -142,7 +163,8 @@ describe("every post", () => {
   });
 
   it("links only to posts that exist", () => {
-    const link = /(?:\]\(|href=["'])(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s])/g;
+    // Inline links, href attributes, reference definitions ([x]: /posts/...) and <autolinks>
+    const link = /(?:\]\(\s*<?|href=["']|^\s*\[[^\]]+\]:\s*<?|<)(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s>]|$)/gm;
     expect(
       failures(posts, ({ prose }) =>
         [...prose.matchAll(link)].map((m) => m[1]).filter((slug) => !linkResolves(slug)).map((slug) => `links to missing post "${slug}"`)
@@ -150,10 +172,32 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("gives every image alt text that says what it shows", () => {
+    expect(
+      failures(posts, ({ prose }) => [
+        ...[...prose.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)].filter(([, alt]) => !alt.trim()).map(([, , src]) => `image ${src} has no alt text`),
+        ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)]
+          .filter(([tag]) => !/\balt=["{]+[^"'}\s]/.test(tag))
+          .map(([tag]) => `image ${tag.match(/src=["{]+([^"'}]+)/)?.[1] ?? ""} has no alt text`),
+      ])
+    ).toEqual([]);
+  });
+
   it("gives every skin-tone emoji the medium-brown tone (🏽)", () => {
     expect(
       failures(posts, ({ data, prose }) =>
         [...[prose, ...Object.values(data).filter((value) => typeof value === "string")].join("\n").matchAll(/\p{Emoji_Modifier_Base}(?!\u{1F3FD})/gu)].map((m) => `${m[0]} needs 🏽 after it`)
+      )
+    ).toEqual([]);
+  });
+
+  it("has no em dashes outside code and quotes", () => {
+    // Words in “curly quotes” belong to someone else, so they keep their punctuation.
+    expect(
+      failures(posts, ({ data, prose }) =>
+        [JSON.stringify(data), prose.replace(/“[^”]*”/g, "")].some((text) => text.includes("—"))
+          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
+          : []
       )
     ).toEqual([]);
   });
@@ -174,40 +218,15 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
     ).toEqual([]);
   });
 
-  it("gives every image alt text and hosts it on Vercel Blob or in public/images", () => {
+  it("hosts every image on Vercel Blob or in public/images", () => {
     const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
     expect(
       failures(newPosts, ({ prose }) => {
-        const problems: string[] = [];
-        for (const [, alt, src] of prose.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)) {
-          if (!alt.trim()) problems.push(`image ${src} has no alt text`);
-          if (!hosted(src)) problems.push(`image ${src} is hotlinked; upload it to Vercel Blob`);
-        }
-        for (const [tag] of prose.matchAll(/<(?:img|Image)\b[^>]*>/g)) {
-          const src = tag.match(/src=["{]+([^"'}]+)/)?.[1] ?? "";
-          if (!/\balt=["{]+[^"'}\s]/.test(tag)) problems.push(`image ${src} has no alt text`);
-          if (src && !hosted(src)) problems.push(`image ${src} is hotlinked; upload it to Vercel Blob`);
-        }
-        return problems;
-      })
-    ).toEqual([]);
-  });
-
-  it("has no em dashes", () => {
-    expect(
-      failures(newPosts, ({ data, prose }) =>
-        [String(data.title ?? ""), String(data.excerpt ?? ""), prose].some((text) => text.includes("—"))
-          ? ["contains an em dash (—); use a comma, colon, period or parentheses"]
-          : []
-      )
-    ).toEqual([]);
-  });
-
-  it("has a title of 70 characters or less", () => {
-    expect(
-      failures(newPosts, ({ data }) => {
-        const title = String(data.title ?? "");
-        return title.length > 70 ? [`title is ${title.length} characters, so search results cut it off`] : [];
+        const sources = [
+          ...[...prose.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)].map((m) => m[1]),
+          ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)].map((m) => m[0].match(/src=["{]+([^"'}]+)/)?.[1] ?? ""),
+        ];
+        return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
       })
     ).toEqual([]);
   });
