@@ -3,7 +3,7 @@ title: Slack.com Webinar Form Registration
 slug: slack-com-webinar-form
 date: "2022-01-01"
 excerpt: "Revamped the webinar registration flow on Slack.com from an external ON24-hosted redirect into a fully white-labeled, in-page experience. Last project at Slack. Integrated the ON24 REST API and AddEvent API for calendar invites."
-featuredImage: /images/organizations/slack.png
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog-covers/slack-com-webinar-form-p9OuhibQA2R2gZsndKQwYN8mGnuoEH.jpg"
 type: project
 tagline: White-labeled webinar registration flow integrated into Slack.com
 projectUrl: "https://slack.com"
@@ -29,3 +29,26 @@ tags:
   - growth-engineering
   - javascript
 ---
+
+Previously, we would show a button redirecting the user to an ON24-hosted event page where the user could fill in the info to register for a webinar.
+
+The goal was to revamp this flow and have the user flow to register for a webinar be baked into Slack.com directly, so it was more white-labeled and streamlined and ideally lead to a high conversion rate on signups.
+
+- Technologies used: Hack, Less.
+- Integrated the [ON24 REST API](https://on24support.force.com/Support/s/article/Connect-ON24-REST-API) on the backend to pass in form field data to Salesforce and ON24 databases
+- Integrated with [AddEvent API](https://www.addevent.com/documentation/events-api) to generate calendar event links
+- Added ability to modify registration
+
+## Preview
+
+Example webinar
+
+![Slack.com Webinar Form Registration screenshot 1](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-webinar-form/example-webinar-PVxn2WKCd51SpSy5QbOfNoa1DWoc48.png)
+
+Example, with form filled out
+
+![Slack.com Webinar Form Registration screenshot 2](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-webinar-form/form-filled-RIcqL5JjKDS3Vjtrijk3WJzhCoidfo.png)
+
+Once the form is filled out, the user is redirected to the same page with the form replaced with the confirmation dialog.
+
+![Slack.com Webinar Form Registration screenshot 3](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-webinar-form/confirmation-w3R8YS0OZAOkx3TqfhNrWB5ON6syX0.png)

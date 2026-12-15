@@ -60,14 +60,17 @@ export default async function ProjectsPage() {
             alt=""
             width={300}
             height={300}
+            sizes="(min-width: 768px) 360px, (min-width: 640px) 260px, 200px"
             className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
             aria-hidden="true"
+            priority
+            fetchPriority="high"
           />
         }
       />
 
       {totalStars > 0 && (
-        <div className="border-b border-horchata-200 bg-white py-4 dark:border-navy-700 dark:bg-navy-900">
+        <div data-live-github-stats className="border-b border-horchata-200 bg-white py-4 dark:border-navy-700 dark:bg-navy-900">
           <div className="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center gap-6 px-6 text-sm text-navy-600 dark:text-white/60">
             <a
               href="https://github.com/FrancesCoronel"

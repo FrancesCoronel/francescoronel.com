@@ -139,3 +139,38 @@ test("organization page: the organization with a name and link", async ({ reques
   expect(org, "Slack's structured data").toBeTruthy();
   expect(org).toMatchObject({ "@type": expect.any(String), url: expect.any(String) });
 });
+
+test("about page: ProfilePage about the site Person", async ({ request }) => {
+  const items = await structuredData(request, "/about");
+  const profile = ofType(items, "ProfilePage");
+  expect(profile, "ProfilePage").toBeTruthy();
+  expect(profile!.mainEntity).toMatchObject({ "@type": "Person", "@id": expect.stringMatching(/#person$/), name: "Frances Coronel" });
+});
+
+test("speaking page: talks as Events with a venue and Frances as performer", async ({ request }) => {
+  const items = await structuredData(request, "/speaking");
+  const events = items.filter((i) => i["@type"] === "Event");
+  expect(events.length).toBeGreaterThan(0);
+  for (const event of events) {
+    expect(event).toMatchObject({
+      name: expect.any(String),
+      startDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}/),
+      location: expect.objectContaining({ address: expect.objectContaining({ streetAddress: expect.any(String) }) }),
+      performer: expect.objectContaining({ name: "Frances Coronel" }),
+    });
+  }
+});
+
+test("post: Markdown version at /posts/<slug>.md, advertised on the page", async ({ request }) => {
+  const slug = "i-think-im-becoming-a-cracked-engineer";
+  const html = await (await request.get(`/posts/${slug}`)).text();
+  expect(html).toMatch(new RegExp(`<link rel="alternate" type="text/markdown" href="https://francescoronel\\.com/posts/${slug}\\.md"`));
+
+  const res = await request.get(`/posts/${slug}.md`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
+  const text = await res.text();
+  expect(text).toMatch(/^# .+\n\n- Author: Frances Coronel\n- Published: \d{4}-\d{2}-\d{2}/);
+  expect(text).toContain(`- Canonical URL: https://francescoronel.com/posts/${slug}`);
+  expect(text).not.toMatch(/<\/?[A-Z][\w.]*[\s/>]/);
+});

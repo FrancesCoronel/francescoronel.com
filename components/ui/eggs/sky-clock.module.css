@@ -1,0 +1,58 @@
+/* Easter egg on the time chip: the sun or moon rises to where it is in Frances's sky. Only transform and opacity animate. */
+@keyframes rise {
+  from {
+    transform: translate3d(-50%, 120%, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes arc {
+  from {
+    transform: translate3d(-50%, 40%, 0) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.card {
+  transform: translate3d(-50%, 0, 0);
+  animation: rise 0.35s ease-out;
+}
+
+/* A little window onto Concord, drawn by concord-scene.tsx with colors from concord-sky.ts. */
+.sky {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 8rem;
+  overflow: hidden;
+}
+
+.sky svg {
+  display: block;
+}
+
+.body {
+  position: absolute;
+  z-index: 1;
+  /* A dark rim keeps the sun or moon visible on every sky. */
+  text-shadow:
+    0 0 1px rgb(0 0 0 / 0.7),
+    0 0 3px rgb(0 0 0 / 0.45);
+  font-size: 1.75rem;
+  line-height: 1;
+  transform: translate3d(-50%, -50%, 0);
+  animation: arc 0.6s ease-out 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .body {
+    animation: none;
+  }
+}

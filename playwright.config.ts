@@ -19,6 +19,11 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   outputDir: "test-results",
+  // Visual baselines carry no OS suffix: they're always made in CI's Docker image
+  snapshotPathTemplate: "{testDir}/{testFileName}-snapshots/{arg}-{projectName}{ext}",
+  expect: {
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" },
+  },
   projects: [
     {
       name: "chromium",

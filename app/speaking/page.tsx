@@ -6,6 +6,7 @@ import { SpeakingListClient } from "@/components/ui/speaking-list-client";
 import { OrgLogo } from "@/components/ui/org-logo";
 import { UpcomingEvents } from "@/components/ui/upcoming-events";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { AlpacaTrot } from "@/components/ui/eggs/alpaca-trot";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -26,14 +27,16 @@ import {
   pastJudging,
   proofOrgSlugs,
   speakingOffers,
+  talkEvents,
 } from "@/lib/speaking";
+import { TalkEventsJsonLd } from "@/components/layout/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
   description:
     "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
-  ogImage: "/images/og/speaking.jpg",
+  ogImage: false, // opengraph-image.tsx renders the share card
 });
 
 const upcomingEvents: { org: string; talk: string; date: string; url: string; description: string; links?: { label: string; url: string }[] }[] = [];
@@ -100,21 +103,31 @@ export default function SpeakingPage() {
 
   return (
     <>
+      <TalkEventsJsonLd events={talkEvents} />
       {/* Hero */}
       <PageHeader
         label="Events"
-        heading="Speaking 🎤"
+        heading={
+          <>
+            Speaking <AlpacaTrot />
+          </>
+        }
         description="I give talks and join panels about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
-          <Image
-            src="/images/assets/speaking-microphone.png"
-            alt="3D microphone illustration"
-            width={400}
-            height={400}
-            className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
-            priority
-            fetchPriority="high"
-          />
+          <AlpacaTrot
+            trigger="speaking_image"
+            className="block rounded-2xl transition-transform hover:-rotate-3 active:scale-95 motion-reduce:transition-none"
+          >
+            <Image
+              src="/images/assets/speaking-microphone.png"
+              alt="3D microphone illustration"
+              width={400}
+              height={400}
+              className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
+              priority
+              fetchPriority="high"
+            />
+          </AlpacaTrot>
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">

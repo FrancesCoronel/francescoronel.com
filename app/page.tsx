@@ -17,7 +17,7 @@ import {
   getTestimonials,
 } from "@/lib/content";
 import { formatDateRange } from "@/lib/utils";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import mentoringData from "@/content/mentoring-sessions.json";
@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 export const metadata: Metadata = buildMetadata({
   path: "/",
   ogType: "profile",
-  ogImage: "/images/og/home.jpg",
+  ogImage: pageOgImage("/images/og/home.jpg"),
 });
 
 export default async function HomePage() {

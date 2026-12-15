@@ -27,15 +27,17 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "test:e2e:components": "playwright test e2e/components.spec.ts",
-    "test:e2e:visual": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-desktop",
-    "test:e2e:visual:mobile": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-mobile",
+    "test:e2e:visual": "VISUAL=1 playwright test e2e/visual.spec.ts --project=visual-desktop --project=visual-mobile",
+    "test:e2e:theme": "playwright test e2e/theme.spec.ts e2e/table-of-contents.spec.ts e2e/a11y.spec.ts",
     "test:e2e:smoke": "playwright test e2e/smoke.spec.ts",
     "test:e2e:search": "playwright test e2e/search.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics.spec.ts",
     "test:e2e:agents": "playwright test e2e/agent-indexing.spec.ts --project=chromium",
     "test:e2e:weight": "playwright test e2e/page-weight.spec.ts --project=\"Mobile Chrome\"",
     "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium",
-    "links:refresh": "tsx scripts/refresh-link-previews.mts"
+    "links:refresh": "tsx scripts/refresh-link-previews.mts",
+    "tokens": "tsx scripts/generate-tokens.mts",
+    "docs:check": "node scripts/check-docs.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.23.0",
@@ -46,6 +48,7 @@
     "clsx": "^2.1.1",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
+    "hast-util-to-html": "^9.0.7",
     "next": "16.5.0",
     "next-mdx-remote": "^6.0.0",
     "next-themes": "^0.4.6",
@@ -56,9 +59,17 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-pretty-code": "^0.14.6",
     "rehype-slug": "^6.0.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.6.1",
+    "unified": "^11.0.5",
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@chromatic-com/storybook": "^5.6.1",
     "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^10.6.8",

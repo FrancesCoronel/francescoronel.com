@@ -3,7 +3,7 @@ title: Slack.com Consent Updates for Forms
 slug: slack-com-consent-updates
 date: "2021-07-01"
 excerpt: "Developed a reusable consent component to capture user privacy and marketing consent across all forms on Slack.com following the Salesforce acquisition. Built in Hack (frontend and backend) with conditional logic based on country-level privacy requirements (GDPR, Japan-specific rules), piping consent data into Salesforce."
-featuredImage: /images/organizations/slack.png
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog-covers/slack-com-consent-updates-BZ9uqXWpdSO7iVweP7pOXsqLGn1MPr.jpg"
 type: project
 tagline: Reusable privacy consent component across all Slack.com forms
 projectUrl: "https://slack.com/contact-sales"
@@ -29,3 +29,43 @@ tags:
   - growth-engineering
   - javascript
 ---
+
+Once [Slack was acquired by Salesforce](/posts/salesforce-day-1-web-campaign), we needed to update our logic for privacy policy and marketing consent to reflect what Salesforce's forms used and what regions they served.
+
+Three distinct groups needed to be considered as part of the logic for this new reusable component that could then be plugged into any form.
+
+I used [Hack](https://hacklang.org/) for both the frontend and backend development of this new component and vanilla JavaScript for dynamically changing the form field's visibility.
+
+The logic was decided by the country the user selected.
+
+I first implemented this in the contact sales form, which [I initially developed](/posts/contact-sales-form) and is one of the most popular lead generation sources on Slack.com.
+
+The user's consent data also had to be piped into Salesforce to be processed and routed correctly.
+
+## Requirements Grouping
+
+Below is a sample of the spreadsheet that I was given showing a mapping of the countries' consent requirements.
+
+This conditional consent country data was stored in a library on the backend that the frontend could then read.
+
+![Slack.com Consent Updates for Forms screenshot 1](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-consent-updates/requirements-grouping-C1CrW4ehPC3o0Ew73TDgdMmG2lS6mt.png)
+
+### Group A
+
+No prior consent is required for processing and/or marketing. Applied to most countries.
+
+![Slack.com Consent Updates for Forms screenshot 2](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-consent-updates/group-a-DbweEt8xBT68kpXBdKLKuX5wNaon7J.png)
+
+### Group B
+
+Prior consent is required for marketing. Applied to countries with more robust privacy consent laws.
+
+![Slack.com Consent Updates for Forms screenshot 3](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-consent-updates/group-b-zR9zWLHXbjJg6YKe93idqZJuR3vpGM.png)
+
+### Group C
+
+Prior consent is required for processing the data and/or marketing. This only applies to Japan.
+
+Slightly trickier to test since the checkbox for processing the data had to be checked to submit.
+
+![Slack.com Consent Updates for Forms screenshot 4](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/slack-com-consent-updates/group-c-t3sDHGzjctdflEiLJKJ8n5eAgxRfvl.png)

@@ -703,7 +703,7 @@
   {
     "title": "Techqueria Job Board",
     "slug": "techqueria-job-board",
-    "tagline": "Built a self-serve job board for Techqueria's community of 50,000+ Latinx tech professionals",
+    "tagline": "Built a self-serve job board for Techqueria's community of 50,000+ Latino tech professionals",
     "logo": "/images/organizations/techqueria.png",
     "url": "https://techqueria.org/jobs",
     "startDate": "2021-01-01T00:00:00.000Z",
@@ -1620,7 +1620,7 @@
     "emoji": "🎓"
   },
   {
-    "title": "Fullstack Academy",
+    "title": "Fullstack Academy Summer of Code",
     "slug": "fullstack-academy-3",
     "tagline": "1506 | Summer of Code 🌞",
     "logo": "",

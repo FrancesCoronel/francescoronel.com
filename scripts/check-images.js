@@ -22,24 +22,6 @@ const root = path.join(__dirname, "..");
 const contentDir = path.join(root, "content");
 const IMAGE_URL = /(?:https?:\/\/[^\s"')<>\[\]]+|\/images\/[^\s"')<>\[\]]+)\.(?:png|jpe?g|gif|webp|svg|avif)(?:\?[^\s"')<>\[\]]*)?/gi;
 
-// Known broken images in old posts, left as they are until the posts are
-// edited. Remove an entry once its post is fixed. New breaks still fail.
-const KNOWN_BROKEN = new Set([
-  // A "!" before a link reads as an image
-  "/blog/impact-leadership-communication-program#and-compare-those-to-the-videos-taken-from-day-2-of-training-what-a-difference",
-  "https://francescoronel.com/2017/10/22/pwa-roadshow/",
-  "https://ifttt.com/",
-  // WordPress staging URL that now answers with an HTML page
-  "https://atomic-temporary-176054289.wpcomstaging.com/0dd3cd0e-17f6-41a9-ac04-6164ce5cc519",
-  // Squarespace removed these; no copy found
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57d6f14d59cc683d257687ef/1473704279091/?format=1500w",
-  "https://static1.squarespace.com/static/57752b91c534a5929ff9177d/t/57894c6920099eb5a807d43b/1468615801024/?format=1500w",
-  // A Hugo template example that renders as a real <img>
-  "/assets/img/logos/logo-square.png",
-  // Webflow URL with a space in it; the Blob copy right after it shows the photo
-  "https://uploads-ssl.webflow.com/63b0b035359373d0cc473202/63b28f485808d340dc5b365b_PXL_20220726_200634774.",
-]);
-
 /** url -> files that use it */
 const uses = new Map();
 const add = (url, file) => {
@@ -63,6 +45,23 @@ const SKIPPED_JSON = new Set(["link-previews.json"]);
 for (const name of fs.readdirSync(contentDir).filter((f) => f.endsWith(".json") && !SKIPPED_JSON.has(f))) {
   const file = path.join(contentDir, name);
   for (const [url] of fs.readFileSync(file, "utf8").matchAll(IMAGE_URL)) add(url, file);
+}
+
+/** True when the file starts like an image (a page saved as .jpg doesn't render). */
+function isImageFile(file) {
+  const head = Buffer.alloc(16);
+  const fd = fs.openSync(file, "r");
+  fs.readSync(fd, head, 0, 16, 0);
+  fs.closeSync(fd);
+  const ascii = head.toString("latin1");
+  return (
+    head[0] === 0xff && head[1] === 0xd8 || // JPEG
+    ascii.startsWith("\x89PNG") ||
+    ascii.startsWith("GIF8") ||
+    (ascii.startsWith("RIFF") && ascii.slice(8, 12) === "WEBP") ||
+    ascii.slice(4, 12) === "ftypavif" ||
+    /^\s*<(\?xml|svg)/i.test(fs.readFileSync(file, "utf8").slice(0, 200))
+  );
 }
 
 async function loads(url) {
@@ -91,10 +90,10 @@ async function main() {
   const remote = [];
 
   for (const url of uses.keys()) {
-    if (KNOWN_BROKEN.has(url)) continue;
     if (url.startsWith("/")) {
       const local = path.join(root, "public", decodeURIComponent(url.split("?")[0]));
       if (!fs.existsSync(local)) broken.push([url, "not in public/"]);
+      else if (!isImageFile(local)) broken.push([url, "not an image file (a saved web page?)"]);
     } else {
       remote.push(url);
     }

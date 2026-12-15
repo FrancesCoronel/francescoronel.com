@@ -10,6 +10,7 @@ import { ConnectCTA } from "./connect-cta";
 import { CredentialsMarquee } from "./credentials-marquee";
 import { Hero } from "./hero";
 import { LanguagesSection } from "./languages-section";
+import { LIFE_PHOTOS, LifeSection } from "./life-section";
 import { MemojiSection } from "./memoji-section";
 import { NewsletterCTA } from "./newsletter-cta";
 import { OrganizationsPreview } from "./organizations-preview";
@@ -172,7 +173,10 @@ describe("Hero", () => {
       screen.getByText((_, el) => el?.tagName === "P" && el.textContent?.startsWith("Proud Peruvian-American") === true),
     ).toBeInTheDocument();
     expect(screen.getByAltText("Frances Coronel")).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(4);
+    // 4 action cards plus the phone-only Book a call and Invite me buttons
+    expect(screen.getAllByRole("link")).toHaveLength(6);
+    expect(screen.getByRole("link", { name: "Book a call" })).toHaveAttribute("href", "/mentoring#book");
+    expect(screen.getByRole("link", { name: "Invite me to speak" })).toHaveAttribute("href", "/speaking?ref=home_hero#invite");
   });
 });
 
@@ -188,6 +192,31 @@ describe("LanguagesSection", () => {
     expect(screen.getByText("French")).toBeInTheDocument();
     expect(screen.getByText("Basic")).toBeInTheDocument();
     expect(screen.queryByText("English")).toBeNull();
+  });
+});
+
+describe("LifeSection", () => {
+  it("renders every photo of Frances and Andrew with a caption, in a scrollable list keyboard users can reach", () => {
+    render(<LifeSection />);
+    const list = screen.getByRole("list", { name: "Photos of Frances and Andrew" });
+    expect(list).toHaveAttribute("tabindex", "0");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(LIFE_PHOTOS.length);
+    expect(screen.getByText("Pride with Luna 🏳️‍🌈")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Andrew & Me ❤️" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Andrew" })).toHaveAttribute("href", "https://andrewtrodriguez.com/");
+  });
+
+  it("only sets an object position when a photo has a focus point", () => {
+    render(
+      <LifeSection
+        photos={[
+          { src: "/a.jpg", alt: "A", caption: "A", width: 10, height: 10, focus: "10% 20%" },
+          { src: "/b.jpg", alt: "B", caption: "B", width: 10, height: 10 },
+        ]}
+      />,
+    );
+    expect(screen.getByAltText("A")).toHaveStyle({ objectPosition: "10% 20%" });
+    expect(screen.getByAltText("B").getAttribute("style") ?? "").not.toContain("object-position");
   });
 });
 

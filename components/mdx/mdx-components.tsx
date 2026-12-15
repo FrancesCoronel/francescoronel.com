@@ -24,7 +24,7 @@ import {
 } from "@/lib/link-previews";
 import type { MDXComponents } from "mdx/types";
 import { CardList } from "./card-list";
-
+import { CodeBlock } from "./code-block";
 
 function normalizeUrl(url: string): string {
   if (url.startsWith("//")) return `https:${url}`;
@@ -241,23 +241,36 @@ export const mdxComponents: MDXComponents = {
   Image: MdxImage,
   Tweet: SafeTweet,
   LinkedInEmbed,
+  pre: CodeBlock,
   h1: ({ children, ...props }) => (
-    <h1 className="mt-8 mb-4 text-2xl font-bold tracking-tight text-navy-900 dark:text-horchata-100" {...props}>
+    <h1
+      className="mt-8 mb-4 text-2xl font-bold tracking-tight text-navy-900 dark:text-horchata-100"
+      {...props}
+    >
       {children}
     </h1>
   ),
   h2: ({ children, ...props }) => (
-    <h2 className="mt-8 mb-3 text-xl font-bold text-navy-900 dark:text-horchata-100" {...props}>
+    <h2
+      className="mt-8 mb-3 text-xl font-bold text-navy-900 dark:text-horchata-100"
+      {...props}
+    >
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 className="mt-6 mb-2 text-lg font-semibold text-navy-800 dark:text-horchata-200" {...props}>
+    <h3
+      className="mt-6 mb-2 text-lg font-semibold text-navy-800 dark:text-horchata-200"
+      {...props}
+    >
       {children}
     </h3>
   ),
   h4: ({ children, ...props }) => (
-    <h4 className="mt-4 mb-2 text-base font-semibold text-navy-700 dark:text-horchata-300" {...props}>
+    <h4
+      className="mt-4 mb-2 text-base font-semibold text-navy-700 dark:text-horchata-300"
+      {...props}
+    >
       {children}
     </h4>
   ),

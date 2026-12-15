@@ -17,6 +17,7 @@ import type {
   Post,
 } from "./types";
 import { formatSlugLabel } from "./utils";
+import { discussionLinks } from "./discussion";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const BLOG_DIR = path.join(CONTENT_DIR, "posts");
@@ -73,6 +74,7 @@ export function getBlogPost(slug: string, { includeDrafts = false } = {}): Post 
     skills: frontmatter.skills || [],
     externalUrl: frontmatter.externalUrl,
     source: frontmatter.source,
+    ...discussionLinks(frontmatter),
     readingTime: stats.text,
     content,
     postType: isProject ? "project" : "post",
