@@ -135,7 +135,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
 | `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
-| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience` and `ref` (which "Invite me" link brought them) |
+| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |

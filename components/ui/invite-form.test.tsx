@@ -82,6 +82,7 @@ describe("InviteForm", () => {
       ask_type: "workshop",
       format: "in-person",
       audience: "unknown",
+      travel: "unknown",
       ref: "home",
     });
 

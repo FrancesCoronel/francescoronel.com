@@ -11,8 +11,9 @@ import { CLICKABLE, classifyLink, interactionLabel, trackEvent } from "@/lib/ana
  * - every button, `role="button"`, `<summary>`, same-page `#` link and
  *   `[data-track]` element (`ui_click`)
  * - every form submit (`form_submit`)
- * - selects, checkboxes, radios, and text boxes outside a form, such as
- *   list filters (`ui_change`). Fields inside a form are covered by its submit
+ * - selects, checkboxes, radios and text boxes outside a form, such as list
+ *   filters (`ui_change`). Fields inside a form are covered by its submit
+ *   (`form_submit`, plus the form's own event, like `invite_submit`)
  *
  * Labels come from interactionLabel(): `data-track`, else the accessible name.
  * Components still send their own richer events (newsletter_signup, search,
@@ -73,8 +74,7 @@ export function AnalyticsEvents() {
       if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) {
         return;
       }
-      const choice = el instanceof HTMLSelectElement || el.type === "checkbox" || el.type === "radio";
-      if (!choice && el.form) return;
+      if (el.form) return;
       trackEvent("ui_change", {
         label: interactionLabel(el),
         // Only fixed choices, never what someone typed
