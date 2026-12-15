@@ -25,6 +25,8 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 - Career and AI workflow coaching for women in software engineering, especially early in their careers: interviews, promotions, job searches and working with coding agents. 30-minute call $30, 1-hour call $65: https://francescoronel.com/mentoring
 - Talks and panels on AI agents in the software lifecycle, developer productivity and growing as a Latina in tech. Rates depend on the event: https://francescoronel.com/speaking
 
+<!-- book-a-call -->
+
 ## Links
 
 - Website: https://francescoronel.com

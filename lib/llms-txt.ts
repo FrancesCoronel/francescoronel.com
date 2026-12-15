@@ -1,11 +1,14 @@
 import fs from "fs";
 import path from "path";
 import { getAllBlogPosts } from "./content";
+import { agentBookingSection } from "./offers";
 import type { BlogPost } from "./types";
 
 /** The hand-written part of /llms.txt. The marker line is swapped for the generated section */
 export const LLMS_TEMPLATE_PATH = path.join(process.cwd(), "content", "llms.md");
 export const RECENT_WRITING_MARKER = "<!-- recent-writing -->";
+/** Swapped for the steps an agent follows to book a coaching call (lib/offers.ts) */
+export const BOOK_A_CALL_MARKER = "<!-- book-a-call -->";
 export const RECENT_WRITING_COUNT = 8;
 
 /** Trailing emoji in titles read as noise in plain text */
@@ -28,10 +31,12 @@ export function recentWritingSection(
   return ["## Recent Writing", "", ...lines, "", `More: ${siteUrl}/posts`].join("\n");
 }
 
-/** The full /llms.txt: the hand-written template with the recent posts filled in at build time */
+/** The full /llms.txt: the hand-written template with the recent posts and booking steps filled in at build time */
 export function llmsText(siteUrl: string, template = fs.readFileSync(LLMS_TEMPLATE_PATH, "utf-8")): string {
-  if (!template.includes(RECENT_WRITING_MARKER)) {
-    throw new Error(`content/llms.md is missing the ${RECENT_WRITING_MARKER} marker`);
+  for (const marker of [RECENT_WRITING_MARKER, BOOK_A_CALL_MARKER]) {
+    if (!template.includes(marker)) throw new Error(`content/llms.md is missing the ${marker} marker`);
   }
-  return template.replace(RECENT_WRITING_MARKER, recentWritingSection(getAllBlogPosts(), siteUrl));
+  return template
+    .replace(RECENT_WRITING_MARKER, recentWritingSection(getAllBlogPosts(), siteUrl))
+    .replace(BOOK_A_CALL_MARKER, agentBookingSection());
 }
