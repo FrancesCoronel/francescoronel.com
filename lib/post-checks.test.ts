@@ -278,23 +278,25 @@ describe("every post", () => {
       )
     ).toEqual([]);
   });
-});
 
-describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
   it("has a real featured image, hosted on Vercel Blob or in public/images", () => {
     expect(
-      failures(newPosts, ({ data }) => {
+      failures(posts, ({ data }) => {
         const image = String(data.featuredImage ?? "");
         if (!image) return ["missing featuredImage"];
-        if (/^\/images\/(categories|organizations)\//.test(image) && data.type !== "project")
+        if (/^\/images\/(categories|organizations)\//.test(image))
           return ["featuredImage is a generic category or logo picture; use a photo or graphic for this post"];
         if (!image.startsWith("/images/") && !/^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(image))
           return ["featuredImage must be on Vercel Blob or under /images/"];
+        if (image.startsWith("/images/") && !fs.existsSync(path.join(process.cwd(), "public", image)))
+          return [`featuredImage ${image} is not in public/`];
         return [];
       })
     ).toEqual([]);
   });
+});
 
+describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
   it("hosts every image on Vercel Blob or in public/images", () => {
     const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
     expect(
