@@ -110,6 +110,37 @@ export interface WorkExperience {
   highlights: string[];
   skills: string[];
   type?: "employment" | "project";
+  /** Main projects in the role, shown as cards on the experience page */
+  projects?: ExperienceProject[];
+  /** Featured sections (a product, an event) shown on the experience page */
+  spotlights?: ExperienceSpotlight[];
+  /** Tech used in the role, grouped, shown as a stack list */
+  stack?: { group: string; items: string[] }[];
+}
+
+/** One project inside a role: the problem, what Frances built, what teammates built, the result */
+export interface ExperienceProject {
+  emoji: string;
+  title: string;
+  /** Frances's part, like "Led" or "Creator" */
+  role: string;
+  period: string;
+  summary: string;
+  built: string[];
+  teammates: string;
+  result?: string;
+}
+
+export interface ExperienceSpotlight {
+  /** Short uppercase label above the title */
+  label: string;
+  /** Title with its emoji */
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  image?: string;
+  imageAlt?: string;
+  link: { href: string; label: string };
 }
 
 export interface Education {
