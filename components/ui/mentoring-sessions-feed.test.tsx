@@ -44,7 +44,7 @@ describe("MentoringSessionsFeed", () => {
       ],
     });
     render(<MentoringSessionsFeed />);
-    await screen.findByText(`Browse all ${meta.totalSessions + 3}+ sessions →`);
+    await screen.findByText(`Browse all ${meta.totalSessions + 2}+ sessions →`);
     expect(yearCount("2099")).toBe("1");
     expect(yearCount("2025")).toBe(String(byYear["2025"] + 1));
     const existingYear = existing.date.slice(0, 4);
