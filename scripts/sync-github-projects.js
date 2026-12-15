@@ -137,7 +137,7 @@ function repoToProject(repo) {
     status,
     description:
       repo.description ||
-      repo.private ? `${titleCase(repo.name)}, a side project.` : `${titleCase(repo.name)}, an open-source project on GitHub.`,
+      (repo.private ? `${titleCase(repo.name)}, a side project.` : `${titleCase(repo.name)}, an open-source project on GitHub.`),
     highlights,
     skills: repo.private ? [] : ["open-source"],
     ...(repo.private ? { repo: fullName } : { github: fullName }),
