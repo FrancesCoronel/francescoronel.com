@@ -26,8 +26,6 @@ const IMAGE_URL = /(?:https?:\/\/[^\s"')<>\[\]]+|\/images\/[^\s"')<>\[\]]+)\.(?:
 // edited. Remove an entry once its post is fixed. New breaks still fail.
 const KNOWN_BROKEN = new Set([
   // A "!" before a link reads as an image
-  "/blog/impact-leadership-communication-program#and-compare-those-to-the-videos-taken-from-day-2-of-training-what-a-difference",
-  "https://francescoronel.com/2017/10/22/pwa-roadshow/",
   "https://ifttt.com/",
   // A Hugo template example that renders as a real <img>
   "/assets/img/logos/logo-square.png",

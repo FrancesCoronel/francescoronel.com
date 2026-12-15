@@ -62,6 +62,35 @@ function linkResolves(slug: string): boolean {
   return postSlugs.has(slug) || redirectSources.has(slug) || NEXT_CONFIG.includes(`"${slug}"`) || NEXT_CONFIG.includes(`/${slug}"`);
 }
 
+/** Old WordPress uploads that 404 on this site; remove each once the file is restored. */
+const KNOWN_MISSING_UPLOADS = new Set([
+  "https://francescoronel.com/wp-content/uploads/2018/09/HorizonsOne-ProgramOverview.pdf",
+  "https://francescoronel.com/wp-content/uploads/2018/09/Horizons_Immersive.pdf",
+  "https://francescoronel.com/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms-Presenter-Notes.pdf",
+  "https://francescoronel.com/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf",
+  "https://francescoronel.com/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf",
+  "https://francescoronel.com/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf",
+  "https://francescoronel.com/wp-content/uploads/2021/11/Aspen_Roundtable_on_Latino_Tech_Talent_3_Agenda__.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/12/2021-11-10-Customer-Acquisition-Engineering-Hybrid-Team-Gathering.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf",
+  "https://francescoronel.com/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf",
+]);
+
+/** Sites with no working https (gone, or refusing it); everything else must use https. */
+const HTTP_ONLY = new Set([
+  "http://codenation.org/",
+  "http://conf.reactjs.com/",
+  "http://creddle.io/",
+  "http://hackathon.dominionenterprises.com/757-dev/",
+  "http://hispanicsincomputing.org/index2020.html",
+  "http://www.mariaartunduagamd.com/#about",
+  "http://www.michellbrito.com/",
+  "http://www.sabio.la/",
+]);
+
 describe("every post", () => {
   it("compiles as MDX, so it never falls back to raw text", async () => {
     const broken: string[] = [];
@@ -168,6 +197,26 @@ describe("every post", () => {
     expect(
       failures(posts, ({ prose }) =>
         [...prose.matchAll(link)].map((m) => m[1]).filter((slug) => !linkResolves(slug)).map((slug) => `links to missing post "${slug}"`)
+      )
+    ).toEqual([]);
+  });
+
+  it("links to its own pages directly and to other sites over https", () => {
+    // Link targets: inline links, href attributes, reference definitions, <autolinks> and bare URLs
+    const target = /(?:\]\(\s*<?|href=["']|^\s*\[[^\]]+\]:\s*<?|<|(?:^|\s))((?:https?:\/\/|\/)[^\s)"'<>]*)/gm;
+    expect(
+      failures(posts, ({ prose }) =>
+        [...prose.matchAll(target)]
+          .map((m) => m[1])
+          .flatMap((url) => {
+            if (/^https?:\/\/(www\.)?francescoronel\.com/i.test(url)) {
+              return KNOWN_MISSING_UPLOADS.has(url) ? [] : [`use a relative path instead of ${url}`];
+            }
+            if (/^\/blog\//.test(url)) return [`use /posts/ instead of ${url}`];
+            if (/^\/\d{4}\/\d{2}\/\d{2}\//.test(url)) return [`use the /posts/<slug> path instead of ${url}`];
+            if (/^http:\/\//i.test(url) && !HTTP_ONLY.has(url)) return [`use https:// for ${url}`];
+            return [];
+          })
       )
     ).toEqual([]);
   });
