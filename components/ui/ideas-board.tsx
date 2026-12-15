@@ -81,8 +81,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
 
   // Bring the picked card into view once it has rendered
   useEffect(() => {
-    if (!picked) return;
-    const el = cardRefs.current.get(picked);
+    const el = picked ? cardRefs.current.get(picked) : undefined;
     if (!el) return;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -90,8 +89,8 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
   }, [picked, rolls]);
 
   function surprise() {
+    // The button is disabled when nothing is visible, so the pool is never empty
     const pool = visible.length > 1 ? visible.filter((i) => i.slug !== picked) : visible;
-    if (pool.length === 0) return;
     const idea = pool[Math.floor(Math.random() * pool.length)];
     setPicked(idea.slug);
     setRolls((n) => n + 1);

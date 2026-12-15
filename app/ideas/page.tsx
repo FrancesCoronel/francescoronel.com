@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import { getIdeas, KIND_LABELS, IDEA_KINDS } from "@/lib/ideas";
+import { getIdeas, countLabel, IDEA_KINDS } from "@/lib/ideas";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { IdeasBoard } from "@/components/ui/ideas-board";
@@ -54,11 +54,7 @@ export default function IdeasPage() {
         }
       >
         <p className="mt-6 text-sm font-semibold text-ink-muted">
-          {counts
-            .map(({ kind, count }) =>
-              `${count} ${count === 1 ? KIND_LABELS[kind].singular : KIND_LABELS[kind].plural}`.toLowerCase(),
-            )
-            .join(" · ")}
+          {counts.map(({ kind, count }) => countLabel(kind, count)).join(" · ")}
         </p>
       </PageHeader>
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getIdeas, IDEA_KINDS, IDEA_TOPICS } from "./ideas";
+import { countLabel, getIdeas, IDEA_KINDS, IDEA_TOPICS } from "./ideas";
 
 const SKIN_TONE_BASES = ["✍", "👋", "🤝", "💪", "🙅", "👩", "🧒", "👵", "🙌", "👏", "👍"];
 
@@ -47,5 +47,12 @@ describe("content/ideas.json", () => {
         expect(idea.year).toBeLessThanOrEqual(new Date().getFullYear());
       }
     }
+  });
+});
+
+describe("countLabel", () => {
+  it("uses the singular for one and the plural otherwise", () => {
+    expect(countLabel("story", 1)).toBe("1 story");
+    expect(countLabel("story", 6)).toBe("6 stories");
   });
 });

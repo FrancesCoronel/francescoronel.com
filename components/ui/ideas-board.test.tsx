@@ -47,6 +47,12 @@ describe("IdeasBoard", () => {
     expect(titles()).toEqual(["Robot Story", "My AI tools"]);
     expect(screen.getByRole("group", { name: "Filter by topic" }).querySelector('[aria-pressed="true"]')).toHaveTextContent("AI");
     expect(screen.getByText("2 ideas")).toBeInTheDocument();
+
+    const topics = screen.getByRole("group", { name: "Filter by topic" });
+    await user.click(within(topics).getByRole("button", { name: "Dogs" }));
+    expect(titles()).toEqual(["Dog App"]);
+    await user.click(within(topics).getByRole("button", { name: "Any topic" }));
+    expect(titles()).toHaveLength(4);
   });
 
   it("searches titles, blurbs and topics, and clears from the empty state", async () => {
@@ -65,9 +71,12 @@ describe("IdeasBoard", () => {
     expect(titles()).toHaveLength(4);
   });
 
-  it("Surprise me picks a visible idea, focuses it and tracks it", async () => {
+  it("Surprise me picks a visible idea, scrolls to it, focuses it and tracks it", async () => {
     const user = userEvent.setup();
     vi.spyOn(Math, "random").mockReturnValue(0);
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
     render(<IdeasBoard ideas={ideas} />);
 
     await user.click(screen.getByRole("button", { name: /Startups 1/ }));
@@ -77,17 +86,22 @@ describe("IdeasBoard", () => {
     expect(card).toHaveFocus();
     expect(screen.getByText(/Picked: Dog App/)).toBeInTheDocument();
     expect(trackEvent).toHaveBeenCalledWith("idea_surprise", { idea: "dog-app", kind: "startup" });
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "center" });
     vi.mocked(Math.random).mockRestore();
   });
 
-  it("does not pick the same idea twice in a row", async () => {
+  it("does not pick the same idea twice in a row, and jumps without animation for reduced motion", async () => {
     const user = userEvent.setup();
     vi.spyOn(Math, "random").mockReturnValue(0);
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
     render(<IdeasBoard ideas={ideas} />);
 
     await user.click(screen.getByRole("button", { name: /Surprise me/ }));
     await user.click(screen.getByRole("button", { name: /Surprise me/ }));
     expect(trackEvent.mock.calls.map((c) => (c[1] as { idea: string }).idea)).toEqual(["robot-story", "dog-app"]);
+    expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "center" });
     vi.mocked(Math.random).mockRestore();
   });
 });

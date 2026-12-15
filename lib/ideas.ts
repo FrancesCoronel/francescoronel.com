@@ -53,3 +53,9 @@ export const TOPIC_LABELS: Record<IdeaTopic, string> = {
 export function getIdeas(): Idea[] {
   return ideasData as Idea[];
 }
+
+/** "1 story", "13 startups": a count with the kind's singular or plural name */
+export function countLabel(kind: IdeaKind, count: number): string {
+  const { singular, plural } = KIND_LABELS[kind];
+  return `${count} ${count === 1 ? singular : plural}`.toLowerCase();
+}
