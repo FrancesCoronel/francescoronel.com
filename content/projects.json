@@ -1890,7 +1890,7 @@
       "react",
       "typescript"
     ],
-    "github": "FrancesCoronel/tbd-interview",
+    "github": "FrancesCoronel/los-alamos-research-app",
     "emoji": "⚛️"
   },
   {
@@ -1914,7 +1914,7 @@
       "react",
       "typescript"
     ],
-    "github": "FrancesCoronel/pjmf-app",
+    "github": "FrancesCoronel/wildfire-incidents-dashboard",
     "emoji": "🔥"
   },
   {
@@ -1938,7 +1938,7 @@
       "react",
       "typescript"
     ],
-    "github": "FrancesCoronel/pb-app",
+    "github": "FrancesCoronel/community-mate",
     "emoji": "🗳️"
   },
   {
@@ -1962,7 +1962,7 @@
       "react",
       "typescript"
     ],
-    "github": "FrancesCoronel/jupiterone-project",
+    "github": "FrancesCoronel/have-you-been-pwned-checker",
     "emoji": "🪐",
     "organization": "jupiterone"
   },
@@ -1984,7 +1984,7 @@
       "Planned checks with axe, Lighthouse and the W3C validator"
     ],
     "skills": [],
-    "github": "FrancesCoronel/netlify-navbar-assignment",
+    "github": "FrancesCoronel/netlify-navbar-refactor",
     "emoji": "🧭"
   }
 ]
