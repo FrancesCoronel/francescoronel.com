@@ -88,6 +88,15 @@ describe("GET /api/mentoring-sessions", () => {
     expect(sessions.map((s: { date: string }) => s.date)).toEqual(["2024-05-01", "2024-04-01"]);
   });
 
+  it("handles a page with no data or pagination, and bookings with no event type", async () => {
+    vi.stubEnv("CAL_COM_API_KEY", "cal-key");
+    stubPages({ body: {} });
+    expect(await (await GET()).json()).toEqual({ sessions: [] });
+
+    stubBookings([booking({ eventTypeId: undefined, eventType: undefined })]);
+    expect(await (await GET()).json()).toEqual({ sessions: [] });
+  });
+
   it("stops paging after 20 pages", async () => {
     vi.stubEnv("CAL_COM_API_KEY", "cal-key");
     const fetchMock = vi.fn().mockImplementation(async () => ({ ok: true, status: 200, json: async () => page([], true) }));
