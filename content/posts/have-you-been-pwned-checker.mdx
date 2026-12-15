@@ -1,0 +1,51 @@
+---
+title: "Have You Been Pwned Breach Checker"
+slug: have-you-been-pwned-checker
+date: "2023-01-14"
+excerpt: "A 2023 side project: a Next.js app that checks an email against Have I Been Pwned and lists every breach in a table I built myself."
+featuredImage: "/images/projects/have-you-been-pwned-checker/home.png"
+categories:
+  - portfolio
+tags:
+  - react
+  - typescript
+organizations: ["jupiterone"]
+skills: []
+type: project
+tagline: Email breach checker built on the Have I Been Pwned API
+projectCategory: side-project
+startDate: "2023-01-14"
+endDate: "2023-01-14"
+status: archived
+organization: jupiterone
+github: FrancesCoronel/jupiterone-project
+emoji: 🪐
+highlights:
+  - Built in January 2023
+  - Server route calls the Have I Been Pwned API; React client shows the results
+  - Sortable, searchable breach table built without a table library
+  - Deployed to the web and checked with Lighthouse and axe
+---
+
+## Overview
+
+I built this in January 2023, around the time I joined JupiterOne, a security company.
+
+The user story: as a user, I want to see if my email has been in any security breaches, and if so, where and when.
+
+![Have You Been Pwned checker home page with an email field and a Check Email button](/images/projects/have-you-been-pwned-checker/home.png)
+
+## What I built
+
+- **A form** with one email field that checks the address is valid before it sends anything.
+- **A `/breaches` route** on the server that takes the email as a query parameter, asks the Have I Been Pwned API for every breach it appears in, and returns the list.
+- **A sortable, searchable table** of breaches with each company's logo, site and date. I built it by hand, without a third party table library.
+- **Clear states** for an email that was pwned, one that wasn't, and an API error.
+
+I built it with Next.js so the React client and the Node server live in one project, used Material UI for the components, and deployed it so anyone could try it from a link.
+
+## Quality checks
+
+Before calling it done, I ran Lighthouse, axe and Next.js Web Vitals against it.
+
+![Lighthouse report for the checker with high scores across performance, accessibility, best practices and SEO](/images/projects/have-you-been-pwned-checker/lighthouse.png)

@@ -1,0 +1,44 @@
+---
+title: "Refactoring the Netlify App Navbar"
+slug: netlify-navbar-refactor
+date: "2019-11-27"
+excerpt: "A 2019 design exercise: rebuilding the Netlify app navigation bar for the root, team and site levels with semantic HTML, keyboard access and PostCSS."
+featuredImage: "/images/projects/netlify-navbar-refactor/site-level.png"
+categories:
+  - portfolio
+tags:
+  - web-design
+organizations: []
+skills: []
+type: project
+tagline: Accessible rebuild of the Netlify app navigation bar
+projectCategory: side-project
+startDate: "2019-11-27"
+endDate: "2022-12-24"
+status: archived
+github: FrancesCoronel/netlify-navbar-assignment
+emoji: 🧭
+highlights:
+  - Built in 2019
+  - "One navbar with three views: root, team and site level"
+  - Semantic HTML, keyboard and screen reader friendly
+  - Planned checks with axe, Lighthouse and the W3C validator
+---
+
+## Overview
+
+In 2019 I rebuilt the navigation bar from the Netlify app as a front end exercise. The navbar changes depending on where you are, so I built three views of it: the root level (pages like creating a team or site), the team level, and the site level with the site bar showing.
+
+![Rebuilt Netlify navbar at the site level, with a switcher for root, team and site views](/images/projects/netlify-navbar-refactor/site-level.png)
+
+## What I focused on
+
+- **Accessibility.** Every item can be reached with Tab, and screen readers pick up the navigation items, with axe as the check.
+- **Semantic HTML.** A real `nav` with labeled lists, buttons for the notification and account menus, and one `h1` per page, checked against the W3C validator.
+- **Performance.** Plain HTML, CSS and a little JavaScript, with Lighthouse to check load time.
+- **Code someone else can pick up.** Comments explain each choice, and the markup is split so the account menu could become one shared component in a design system.
+
+## Next steps
+
+- Split the PostCSS into smaller files.
+- Turn each navbar view into its own component.
