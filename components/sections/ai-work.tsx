@@ -16,34 +16,36 @@ export type AiWorkItem = {
 
 export const AI_WORK_ITEMS: AiWorkItem[] = [
   {
-    kind: "Day job",
-    title: "Agentic SDLC at Slack",
+    kind: "Build",
+    title: "AI tooling catalog",
     description:
-      "I bring AI agents into every step of how Slack builds software, from idea to production, and help engineers, PMs and designers use them with confidence.",
-    href: "/experience/senior-software-engineer-agentic-sdlc",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/68f85f9155ba41e516d09a66_dreamforce.jpeg",
-    imageAlt: "Frances on stage at Dreamforce presenting Build Employee Agents with Salesforce and Slack",
-  },
-  {
-    kind: "Talk",
-    title: "GitHub Universe 2026",
-    description:
-      "How a Claude Code setup I shared in a public channel grew into the front door to AI tooling for everyone at Slack.",
+      "The front door to AI tooling at Slack: a site, MCP server and Slack app where people find MCP servers, plugins, skills and agents, learn to set them up and see adoption.",
     href: "/posts/github-universe-2026-ship-and-tell",
     image: "/images/speaking/github-universe-2026-config-slide.jpeg",
     imageAlt: 'Frances on stage at GitHub Universe 2026 next to a slide that reads "My Claude Code config was a mess."',
   },
   {
-    kind: "Event",
-    title: "Tidepool Day",
+    kind: "Infrastructure",
+    title: "AI model gateway",
     description:
-      "I led a full day of keynotes and lightning talks on AI tooling for 350+ people at Salesforce Tower.",
-    href: "/posts/tidepool-day-2026",
-    image: "/images/blog/tidepool-day-2026.jpeg",
-    imageAlt: "Tidepool Day at Salesforce Tower",
+      "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
+    href: "/experience/senior-software-engineer-agentic-sdlc",
+    image: "/images/projects/ai-model-gateway.jpg",
+    imageAlt:
+      "Diagram: services and a coding CLI send model traffic through one gateway for auth, model access, rate limits and spend tracking, on to Amazon Bedrock and Google Vertex AI",
   },
   {
-    kind: "Build",
+    kind: "Coding agent",
+    title: "Speck",
+    description:
+      "Features for Slack's coding agent: reply styles, PR descriptions that follow your repo's template, screenshots in replies and a What's New changelog.",
+    href: "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+    image: "/images/projects/speck-features.jpg",
+    imageAlt:
+      "Speck's pixel art logo next to the features Frances built: reply styles, PR templates, screenshots, MCP connectors and What's New",
+  },
+  {
+    kind: "Side project",
     title: "Madrina",
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
@@ -68,8 +70,8 @@ export function AiWork({
           <div>
             <SectionHeader id="ai-work-heading" label="AI Work" title="Building With AI Agents 🤖" />
             <p className="mt-3 max-w-2xl text-ink-muted">
-              I went from product engineering into developer experience, and now I work on how
-              coding agents fit into the way whole teams build software.
+              I went from product engineering into developer experience, and now I build the AI
+              infrastructure, MCP servers and agent workflows behind how Slack builds software.
             </p>
           </div>
           <Link
