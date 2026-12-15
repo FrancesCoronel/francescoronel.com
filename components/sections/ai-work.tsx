@@ -45,13 +45,13 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
       "Speck's pixel art logo next to the features Frances built: reply styles, PR templates, screenshots, MCP connectors and What's New",
   },
   {
-    kind: "Side project",
-    title: "Madrina",
+    kind: "Event",
+    title: "Tidepool Day",
     description:
-      "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
-    href: "/posts/madrina-career-coach-for-women-engineers",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-coach-hd-0M8KOxX8XPZrev80y0lmVxccS53wtr.png",
-    imageAlt: "Madrina in Slack answering \"What should I do this week to strengthen my Staff case?\"",
+      "I led a full day of keynotes and lightning talks on AI tooling for 350+ people at Salesforce Tower.",
+    href: "/posts/tidepool-day-2026",
+    image: "/images/blog/tidepool-day-2026.jpeg",
+    imageAlt: "Tidepool Day at Salesforce Tower",
   },
 ];
 
