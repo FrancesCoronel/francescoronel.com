@@ -1,0 +1,70 @@
+/* Easter egg on the pups chip: Luna and Sueño rise up with a heart. Only transform and opacity animate. */
+@keyframes rise {
+  from {
+    transform: translate3d(-50%, 120%, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.4);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.card {
+  transform: translate3d(-50%, 0, 0);
+  animation: rise 0.35s ease-out;
+}
+
+/* Hidden below the screen until the sticker has loaded. */
+.waiting {
+  opacity: 0;
+  transform: translate3d(-50%, 120%, 0);
+}
+
+@keyframes hop {
+  from,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+
+/* Each boop makes the pups hop */
+.boopPups {
+  animation: hop 0.3s ease-out;
+}
+
+.heart {
+  display: inline-block;
+  margin-left: -0.75rem;
+  font-size: 1.5rem;
+  animation: pop 0.4s ease-out 0.3s both;
+}
+
+.boop {
+  display: inline-block;
+  animation: pop 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .boopPups,
+  .heart,
+  .boop {
+    animation: none;
+  }
+}

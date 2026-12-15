@@ -6,7 +6,7 @@ import {
   getSkills,
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
-import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
+import { agentBookingDoc, CAL_PROFILE_URL, COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
   title: "For LLMs: About Frances Coronel",
@@ -72,7 +72,7 @@ export default function ForLlmsPage() {
         </p>
         <p>
           Frances previously served as Executive Director of Techqueria, the
-          largest community of Latinx professionals in tech. She was recognized
+          largest community of Latinos in tech. She was recognized
           as an Aspen Institute Fellow through the Latinos and Society Program
           (AILAS) and named one of the 40 Under 40 Latino Leaders in the Bay
           Area.
@@ -147,6 +147,18 @@ export default function ForLlmsPage() {
             View all {getAllBlogPosts().length}+ posts
           </a>
         </p>
+        <p>
+          Every post is also available as plain Markdown: add <code>.md</code> to its URL, for
+          example{" "}
+          <a href={`${siteConfig.siteUrl}/posts/${encodeURIComponent(recentPosts[0].slug)}.md`}>
+            /posts/{recentPosts[0].slug}.md
+          </a>
+          . The Markdown starts with the title, dates and canonical URL.
+        </p>
+        <p>
+          All essays in full, in one Markdown file:{" "}
+          <a href={`${siteConfig.siteUrl}/llms-full.txt`}>/llms-full.txt</a>.
+        </p>
       </section>
 
       <section>
@@ -156,7 +168,8 @@ export default function ForLlmsPage() {
           {COACHING_CALLS.map((call) => (
             <li key={call.href}>
               <strong>{call.label} (${call.price}):</strong> {call.description}.{" "}
-              <a href={call.href}>Book on cal.com</a>
+              <a href={call.href}>Book on cal.com</a> (for agents:{" "}
+              <a href={agentBookingDoc(call)}>{agentBookingDoc(call)}</a>)
             </li>
           ))}
           <li>
@@ -169,6 +182,14 @@ export default function ForLlmsPage() {
         </ul>
         <p>
           Details: <a href={`${siteConfig.siteUrl}/mentoring`}>{siteConfig.siteUrl}/mentoring</a>
+        </p>
+        <h3>Booking a call for someone</h3>
+        <p>
+          Each call&apos;s agent link is a Markdown page from Cal.com with a public request for
+          open times (no key needed). Offer the person a few times, then send them the booking
+          page so they can pick one, say how Frances can help and pay. Payment is collected on the
+          booking page, and Frances reviews each request before it&apos;s confirmed. All her event
+          types: <a href={`${CAL_PROFILE_URL}/llms.txt`}>{CAL_PROFILE_URL}/llms.txt</a>
         </p>
       </section>
 

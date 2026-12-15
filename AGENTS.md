@@ -23,16 +23,17 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 | Analytics | Vercel Analytics + Speed Insights (custom events via `lib/analytics.ts`) |
 | Hosting | Vercel |
 | Fonts | Latina Essential via `next/font/local` (`public/fonts/`) |
-| Perf/A11y | axe-core and Lighthouse via the shared `web-quality.yml` (URLs in `.github/workflows/pr.yml`) |
+| Perf/A11y | Lighthouse via the shared `web-quality.yml` (URLs in `.github/workflows/pr.yml`), axe-core via Playwright (`e2e/a11y.spec.ts`) |
 | Errors | Sentry (`instrumentation.ts`, `instrumentation-client.ts`, `sentry.*.config.ts`) |
-| Tests | Playwright (`e2e/`), Storybook + Vitest component tests (`*.stories.tsx`) |
+| Tests | Playwright (`e2e/`, including visual regression against `e2e/visual.spec.ts-snapshots/`), Storybook + Vitest component tests (`*.stories.tsx`) |
 
 ## Architecture 🏗️
 
 ### Content System 📝
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
-- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source
+- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
+- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob, a 50 to 200 character excerpt and a title of 70 characters or less
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
@@ -49,7 +50,7 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 - **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/mentoring/thank-you` (noindex page cal.com redirects to after a paid booking), `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`
 - **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
-- **Route handlers**: `/feed` (RSS), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
+- **Route handlers**: `/feed` (RSS with the full text of the 50 newest posts, rendered by `lib/feed-html.ts` with absolute image and link URLs), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/posts/<slug>.md` (any post as Markdown: `app/posts-md/[slug]/route.ts` via a rewrite in `next.config.ts`, built by `lib/post-markdown.ts`, advertised on each post with `<link rel="alternate" type="text/markdown">`), `/llms-full.txt` (every essay in full as one Markdown file, same builder), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions`, `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
 
@@ -80,6 +81,21 @@ Zero client-side content payload — works great even on 3G
 
 A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
 
+### Discussion Under Posts 💬
+
+Article posts end with a "Join the Conversation" section (`components/ui/post-discussion.tsx`). Once the browser is idle after the post loads, it calls `/api/discussion/<slug>` (`app/api/discussion/[slug]/route.ts`, cached 10 minutes on Vercel's CDN) once per page, which shows:
+- **Bluesky replies**: the thread under Frances's own Bluesky post that links to the blog post, found through Constellation's backlinks index (`constellation.microcosm.blue`, data from January 2025 on), or the post named in `bluesky:` frontmatter, which wins. Replies she hid with Bluesky's "hide reply" and posts with moderation labels stay off the site
+- **Shared on Bluesky by**: other people's posts that link to it
+- **LinkedIn and Substack** as buttons only: LinkedIn limits reading comments to approved partners and Substack has no public API, so their comments can't be shown. A button appears only once `linkedin:` or `substack:` frontmatter points at the live post there; there are no generic share buttons
+
+The section stays hidden until there is at least one reply or share, even when the buttons have somewhere to go. Once there is, a "💬 N replies" link next to the date at the top of the post jumps down to it (`#discussion`, `DiscussionJumpLink`). Commenters show by first name only (the first word of their Bluesky display name, or of their handle when they have none), linking to their Bluesky profile, with their Bluesky avatar. The API never returns full names. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
+
+**Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
+
+### Code Blocks 🧑🏽‍💻
+
+Fenced code blocks in posts are highlighted at build time by rehype-pretty-code (Shiki), so no highlighter ships to the browser. The theme in `lib/code-highlighting.ts` colors tokens with `--code-*` CSS variables, which `.code-block` in `app/globals.css` points at design tokens (brand for keywords and tags, `success` for strings, `warning` for numbers, `info` for functions and attributes, `ink-muted` for comments), so the colors follow the palette, flip with dark mode and pass AA. `components/mdx/code-block.tsx` adds a bar with the language and a Copy button. On phones the block goes full width and long lines wrap, with the wrapped part indented, instead of scrolling sideways. Give fences a language (` ```html `) so they get colors and a label; fences without one render as plain text.
+
 ### MDX Sanitization 🧹
 
 `lib/sanitize-mdx.ts` escapes bare `<` characters outside code blocks/inline code to prevent JSX parse errors — blog post rendering has a try/catch fallback to raw text if MDX compilation fails
@@ -103,31 +119,72 @@ Sentry org `fvcproductions`, project `fvcproductions`. Events are tagged with th
 - **Issue spiking in production**: one issue passes 25 events in an hour
 - **Site down or error surge**: the homepage uptime check fails twice in a row (checked every 5 minutes), or the whole site passes 50 errors in an hour
 
+The browser SDK loads only when a page throws (`lib/lazy-sentry.ts`, like Sentry's Loader Script in lazy mode): errors are buffered until it's ready, so pages that never throw skip its ~78 KB. Client performance traces are off as a result; Speed Insights covers Core Web Vitals.
+
 Noise from browser extensions and link scanners is filtered in `sentry.client.config.ts` (`ignoreErrors`, `denyUrls`). Add to that list rather than muting alerts.
 
 ### Analytics 📊
 
-Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vitals), loaded in `components/layout/analytics.tsx` only on Vercel. There is no Google Analytics; it was removed to save ~190 KB of script per page. The one exception is the Google tag for the Google Ads mentoring campaign (`components/layout/google-ads-tag.tsx`): it loads only on `/mentoring` and `/mentoring/thank-you`, only on the production deployment, and those two paths get a wider Content-Security-Policy in `next.config.ts`. Custom events go through `trackEvent()` in `lib/analytics.ts`, which queues them until Vercel's script loads and never throws.
+Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vitals), loaded in `components/layout/analytics.tsx` only on Vercel. There is no Google Analytics; it was removed to save ~190 KB of script per page. The Google Ads tag that ran on the mentoring pages was removed too (the campaign ended). `/mentoring/thank-you` still strips the attendee details cal.com puts in its URL before any script runs (`components/layout/booking-params-scrub.tsx`). Custom events go through `trackEvent()` in `lib/analytics.ts`, which queues them until Vercel's script loads and never throws.
 
 | Event | Fired by |
 |---|---|
+| `ui_click` | Every button, `role="button"`, `<summary>`, same-page `#` link and `[data-track]` element, with `label`, `element` and `page` (`components/layout/analytics-events.tsx`). A form's submit button counts as `form_submit` instead, unless the browser's validation stops the submit |
+| `form_submit` | Every form, with `form` (its label, id, action or submit button text) and `page`; never field values |
+| `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
 | `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
-| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience` and `ref` (which "Invite me" link brought them) |
+| `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
+| `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
+| `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
 
-Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. New interactive features should call `trackEvent()`. `e2e/analytics.spec.ts` checks the events in a real browser.
+**Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
+
+Custom events count against the Vercel plan's event quota, so don't add per-scroll or per-keystroke events. `e2e/analytics.spec.ts` checks the events in a real browser, and the axe gate (`e2e/a11y.spec.ts`) makes sure every control has the accessible name its label comes from.
+
+### Easter Eggs 🐾
+
+Small surprises found by tapping things. Each one is a client component in `components/ui/eggs/` (with a CSS module and a test) that wraps its own trigger, except where noted. Every one works by tap, since most visitors are on phones.
+
+| Egg | Found by | Code |
+|---|---|---|
+| Peru confetti: red and white confetti with "¡Arriba Perú!" | The 🇵🇪 in the homepage hero, typing "peru" anywhere outside a form field, or the Konami code | `components/ui/easter-eggs.tsx` (mounted in `app/layout.tsx`; `<EggButton>` and `triggerEgg()` in `lib/eggs.ts` start it, and `peru-confetti.tsx` loads only then) |
+| Emoji cards: the emoji's Unicode name and code points | The other emoji in the homepage hero bullets | `emoji-card.tsx` |
+| Hola: the headline flips to "¡Hola, soy Frances!" | The 👋🏽 in the homepage headline | `hola-greeting.tsx` |
+| Sky clock: Concord, CA at Frances's time of day and season, with her time and yours | The time "right now" chip (homepage and `/now`) | `sky-clock.tsx`, scene in `concord-scene.tsx` and `concord-sky.ts` |
+| Pup hello: Luna and Sueño sitting, and a boop counter | The pups "right now" chip | `pup-hello.tsx` |
+| Orange tree: one more orange per tap, harvest at five | The orange trees chip or the 🍊 on `/now` | `orange-tree.tsx` |
+| Scuba bubbles | The Divemaster chip or the 🤿 on `/now` | `scuba-bubbles.tsx` |
+| Memoji moods: the header memoji cycles through eight moods | The memoji on `/now` | `memoji-moods.tsx` |
+| Alpaca with a mic trots across the screen | The 🎤 in the `/speaking` heading or the big microphone picture | `alpaca-trot.tsx` |
+| Robot waves "You read the whole thing" | Scrolling to the end of a post body (the `data-post-end` marker) | `components/ui/reading-progress.tsx` |
+| Pups peek up from the bottom of the screen | "Supervised by Luna & Sueño" in the footer | `pups-peek.tsx` |
+
+Not eggs, but the same spirit: a one-time console greeting that points developers at the repo and agents at `/llms.txt` (`easter-eggs.tsx`), the 404 page's sploot sticker of the pups, and the "right now" chips themselves (`components/ui/right-now.tsx`), which show Frances's local time and what the pups are probably doing at that hour. Edit `RIGHT_NOW` in `lib/right-now.ts` when life changes. The pup stickers in `public/images/eggs/` were made in Gemini from Frances's photos; keep Luna on the left.
+
+Rules for eggs, old and new:
+- **One egg per PR**, so each can be previewed and kept or dropped on its own.
+- **Tap first.** The trigger is a real `<button>` with an `aria-label`, and a bigger picture or chip makes a better trigger than a small emoji. Keyboard and typed triggers are a bonus.
+- **Decorative.** The animation is `aria-hidden` and `pointer-events-none`, and repeat taps while it shows don't restart it.
+- **Screen readers hear one short message.** Render `<EggStatus>` (`components/ui/eggs/egg-status.tsx`) next to the button all the time and pass the message only while the egg shows; keep the visible bubble `aria-hidden` so it isn't read twice. A live region that mounts with its text already in it is often not announced.
+- **Reduced motion** gets the message without the movement.
+- **No cost until found.** Images load on the first tap (wait for `onLoad` before animating), heavy code loads with `next/dynamic`, and nothing runs on page load.
+- **Phones.** Fixed cards stay within `max-w-[calc(100vw-2rem)]` and above `env(safe-area-inset-bottom)`, and stay small on a laptop too.
+- Fire `trackEvent("easter_egg", { name, trigger })` once per opening.
 
 ### SEO & AI Discoverability 🤖
 
 - `generateMetadata()` on every page
 - JSON-LD: Person (with employer, alumni, knowsAbout), WebSite, BlogPosting, BreadcrumbList
-- `/llms.txt` — structured text for AI agents
+- `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it. It also fills in "Book a Call (for AI agents)" from `lib/offers.ts`: steps that point agents at Cal.com's Markdown booking docs (`cal.com/francescoronel/<event>.md`, with a public no-key slots request) and send the person to the booking page to pay, since paid calls can't be finished through the API
+- `/llms-full.txt` — every essay in full; `/posts/<slug>.md` — any post as Markdown
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
+- **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
 
 ## Key Files 📁
@@ -141,11 +198,13 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
-| `app/globals.css` | Tailwind v4 theme tokens (colors, fonts, spacing) |
+| `design-tokens/tokens.json` | Source of truth for colors (light and `.dark` graphite), fonts, spacing and radii. `npm run tokens` writes them into `app/globals.css` |
+| `lib/design-tokens.ts` | Renders tokens.json to CSS for `npm run tokens`, and feeds the `/design-system` swatches |
+| `app/globals.css` | Tailwind v4 setup, fonts and global styles. Its token variables sit in a generated block between `BEGIN/END GENERATED TOKENS` comments |
 | `e2e/agent-indexing.spec.ts` | Every sitemap URL opens and isn't noindex, JSON-LD parses everywhere, llms.txt site links open, and the home, post and org pages have the structured data Google needs |
-| `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Old known-broken images are listed in it |
+| `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Local files must also be real images, not saved web pages |
 | `e2e/page-weight.spec.ts` | Page weight budgets (JS, CSS, fonts, images, total) for key pages at phone size. Raise a budget in the same PR when a page has to grow |
-| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of 2 or 3 pages |
+| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of up to 2 pages |
 
 ## Where Things Live 🗂️
 
@@ -159,7 +218,9 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
-| `public/` | Static assets and fonts; `public/llms.txt` is hand-maintained |
+| `content/llms.md` | Hand-written part of `/llms.txt` (bio, flagship posts, offers, links); keep the `<!-- recent-writing -->` marker |
+| `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
+| `public/` | Static assets and fonts |
 | `e2e/` | Playwright specs |
 | `.storybook/` | Storybook config; stories sit next to their components |
 | `scripts/` | Scripts that CI, `package.json` or a scheduled job runs (`build-search-index.mjs`, `crosspost-*.js`, `notify-slack.js`, `check-broken-links.js`, `suggest-page-updates.js`, `sync-claude-config.mjs`), maintenance tools you run by hand (`sync-calendly.mjs`, `sync-github-projects.js`, `audit-orgs.js`, `validate-orgs.js`, `generate-project-mdx.js`) and `dedup-redirects.json`, which `next.config.ts` imports |
@@ -172,7 +233,26 @@ Custom events count against the Vercel plan's event quota, so don't add per-scro
 
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
+- When you rename a script or move a file, run `npm run docs:check`. README.md stays evergreen: no versions, counts or feature lists, just links to the file that owns each fact.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
+- Write the PR body with the headings in `.github/PULL_REQUEST_TEMPLATE.md` (agents opening PRs through the API don't get it filled in for them). Keep any attribution lines your instructions put first. Say what the diff can't: why, what visitors notice, what to look at. Don't list changed files or restate the code, and don't tick off checks CI already runs.
+- Every PR has before and after screenshots, including CI, test and docs PRs (show the output or rendered doc that changed).
+
+### Screenshots in PRs 🖼️
+
+- Before from production (`https://www.francescoronel.com`), after from the PR's Vercel preview or a local `npm run build && npm run start`. Same page, scroll position and viewport in both: phone 390×844 and desktop 1280×800, plus dark mode when colors, backgrounds or images change. Shoot the part that changed, not the whole page.
+- Humans: paste or drag the images into the PR description on GitHub.
+- Agents: GitHub has no API to attach images, so upload each one with `/api/social-upload` (see Image Hosting) using a `pr-` name, like `?name=pr-discussion-after-phone-dark`, and embed the returned URL in a table: `| | Before | After |`. Send `-H "content-type: application/octet-stream"` with the upload (curl's default form type makes Vercel reject some PNGs with a 400) and keep each file under 4 MB. Don't commit screenshots to `main`.
+- No upload token in your environment (the upload returns 401)? Commit the images on the PR branch in a commit of their own, embed them by that commit's SHA (`https://raw.githubusercontent.com/FrancesCoronel/francescoronel.com/<sha>/<path>`), then delete them in the next commit. Squash merge that PR (the usual way here) so they never reach `main`.
+
+## Visual Regression 📸
+
+`e2e/visual.spec.ts` compares key pages (light and dark, desktop and phone) with the baselines in `e2e/visual.spec.ts-snapshots/`, in the `Visual regression` job of `e2e.yml`. It runs in the `mcr.microsoft.com/playwright` Docker image, since fonts render differently elsewhere, so never make baselines on your own machine
+- A page that changes by more than 1% of its pixels fails; the `visual-diffs` artifact has expected, actual and diff images
+- To accept an intentional change (or add a new screenshot), add the `update-visual-baselines` label to the PR. `visual-baselines.yml` commits the new baselines and re-runs the PR checks
+- Keep the Docker image tag in both workflows equal to the installed `@playwright/test` version
+
+`e2e/a11y.spec.ts` is the axe gate: zero WCAG AA violations in light and dark mode, at desktop and phone sizes, on the same pages as the `web-quality` Lighthouse gate in `pr.yml`. Keep the two lists in step.
 
 ## Commands 💻
 
@@ -185,6 +265,8 @@ npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
+npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
+npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
 npm run test:coverage    # Vitest unit tests with coverage (CI enforces the floor)
 npm run test:e2e         # Playwright; starts `npm run start`, so run `npm run build` first
 npm run lighthouse       # run lighthouse CI (uses lighthouserc.json)
@@ -211,16 +293,21 @@ npm run chromatic        # upload to Chromatic for visual regression
    - Claude will (`/publish-post`): fill missing frontmatter (excerpt, slug, date), suggest categories/tags, upload any local images to Vercel Blob, ensure MDX is valid
 3. **Commit** with `/commit`
 4. **Deploy** with `/deploy` (pushes to main → Vercel auto-deploys)
-5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to and Buffer drafts for LinkedIn and Substack
+5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to, a Bluesky post, and Buffer drafts for LinkedIn and Substack
    - A Slack reminder lists the manual steps: review the Buffer drafts, republish flagship essays as a LinkedIn Newsletter issue, share on Reddit by hand
 
 ### Cross-posting setup
 
-Each platform is skipped when its secret isn't set, and one failing doesn't block the others. Set `crosspost: false` in a post's frontmatter to skip it everywhere. To retry a post, run the **Cross-post new posts** workflow by hand (Actions → Run workflow) with the post's path, and pick only the platform that failed (the others would get a duplicate). Image paths like `/images/...` are turned into full site URLs before sending (`scripts/site-url.js`).
+Each platform is skipped when its secret isn't set, and one failing doesn't block the others. Set `crosspost: false` in a post's frontmatter to skip it everywhere. To skip one Buffer network, set it to false, e.g. `linkedin: false` for a post you already shared on LinkedIn before blogging it (the Substack draft still goes out). To retry a post, run the **Cross-post new posts** workflow by hand (Actions → Run workflow) with the post's path, and pick only the platform that failed (the others would get a duplicate). Image paths like `/images/...` are turned into full site URLs before sending (`scripts/site-url.js`).
 
 **dev.to**
 - Secret: `DEVTO_API_KEY` (dev.to → Settings → Extensions → DEV Community API Keys)
 - Script: `scripts/crosspost-devto.js` — strips MDX syntax, sets canonical URL, maps tags
+
+**Bluesky**
+- Secret: `BLUESKY_APP_PASSWORD` (bsky.app → Settings → Privacy and security → App passwords). Optional variable `BLUESKY_HANDLE` (default `francescoronel.bsky.social`)
+- Script: `scripts/crosspost-bluesky.js` — waits for the post to go live, then posts the intro (`social:` or the excerpt) plus the full post URL with a link card and the featured image as its thumbnail. Posts right away, no draft step, so its replies show under the blog post
+- Preview without posting: `node scripts/crosspost-bluesky.js content/posts/<slug>.mdx --dry-run`
 
 **LinkedIn and Substack (via Buffer)**
 - Secret: `BUFFER_API_KEY` (publish.buffer.com/settings/api); connect the channels in Buffer once
@@ -263,15 +350,19 @@ Repo skills don't load in Claude Code Project threads, so their key rules also l
 
 ## Design Tokens 🎨
 
-Colors follow a **teal/charcoal + linen/brick red** palette defined in `app/globals.css` under `@theme` (Frances Coronel Design System). `/design-system` shows every token:
+Colors follow a **teal/charcoal + linen/brick red** palette (Frances Coronel Design System). `design-tokens/tokens.json` is the single source of truth for every color (the light palette and the `.dark` graphite palette), font, spacing and radius token. `npm run tokens` generates the `@theme`, `:root` and `.dark` variables in `app/globals.css` between the `BEGIN GENERATED TOKENS` / `END GENERATED TOKENS` comments, and `/design-system` reads its swatches from the same file.
+
+**Rule:** any color, font, spacing or radius change goes through `design-tokens/tokens.json` and `npm run tokens`, never by editing the values in `app/globals.css` directly. `app/design-system/tokens.test.ts` fails CI when the two disagree or a token variable is defined outside the generated block. `npm run tokens -- --check` runs the same comparison without writing.
+
+What the tokens are for:
 - `navy-50` through `navy-950` — teal-charcoal ramp for text, backgrounds, and dark surfaces
 - `horchata-50` through `horchata-500` — linen/warm neutral ramp for warm backgrounds and borders
 - `horchata-600` through `horchata-950` — one brick red hue for accent, links, and CTAs
 - Accent (links, labels, CTAs): `horchata-700` / `accent` (#9e2b25, brick red). Primary buttons are `bg-horchata-700` with white text
-- Dark-mode accent: `accent-light` (#f0b0a8, brick tint) — the brick ramp (`horchata-600`+) fails WCAG AA on every navy surface, so any `text-horchata-600`–`900` needs a dark override: `dark:text-accent-light` for red labels, `dark:text-horchata-400` for links. Dark-mode primary buttons are `dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale`
+- Dark-mode accent: `accent-light` (#f0b0a8 brick tint in light mode; `.dark` turns it into brick red #e5534b) — the brick ramp (`horchata-600`+) fails WCAG AA on every navy surface, so any `text-horchata-600`–`900` needs a dark override: `dark:text-accent-light` for red labels, `dark:text-horchata-400` for links. Dark-mode primary buttons are `dark:bg-accent-light dark:text-navy-950 dark:hover:bg-accent-pale`
 - Light mode bg: `horchata-50` (#f9f5f3), warm section bg: `horchata-100` (#f0ebe9)
-- Dark mode bg: `navy-900` (#253137, dark teal/charcoal)
-- Primary ink: `navy-900` (#253137)
+- Dark mode bg: graphite `#0f1012`. `.dark` remaps `navy-300` through `navy-950` to a graphite ramp (page `navy-900` #0f1012, cards `navy-800` #18191c, alternating sections `navy-950` #08090a, borders `navy-700` #26282c) and `horchata-100` through `500` to neutral grays for text
+- Primary ink (light mode): `navy-900` (#253137, teal charcoal). Dark mode ink is `horchata-100` (#f4f5f6)
 - **Semantic tokens** flip with the theme on their own, so they need no `dark:` pair: `surface`, `surface-muted`, `surface-raised`, `ink`, `ink-muted`, `line`, `brand`, `brand-fill`, `on-brand` (e.g. `bg-surface-raised text-ink border-line`). Prefer them in new code; older code still uses the raw ramps with `dark:` pairs
 - **Status colors** also flip on their own: `success` (green), `info` (teal), `warning` (ochre), `danger` (brick), each with a `-soft` background (`bg-success-soft text-success`). They are also the three category hues (open source, hackathon, podcast). Don't use Tailwind's stock green, blue, purple or red
 
@@ -298,18 +389,18 @@ main();
 "
 ```
 
-**Social media graphics (for Buffer posts):** `POST /api/social-upload` stores an image in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
+**Social media graphics and clips (for Buffer posts):** `POST /api/social-upload` stores an image or short video in the `social/` folder and returns its public Blob URL, so a Claude session never needs the Blob token. Pass that URL to Buffer as the post's image asset.
 
 ```bash
 curl -sS -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" -H "x-upload-token: $SOCIAL_UPLOAD_TOKEN" --data-binary @my-graphic.png
 ```
 
 - Response: `{ "url": "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/social/<date>-my-graphic-<suffix>.png", ... }`
-- PNG, JPEG, GIF or WebP only (checked from the file's bytes), 4 MB at most, so no video
+- PNG, JPEG, GIF, WebP, MP4, MOV or WebM (checked from the file's bytes), 4 MB at most, since Vercel rejects bigger request bodies. Re-encode a clip to fit first, for example `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -b:v 2M -maxrate 2.2M -bufsize 4M -c:a aac -b:a 96k -movflags +faststart out.mp4` (about 15 seconds at 1080p)
 - Needs `SOCIAL_UPLOAD_TOKEN` in the Vercel project's env. In a Claude Code cloud session the token is a network secret for `francescoronel.com` that the proxy adds as the `x-upload-token` header; send any placeholder value for it and never ask for the real one in chat
 - On a local machine, read the token from a private file (`-H "x-upload-token: $(cat ~/.social-upload-token)"`) and have Frances run the command. Don't route it through the clipboard, since copying the next command replaces it
 - Blob token: the route uses `IMAGES_BLOB_READ_WRITE_TOKEN` first and falls back to `BLOB_READ_WRITE_TOKEN`. The `francescoronel-images` store is connected to the Vercel project with the `IMAGES` prefix, so Vercel keeps the prefixed one current. The project's unprefixed `BLOB_READ_WRITE_TOKEN` was left over from the store deleted in the blob migration, so don't rely on it in new server code
-- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
+- Errors: `503` means `SOCIAL_UPLOAD_TOKEN` or the Blob token is missing from the deployment, `401` a wrong or missing `x-upload-token`, `413` over 4 MB, `415` not an image or video, `502` the Blob upload itself failed (read the cause with `vercel logs --environment production --scope latina-dev -q social-upload`)
 - Code: `app/api/social-upload/route.ts`
 
 Setting or rotating `SOCIAL_UPLOAD_TOKEN` (Vercel team `latina-dev`, project `francescoronel`; run `vercel link` once per checkout). Vercel hides a Secret after saving, so keep the value in the file until it's also saved as the cloud network secret or in a password manager:
@@ -385,3 +476,21 @@ Pages must alternate between light and dark section backgrounds.
 Pattern: PageHeader(light) → dark → light → dark → NewsletterCTA → ConnectCTA(light) → Footer nav(dark)
 
 When adding a new section, check what the section before it is and apply the opposite bg. Use `sectionClassName` prop on shared components (like `TestimonialsPreview`) to override their default bg when needed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
