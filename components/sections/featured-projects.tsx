@@ -35,9 +35,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-coach-hd-0M8KOxX8XPZrev80y0lmVxccS53wtr.png",
-    imageAlt: 'Madrina in Slack answering "What should I do this week to strengthen my Staff case?"',
-    imagePosition: "top",
+    image: "/images/projects/madrina-cover.jpg",
+    imageAlt: "Madrina cover: a Slack chat where Madrina answers a question about a Staff promotion with one next step, plus its features: weekly check-ins, brag doc, glue work flags and gaps to Staff",
+    imagePosition: "center",
   },
   {
     kind: "Open source",

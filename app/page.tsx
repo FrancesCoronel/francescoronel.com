@@ -80,7 +80,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[var(--container-max)] px-6">
             <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <SectionHeader label="Essays" title="AI is fertilizer. I help teams learn to prune. 🌳" />
+                <SectionHeader label="Essays" title="How Teams Adopt AI Agents 🌳" />
               </div>
               <div className="flex gap-4">
                 <Link

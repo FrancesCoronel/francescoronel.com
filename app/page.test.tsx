@@ -68,7 +68,7 @@ describe("app/page (home)", () => {
 
   it("renders every section from real content", async () => {
     const html = await render();
-    expect(html).toContain("AI is fertilizer. I help teams learn to prune. 🌳");
+    expect(html).toContain("How Teams Adopt AI Agents 🌳");
     expect(html).toContain('href="/posts/ai-is-fertilizer-learn-to-prune"');
     expect(html).toContain('href="/essays"');
     expect(html).toContain("Experience 💼");
@@ -119,7 +119,7 @@ describe("app/page (home)", () => {
     vi.mocked(content.getAwards).mockReturnValue(Array(1500).fill(content.getAwards()[0]));
     vi.mocked(content.getTestimonials).mockReturnValue([]);
     const html = await render();
-    expect(html).not.toContain("AI is fertilizer. I help teams learn to prune.");
+    expect(html).not.toContain("How Teams Adopt AI Agents");
     expect(html).not.toContain("View all positions");
     expect(html).toContain("Impact at a Glance 📊");
     expect(html).toMatch(/>0\+<\/p><p[^>]*>Blog posts/);
