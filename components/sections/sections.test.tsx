@@ -21,10 +21,10 @@ import { TimelineSection } from "./timeline-section";
 afterEach(cleanup);
 
 describe("ActionCards", () => {
-  it("renders the four default cards linking to the main pages", () => {
+  it("renders the speaking and coaching cards, since essays and the newsletter have their own sections", () => {
     render(<ActionCards />);
     const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/mentoring", "/#newsletter"]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/speaking?ref=home#invite", "/mentoring"]);
     expect(screen.queryByText("Book a 1:1 session with me")).not.toBeInTheDocument();
   });
 
@@ -157,10 +157,13 @@ describe("ConnectCTA", () => {
 describe("CredentialsMarquee", () => {
   it("renders the credential links twice for a seamless loop", () => {
     render(<CredentialsMarquee />);
-    const slack = screen.getAllByRole("link", { name: "Agentic SDLC @ Slack" });
-    expect(slack).toHaveLength(2);
-    expect(slack[0]).toHaveAttribute("href", "/experience/senior-software-engineer-agentic-sdlc");
-    expect(screen.getAllByRole("link")).toHaveLength(16);
+    const speaker = screen.getAllByRole("link", { name: "GitHub Universe Speaker" });
+    expect(speaker).toHaveLength(2);
+    expect(speaker[0]).toHaveAttribute("href", "/speaking");
+    expect(screen.getAllByRole("link")).toHaveLength(12);
+    // The hero already says these, so the marquee doesn't repeat them
+    expect(screen.queryByRole("link", { name: "Agentic SDLC @ Slack" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Peruvian-American" })).not.toBeInTheDocument();
   });
 });
 
@@ -173,8 +176,8 @@ describe("Hero", () => {
       screen.getByText((_, el) => el?.tagName === "P" && el.textContent?.startsWith("Proud Peruvian-American") === true),
     ).toBeInTheDocument();
     expect(screen.getByAltText("Frances Coronel")).toBeInTheDocument();
-    // 4 action cards plus the phone-only Book a call and Invite me buttons
-    expect(screen.getAllByRole("link")).toHaveLength(6);
+    // 2 action cards (desktop) plus the phone-only Book a call and Invite me buttons
+    expect(screen.getAllByRole("link")).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Book a call" })).toHaveAttribute("href", "/mentoring#book");
     expect(screen.getByRole("link", { name: "Invite me to speak" })).toHaveAttribute("href", "/speaking?ref=home_hero#invite");
   });

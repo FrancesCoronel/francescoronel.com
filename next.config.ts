@@ -390,6 +390,18 @@ const nextConfig: NextConfig = {
       { source: "/tags/fvcproductions", destination: "/about", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
+      // PDFs that posts offered for download, restored under /files/ (must come before the catch-all below)
+      { source: "/wp-content/uploads/2018/09/HorizonsOne-ProgramOverview.pdf", destination: "/files/horizons-one-program-overview.pdf", permanent: true },
+      { source: "/wp-content/uploads/2018/09/Horizons_Immersive.pdf", destination: "/files/horizons-immersive.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms-Presenter-Notes.pdf", destination: "/files/web-forms-talk-presenter-notes.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf", destination: "/files/web-forms-talk-slides.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf", destination: "/files/cen-leadership-bootcamp-certificate.pdf", permanent: true },
+      { source: "/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf", destination: "/files/2021-01-21-asana-learning-talk.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf", destination: "/files/2020-09-24-conexion-y-cultura-con-asana.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf", destination: "/files/2021-07-16-aspen-acceptance-letter.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf", destination: "/files/2021-09-18-aspen-seminar-antigone-screenplay.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf", destination: "/files/fuego-erg-best-practices.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf", destination: "/files/techqueria-overview-for-signifyd.pdf", permanent: true },
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
       {
         source: "/wp-content/:path*",
@@ -606,6 +618,8 @@ const nextConfig: NextConfig = {
       // ── Missing organization redirects ───────────────────
       { source: "/organizations/apprenticeships-me", destination: "/posts/apprenticeships-me", permanent: true },
       { source: "/organizations/onramp", destination: "/mentoring", permanent: true },
+      // Old post-booking page; cal.com can only redirect there on a Team plan
+      { source: "/mentoring/thank-you", destination: "/mentoring", permanent: true },
       // orgs that were on Webflow but have no page here
       { source: "/organizations/wellfound", destination: "/organizations", permanent: true },
       { source: "/organizations/chenmed", destination: "/organizations", permanent: true },

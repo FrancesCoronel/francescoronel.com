@@ -1,0 +1,54 @@
+---
+title: "Community Mate: A Participatory Budgeting Prototype"
+slug: community-mate
+date: "2023-08-22"
+excerpt: "A prototype from 2023 where neighbors submit, discuss and upvote budget requests, with an AI-written expert comment on each new request."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/community-mate/architecture-UBM9d0XhNr8xretYbxwnbPYuDmVh65.png"
+categories:
+  - portfolio
+tags:
+  - ai
+  - react
+  - typescript
+organizations: []
+skills:
+  - next
+  - react
+  - typescript
+  - tailwind
+  - vercel
+type: project
+tagline: Participatory budgeting prototype with AI-written expert comments
+projectCategory: side-project
+startDate: "2023-08-22"
+endDate: "2023-08-24"
+status: archived
+github: FrancesCoronel/community-mate
+emoji: 🗳️
+highlights:
+  - Built as a quick prototype in August 2023
+  - Submit, discuss and upvote community budget requests
+  - OpenAI writes an expert comment on every new request
+  - Next.js, Tailwind CSS and Supabase for auth and data
+---
+
+## Overview
+
+I built this prototype in August 2023 around participatory budgeting: community members suggest how a budget should be spent, talk it through, and upvote the requests they care about most, so the most supported ones rise to the top as project proposals.
+
+I called it Community Mate.
+
+![Community Mate sign in screen: Empower Your Voice in Budgeting](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/community-mate/login-oLstXcgdUgboWW51w2KifFexp8ielZ.png)
+
+## Features
+
+- Sign up and sign in, with Supabase handling auth and storing requests, comments and users.
+- Submit a budget request, then upvote and discuss other people's requests.
+- A detail page for each request with threaded comments.
+- An AI-generated expert comment on each new request, using OpenAI, so every idea gets a thoughtful first reply instead of silence.
+
+![System architecture: the app lists, creates, discusses and prioritizes requests, stores data in Supabase and calls OpenAI for the expert comment](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/community-mate/architecture-UBM9d0XhNr8xretYbxwnbPYuDmVh65.png)
+
+## Tradeoffs
+
+It was a prototype on a deadline, so I left out automated tests and Storybook docs, and the AI comment was only partly finished when time ran out. Even then, it was an early look at something I care about now: using AI to make sure people get a useful answer quickly.

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllPosts } from "./content";
-import { getAllTalks, getTalk, mdxToPlainText, parseTalk, splitNotes, splitSlides } from "./talks";
+import { getAllTalks, getTalk, getTalksForPost, mdxToPlainText, parseTalk, slideTextParts, splitNotes, splitSlides } from "./talks";
 
 const deck = (body = "") => `---
 title: "Demo"
@@ -69,6 +69,7 @@ describe("splitNotes", () => {
 
   it("leaves slides without notes, and Notes: inside code, alone", () => {
     expect(splitNotes("# Hi")).toEqual({ mdx: "# Hi" });
+    expect(splitNotes("# Hi\nNotes:")).toEqual({ mdx: "# Hi" });
     expect(splitNotes("```yaml\nnotes: x\n```")).toEqual({ mdx: "```yaml\nnotes: x\n```" });
   });
 
@@ -119,5 +120,33 @@ describe("talk files", () => {
       if (s.image?.startsWith("/")) expect(fs.existsSync(path.join(process.cwd(), "public", s.image))).toBe(true);
       else if (s.image) expect(s.image).toMatch(/^https:\/\/gzqhczl3ehdy3foa\.public\.blob\.vercel-storage\.com\//);
     }
+  });
+});
+
+describe("getTalksForPost", () => {
+  it("finds the decks that name a post", () => {
+    expect(getTalksForPost("typescript-101").map((t) => t.slug)).toContain("typescript-101");
+    expect(getTalksForPost("no-such-post")).toEqual([]);
+  });
+});
+
+describe("slideTextParts", () => {
+  it("turns URLs and bare domains into links and leaves the rest as text", () => {
+    expect(slideTextParts("See typescriptlang.org/play.")).toEqual([
+      { text: "See " },
+      { text: "typescriptlang.org/play", href: "https://typescriptlang.org/play" },
+      { text: "." },
+    ]);
+    expect(slideTextParts("1. Logo: https://example.com/a (thanks)")).toEqual([
+      { text: "1. Logo: " },
+      { text: "https://example.com/a", href: "https://example.com/a" },
+      { text: " (thanks)" },
+    ]);
+    expect(slideTextParts("No links here")).toEqual([{ text: "No links here" }]);
+    expect(slideTextParts("https://a.com https://b.org")).toEqual([
+      { text: "https://a.com", href: "https://a.com" },
+      { text: " " },
+      { text: "https://b.org", href: "https://b.org" },
+    ]);
   });
 });
