@@ -2,7 +2,13 @@
 import "@testing-library/jest-dom/vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { openSlideSync } from "@/lib/slide-sync";
 import { SlideViewer, slideFromHash, type ViewerSlide } from "./slide-viewer";
+
+vi.mock("@/lib/slide-sync", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/slide-sync")>();
+  return { ...actual, openSlideSync: vi.fn(() => ({ go: vi.fn(), close: vi.fn() })) };
+});
 
 const slides: ViewerSlide[] = [
   { number: 1, image: "/images/talks/demo/01.webp", alt: "Slide 1: Hello" },
@@ -164,5 +170,48 @@ describe("SlideViewer details", () => {
     fireEvent.pointerDown(stage, { clientX: 300 });
     fireEvent.pointerUp(stage, { clientX: 100 });
     expect(current()).toBe("3 of 3");
+  });
+});
+
+describe("SlideViewer presenter view", () => {
+  const sync = () => vi.mocked(openSlideSync).mock.results.at(-1)!.value as { go: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn> };
+
+  it("has no presenter view without a slug", () => {
+    vi.mocked(openSlideSync).mockClear();
+    render(<SlideViewer title="Demo" slides={slides} />);
+    fireEvent.keyDown(window, { key: "p" });
+    expect(screen.queryByRole("button", { name: "Open presenter view" })).toBeNull();
+    expect(openSlideSync).not.toHaveBeenCalled();
+  });
+
+  it("opens the presenter view on the current slide with the button or P", () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    render(<SlideViewer title="Demo" slides={slides} slug="demo" />);
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open presenter view" }));
+    expect(open).toHaveBeenLastCalledWith("/talks/demo/presenter#slide-2", "presenter-demo", "popup,width=1280,height=800");
+    fireEvent.keyDown(window, { key: "P" });
+    expect(open).toHaveBeenCalledTimes(2);
+  });
+
+  it("tells the presenter view when it moves, and follows it", () => {
+    render(<SlideViewer title="Demo" slides={slides} slug="demo" />);
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(sync().go).toHaveBeenLastCalledWith(1);
+    act(() => {
+      history.replaceState(null, "", "#slide-3");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(sync().go).toHaveBeenLastCalledWith(2);
+
+    const follow = vi.mocked(openSlideSync).mock.calls.at(-1)![1];
+    const where = vi.mocked(openSlideSync).mock.calls.at(-1)![2];
+    act(() => follow(0));
+    expect(current()).toBe("1 of 3");
+    expect(location.hash).toBe("");
+    expect(where()).toBe(0);
+    expect(sync().go).toHaveBeenCalledTimes(2);
+    cleanup();
+    expect(sync().close).toHaveBeenCalled();
   });
 });

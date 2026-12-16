@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { canOptimize, cn } from "@/lib/utils";
+import { openSlideSync, type SlideSync } from "@/lib/slide-sync";
 
 export interface ViewerSlide {
   number: number;
@@ -17,6 +18,8 @@ export interface ViewerSlide {
 interface SlideViewerProps {
   title: string;
   slides: ViewerSlide[];
+  /** The deck's slug: turns on the presenter view, which follows this player from another window */
+  slug?: string;
 }
 
 /** `#slide-3` in the URL opens (and links to) the third slide. */
@@ -30,7 +33,7 @@ export function slideFromHash(hash: string, count: number): number | null {
 /** Swipes shorter than this (px) count as taps. */
 const SWIPE_MIN = 40;
 
-function SlidePicture({ image, alt, priority }: { image: string; alt: string; priority?: boolean }) {
+export function SlidePicture({ image, alt, priority }: { image: string; alt: string; priority?: boolean }) {
   return canOptimize(image) ? (
     <Image
       src={image}
@@ -52,29 +55,58 @@ function SlidePicture({ image, alt, priority }: { image: string; alt: string; pr
  * arrow keys, swipes and taps to move, a full screen mode for presenting, and
  * the slide number in the URL so any slide can be linked.
  */
-export function SlideViewer({ title, slides }: SlideViewerProps) {
+export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
   const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
+  const sync = useRef<SlideSync | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<number | null>(null);
   const swiped = useRef(false);
   const count = slides.length;
 
-  const go = useCallback(
+  const show = useCallback(
     (next: number) => {
       const clamped = Math.max(0, Math.min(count - 1, next));
+      indexRef.current = clamped;
       setIndex(clamped);
       history.replaceState(null, "", clamped === 0 ? location.pathname + location.search : `#slide-${clamped + 1}`);
+      return clamped;
     },
     [count],
   );
+
+  const go = useCallback(
+    (next: number) => {
+      const shown = show(next);
+      sync.current?.go(shown);
+    },
+    [show],
+  );
+
+  // Follow the presenter view when it moves, and tell it where we are when it opens
+  useEffect(() => {
+    if (!slug) return;
+    sync.current = openSlideSync(slug, show, () => indexRef.current);
+    return () => {
+      sync.current?.close();
+      sync.current = null;
+    };
+  }, [slug, show]);
+
+  function openPresenter() {
+    if (!slug) return;
+    window.open(`/talks/${slug}/presenter#slide-${indexRef.current + 1}`, `presenter-${slug}`, "popup,width=1280,height=800");
+  }
 
   // Open the slide named in the URL, and follow links to other slides on the page
   useEffect(() => {
     const fromHash = (scroll: boolean) => {
       const n = slideFromHash(location.hash, count);
       if (n === null) return;
+      indexRef.current = n;
       setIndex(n);
+      if (scroll) sync.current?.go(n);
       if (scroll) rootRef.current!.scrollIntoView({ behavior: "smooth", block: "center" });
     };
     fromHash(false);
@@ -99,6 +131,8 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
         go(count - 1);
       } else if (e.key.toLowerCase() === "f") {
         void toggleFullscreen();
+      } else if (e.key.toLowerCase() === "p" && slug) {
+        openPresenter();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -214,6 +248,17 @@ export function SlideViewer({ title, slides }: SlideViewerProps) {
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
           <div className="h-full rounded-full bg-brand-fill transition-[width] duration-200" style={{ width: `${progress}%` }} />
         </div>
+        {slug && !fullscreen && (
+          <button
+            type="button"
+            onClick={openPresenter}
+            aria-label="Open presenter view"
+            className="hidden h-11 items-center justify-center gap-2 rounded-full border border-line bg-surface-raised px-4 text-sm font-medium text-ink transition-colors hover:border-navy-400 md:flex"
+          >
+            <span aria-hidden>🗒️</span>
+            <span>Presenter</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => void toggleFullscreen()}
