@@ -58,7 +58,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* IndieWeb rel="me" for IndieLogin identity verification */}
         <link rel="me" href="https://github.com/FrancesCoronel" />

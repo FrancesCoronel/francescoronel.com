@@ -33,7 +33,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
 - Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
-- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob, a 50 to 200 character excerpt and a title of 70 characters or less
+- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, have a 50 to 200 character excerpt and a title of 70 characters or less, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
@@ -48,8 +48,8 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 ### Routing 🗺️
 
-- **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`, `/escape-rooms` (every escape room Frances has played, from `content/escape-rooms.json`; add a room there)
-- **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
+- **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`, `/talks` (every slide deck), `/escape-rooms` (every escape room Frances has played, from `content/escape-rooms.json`; add a room there)
+- **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`, `/talks/[slug]` (a slide deck, see Slides)
 - **Route handlers**: `/feed` (RSS with the full text of the 50 newest posts, rendered by `lib/feed-html.ts` with absolute image and link URLs), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/posts/<slug>.md` (any post as Markdown: `app/posts-md/[slug]/route.ts` via a rewrite in `next.config.ts`, built by `lib/post-markdown.ts`, advertised on each post with `<link rel="alternate" type="text/markdown">`), `/llms-full.txt` (every essay in full as one Markdown file, same builder), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions` (past mentoring bookings from the Cal.com v2 API, first name and last initial only and no booking notes, merged into the saved history in `content/mentoring-sessions.json` on `/mentoring` and `/mentoring/sessions`; needs `CAL_COM_API_KEY`. Cal.com's `status` filter only takes `upcoming`, `recurring`, `past`, `cancelled` or `unconfirmed`. `.github/workflows/mentoring-sessions-live.yml` runs `e2e/mentoring-sessions-live.spec.ts` against the live site daily, with `playwright.mentoring.config.ts`), `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
@@ -91,6 +91,18 @@ Article posts end with a "Join the Conversation" section (`components/ui/post-di
 The section stays hidden until there is at least one reply or share, even when the buttons have somewhere to go. Once there is, a "💬 N replies" link next to the date at the top of the post jumps down to it (`#discussion`, `DiscussionJumpLink`). Commenters show by first name only (the first word of their Bluesky display name, or of their handle when they have none), linking to their Bluesky profile, with their Bluesky avatar. The API never returns full names. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
+
+### Slides 🎞️
+
+Talk decks live at `/talks/<slug>`, one file each in `content/talks/<slug>.mdx` (`lib/talks.ts`). The player (`components/ui/slide-viewer.tsx`) shows one 16:9 slide at a time: buttons, arrow keys, a tap or a swipe to move, F or the Present button for full screen, and `#slide-N` in the URL for any slide. Under it, "All slides" lists every slide's picture and text, so search engines, Pagefind and screen readers get the words.
+
+A deck holds two kinds of slides, which can mix:
+- **Imported slides** (Keynote, Google Slides, Speaker Deck, SlideShare, Scribd): export or download the deck as a PDF, then `npm run deck:import -- deck.pdf --slug <slug> --title "<title>" --date YYYY-MM-DD [--event "<event>"] [--post <post-slug>] [--original <url>]`. It writes one WebP per page to `public/images/talks/<slug>/` and the deck's `slides:` frontmatter with each page's text (`scripts/import-deck.mjs`, needs poppler). Add `notes:` to any slide by hand; running the import again keeps them. On a branch push, `upload-post-images.yml` moves the pictures to Vercel Blob like post images
+- **HTML slides**: MDX in the file's body, one slide per block separated by a line with only `---`. They come after the imported slides
+
+A deck's `post:` links both ways: the deck page gets a "Read the write-up" button and the post gets "View the slides" under its excerpt. URLs and bare domains in slide text and notes show as links (`slideTextParts()` in `lib/talks.ts`); fix dead or renamed links in the text by hand after an import.
+
+`lib/talks.test.ts` fails when a deck names a post that doesn't exist or a picture that isn't there.
 
 ### Code Blocks 🧑🏽‍💻
 
@@ -218,6 +230,7 @@ Rules for eggs, old and new:
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
+| `content/talks/` | Slide decks shown at `/talks/<slug>` (see Slides) |
 | `content/llms.md` | Hand-written part of `/llms.txt` (bio, flagship posts, offers, links); keep the `<!-- recent-writing -->` marker |
 | `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
 | `public/` | Static assets and fonts |
@@ -264,6 +277,7 @@ npm run start            # serve production build
 npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
+npm run deck:import      # turn a slide deck PDF into /talks/<slug> (see Slides)
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
 npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
