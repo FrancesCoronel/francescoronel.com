@@ -48,6 +48,7 @@ export default async function TagPage({ params }: PageProps) {
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
     cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
 

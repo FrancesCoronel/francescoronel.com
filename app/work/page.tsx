@@ -37,6 +37,7 @@ export default async function ProjectsPage() {
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
     cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
   const { categoryImages } = getCategoryMaps();

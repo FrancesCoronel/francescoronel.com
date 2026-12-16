@@ -24,6 +24,7 @@ export default function PostsListingPage() {
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
     cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
   const categories = getCategories();

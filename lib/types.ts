@@ -8,6 +8,8 @@ export interface BlogPost {
   featuredImage: string;
   /** Emoji shown as a textless tile on cards instead of the featured image (lib/card-emoji.ts) */
   cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];
@@ -36,6 +38,8 @@ export interface BlogPostFrontmatter {
   featuredImage: string;
   /** Emoji for the card tile when the featured image isn't a photo, e.g. "🔔" */
   cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];

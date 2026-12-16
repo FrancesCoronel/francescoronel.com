@@ -59,6 +59,22 @@ describe("BlogCard", () => {
     expect(container.querySelector('[data-emoji-tile="🔔"]')).toBeInTheDocument();
   });
 
+  it("shows the card image from the post instead of the featured image", () => {
+    const { container } = render(
+      <BlogCard
+        post={{
+          ...post,
+          featuredImage: "https://cdn.prod.website-files.com/flyer.jpg",
+          cardImage: "https://cdn.prod.website-files.com/photo.jpg",
+        }}
+      />
+    );
+    const src = decodeURIComponent(screen.getByAltText("Hello World").getAttribute("src") ?? "");
+    expect(src).toContain("photo.jpg");
+    expect(src).not.toContain("flyer.jpg");
+    expect(container.querySelector("[data-emoji-tile]")).toBeNull();
+  });
+
   it("falls back to a lazy img for other hosts", () => {
     render(<BlogCard post={{ ...post, featuredImage: "https://example.com/a.jpg" }} />);
     const img = screen.getByAltText("Hello World");

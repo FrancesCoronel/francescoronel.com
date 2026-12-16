@@ -24,12 +24,16 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
         className="absolute inset-0 z-10"
         aria-label={post.title}
       />
-      {post.cardEmoji ? (
+      {post.cardEmoji && !post.cardImage ? (
         <div className="h-36 overflow-hidden sm:h-48">
           <EmojiTile emoji={post.cardEmoji} />
         </div>
-      ) : post.featuredImage && (() => {
-        const imgSrc = post.featuredImage;
+      ) : (post.cardImage || post.featuredImage) && (() => {
+        // cardImage is a photo or low-text picture from the post body; featuredImage
+        // stays the post's hero and share image
+        const imgSrc = (post.cardImage || post.featuredImage)!;
+        // Card images are often portraits; keep faces in frame
+        const position = post.cardImage ? "object-[50%_25%]" : "";
         return (
           <div className="overflow-hidden">
             {canOptimize(imgSrc) ? (
@@ -42,7 +46,7 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
                 // (container 1200px minus padding and gaps). Without this, every card
                 // fetched the 1200px 2x image.
                 sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, calc(100vw - 48px)"
-                className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
+                className={`h-36 w-full object-cover ${position} transition-transform duration-300 group-hover:scale-105 sm:h-48`}
               />
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -51,7 +55,7 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
                 alt={post.title}
                 loading="lazy"
                 decoding="async"
-                className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
+                className={`h-36 w-full object-cover ${position} transition-transform duration-300 group-hover:scale-105 sm:h-48`}
               />
             )}
           </div>

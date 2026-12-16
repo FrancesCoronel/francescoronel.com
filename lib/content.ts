@@ -69,6 +69,7 @@ export function getBlogPost(slug: string, { includeDrafts = false } = {}): Post 
     excerpt: frontmatter.excerpt || content.replace(/^---[\s\S]*?---\n/, "").replace(/[#*`>_[\]()!|]/g, "").replace(/\s+/g, " ").trim().slice(0, 160) || "",
     featuredImage: frontmatter.featuredImage || frontmatter.logo || "",
     ...(frontmatter.cardEmoji ? { cardEmoji: String(frontmatter.cardEmoji) } : {}),
+    ...(frontmatter.cardImage ? { cardImage: String(frontmatter.cardImage) } : {}),
     categories: frontmatter.categories || [],
     tags: frontmatter.tags || [],
     organizations: frontmatter.organizations || [],
