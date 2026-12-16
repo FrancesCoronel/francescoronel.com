@@ -177,6 +177,17 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a 50 to 200 character excerpt for cards, search results and share previews", () => {
+    expect(
+      failures(posts, ({ data }) => {
+        const excerpt = String(data.excerpt ?? "").trim();
+        return excerpt.length < 50 || excerpt.length > 200
+          ? [`excerpt is ${excerpt.length} characters; write one or two sentences (50 to 200) from the post`]
+          : [];
+      })
+    ).toEqual([]);
+  });
+
   it("links only to posts that exist", () => {
     // Inline links, href attributes, reference definitions ([x]: /posts/...) and <autolinks>
     const link = /(?:\]\(\s*<?|href=["']|^\s*\[[^\]]+\]:\s*<?|<)(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s>]|$)/gm;
@@ -302,15 +313,6 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
           ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)].map((m) => m[0].match(/src=["{]+([^"'}]+)/)?.[1] ?? ""),
         ];
         return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
-      })
-    ).toEqual([]);
-  });
-
-  it("has a 50 to 200 character excerpt", () => {
-    expect(
-      failures(newPosts, ({ data }) => {
-        const excerpt = String(data.excerpt ?? "").trim();
-        return excerpt.length < 50 || excerpt.length > 200 ? [`excerpt is ${excerpt.length} characters`] : [];
       })
     ).toEqual([]);
   });
