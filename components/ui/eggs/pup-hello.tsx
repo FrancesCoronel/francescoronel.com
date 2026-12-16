@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggClose } from "./egg-close";
+import motion from "./egg-motion.module.css";
 import { EggStatus } from "./egg-status";
 import styles from "./pup-hello.module.css";
+import { useEggDismiss } from "./use-egg-dismiss";
 
 const HIDE_MS = 4000;
 
@@ -13,7 +16,8 @@ const HIDE_MS = 4000;
  * the sticker of Luna and Sueño sitting together and a heart. Pressing again
  * while they're showing boops them, and the status line counts the boops. The
  * sticker only loads on the first press, so the card waits for it before it
- * rises. The pups are decorative; a polite status line says hi.
+ * rises. The pups are decorative; a polite status line says hi. The card
+ * slides away by itself, or sooner on Escape, the ✕ or a tap elsewhere.
  */
 export function PupHello({
   children,
@@ -30,24 +34,29 @@ export function PupHello({
   const open = boops > 0;
   const [ready, setReady] = useState(false);
 
+  const button = useRef<HTMLButtonElement>(null);
   // Boops don't restart the timer, so the card always leaves HIDE_MS after it shows.
-  useEffect(() => {
-    if (!open || !ready) return;
-    const timer = window.setTimeout(() => {
+  const { leaving, close, stay } = useEggDismiss({
+    open,
+    onClose: () => {
       setBoops(0);
       setReady(false);
-    }, HIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [open, ready]);
+    },
+    hideAfterMs: HIDE_MS,
+    armed: ready,
+    trigger: button,
+  });
 
   return (
     <>
       <button
+        ref={button}
         type="button"
         aria-label={label}
         className={className}
         onClick={() => {
           if (!open) trackEvent("easter_egg", { name: "pup_hello", trigger });
+          stay();
           setBoops((n) => n + 1);
         }}
       >
@@ -58,9 +67,12 @@ export function PupHello({
       </EggStatus>
       {open && (
         <span
-          className={`${ready ? styles.card : styles.waiting} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-72 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 py-3 shadow-lg`}
+          className={`${ready ? styles.card : styles.waiting} ${leaving ? motion.sink : ""} fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-72 max-w-[calc(100vw-2rem)] flex-col items-center rounded-2xl border border-line bg-surface-raised px-5 py-3 shadow-lg`}
           data-testid="pup-hello"
+          data-egg-popup=""
+          onClick={close}
         >
+          <EggClose label="Close Luna and Sueño" close={close} />
           <span aria-hidden="true" className="relative block w-56 max-w-full">
             <Image
               key={boops}

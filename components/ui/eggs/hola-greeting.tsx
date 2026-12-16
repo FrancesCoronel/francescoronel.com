@@ -2,18 +2,29 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import motion from "./egg-motion.module.css";
 
 /**
  * Easter egg in the homepage headline: the 👋🏽 is a button that flips the
- * greeting between English and Spanish. The server renders the English one, so
- * nothing shifts on load.
+ * greeting between English and Spanish. Each press waves the hand and fades
+ * the new words in. The server renders the English one, so nothing shifts on
+ * load.
  */
 export function HolaGreeting() {
   const [spanish, setSpanish] = useState(false);
+  const [waves, setWaves] = useState(0);
 
   return (
     <>
-      {spanish ? <span lang="es">¡Hola, soy </span> : <>Hi, I&apos;m </>}
+      {spanish ? (
+        <span key="es" lang="es" className={motion.fadeIn}>
+          ¡Hola, soy{" "}
+        </span>
+      ) : (
+        <span key="en" className={waves ? motion.fadeIn : undefined}>
+          Hi, I&apos;m{" "}
+        </span>
+      )}
       <span className="whitespace-nowrap">
         Frances!{" "}
         <button
@@ -23,9 +34,12 @@ export function HolaGreeting() {
           onClick={() => {
             trackEvent("easter_egg", { name: "hola", trigger: "hero_wave" });
             setSpanish(!spanish);
+            setWaves(waves + 1);
           }}
         >
-          👋🏽
+          <span key={waves} className={waves ? motion.wave : undefined}>
+            👋🏽
+          </span>
         </button>
       </span>
     </>
