@@ -194,6 +194,8 @@ export interface Project {
   category: "open-source" | "podcast" | "hackathon" | "work-project" | "side-project";
   status?: "active" | "complete" | "abandoned" | "archived";
   github?: string;
+  /** Private repo (owner/name) tracked by scripts/sync-github-projects.js; never linked on the site */
+  repo?: string;
   blogSlug?: string;
   organization?: string;
 }
