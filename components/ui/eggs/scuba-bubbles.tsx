@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggClose } from "./egg-close";
+import motion from "./egg-motion.module.css";
 import { EggStatus } from "./egg-status";
 import styles from "./scuba-bubbles.module.css";
+import { useEggDismiss } from "./use-egg-dismiss";
 
 const SHOW_MS = 3600;
 const BUBBLES = 18;
@@ -13,7 +16,7 @@ const BUBBLES = 18;
  * "right now" chip, which passes its own children and label) is a button, and
  * pressing it sends bubbles up the screen. Decorative: the bubbles are hidden
  * from screen readers and from people who prefer reduced motion, who get only
- * the short message.
+ * the short message. Escape, the ✕ or a tap pops them early.
  */
 export function ScubaBubbles({
   children = "🤿",
@@ -27,16 +30,18 @@ export function ScubaBubbles({
   className?: string;
 }) {
   const [diving, setDiving] = useState(false);
-
-  useEffect(() => {
-    if (!diving) return;
-    const timer = window.setTimeout(() => setDiving(false), SHOW_MS);
-    return () => window.clearTimeout(timer);
-  }, [diving]);
+  const button = useRef<HTMLButtonElement>(null);
+  const { leaving, close } = useEggDismiss({
+    open: diving,
+    onClose: () => setDiving(false),
+    hideAfterMs: SHOW_MS,
+    trigger: button,
+  });
 
   return (
     <>
       <button
+        ref={button}
         type="button"
         aria-label={label}
         className={className}
@@ -50,7 +55,10 @@ export function ScubaBubbles({
       </button>
       <EggStatus>{diving && "Blub blub"}</EggStatus>
       {diving && (
-        <span className="pointer-events-none fixed inset-0 z-50 block overflow-hidden" data-testid="scuba-bubbles">
+        <span
+          className={`${leaving ? motion.fade : ""} pointer-events-none fixed inset-0 z-50 block overflow-hidden`}
+          data-testid="scuba-bubbles"
+        >
           <span aria-hidden="true">
             {Array.from({ length: BUBBLES }, (_, i) => {
               const size = 12 + ((i * 11) % 28);
@@ -71,10 +79,17 @@ export function ScubaBubbles({
             })}
           </span>
           <span
-            aria-hidden="true"
-            className={`${styles.message} absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg`}
+            data-egg-popup=""
+            onClick={close}
+            className="pointer-events-auto absolute bottom-24 left-1/2 -translate-x-1/2"
           >
-            Blub blub 🫧
+            <span
+              aria-hidden="true"
+              className={`${motion.pop} block whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg`}
+            >
+              Blub blub 🫧
+            </span>
+            <EggClose label="Pop the bubbles" close={close} />
           </span>
         </span>
       )}
