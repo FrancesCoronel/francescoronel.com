@@ -28,4 +28,17 @@ describe("AiWork", () => {
   it("uses the section class it is given", () => {
     expect(renderToStaticMarkup(<AiWork sectionClassName="py-16" />)).toContain('class="py-16"');
   });
+
+  it("falls back to a tile when a card has neither emoji nor image, and to empty alt text", () => {
+    const html = renderToStaticMarkup(
+      <AiWork
+        items={[
+          { kind: "A", title: "One", description: "d", href: "/posts/a" },
+          { kind: "B", title: "Two", description: "d", href: "/posts/b", image: "/b.jpg" },
+        ]}
+      />,
+    );
+    expect(html).toContain('data-emoji-tile="🤖"');
+    expect(html).toContain('alt=""');
+  });
 });

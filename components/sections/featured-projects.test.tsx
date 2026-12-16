@@ -48,4 +48,17 @@ describe("FeaturedProjects", () => {
     expect(html).toContain('data-emoji-tile="🦉"');
     expect(html).toContain("%2Fimages%2Femoji%2F1f989.webp");
   });
+
+  it("falls back to a tile when a card has neither emoji nor image, and to empty alt text", () => {
+    const html = renderToStaticMarkup(
+      <FeaturedProjects
+        items={[
+          { kind: "A", title: "One", description: "d", href: "/posts/a" },
+          { kind: "B", title: "Two", description: "d", href: "/posts/b", image: "/b.jpg" },
+        ]}
+      />,
+    );
+    expect(html).toContain('data-emoji-tile="🛠️"');
+    expect(html).toContain('alt=""');
+  });
 });
