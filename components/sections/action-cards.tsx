@@ -15,12 +15,6 @@ interface ActionCardsProps {
 
 const defaultCards: CtaCard[] = [
   {
-    label: "Essays",
-    description: "How companies adopt agentic AI, for everyone",
-    href: "/essays",
-    image: "/images/assets/newsletter-cta.webp",
-  },
-  {
     label: "Speaking",
     description: "Invite me to speak",
     href: inviteHref("home"),
@@ -31,12 +25,6 @@ const defaultCards: CtaCard[] = [
     description: "Coaching for women in tech",
     href: "/mentoring",
     image: "/images/assets/mentoring-cta.webp",
-  },
-  {
-    label: "Newsletter",
-    description: "Get new essays and talks in your inbox",
-    href: "/#newsletter",
-    image: "/images/assets/heart-chat-bubble.webp",
   },
 ];
 

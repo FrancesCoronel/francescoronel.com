@@ -138,5 +138,10 @@ describe("slideTextParts", () => {
       { text: " (thanks)" },
     ]);
     expect(slideTextParts("No links here")).toEqual([{ text: "No links here" }]);
+    expect(slideTextParts("https://a.com https://b.org")).toEqual([
+      { text: "https://a.com", href: "https://a.com" },
+      { text: " " },
+      { text: "https://b.org", href: "https://b.org" },
+    ]);
   });
 });
