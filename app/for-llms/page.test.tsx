@@ -39,9 +39,15 @@ describe("app/for-llms/page", () => {
     expect(html).toContain("Payment is collected on the booking page");
   });
 
-  it("lists every skill name", () => {
+  it("lists the grouped skills and leaves uncategorized ones out", () => {
     const html = renderToStaticMarkup(<ForLlmsPage />);
-    expect(html).toContain(`<p>${getSkills().map((s) => s.name).join(", ")}</p>`);
+    const ai = getSkills().filter((s) => s.category === "ai-engineering").map((s) => s.name.replace(/&/g, "&amp;"));
+    expect(html).toContain(`<strong>AI Engineering:</strong> ${ai.join(", ")}</li>`);
+    const section = html.slice(html.indexOf("<h2>Skills</h2>"), html.indexOf("<h2>Associated Organizations</h2>"));
+    const listed = [...section.matchAll(/<\/strong> ([^<]*)<\/li>/g)].flatMap((m) => m[1].split(", "));
+    for (const skill of getSkills().filter((s) => !s.category)) {
+      expect(listed).not.toContain(skill.name.replace(/&/g, "&amp;"));
+    }
   });
 
   it("lists every organization, most active first, with its page and description", () => {
