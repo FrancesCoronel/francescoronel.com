@@ -64,6 +64,7 @@ describe("splitNotes", () => {
 
   it("leaves slides without notes, and Notes: inside code, alone", () => {
     expect(splitNotes("# Hi")).toEqual({ mdx: "# Hi" });
+    expect(splitNotes("# Hi\nNotes:")).toEqual({ mdx: "# Hi" });
     expect(splitNotes("```yaml\nnotes: x\n```")).toEqual({ mdx: "```yaml\nnotes: x\n```" });
   });
 

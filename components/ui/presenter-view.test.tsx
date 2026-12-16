@@ -96,6 +96,9 @@ describe("PresenterView", () => {
     for (let i = 0; i < NOTE_SIZES.length; i++) fireEvent.click(screen.getByRole("button", { name: "Bigger notes" }));
     expect(notes).toHaveClass("text-4xl");
     expect(screen.getByRole("button", { name: "Bigger notes" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Smaller notes" }));
+    expect(notes).toHaveClass("text-3xl");
+    fireEvent.click(screen.getByRole("button", { name: "Bigger notes" }));
     expect(localStorage.getItem("presenter-note-size")).toBe(String(NOTE_SIZES.length - 1));
     cleanup();
 

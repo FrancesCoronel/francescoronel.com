@@ -94,9 +94,8 @@ export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
     };
   }, [slug, show]);
 
-  function openPresenter() {
-    if (!slug) return;
-    window.open(`/talks/${slug}/presenter#slide-${indexRef.current + 1}`, `presenter-${slug}`, "popup,width=1280,height=800");
+  function openPresenter(deck: string) {
+    window.open(`/talks/${deck}/presenter#slide-${indexRef.current + 1}`, `presenter-${deck}`, "popup,width=1280,height=800");
   }
 
   // Open the slide named in the URL, and follow links to other slides on the page
@@ -132,7 +131,7 @@ export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
       } else if (e.key.toLowerCase() === "f") {
         void toggleFullscreen();
       } else if (e.key.toLowerCase() === "p" && slug) {
-        openPresenter();
+        openPresenter(slug);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -251,7 +250,7 @@ export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
         {slug && !fullscreen && (
           <button
             type="button"
-            onClick={openPresenter}
+            onClick={() => openPresenter(slug)}
             aria-label="Open presenter view"
             className="hidden h-11 items-center justify-center gap-2 rounded-full border border-line bg-surface-raised px-4 text-sm font-medium text-ink transition-colors hover:border-navy-400 md:flex"
           >
