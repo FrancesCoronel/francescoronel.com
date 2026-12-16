@@ -102,6 +102,8 @@ A deck holds two kinds of slides, which can mix:
 
 **Presenter view** (`/talks/<slug>/presenter`, noindex, `components/ui/presenter-view.tsx`): the Presenter button or P on the player opens it in a new window, with the current and next slide, the speaker notes (A−/A+ sizes, remembered), a talk timer that starts on the first move, and the time of day. Put the player window full screen on the projector and keep the presenter view on the laptop: arrow keys, Space or a clicker in either window move both, through a `BroadcastChannel` (`lib/slide-sync.ts`), so both must be in the same browser.
 
+A deck's `post:` links both ways: the deck page gets a "Read the write-up" button and the post gets "View the slides" under its excerpt. URLs and bare domains in slide text and notes show as links (`slideTextParts()` in `lib/talks.ts`); fix dead or renamed links in the text by hand after an import.
+
 `lib/talks.test.ts` fails when a deck names a post that doesn't exist or a picture that isn't there.
 
 ### Code Blocks 🧑🏽‍💻
