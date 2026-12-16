@@ -102,6 +102,14 @@ describe("app/posts/[slug]/page", () => {
     expect(newest[0].date >= newest[19].date).toBe(true);
   });
 
+  it("links a talk's write-up to its slides", async () => {
+    const html = await render("typescript-101");
+    expect(html).toContain('href="/talks/typescript-101"');
+    expect(html).toContain("View the slides");
+    servePost(basePost);
+    expect(await render("synthetic-post")).not.toContain("View the slides");
+  });
+
   it("ends event recaps with an invite and other posts with the follow CTA", async () => {
     servePost({ ...basePost, slug: "synthetic-event", categories: ["events"] });
     expect(await render("synthetic-event")).toContain("Want Me at Your Event?");

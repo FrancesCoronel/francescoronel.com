@@ -30,7 +30,7 @@ const full: Talk = {
   originalUrl: "https://www.slideshare.net/demo/full",
   cover: "/images/talks/full/01.webp",
   slides: [
-    { number: 1, image: "/images/talks/full/01.webp", text: "Welcome\nto the deck", notes: "Say hi" },
+    { number: 1, image: "/images/talks/full/01.webp", text: "Welcome\nto the deck at example.com", notes: "Say hi\nMore at https://example.org" },
     { number: 2, image: "https://example.com/2.png", text: "" },
     { number: 3, text: "Thanks", mdx: "## Thanks **all**" },
     { number: 4, text: "Broken", mdx: "<Unclosed" },
@@ -73,7 +73,8 @@ describe("app/talks/[slug]/page", () => {
     expect(html).toContain("DemoConf · Oakland · May 1, 2024");
     expect(html).toContain('alt="Slide 1: Welcome"');
     expect(html).toContain("Say hi");
-    expect(html).toContain('<p class="font-semibold">Welcome</p><p class="break-words">to the deck</p>');
+    expect(html).toContain('<p class="font-semibold">Welcome</p><p class="break-words">to the deck at <a href="https://example.com"');
+    expect(html).toContain('<p class="break-words">More at <a href="https://example.org"');
     expect(html).toContain('src="https://example.com/2.png"');
     expect(html).toContain("All Slides 🗂️");
     expect(html).toContain('href="#slide-3"');

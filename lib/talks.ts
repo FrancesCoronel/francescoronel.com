@@ -147,3 +147,34 @@ export function getAllTalks(): Talk[] {
     .filter((t): t is Talk => t !== null)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
+
+/** Every deck whose `post:` is this post, newest first, so the write-up can link to its slides. */
+export function getTalksForPost(postSlug: string): Talk[] {
+  return getAllTalks().filter((t) => t.post === postSlug);
+}
+
+export interface TextPart {
+  text: string;
+  href?: string;
+}
+
+const LINK = /(https?:\/\/[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|co|app|me|ly|edu)(?:\/[^\s]*)?)/gi;
+
+/**
+ * Splits a line of slide text into plain text and links, so the URLs and
+ * bare domains a slide shows (typescriptlang.org/play) can be tapped.
+ * Punctuation that ends a sentence stays outside the link.
+ */
+export function slideTextParts(line: string): TextPart[] {
+  const parts: TextPart[] = [];
+  let last = 0;
+  for (const match of line.matchAll(LINK)) {
+    const url = match[0].replace(/[.,;:!?)\]]+$/, "");
+    const start = match.index;
+    if (start > last) parts.push({ text: line.slice(last, start) });
+    parts.push({ text: url, href: /^https?:/i.test(url) ? url : `https://${url}` });
+    last = start + url.length;
+  }
+  if (last < line.length) parts.push({ text: line.slice(last) });
+  return parts;
+}

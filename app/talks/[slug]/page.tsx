@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { getAllTalks, getTalk, type Talk } from "@/lib/talks";
+import { getAllTalks, getTalk, slideTextParts, type Talk } from "@/lib/talks";
 import { getPost } from "@/lib/content";
 import { buildMetadata, siteConfig } from "@/lib/metadata";
 import { canOptimize, formatDate } from "@/lib/utils";
@@ -64,15 +64,51 @@ async function renderHtmlSlide(mdx: string) {
   }
 }
 
+/** One line of slide text, with its URLs as links. */
+function Linked({ line }: { line: string }) {
+  return (
+    <>
+      {slideTextParts(line).map((part, i) =>
+        part.href ? (
+          <a
+            key={i}
+            href={part.href}
+            className="text-horchata-700 underline underline-offset-2 hover:text-horchata-800 dark:text-horchata-400"
+          >
+            {part.text}
+          </a>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
+
 /** A slide's words: its first line (the slide title) in bold, then one line per paragraph or list item. */
 function SlideText({ text }: { text: string }) {
   const [heading, ...rest] = text.split("\n");
   return (
     <div className="mt-2 space-y-1 text-sm text-ink">
-      <p className="font-semibold">{heading}</p>
+      <p className="font-semibold">
+        <Linked line={heading} />
+      </p>
       {rest.map((line, i) => (
         <p key={i} className="break-words">
-          {line}
+          <Linked line={line} />
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** Speaker notes: one paragraph per line, with links. */
+function SlideNotes({ notes }: { notes: string }) {
+  return (
+    <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm text-ink-muted">
+      {notes.split("\n").map((line, i) => (
+        <p key={i} className="break-words">
+          <Linked line={line} />
         </p>
       ))}
     </div>
@@ -162,9 +198,7 @@ export default async function TalkPage({ params }: PageProps) {
                 <div className="p-4">
                   <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">Slide {s.number}</p>
                   {s.text && <SlideText text={s.text} />}
-                  {s.notes && (
-                    <p className="mt-3 whitespace-pre-line border-t border-line pt-3 text-sm text-ink-muted">{s.notes}</p>
-                  )}
+                  {s.notes && <SlideNotes notes={s.notes} />}
                 </div>
               </li>
             ))}
