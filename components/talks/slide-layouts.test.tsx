@@ -25,6 +25,42 @@ describe("slide layouts", () => {
     expect(screen.getByText("Hello")).toBeInTheDocument();
   });
 
+  it("cover keeps a big title and skips the subtitle and byline it isn't given", () => {
+    render(<SlideCover image="/images/talks/demo/cover.webp" alt="A stage" title="Short" />);
+    expect(screen.getByRole("heading", { name: "Short" })).toHaveClass("text-[6cqw]");
+    expect(screen.queryByText("By me")).toBeNull();
+  });
+
+  it("split with a photo but no alt marks the photo decorative", () => {
+    const { container } = render(
+      <SlideSplit image="https://example.com/b.webp">
+        <p>Decor</p>
+      </SlideSplit>,
+    );
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+  });
+
+  it("cards with no heading fall back to three columns", () => {
+    const { container } = render(
+      // @ts-expect-error: MDX can pass any string, so an unknown count must still lay out
+      <SlideCards columns="9">
+        <SlideCard title="Only" />
+      </SlideCards>,
+    );
+    expect(container.querySelector(".grid-cols-3")).not.toBeNull();
+    expect(container.querySelector("h2")).toBeNull();
+  });
+
+  it("cards show their label and intro", () => {
+    render(
+      <SlideCards label="Field note" intro="Before the cards" columns="2">
+        <SlideCard title="One" />
+      </SlideCards>,
+    );
+    expect(screen.getByText("Field note")).toBeInTheDocument();
+    expect(screen.getByText("Before the cards")).toBeInTheDocument();
+  });
+
   it("split without a photo shows only its content", () => {
     const { container } = render(
       <SlideSplit>
