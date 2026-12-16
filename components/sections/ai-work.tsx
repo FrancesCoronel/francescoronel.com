@@ -20,22 +20,29 @@ export type AiWorkItem = {
 
 export const AI_WORK_ITEMS: AiWorkItem[] = [
   {
-    kind: "Day job",
-    title: "Agentic SDLC at Slack",
+    kind: "Build",
+    title: "AI tooling catalog",
     description:
-      "I bring AI agents into every step of how Slack builds software, from idea to production, and help engineers, PMs and designers use them with confidence.",
-    href: "/experience/senior-software-engineer-agentic-sdlc",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/68f85f9155ba41e516d09a66_dreamforce.jpeg",
-    imageAlt: "Frances on stage at Dreamforce presenting Build Employee Agents with Salesforce and Slack",
-  },
-  {
-    kind: "Talk",
-    title: "GitHub Universe 2026",
-    description:
-      "How a Claude Code setup I shared in a public channel grew into the front door to AI tooling for everyone at Slack.",
+      "The front door to AI tooling at Slack: a site, MCP server and Slack app where people find MCP servers, plugins, skills and agents, learn to set them up and see adoption.",
     href: "/posts/github-universe-2026-ship-and-tell",
     image: "/images/speaking/github-universe-2026-config-slide.jpeg",
     imageAlt: 'Frances on stage at GitHub Universe 2026 next to a slide that reads "My Claude Code config was a mess."',
+  },
+  {
+    kind: "Infrastructure",
+    title: "AI model gateway",
+    description:
+      "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
+    href: "/experience/senior-software-engineer-agentic-sdlc",
+    emoji: "🛣️",
+  },
+  {
+    kind: "Coding agent",
+    title: "Speck",
+    description:
+      "Features for Slack's coding agent: reply styles, PR descriptions that follow your repo's template, screenshots in replies and a What's New changelog.",
+    href: "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+    emoji: "🛠️",
   },
   {
     kind: "Event",
@@ -45,14 +52,6 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     href: "/posts/tidepool-day-2026",
     image: "/images/blog/tidepool-day-2026.jpeg",
     imageAlt: "Tidepool Day at Salesforce Tower",
-  },
-  {
-    kind: "Build",
-    title: "Madrina",
-    description:
-      "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
-    href: "/posts/madrina-career-coach-for-women-engineers",
-    emoji: "🦉",
   },
 ];
 
@@ -71,8 +70,8 @@ export function AiWork({
           <div>
             <SectionHeader id="ai-work-heading" label="AI Work" title="Building With AI Agents 🤖" />
             <p className="mt-3 max-w-2xl text-ink-muted">
-              I went from product engineering into developer experience, and now I work on how
-              coding agents fit into the way whole teams build software.
+              I build the AI infrastructure, MCP servers and agent workflows behind how Slack builds
+              software.
             </p>
           </div>
           <Link
@@ -103,7 +102,7 @@ export function AiWork({
               <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 {item.kind}
               </p>
-              <h3 className="mt-2 text-xl font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
+              <h3 className="mt-2 text-xl font-bold text-ink [overflow-wrap:anywhere] group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
                 {item.title}
               </h3>
               <p className="mt-2 flex-1 text-sm text-ink-muted">{item.description}</p>
