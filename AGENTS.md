@@ -35,6 +35,8 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 - Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
 - `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, have a 50 to 200 character excerpt and a title of 70 characters or less, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
+- A skill's `category` in `content/skills.json` puts it in one of the groups on `/about` and `/for-llms` (`lib/skill-groups.ts`). Skills with no category stay tags only, so posts and roles that use them still link
+- The "N+ blog posts" stat comes from `blogPostStat()` in `lib/stats.ts` on every page, so the pages can't disagree
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
 ### Content Sources 📚
