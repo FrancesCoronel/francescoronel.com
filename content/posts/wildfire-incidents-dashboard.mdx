@@ -1,0 +1,48 @@
+---
+title: "Wildfire Incidents Dashboard in Two Hours"
+slug: wildfire-incidents-dashboard
+date: "2023-08-07"
+excerpt: "A two hour build from 2023: a React table of active US wildfire incidents from the US Forest Service InciWeb feed, pulled from a public data feed."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/wildfire-incidents-dashboard/table-jKeoi4muLv1W3EGSQMvJXo2Mj45mw4.png"
+categories:
+  - portfolio
+tags:
+  - react
+  - typescript
+organizations: []
+skills:
+  - next
+  - react
+  - typescript
+  - tailwind
+  - vercel
+type: project
+tagline: React table of active wildfire incidents from the InciWeb feed
+projectCategory: side-project
+startDate: "2023-08-07"
+endDate: "2023-08-07"
+status: archived
+github: FrancesCoronel/wildfire-incidents-dashboard
+emoji: 🔥
+highlights:
+  - Built in a two hour session in August 2023
+  - Turned the InciWeb RSS feed into JSON and showed it in a React table
+  - Newest incidents first, with a loading state
+  - Next.js and Tailwind CSS
+---
+
+## Overview
+
+I gave myself two hours in August 2023 for this one: pull a dataset from a public site, show it in a React table, and sort it.
+
+The dataset was the US Forest Service InciWeb RSS feed of active wildfire incidents.
+
+![Table of wildfire incidents with title, link, summary, date published and author columns](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/wildfire-incidents-dashboard/table-jKeoi4muLv1W3EGSQMvJXo2Mj45mw4.png)
+
+## What I built
+
+- Converted the RSS feed to JSON so the app could load it without parsing XML in the browser.
+- A small `useLoadFires` hook that loads the data and tracks when it's ready, with a loading spinner until then.
+- A table component that sorts incidents by date, newest first, and keeps long summaries to one line.
+
+With only two hours, I kept the pieces small: one hook for data, one component for the table, and Tailwind for styling.
