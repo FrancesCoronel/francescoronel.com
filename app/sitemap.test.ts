@@ -50,7 +50,7 @@ describe("sitemap", () => {
     for (const [url, priority] of expected) {
       expect(byUrl.get(url as string)?.priority).toBe(priority);
     }
-    expect(entries).toHaveLength(13 + getAllPosts().length + expected.length);
+    expect(entries).toHaveLength(14 + getAllPosts().length + expected.length);
   });
 
   it("leaves out pages that redirect or would be empty", () => {
