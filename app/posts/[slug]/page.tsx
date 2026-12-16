@@ -318,7 +318,7 @@ export default async function PostPage({ params }: PageProps) {
                   <p className="text-xs font-bold uppercase tracking-widest text-horchata-600 dark:text-horchata-500">
                     Overview
                   </p>
-                  <p className="mt-3 text-base leading-relaxed text-navy-700 dark:text-horchata-200">
+                  <p className="mt-3 break-words text-base leading-relaxed text-navy-700 dark:text-horchata-200">
                     {post.excerpt}
                   </p>
                 </div>
@@ -805,7 +805,7 @@ export default async function PostPage({ params }: PageProps) {
                 {post.title}
               </h1>
               {post.excerpt && (
-                <p className="mt-4 text-base leading-relaxed text-navy-600 dark:text-horchata-300">
+                <p className="mt-4 break-words text-base leading-relaxed text-navy-600 dark:text-horchata-300">
                   {post.excerpt}
                 </p>
               )}

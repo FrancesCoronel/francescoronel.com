@@ -29,6 +29,25 @@ function toIsoDate(value: string | Date): string {
   return value instanceof Date ? value.toISOString().slice(0, 10) : String(value);
 }
 
+/**
+ * A short plain-text summary from a post body, for posts without an excerpt.
+ * Images and bare URLs are dropped and links keep only their text, so the
+ * summary never holds a long unbreakable URL.
+ */
+export function deriveExcerpt(content: string): string {
+  return content
+    .replace(/^---[\s\S]*?---\n/, "")
+    .replace(/^#{1,6} .*$/gm, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, (_, text: string) => (/^https?:\/\//.test(text) ? " " : text))
+    .replace(/<\/?[a-zA-Z][^>]*>/g, " ")
+    .replace(/(?:https?:\/\/|www\.)\S+/g, " ")
+    .replace(/[#*`>_[\]()!|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+}
+
 export function getBlogSlugs(): string[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
   return fs
@@ -66,7 +85,7 @@ export function getBlogPost(slug: string, { includeDrafts = false } = {}): Post 
     title: frontmatter.title,
     date: frontmatter.date,
     ...(frontmatter.updated ? { updated: toIsoDate(frontmatter.updated) } : {}),
-    excerpt: frontmatter.excerpt || content.replace(/^---[\s\S]*?---\n/, "").replace(/[#*`>_[\]()!|]/g, "").replace(/\s+/g, " ").trim().slice(0, 160) || "",
+    excerpt: frontmatter.excerpt || deriveExcerpt(content),
     featuredImage: frontmatter.featuredImage || frontmatter.logo || "",
     categories: frontmatter.categories || [],
     tags: frontmatter.tags || [],
