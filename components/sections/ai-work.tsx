@@ -70,8 +70,8 @@ export function AiWork({
           <div>
             <SectionHeader id="ai-work-heading" label="AI Work" title="Building With AI Agents 🤖" />
             <p className="mt-3 max-w-2xl text-ink-muted">
-              I went from product engineering into developer experience, and now I build the AI
-              infrastructure, MCP servers and agent workflows behind how Slack builds software.
+              I build the AI infrastructure, MCP servers and agent workflows behind how Slack builds
+              software.
             </p>
           </div>
           <Link
