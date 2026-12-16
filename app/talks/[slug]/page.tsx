@@ -125,7 +125,7 @@ export default async function TalkPage({ params }: PageProps) {
                       )}
                     </div>
                   ) : (
-                    <div className="flex aspect-video items-center justify-center bg-white p-4 text-center text-sm font-bold text-navy-900">
+                    <div className="flex aspect-video items-center justify-center bg-surface-muted p-4 text-center text-sm font-bold text-ink">
                       {s.text.split("\n")[0]}
                     </div>
                   )}

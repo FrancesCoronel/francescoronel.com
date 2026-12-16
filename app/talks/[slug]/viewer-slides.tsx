@@ -3,6 +3,7 @@ import remarkGfm from "remark-gfm";
 import type { Talk } from "@/lib/talks";
 import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { slideComponents } from "@/components/talks/slide-layouts";
 import type { ViewerSlide } from "@/components/ui/slide-viewer";
 
 /** First line of a slide's text, for its alt text. */
@@ -15,7 +16,7 @@ async function renderHtmlSlide(mdx: string) {
   try {
     const { content } = await compileMDX({
       source: sanitizeMdxContent(mdx),
-      components: mdxComponents,
+      components: { ...mdxComponents, ...slideComponents },
       options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
     });
     return content;

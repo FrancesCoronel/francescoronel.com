@@ -171,7 +171,9 @@ export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden bg-white",
+          "relative w-full overflow-hidden",
+          // Slide pictures were designed on white; HTML slides follow the site's light and dark palette
+          slide.image ? "bg-white" : "bg-surface-raised",
           fullscreen ? "aspect-video max-h-full max-w-[calc(100vh*16/9)]" : "aspect-video rounded-2xl border border-line shadow-lg",
         )}
         data-track="Next slide (tap)"
@@ -206,7 +208,7 @@ export function SlideViewer({ title, slides, slug }: SlideViewerProps) {
           {slide.image ? (
             <SlidePicture image={slide.image} alt={slide.alt} priority={index === 0} />
           ) : (
-            <div className="slide-html prose prose-lg flex h-full flex-col justify-center overflow-hidden p-[6%] text-navy-900 prose-headings:text-navy-900 md:prose-2xl">
+            <div className="slide-html prose prose-lg flex h-full flex-col justify-center overflow-hidden p-[6%] text-ink prose-headings:text-ink md:prose-2xl dark:prose-invert">
               {slide.html}
             </div>
           )}

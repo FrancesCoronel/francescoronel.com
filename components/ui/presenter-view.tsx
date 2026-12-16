@@ -22,13 +22,13 @@ const DEFAULT_NOTE_SIZE = 2;
 
 function SlideFrame({ slide, small }: { slide: PresenterSlide; small?: boolean }) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-white shadow-lg">
+    <div className={cn("relative aspect-video w-full overflow-hidden rounded-lg shadow-lg", slide.image ? "bg-white" : "bg-surface-raised")}>
       {slide.image ? (
         <SlidePicture image={slide.image} alt={slide.alt} />
       ) : (
         <div
           className={cn(
-            "slide-html prose flex h-full flex-col justify-center overflow-hidden p-[6%] text-navy-900 prose-headings:text-navy-900",
+            "slide-html prose flex h-full flex-col justify-center overflow-hidden p-[6%] text-ink prose-headings:text-ink dark:prose-invert",
             small ? "prose-sm" : "prose-lg xl:prose-xl",
           )}
         >

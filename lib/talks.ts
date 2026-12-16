@@ -37,6 +37,8 @@ export interface TalkFrontmatter {
   /** Where the deck lived before (Speaker Deck, SlideShare, Scribd, Google Slides) */
   originalUrl?: string;
   slides?: TalkSlideFrontmatter[];
+  /** Picture for cards and share previews; defaults to the first image slide (set it for decks of only HTML slides) */
+  cover?: string;
   draft?: boolean;
 }
 
@@ -62,7 +64,7 @@ export interface Talk {
   video?: string;
   originalUrl?: string;
   slides: TalkSlide[];
-  /** First image slide, for cards and share previews */
+  /** `cover` from the frontmatter or the first image slide, for cards and share previews */
   cover?: string;
 }
 
@@ -148,7 +150,7 @@ export function parseTalk(slug: string, raw: string): Talk | null {
     ...(fm.video ? { video: fm.video } : {}),
     ...(fm.originalUrl ? { originalUrl: fm.originalUrl } : {}),
     slides,
-    ...(imageSlides[0]?.image ? { cover: imageSlides[0].image } : {}),
+    ...(fm.cover || imageSlides[0]?.image ? { cover: fm.cover || imageSlides[0]?.image } : {}),
   };
 }
 
