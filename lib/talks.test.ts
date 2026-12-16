@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllPosts } from "./content";
-import { getAllTalks, getTalk, getTalksForPost, mdxToPlainText, parseTalk, slideTextParts, splitSlides } from "./talks";
+import { getAllTalks, getTalk, getTalksForPost, mdxToPlainText, parseTalk, slideTextParts, splitNotes, splitSlides } from "./talks";
 
 const deck = (body = "") => `---
 title: "Demo"
@@ -53,6 +53,25 @@ describe("parseTalk", () => {
 describe("splitSlides", () => {
   it("splits on --- lines but not inside code fences", () => {
     expect(splitSlides("a\n---\n```md\n---\n```\n---\n\n")).toEqual(["a", "```md\n---\n```"]);
+  });
+});
+
+describe("splitNotes", () => {
+  it("moves everything after a Notes: line into the notes", () => {
+    expect(splitNotes("# Hi\n\nNotes: Say hello\nThen wave")).toEqual({ mdx: "# Hi", notes: "Say hello\nThen wave" });
+    expect(splitNotes("# Hi\nNote:\n\n- Breathe")).toEqual({ mdx: "# Hi", notes: "- Breathe" });
+  });
+
+  it("leaves slides without notes, and Notes: inside code, alone", () => {
+    expect(splitNotes("# Hi")).toEqual({ mdx: "# Hi" });
+    expect(splitNotes("# Hi\nNotes:")).toEqual({ mdx: "# Hi" });
+    expect(splitNotes("```yaml\nnotes: x\n```")).toEqual({ mdx: "```yaml\nnotes: x\n```" });
+  });
+
+  it("gives HTML slides their notes in parseTalk", () => {
+    const talk = parseTalk("demo", "---\ntitle: Demo\ndate: 2024-01-01\n---\n# One\n\nNotes: Pause\n---\n# Two\n");
+    expect(talk?.slides.map((s) => s.notes)).toEqual(["Pause", undefined]);
+    expect(talk?.slides[0].text).toBe("One");
   });
 });
 
