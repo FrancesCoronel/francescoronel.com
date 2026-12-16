@@ -11,7 +11,7 @@ import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 
-const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "splitwise-mcp"];
 
 const CATEGORY_LABELS: Record<string, string> = {
   "open-source": "Open Source",

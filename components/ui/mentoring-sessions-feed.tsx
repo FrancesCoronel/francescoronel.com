@@ -37,15 +37,17 @@ export function MentoringSessionsFeed() {
       .catch(() => {});
   }, []);
 
-  const totalCount = _meta.totalSessions + liveSessions.length;
+  // Live sessions already in the saved history are counted once
+  const newSessions = liveSessions.filter(
+    (s) => !historicalSessions.some((h) => h.date === s.date && h.name === s.name)
+  );
+  const totalCount = _meta.totalSessions + newSessions.length;
 
   // Build byYear including live sessions
   const byYear = { ..._meta.byYear };
-  for (const s of liveSessions) {
+  for (const s of newSessions) {
     const year = s.date.slice(0, 4);
-    if (!historicalSessions.some((h) => h.date === s.date && h.name === s.name)) {
-      byYear[year] = (byYear[year] ?? 0) + 1;
-    }
+    byYear[year] = (byYear[year] ?? 0) + 1;
   }
   const allYears = Object.keys(byYear).sort();
   const maxCount = Math.max(...Object.values(byYear));
