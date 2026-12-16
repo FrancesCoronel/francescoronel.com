@@ -15,6 +15,7 @@ const PAGES = [
   "/",
   "/about",
   "/giving",
+  "/escape-rooms",
   "/contact",
   "/speaking",
   "/mentoring",

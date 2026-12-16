@@ -1,0 +1,23 @@
+[
+  { "name": "The Magical Miscalculation", "venue": "Curtain Calls Xscape", "city": "Norfolk", "state": "VA", "date": "2026-06", "result": "unknown", "emoji": "🪄", "note": "A wizard school herbology classroom" },
+  { "name": "Gold Rush", "venue": "The Escape Game", "city": "San Francisco", "state": "CA", "date": "2026-02", "result": "unknown", "emoji": "⛏️" },
+  { "name": "The MCoBeauty Heist", "venue": "Escapology", "city": "San Francisco", "state": "CA", "date": "2026-02", "result": "unknown", "emoji": "💄" },
+  { "name": "Fair Game", "venue": "Red Door Escape Room", "city": "Concord", "state": "CA", "date": "2025-10", "result": "escaped", "emoji": "🎲" },
+  { "name": "Cash Me If You Can", "venue": "Red Door Escape Room", "city": "Concord", "state": "CA", "date": "2025-08", "result": "escaped", "emoji": "💰" },
+  { "name": "Once Upon A Time", "venue": "Red Door Escape Room", "city": "Concord", "state": "CA", "date": "2025-07", "result": "escaped", "emoji": "🏰" },
+  { "name": "The Werewolf Room", "venue": "Escape New Haven", "city": "New Haven", "state": "CT", "date": "2025-06", "result": "escaped", "emoji": "🐺" },
+  { "name": "Last Stop", "venue": "Red Door Escape Room", "city": "Concord", "state": "CA", "date": "2025-04", "result": "escaped", "emoji": "🚇" },
+  { "name": "The Class Room Adventure", "venue": "West Palm Beach Escape Rooms", "city": "West Palm Beach", "state": "FL", "date": "2024-06", "result": "unknown", "emoji": "🍎" },
+  { "name": "The Candy Factory", "venue": "West Palm Beach Escape Rooms", "city": "West Palm Beach", "state": "FL", "date": "2024-06", "result": "unknown", "emoji": "🍬" },
+  { "name": "Al Capone's Speakeasy", "venue": "Escape Room Coventry", "city": "Cleveland Heights", "state": "OH", "date": "2024-05", "result": "unknown", "emoji": "🎷" },
+  { "name": "The Chocolate Factory", "venue": "Escape Room Strongsville", "city": "Strongsville", "state": "OH", "date": "2023-08", "result": "escaped", "emoji": "🍫", "note": "Out with 20 minutes to spare" },
+  { "name": "Mystery Room", "venue": "Breakout Games", "city": "Virginia Beach", "state": "VA", "date": "2023-06", "result": "unknown", "emoji": "❓", "note": "The room name got lost to time" },
+  { "name": "Time Travel", "venue": "VR Hour", "city": "Santa Monica", "state": "CA", "date": "2023-04", "result": "escaped", "emoji": "🥽", "note": "A virtual reality escape room" },
+  { "name": "Dragon's Lair", "venue": "Maze Rooms", "city": "Culver City", "state": "CA", "date": "2023-04", "result": "unknown", "emoji": "🐉" },
+  { "name": "The Kidnapping", "venue": "Breakout Games", "city": "Virginia Beach", "state": "VA", "date": "2023-02", "result": "so-close", "emoji": "🕵🏽‍♀️" },
+  { "name": "The Houdini Escape Room", "venue": "Palace Games", "city": "San Francisco", "state": "CA", "date": "2019-10", "result": "unknown", "emoji": "🎩", "note": "Inside the Palace of Fine Arts" },
+  { "name": "Meltdown", "venue": "Cracked", "city": "Kent", "state": "OH", "date": "2017-12", "result": "escaped", "emoji": "☢️" },
+  { "name": "Traveling Crook", "venue": "Escape Room Virginia Beach", "city": "Virginia Beach", "state": "VA", "date": "2017-11", "result": "unknown", "emoji": "🧳" },
+  { "name": "A Pirate's Quest", "venue": "Rockville Escape Room", "city": "Rockville", "state": "MD", "date": "2017-04", "result": "unknown", "emoji": "🏴‍☠️" },
+  { "name": "Pharaoh's Quest", "venue": "Rockville Escape Room", "city": "Rockville", "state": "MD", "date": "2017-04", "result": "unknown", "emoji": "🏺" }
+]

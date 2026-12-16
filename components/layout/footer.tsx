@@ -91,6 +91,7 @@ const footerNav = [
     links: [
       { href: "/categories", label: "Categories" },
       { href: "/design-system", label: "Design System" },
+      { href: "/escape-rooms", label: "Escape Rooms" },
       { href: "/giving", label: "Giving" },
       { href: "/organizations", label: "Organizations" },
       { href: "/tags", label: "Tags" },
