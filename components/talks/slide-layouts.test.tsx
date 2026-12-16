@@ -25,6 +25,16 @@ describe("slide layouts", () => {
     expect(screen.getByText("Hello")).toBeInTheDocument();
   });
 
+  it("split without a photo shows only its content", () => {
+    const { container } = render(
+      <SlideSplit>
+        <p>Text only</p>
+      </SlideSplit>,
+    );
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("Text only")).toBeInTheDocument();
+  });
+
   it("section, statement and quote show their text", () => {
     render(
       <>

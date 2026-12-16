@@ -43,11 +43,20 @@ export function SlideCover({ image, alt, title, subtitle, byline }: { image: str
 }
 
 /** A photo on the left, the slide's content on the right. */
-export function SlideSplit({ image, alt, children }: { image: string; alt: string; children: ReactNode }) {
+export function SlideSplit({ image, alt, children }: { image?: string; alt?: string; children: ReactNode }) {
+  // Without a photo, the text gets the whole slide behind a brand bar, so a deck never has to repeat a picture.
+  if (!image) {
+    return (
+      <Frame className="flex bg-surface-raised">
+        <div className="w-[1.2cqw] shrink-0 bg-brand-fill" aria-hidden="true" />
+        <div className="flex max-w-[78cqw] flex-col justify-center gap-[1.8cqw] px-[8cqw] text-[2.2cqw] leading-snug">{children}</div>
+      </Frame>
+    );
+  }
   return (
     <Frame className="grid grid-cols-[2fr_3fr] bg-surface-raised">
       <div className="relative h-full overflow-hidden">
-        <Photo src={image} alt={alt} />
+        <Photo src={image} alt={alt ?? ""} />
       </div>
       <div className="flex flex-col justify-center gap-[1.6cqw] p-[4.5cqw] text-[1.9cqw] leading-snug">{children}</div>
     </Frame>
