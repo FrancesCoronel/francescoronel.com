@@ -11,6 +11,7 @@ interface PostSummary {
   date: string;
   readingTime: string;
   featuredImage: string;
+  cardEmoji?: string;
   categories: string[];
 }
 

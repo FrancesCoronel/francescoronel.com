@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, canOptimize, formatSlugLabel } from "@/lib/utils";
+import { EmojiTile } from "./emoji-tile";
 import type { BlogPost } from "@/lib/types";
 
 interface BlogCardProps {
@@ -23,7 +24,11 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
         className="absolute inset-0 z-10"
         aria-label={post.title}
       />
-      {post.featuredImage && (() => {
+      {post.cardEmoji ? (
+        <div className="h-36 overflow-hidden sm:h-48">
+          <EmojiTile emoji={post.cardEmoji} />
+        </div>
+      ) : post.featuredImage && (() => {
         const imgSrc = post.featuredImage;
         return (
           <div className="overflow-hidden">

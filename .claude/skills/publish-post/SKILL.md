@@ -12,6 +12,7 @@ Get a post Frances wrote ready to merge. The words are hers: fix frontmatter and
 2. Fill missing frontmatter and leave existing values alone:
    - `title`, `slug` (matches the file name), `date` (YYYY-MM-DD, today if unset), `excerpt` (1 to 2 sentences, shows on listing cards), `source: "nextjs"`.
    - `featuredImage`: a Vercel Blob URL. Ask Frances for an image if there isn't one.
+   - `cardEmoji`: only when the featured image is not a photo (a title cover, flyer, screenshot or logo). Pick one emoji that fits the post; cards then show it as a textless tile (see Card Images in AGENTS.md)
    - Optional: `updated` (only for a meaningful revision of an older post), `crosspost: false` (skip dev.to and Buffer), `<network>: false` (skip one Buffer network, e.g. `linkedin: false`; the other drafts still go out), `social: "..."` (custom intro text for the Buffer drafts).
    - Check whether Frances has already posted about this topic on LinkedIn (ask her, or search her LinkedIn posts if a connector can), and set `linkedin: false` if so.
 3. Pick `categories`, `tags` and `organizations` only from `content/categories.json`, `content/tags.json` and `content/organizations.json`. Suggest new values to Frances instead of inventing them.

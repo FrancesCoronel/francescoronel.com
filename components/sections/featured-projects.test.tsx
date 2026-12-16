@@ -12,7 +12,8 @@ describe("FeaturedProjects", () => {
     expect(html).toContain('href="/work"');
     for (const item of FEATURED_PROJECTS) {
       expect(html).toContain(`href="${item.href}"`);
-      expect(html).toContain(`alt="${item.imageAlt.replace(/"/g, "&quot;").replace(/'/g, "&#x27;")}"`);
+      if (item.emoji) expect(html).toContain(`data-emoji-tile="${item.emoji}"`);
+      else expect(html).toContain(`alt="${item.imageAlt!.replace(/"/g, "&quot;").replace(/'/g, "&#x27;")}"`);
     }
   });
 
@@ -20,7 +21,7 @@ describe("FeaturedProjects", () => {
     const slugs = new Set(getPostSlugs().map((s) => `/posts/${s}`));
     for (const { href, image } of FEATURED_PROJECTS) {
       expect(slugs.has(href)).toBe(true);
-      if (image.startsWith("/")) expect(existsSync(path.join(process.cwd(), "public", image))).toBe(true);
+      if (image?.startsWith("/")) expect(existsSync(path.join(process.cwd(), "public", image))).toBe(true);
     }
   });
 
@@ -38,5 +39,13 @@ describe("FeaturedProjects", () => {
       />,
     );
     expect(html.match(/object-position:top/g)).toHaveLength(1);
+  });
+
+  it("shows an emoji tile instead of a photo when a card has an emoji", () => {
+    const html = renderToStaticMarkup(
+      <FeaturedProjects items={[{ kind: "A", title: "One", description: "d", href: "/posts/a", emoji: "🦉" }]} />,
+    );
+    expect(html).toContain('data-emoji-tile="🦉"');
+    expect(html).toContain("%2Fimages%2Femoji%2F1f989.webp");
   });
 });

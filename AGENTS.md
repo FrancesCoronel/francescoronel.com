@@ -32,7 +32,7 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 ### Content System 📝
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
-- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
+- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, optional `cardEmoji` (see Card Images), categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
 - `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob, a 50 to 200 character excerpt and a title of 70 characters or less
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
@@ -76,6 +76,10 @@ Zero client-side content payload — works great even on 3G
 - `next/image` for hosts in `remotePatterns` (Vercel Blob, Webflow CDN, WordPress, Imgur, GitHub, etc.)
 - Fallback `<img>` tag for unrecognized hosts
 - `components/mdx/mdx-components.tsx` has the `OPTIMIZED_HOSTS` set — must match `next.config.ts` remotePatterns
+
+### Card Images 🃏
+
+Post and project cards show a real photo when the featured image is one. Everything else (flyers, screenshots, title covers, logos) shows a textless emoji tile instead (`components/ui/emoji-tile.tsx`): one Fluent 3D emoji on the brick blob over dotted linen. A post opts in with `cardEmoji: "🔔"` frontmatter; its `featuredImage` still feeds the post page, share cards, the feed and cross-posts. Projects in `content/projects.json` with an `emoji` and no `logo` get a tile too, and homepage cards in `featured-projects.tsx` and `ai-work.tsx` take an `emoji` field. The pictures live in `public/images/emoji/<code points>.webp` (MIT, github.com/microsoft/fluentui-emoji; people use the Medium tone file, and the frontmatter still writes 🏽). `lib/card-emoji.test.ts` fails when an emoji has no picture: download the 3D PNG from that repo, convert it to WebP and name it with `cardEmojiKey()`. Photos, illustrations and Frances's own design work (icons, logos, desktops) keep their image.
 
 ### Link Preview Cards 🔗
 

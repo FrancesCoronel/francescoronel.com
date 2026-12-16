@@ -9,7 +9,8 @@ describe("AiWork", () => {
     expect(html).toContain("Building With AI Agents");
     for (const item of AI_WORK_ITEMS) {
       expect(html).toContain(`href="${item.href}"`);
-      expect(html).toContain(`alt="${item.imageAlt.replace(/"/g, "&quot;")}"`);
+      if (item.emoji) expect(html).toContain(`data-emoji-tile="${item.emoji}"`);
+      else expect(html).toContain(`alt="${item.imageAlt!.replace(/"/g, "&quot;")}"`);
     }
   });
 

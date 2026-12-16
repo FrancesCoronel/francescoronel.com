@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
+import { EmojiTile } from "@/components/ui/emoji-tile";
 
 export type AiWorkItem = {
   /** Short kind label shown above the title, like "Talk" */
@@ -9,9 +10,12 @@ export type AiWorkItem = {
   title: string;
   description: string;
   href: string;
-  image: string;
+  /** A photo for the card. Leave it out and set emoji when there's no photo */
+  image?: string;
   /** Describes the photo for screen readers */
-  imageAlt: string;
+  imageAlt?: string;
+  /** Shown as a textless emoji tile instead of a photo (components/ui/emoji-tile.tsx) */
+  emoji?: string;
 };
 
 export const AI_WORK_ITEMS: AiWorkItem[] = [
@@ -48,8 +52,7 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
-    image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/madrina-coach-hd-0M8KOxX8XPZrev80y0lmVxccS53wtr.png",
-    imageAlt: "Madrina in Slack answering \"What should I do this week to strengthen my Staff case?\"",
+    emoji: "🦉",
   },
 ];
 
@@ -83,14 +86,18 @@ export function AiWork({
           {items.map((item) => (
             <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col overflow-hidden">
               <div className="relative aspect-[16/9] w-full bg-surface-muted">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  quality={70}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
+                {item.emoji || !item.image ? (
+                  <EmojiTile emoji={item.emoji ?? "🤖"} />
+                ) : (
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt ?? ""}
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    quality={70}
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col p-5">
               <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
