@@ -36,7 +36,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
     image: "/images/projects/madrina-cover.jpg",
-    imageAlt: "Madrina cover: a Slack chat where Madrina answers a question about a Staff promotion with one next step, plus its features: weekly check-ins, brag doc, glue work flags and gaps to Staff",
+    imageAlt: "Madrina cover: the app icon, a mother and baby owl with heart faces, next to the name and \"Spanish for godmother\"",
     imagePosition: "center",
   },
   {
@@ -83,7 +83,7 @@ export function FeaturedProjects({ items = FEATURED_PROJECTS }: { items?: Featur
                 <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                   {item.kind}
                 </p>
-                <h3 className="mt-2 text-xl font-bold text-ink [overflow-wrap:anywhere] group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
+                <h3 className="mt-2 text-lg font-bold text-ink [overflow-wrap:anywhere] sm:text-xl group-hover:text-horchata-700 dark:group-hover:text-horchata-400">
                   {item.title}
                 </h3>
                 <p className="mt-2 flex-1 text-sm text-ink-muted">{item.description}</p>
