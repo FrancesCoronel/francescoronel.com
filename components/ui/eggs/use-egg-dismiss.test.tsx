@@ -76,6 +76,10 @@ describe("useEggDismiss", () => {
     fireEvent.pointerDown(screen.getByText("Somewhere else"));
     wait(EXIT_MS);
     expect(egg()).toBeNull();
+    open();
+    fireEvent.pointerDown(window);
+    wait(EXIT_MS);
+    expect(egg()).toBeNull();
   });
 
   it("closes from its ✕ or a tap on the card itself", () => {

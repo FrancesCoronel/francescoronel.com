@@ -15,7 +15,7 @@ const PIECES = 36;
  * message. It fades out by itself, or sooner on Escape, the ✕ or a tap.
  */
 export function PeruConfetti({ onDone }: { onDone: () => void }) {
-  const [still] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const { leaving, close } = useEggDismiss({ open: true, onClose: onDone, hideAfterMs: still ? STILL_MS : SHOW_MS });
 
   return (
