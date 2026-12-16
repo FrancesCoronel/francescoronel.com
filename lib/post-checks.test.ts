@@ -301,6 +301,28 @@ describe("every post", () => {
       })
     ).toEqual([]);
   });
+
+  it("picks a card picture without text: a photo from the post (cardImage) or an emoji tile (cardEmoji)", () => {
+    // Cards show the featured image unless the post sets one of these (see Card Images in
+    // AGENTS.md). A generated title cover is all text, so it always needs one.
+    const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
+    expect(
+      failures(posts, ({ data, prose }) => {
+        const featured = String(data.featuredImage ?? "");
+        const cardImage = String(data.cardImage ?? "");
+        const problems: string[] = [];
+        if (data.cardImage && data.cardEmoji) problems.push("set cardImage or cardEmoji, not both");
+        if (/\/blog-covers\//.test(featured) && !data.cardImage && !data.cardEmoji)
+          problems.push("featuredImage is a generated title cover; add cardImage (a photo from the post) or cardEmoji");
+        if (cardImage) {
+          if (!hosted(cardImage)) problems.push("cardImage must be on Vercel Blob or under /images/");
+          else if (!prose.includes(cardImage) && cardImage !== featured)
+            problems.push("cardImage should be one of the post's own images");
+        }
+        return problems;
+      })
+    ).toEqual([]);
+  });
 });
 
 describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
