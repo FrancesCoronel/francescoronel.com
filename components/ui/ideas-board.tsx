@@ -39,7 +39,7 @@ const LONG_BLURB = 110;
 const TILTS = ["-1.2deg", "0.8deg", "-0.4deg", "1.3deg", "-0.9deg", "0.5deg"];
 
 const chipBase =
-  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-semibold sm:px-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const chipOn = "border-brand-fill bg-brand-fill text-on-brand";
 const chipOff =
   "border-line bg-surface-raised text-ink hover:border-brand hover:text-brand";
@@ -88,13 +88,32 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
     [ideas, kind, topic, q],
   );
 
+  // Each chip counts the ideas it would show, given the other filter and the search
   const kindCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const idea of ideas) counts[idea.kind] = (counts[idea.kind] ?? 0) + 1;
+    for (const idea of ideas) {
+      if ((topic === "all" || idea.topics.includes(topic)) && matches(idea, q)) {
+        counts[idea.kind] = (counts[idea.kind] ?? 0) + 1;
+      }
+    }
     return counts;
-  }, [ideas]);
+  }, [ideas, topic, q]);
 
-  const usedTopics = IDEA_TOPICS.filter((t) => ideas.some((i) => i.topics.includes(t)));
+  const topicCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const idea of ideas) {
+      if ((kind === "all" || idea.kind === kind) && matches(idea, q)) {
+        for (const t of idea.topics) counts[t] = (counts[t] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [ideas, kind, q]);
+
+  const allCount = Object.values(kindCounts).reduce((a, b) => a + b, 0);
+  const kindsHere = IDEA_KINDS.filter((k) => ideas.some((i) => i.kind === k));
+  // A chip with nothing to show is hidden, unless it is the one picked
+  const shownKinds = kindsHere.filter((k) => kindCounts[k] || kind === k);
+  const shownTopics = IDEA_TOPICS.filter((t) => topicCounts[t] || topic === t);
 
   // Bring the picked card into view once it has rendered
   useEffect(() => {
@@ -114,6 +133,30 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
     setPicked(idea.slug);
     setRolls((n) => n + 1);
     trackEvent("idea_surprise", { idea: idea.slug, kind: idea.kind });
+  }
+
+  // After a filter tap, bring the top of the results back into view if it scrolled away
+  const resultsRef = useRef<HTMLParagraphElement>(null);
+  const jumpRef = useRef(false);
+  useEffect(() => {
+    if (!jumpRef.current) return;
+    jumpRef.current = false;
+    // The results line always renders, so the ref is set by the time this runs
+    const el = resultsRef.current as HTMLParagraphElement;
+    if (el.getBoundingClientRect().top < 0) {
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }, [kind, topic]);
+
+  function pickKind(next: IdeaKind | "all") {
+    jumpRef.current = true;
+    setKind(next);
+  }
+
+  function pickTopic(next: IdeaTopic | "all") {
+    jumpRef.current = true;
+    setTopic(next);
   }
 
   function clearFilters() {
@@ -157,60 +200,60 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
         </button>
       </div>
 
-      <div
-        className="sticky top-[57px] z-30 -mx-6 mt-6 border-b border-line bg-horchata-100/95 px-6 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none dark:bg-navy-950/95 sm:dark:bg-transparent"
-        role="group"
-        aria-label="Filter by kind"
-      >
-        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <div className="mt-6 space-y-3">
+        <div role="group" aria-labelledby="ideas-kind-label" className="flex flex-wrap items-center gap-2">
+          <span id="ideas-kind-label" className="w-full text-xs font-bold uppercase tracking-widest text-ink-muted">
+            Kind
+          </span>
           <button
             type="button"
             aria-pressed={kind === "all"}
-            onClick={() => setKind("all")}
+            onClick={() => pickKind("all")}
             className={`${chipBase} ${kind === "all" ? chipOn : chipOff}`}
           >
-            All <span className="font-normal">{ideas.length}</span>
+            All <span className="font-normal">{allCount}</span>
           </button>
-          {IDEA_KINDS.filter((k) => kindCounts[k]).map((k) => (
+          {shownKinds.map((k) => (
             <button
               key={k}
               type="button"
               aria-pressed={kind === k}
-              onClick={() => setKind(k)}
+              onClick={() => pickKind(k)}
               className={`${chipBase} ${kind === k ? chipOn : chipOff}`}
             >
               <span aria-hidden="true">{KIND_LABELS[k].emoji}</span>
-              {KIND_LABELS[k].plural} <span className="font-normal">{kindCounts[k]}</span>
+              {KIND_LABELS[k].plural} <span className="font-normal">{kindCounts[k] ?? 0}</span>
             </button>
           ))}
         </div>
-      </div>
 
-      <div className="mt-3" role="group" aria-label="Filter by topic">
-        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <div role="group" aria-labelledby="ideas-topic-label" className="flex flex-wrap items-center gap-2">
+          <span id="ideas-topic-label" className="w-full text-xs font-bold uppercase tracking-widest text-ink-muted">
+            Topic
+          </span>
           <button
             type="button"
             aria-pressed={topic === "all"}
-            onClick={() => setTopic("all")}
+            onClick={() => pickTopic("all")}
             className={`${chipBase} ${topic === "all" ? chipOn : chipOff}`}
           >
             Any topic
           </button>
-          {usedTopics.map((t) => (
+          {shownTopics.map((t) => (
             <button
               key={t}
               type="button"
               aria-pressed={topic === t}
-              onClick={() => setTopic(t)}
+              onClick={() => pickTopic(t)}
               className={`${chipBase} ${topic === t ? chipOn : chipOff}`}
             >
-              {TOPIC_LABELS[t]}
+              {TOPIC_LABELS[t]} <span className="font-normal">{topicCounts[t] ?? 0}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-ink-muted" aria-live="polite">
+      <p ref={resultsRef} className="mt-6 scroll-mt-20 text-sm text-ink-muted" aria-live="polite">
         {visible.length} idea{visible.length !== 1 ? "s" : ""}
         {q && ` matching “${search.trim()}”`}
         {pickedIdea && visible.includes(pickedIdea) ? `. Picked: ${pickedIdea.title}` : ""}
@@ -286,7 +329,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                       <button
                         key={t}
                         type="button"
-                        onClick={() => setTopic(t)}
+                        onClick={() => pickTopic(t)}
                         aria-label={`Show ${TOPIC_LABELS[t]} ideas`}
                         className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:text-brand"
                       >
