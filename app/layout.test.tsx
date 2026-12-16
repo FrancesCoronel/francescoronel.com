@@ -32,7 +32,8 @@ describe("RootLayout", () => {
       </RootLayout>,
     );
 
-    expect(html).toMatch(/^<html lang="en">/);
+    // data-scroll-behavior lets Next turn off smooth scroll while it moves to the top of a new page
+    expect(html).toMatch(/^<html lang="en" data-scroll-behavior="smooth">/);
     expect(html).toContain('<link rel="me" href="https://github.com/FrancesCoronel"/>');
     expect(html).toContain('<link rel="me" href="https://bsky.app/profile/francescoronel.bsky.social"/>');
     for (const weight of ["medium", "bold", "heavy"]) {
