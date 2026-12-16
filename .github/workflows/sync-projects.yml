@@ -1,0 +1,58 @@
+name: Sync GitHub projects
+
+# Keeps content/projects.json in step with GitHub: adds new repos (private ones
+# without a link) and marks repos archived on GitHub as archived on the site.
+# Opens a PR for review instead of pushing to main.
+on:
+  schedule:
+    - cron: "17 15 * * 1" # Mondays, 7:17am Pacific
+  workflow_dispatch:
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Sync repos into projects.json
+        env:
+          # A fine-grained PAT with read-only Metadata on all repos lets the
+          # script see private repos. Without it, only public repos sync.
+          GITHUB_TOKEN: ${{ secrets.PROJECTS_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github-projects.js
+
+      - name: Open a PR when something changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet content/projects.json; then
+            echo "projects.json is already up to date"
+            exit 0
+          fi
+          BRANCH="automated/sync-projects"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add content/projects.json
+          git commit -m "content: sync projects from GitHub"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "Sync projects from GitHub" \
+              --body "Weekly sync from \`scripts/sync-github-projects.js\`. New repos get placeholder copy (title from the repo name, tagline from its description), so edit those before merging."
+          fi

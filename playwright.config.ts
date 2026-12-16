@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Runs against the live site with its own config (playwright.newsletter.config.ts)
-const LIVE_ONLY = ["**/newsletter-live.spec.ts"];
+// Run against the live site with their own configs (playwright.newsletter.config.ts,
+// playwright.mentoring.config.ts)
+const LIVE_ONLY = ["**/newsletter-live.spec.ts", "**/mentoring-sessions-live.spec.ts"];
 
 export default defineConfig({
   testDir: "./e2e",
