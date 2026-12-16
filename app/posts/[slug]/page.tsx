@@ -30,6 +30,8 @@ import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
 import { postMarkdownPath } from "@/lib/post-markdown";
+import { ButtonLink } from "@/components/ui/button";
+import { getTalksForPost } from "@/lib/talks";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/layout/json-ld";
 import { PrevNextNav } from "@/components/ui/prev-next-nav";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -745,6 +747,7 @@ export default async function PostPage({ params }: PageProps) {
       .slice(0, 3);
   }
 
+  const talks = getTalksForPost(post.slug);
   let imgSrc = post.featuredImage ?? null;
   if (imgSrc?.startsWith("//")) imgSrc = `https:${imgSrc}`;
 
@@ -808,6 +811,15 @@ export default async function PostPage({ params }: PageProps) {
                 <p className="mt-4 text-base leading-relaxed text-navy-600 dark:text-horchata-300">
                   {post.excerpt}
                 </p>
+              )}
+              {talks.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {talks.map((t) => (
+                    <ButtonLink key={t.slug} href={`/talks/${t.slug}`} variant="secondary" size="sm">
+                      🎞️ View the slides{talks.length > 1 ? `: ${t.title}` : ""}
+                    </ButtonLink>
+                  ))}
+                </div>
               )}
               {post.categories.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2">
