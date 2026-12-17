@@ -245,6 +245,7 @@ Rules for eggs, old and new:
 ## Before Opening a PR ✅
 
 - Run `npm run lint`, `npm run typecheck` and `npm run test:coverage`. Run `npm run build` when you touch routing, `next.config.ts`, content loading or MDX.
+- New components (anything in `components/`) need two things, which `lib/component-rules.test.ts` checks: a `<name>.stories.tsx` next to them with a dark mode story (`globals: { darkMode: "dark" }`), and colors that work in dark mode: semantic tokens (`bg-surface-raised`, `text-ink`, `text-ink-muted`, `border-line`, `text-brand`) or a `dark:` class for every raw palette color. Older components without either are listed in that test; the lists only shrink.
 - Keep PRs to one concern. Workflows come from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows); don't copy that logic into this repo.
 - When you rename a script or move a file, run `npm run docs:check`. README.md stays evergreen: no versions, counts or feature lists, just links to the file that owns each fact.
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
