@@ -578,5 +578,35 @@
     "topics": ["mentoring"],
     "image": "",
     "featured": false
+  },
+  {
+    "name": "Deep Atlas classmate",
+    "slug": "deep-atlas-classmate-lightning-talk",
+    "role": "Classmate, Machine Learning Intensive",
+    "organization": "Deep Atlas",
+    "quote": "Amazing and inspiring Lightning Talk you gave to the class on the first day. It was great to see how you use AI in your day-to-day at Slack",
+    "topics": ["ai"],
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "Deep Atlas classmate",
+    "slug": "deep-atlas-classmate-ai-workflows",
+    "role": "Classmate, Machine Learning Intensive",
+    "organization": "Deep Atlas",
+    "quote": "thanks for sharing your AI workflows and tooling with us, it's inspiring to see what can be done!",
+    "topics": ["ai"],
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "Deep Atlas classmate",
+    "slug": "deep-atlas-classmate-slack-cohort",
+    "role": "Classmate, Machine Learning Intensive",
+    "organization": "Deep Atlas",
+    "quote": "Frances is the reason myself and many other Slack folks are in this room in the first place! Without her we wouldn't even be here!!",
+    "topics": ["ai", "community"],
+    "image": "",
+    "featured": false
   }
 ]
