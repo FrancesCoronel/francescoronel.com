@@ -251,7 +251,8 @@ export function ContactForm() {
           {LABELS.topic}
           <Required />
         </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        {/* One choice per line on phones, wrapping pills from sm up */}
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           {TOPICS.map((opt) => (
             <label
               key={opt.value}
