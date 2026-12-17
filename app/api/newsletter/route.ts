@@ -112,6 +112,9 @@ export async function POST(request: Request) {
   // Resend's message goes to Sentry, never to the visitor
   const data = res ? await res.json().catch(() => null) : null;
   const detail = typeof data?.message === "string" ? data.message : "unknown";
-  Sentry.captureMessage(`Newsletter confirmation email failed (${res?.status ?? "network"}): ${detail}`, "error");
+  // Outages and network failures are errors; a 4xx (a rejected address, Resend's
+  // own rate limit) is a warning, so visitors can't trip the error alerts
+  const level = !res || res.status >= 500 ? "error" : "warning";
+  Sentry.captureMessage(`Newsletter confirmation email failed (${res?.status ?? "network"}): ${detail}`, level);
   return NextResponse.json({ error: GENERIC_ERROR, reason: "send_failed" }, { status: 502 });
 }

@@ -226,11 +226,11 @@ describe("POST /api/newsletter", () => {
       expect(res.status).toBe(502);
       expect(await res.json()).toEqual({ error: "Something went wrong. Please try again.", reason: "send_failed" });
     }
-    expect(captureMessage.mock.calls.map(([m]) => m)).toEqual([
-      "Newsletter confirmation email failed (422): Invalid `to` field",
-      "Newsletter confirmation email failed (400): unknown",
-      "Newsletter confirmation email failed (502): unknown",
-      "Newsletter confirmation email failed (network): unknown",
+    expect(captureMessage.mock.calls).toEqual([
+      ["Newsletter confirmation email failed (422): Invalid `to` field", "warning"],
+      ["Newsletter confirmation email failed (400): unknown", "warning"],
+      ["Newsletter confirmation email failed (502): unknown", "error"],
+      ["Newsletter confirmation email failed (network): unknown", "error"],
     ]);
   });
 
