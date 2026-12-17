@@ -118,6 +118,63 @@ describe("app/experience/[slug]/page", () => {
     expect(html).not.toContain('href="/tags/not-a-real-skill"');
   });
 
+  it("renders projects, spotlights and the stack list in alternating sections", async () => {
+    const exp = getExperienceBySlug("senior-software-engineer-agentic-sdlc")!;
+    const html = renderToStaticMarkup(
+      await ExperiencePage(params("senior-software-engineer-agentic-sdlc")),
+    );
+    expect(html).toContain("What I Build");
+    for (const project of exp.projects!) expect(html).toContain(project.title);
+    expect(html).toContain("With my teammates");
+    expect(html).toContain(
+      'href="https://slack.engineering/speck-we-moved-the-agent-not-the-work/" target="_blank" rel="noopener noreferrer"',
+    );
+    expect(html).toContain('href="/posts/tidepool-day-2026"');
+    expect(html).toContain("Full Stack, Front to Back");
+    expect(html).toContain(">LiteLLM</span>");
+    // Projects (light), Speck (dark), Tidepool Day (light), Stack (dark)
+    const backgrounds = [...html.matchAll(/<section class="([^"]*)"/g)].map((m) =>
+      m[1].includes("dark:bg-navy-950") ? "dark" : "light",
+    );
+    expect(backgrounds.slice(2, 6)).toEqual(["light", "dark", "light", "dark"]);
+  });
+
+  it("leaves out a project's result line when it has none", async () => {
+    const exp = getExperienceBySlug("senior-software-engineer-agentic-sdlc")!;
+    vi.mocked(getExperienceBySlug).mockReturnValue({
+      ...exp,
+      projects: [{ ...exp.projects![0], result: undefined }],
+      spotlights: [],
+      stack: [],
+    });
+    const html = renderToStaticMarkup(await ExperiencePage(params("whatever")));
+    expect(html).toContain(exp.projects![0].title);
+    expect(html).not.toContain("📈");
+    expect(html).not.toContain("Full Stack, Front to Back");
+  });
+
+  it("links a project's write-up only once that post exists", async () => {
+    const exp = getExperienceBySlug("senior-software-engineer-agentic-sdlc")!;
+    const project = exp.projects![0];
+    vi.mocked(getExperienceBySlug).mockReturnValue({
+      ...exp,
+      projects: [
+        { ...project, title: "Published", writeUp: "tidepool-day-2026" },
+        { ...project, title: "Unpublished", writeUp: "not-a-real-post" },
+      ],
+    });
+    const html = renderToStaticMarkup(await ExperiencePage(params("whatever")));
+    expect(html).toContain('href="/posts/tidepool-day-2026"');
+    expect(html).not.toContain('href="/posts/not-a-real-post"');
+    expect(html.match(/Read the full story/g)).toHaveLength(1);
+  });
+
+  it("leaves out the extra sections for a role without them", async () => {
+    const html = renderToStaticMarkup(await ExperiencePage(params("slack-lists")));
+    expect(html).not.toContain("What I Build");
+    expect(html).not.toContain("Full Stack, Front to Back");
+  });
+
   it("calls notFound for an unknown slug", async () => {
     await expect(ExperiencePage(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
   });

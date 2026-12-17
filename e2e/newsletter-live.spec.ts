@@ -71,6 +71,9 @@ test.describe("newsletter signup (live)", () => {
     const section = page.locator("#newsletter");
     await section.scrollIntoViewIfNeeded();
     await section.getByLabel("Email address").fill(email);
+    // The API quietly drops signups sent under 2 seconds after the form loads
+    // (a bot check), so give it the time a person would take
+    await page.waitForTimeout(2_500);
     await section.getByRole("button", { name: "Subscribe" }).click();
 
     await expect(section.getByText("Almost there! Check your inbox to confirm.")).toBeVisible({

@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BLUESKY_DID } from "@/lib/discussion";
 import { GET } from "./route";
 
+const bufferLinks = vi.hoisted(() => vi.fn(async (): Promise<Record<string, string>> => ({})));
+vi.mock("@/lib/buffer-links", () => ({ bufferDiscussionLinks: bufferLinks }));
+
 
 function reply(uri: string, text: string) {
   return {
@@ -113,5 +116,16 @@ describe("GET /api/discussion/[slug]", () => {
     const res = await call("hello", `?bsky=${encodeURIComponent("https://bsky.app/profile/x/post/y")}`);
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ bluesky: null, mentions: [] });
+  });
+
+  it("adds the live LinkedIn and Substack posts found through Buffer", async () => {
+    mockFetch();
+    bufferLinks.mockResolvedValueOnce({ linkedin: "https://www.linkedin.com/feed/update/1" });
+    expect(await (await call("hello")).json()).toEqual({
+      bluesky: null,
+      mentions: [],
+      links: { linkedin: "https://www.linkedin.com/feed/update/1" },
+    });
+    expect(bufferLinks).toHaveBeenCalledWith("hello");
   });
 });

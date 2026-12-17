@@ -6,6 +6,10 @@ export interface BlogPost {
   updated?: string;
   excerpt: string;
   featuredImage: string;
+  /** Emoji shown as a textless tile on cards instead of the featured image (lib/card-emoji.ts) */
+  cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];
@@ -32,6 +36,10 @@ export interface BlogPostFrontmatter {
   updated?: string;
   excerpt: string;
   featuredImage: string;
+  /** Emoji for the card tile when the featured image isn't a photo, e.g. "🔔" */
+  cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];
@@ -110,6 +118,40 @@ export interface WorkExperience {
   highlights: string[];
   skills: string[];
   type?: "employment" | "project";
+  /** Main projects in the role, shown as cards on the experience page */
+  projects?: ExperienceProject[];
+  /** Featured sections (a product, an event) shown on the experience page */
+  spotlights?: ExperienceSpotlight[];
+  /** Tech used in the role, grouped, shown as a stack list */
+  stack?: { group: string; items: string[] }[];
+}
+
+/** One project inside a role: the problem, what Frances built, what teammates built, the result */
+export interface ExperienceProject {
+  emoji: string;
+  title: string;
+  /** Frances's part, like "Led" or "Creator" */
+  role: string;
+  period: string;
+  summary: string;
+  /** Left out when a write-up covers the details, so the page doesn't repeat it */
+  built?: string[];
+  teammates: string;
+  result?: string;
+  /** Slug of a post with the full story; linked once that post is published */
+  writeUp?: string;
+}
+
+export interface ExperienceSpotlight {
+  /** Short uppercase label above the title */
+  label: string;
+  /** Title with its emoji */
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  /** A photo shown beside the text; alt says what it shows */
+  image?: { src: string; alt: string };
+  link: { href: string; label: string };
 }
 
 export interface Education {
@@ -160,6 +202,8 @@ export interface Project {
   category: "open-source" | "podcast" | "hackathon" | "work-project" | "side-project";
   status?: "active" | "complete" | "abandoned" | "archived";
   github?: string;
+  /** Private repo (owner/name) tracked by scripts/sync-github-projects.js; never linked on the site */
+  repo?: string;
   blogSlug?: string;
   organization?: string;
 }
