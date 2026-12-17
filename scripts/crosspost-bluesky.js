@@ -192,7 +192,7 @@ async function crosspost(filePath, { dryRun }) {
   console.log(`✓ Posted to Bluesky: https://bsky.app/profile/${session.handle || handle}/post/${rkey}`);
 }
 
-module.exports = { MAX_CHARS, buildPost, thumbnailSources };
+module.exports = { MAX_CHARS, buildPost, crosspost, thumbnailSources };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
