@@ -1,6 +1,16 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { confirmTokenKey, verifyConfirmToken } from "@/lib/newsletter-token";
-import { POST } from "./route";
+import { MIN_FILL_MS, POST } from "./route";
+
+const { captureMessage } = vi.hoisted(() => ({ captureMessage: vi.fn() }));
+vi.mock("@sentry/nextjs", () => ({ captureMessage }));
+
+let emailCounter = 0;
+/** A fresh address each time, since each one gets one link per hour */
+function nextEmail(name = "reader") {
+  emailCounter += 1;
+  return `${name}${emailCounter}@example.com`;
+}
 
 let ipCounter = 0;
 function nextIp() {
@@ -22,17 +32,88 @@ function resendResponse(status: number, json: () => Promise<unknown> = async () 
   return { status, ok: status >= 200 && status < 300, json } as unknown as Response;
 }
 
+let info: ReturnType<typeof vi.fn<(...args: unknown[]) => void>>;
+beforeEach(() => {
+  info = vi.fn<(...args: unknown[]) => void>();
+  vi.spyOn(console, "info").mockImplementation(info);
+});
+
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  captureMessage.mockClear();
 });
+
+function configure() {
+  vi.stubEnv("RESEND_API_KEY", "re-key");
+  vi.stubEnv("RESEND_FROM", "news@example.com");
+}
+
+const blocked = () => info.mock.calls.map(([line]) => JSON.parse(line as string));
 
 describe("POST /api/newsletter", () => {
   it("rejects missing, non-string and malformed emails", async () => {
-    for (const body of [{}, null, { email: 42 }, { email: "not-an-email" }, { email: "   " }]) {
+    for (const body of [{}, null, { email: 42 }, { email: "not-an-email" }, { email: "a@b" }, { email: "   " }, { email: `${"a".repeat(250)}@example.com` }]) {
       const res = await POST(subscribeRequest(body));
       expect(res.status).toBe(400);
-      expect(await res.json()).toEqual({ error: "Valid email required" });
+      expect(await res.json()).toEqual({ error: "Please enter a valid email address.", reason: "invalid" });
     }
+  });
+
+  it("answers a body that isn't JSON with a 400, not a crash", async () => {
+    const res = await POST(
+      new Request("https://francescoronel.com/api/newsletter", { method: "POST", headers: { "x-forwarded-for": nextIp() }, body: "{oops" }),
+    );
+    expect(res.status).toBe(400);
+  });
+
+  it("gives bots a normal success without sending, and logs only the reason", async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const body of [
+      { email: nextEmail(), website: "spam.example" },
+      { email: nextEmail(), fillMs: MIN_FILL_MS - 1 },
+    ]) {
+      const res = await POST(subscribeRequest(body));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ success: true, pending: true });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(blocked()).toEqual([
+      { event: "newsletter_signup_blocked", reason: "honeypot" },
+      { event: "newsletter_signup_blocked", reason: "too_fast" },
+    ]);
+    expect(JSON.stringify(info.mock.calls)).not.toContain("example.com");
+  });
+
+  it("sends one link per address per hour, counting only sent emails", async () => {
+    vi.useFakeTimers({ now: new Date("2024-02-01T00:00:00Z"), toFake: ["Date"] });
+    configure();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(resendResponse(500))
+      .mockResolvedValue(resendResponse(200));
+    vi.stubGlobal("fetch", fetchMock);
+    const email = nextEmail();
+
+    // A failed send can be retried at once
+    expect((await POST(subscribeRequest({ email, fillMs: MIN_FILL_MS }))).status).toBe(502);
+    expect((await POST(subscribeRequest({ email }))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    // Then the same address, in any case, waits an hour
+    const repeat = await POST(subscribeRequest({ email: email.toUpperCase() }));
+    expect(await repeat.json()).toEqual({ success: true, pending: true });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(blocked()).toEqual([{ event: "newsletter_signup_blocked", reason: "repeat_address" }]);
+
+    vi.setSystemTime(new Date("2024-02-01T01:00:01Z"));
+    await POST(subscribeRequest({ email: nextEmail() }));
+    await POST(subscribeRequest({ email }));
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("returns 500 when Resend is not configured", async () => {
@@ -43,9 +124,10 @@ describe("POST /api/newsletter", () => {
       vi.stubGlobal("fetch", fetchMock);
       const res = await POST(subscribeRequest({ email: "a@example.com" }, null));
       expect(res.status).toBe(500);
-      expect(await res.json()).toEqual({ error: "Newsletter not configured" });
+      expect(await res.json()).toEqual({ error: "Something went wrong. Please try again.", reason: "not_configured" });
       expect(fetchMock).not.toHaveBeenCalled();
     }
+    expect(captureMessage).toHaveBeenCalledWith(expect.stringContaining("missing RESEND_API_KEY"), "error");
   });
 
   it("emails a signed confirmation link instead of creating the contact", async () => {
@@ -56,7 +138,7 @@ describe("POST /api/newsletter", () => {
     const fetchMock = vi.fn().mockResolvedValue(resendResponse(200, async () => ({ id: "email-1" })));
     vi.stubGlobal("fetch", fetchMock);
 
-    const res = await POST(subscribeRequest({ email: "  new@example.com " }));
+    const res = await POST(subscribeRequest({ email: "  new@example.com ", website: "", fillMs: MIN_FILL_MS }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ success: true, pending: true });
 
@@ -96,9 +178,8 @@ describe("POST /api/newsletter", () => {
     expect(sent.text).toContain("https://preview-123.vercel.app/newsletter/confirmed?token=");
   });
 
-  it("passes through Resend errors with their message or a fallback", async () => {
-    vi.stubEnv("RESEND_API_KEY", "re-key");
-    vi.stubEnv("RESEND_FROM", "news@example.com");
+  it("hides Resend's errors from the visitor and reports them to Sentry", async () => {
+    configure();
     vi.stubGlobal(
       "fetch",
       vi
@@ -106,19 +187,19 @@ describe("POST /api/newsletter", () => {
         .mockResolvedValueOnce(resendResponse(422, async () => ({ message: "Invalid `to` field" })))
         .mockResolvedValueOnce(resendResponse(400, async () => ({ message: { code: 1 } })))
         .mockResolvedValueOnce(resendResponse(502, async () => { throw new Error("not json"); }))
-        .mockResolvedValueOnce(resendResponse(500, async () => null)),
+        .mockRejectedValueOnce(new Error("offline")),
     );
 
-    const results = [];
     for (let i = 0; i < 4; i++) {
-      const res = await POST(subscribeRequest({ email: "x@example.com" }));
-      results.push([res.status, await res.json()]);
+      const res = await POST(subscribeRequest({ email: nextEmail() }));
+      expect(res.status).toBe(502);
+      expect(await res.json()).toEqual({ error: "Something went wrong. Please try again.", reason: "send_failed" });
     }
-    expect(results).toEqual([
-      [422, { error: "Invalid `to` field" }],
-      [400, { error: { code: 1 } }],
-      [502, { error: "Failed to subscribe" }],
-      [500, { error: "Failed to subscribe" }],
+    expect(captureMessage.mock.calls.map(([m]) => m)).toEqual([
+      "Newsletter confirmation email failed (422): Invalid `to` field",
+      "Newsletter confirmation email failed (400): unknown",
+      "Newsletter confirmation email failed (502): unknown",
+      "Newsletter confirmation email failed (network): unknown",
     ]);
   });
 
@@ -131,7 +212,8 @@ describe("POST /api/newsletter", () => {
     }
     const limited = await POST(subscribeRequest({}, ip));
     expect(limited.status).toBe(429);
-    expect(await limited.json()).toEqual({ error: "Too many requests. Please try again later." });
+    expect(await limited.json()).toEqual({ error: "Too many requests. Please try again later.", reason: "rate_limited" });
+    expect(blocked()).toEqual([{ event: "newsletter_signup_blocked", reason: "rate_limited" }]);
 
     vi.setSystemTime(new Date("2024-01-01T00:01:01Z"));
     const afterWindow = await POST(subscribeRequest({}, ip));

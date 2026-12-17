@@ -159,7 +159,8 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
-| `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
+| `newsletter_signup` | The newsletter form, with `status`, `form` (which variant) and, when it didn't send, `reason` (`invalid`, `rate_limited`, `send_failed`, `not_configured`, `http_<status>` or `network`). Never the address |
+| `contact_form_submit` | The contact form, with `status` |
 | `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
@@ -353,12 +354,14 @@ Resend is wired up with double opt-in. Signing up on the site (`POST /api/newsle
 - Opening the link must stay side-effect free: mail providers' link scanners prefetch every URL in an email, so a link that subscribed on open would sign people up without them clicking. `GET /api/newsletter/confirm` (in links sent before this change) only redirects to the page with the same token
 - The link carries a stateless signed token (`lib/newsletter-token.ts`: the email and a 7-day expiry, HMAC-SHA256). The key is `NEWSLETTER_CONFIRM_SECRET` when set, otherwise derived from `RESEND_API_KEY`, so no extra env var is required. Changing either one voids links already sent
 - The link uses the signup request's own origin, so preview deployments confirm against themselves
-- Requires `RESEND_API_KEY` and `RESEND_FROM` (signup returns 500 "Newsletter not configured" without them); `RESEND_SEGMENT_ID` and `NEWSLETTER_CONFIRM_SECRET` are optional
+- **Spam traps on signup**: a hidden `website` honeypot, a 2-second fill time from when the form loads, 3 signups per IP per minute, and one confirmation email per address per hour (only sent emails count, so a failed send can be retried). Bots and repeat addresses get a normal success. Each hit logs one `newsletter_signup_blocked` line with only its `reason` (`honeypot`, `too_fast`, `rate_limited`, `repeat_address`). The limits are per server instance
+- Visitors see a generic error when Resend fails; Resend's message, and missing env vars, go to Sentry
+- Requires `RESEND_API_KEY` and `RESEND_FROM` (signup returns 500 without them); `RESEND_SEGMENT_ID` and `NEWSLETTER_CONFIRM_SECRET` are optional
 
 When a new post lands on main, `.github/workflows/newsletter-broadcast.yml` runs `scripts/newsletter-broadcast.js`, waits for the post to go live, and creates a **draft** broadcast in Resend (title, excerpt, featured image, link) — review and send it from the [Resend dashboard](https://resend.com/broadcasts)
 - Requires secrets: `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `RESEND_FROM` (a sender on a verified domain)
 
-`.github/workflows/newsletter-e2e.yml` checks the whole signup path every Monday: `e2e/newsletter-live.spec.ts` subscribes on the live site with a `delivered+e2e-<timestamp>@resend.dev` address, finds the confirmation email through the Resend API (`GET /emails`, then `GET /emails/{id}` for its HTML), checks no contact exists yet, opens the confirm link, checks the confirm page and that there's still no contact, presses "Yes, subscribe me" and checks the confirmed page, then polls until the contact is in the `RESEND_SEGMENT_ID` segment, and deletes it. The confirm route skips the Slack ping for `@resend.dev` addresses. `RESEND_API_KEY` there needs full access (it reads sent emails and contacts)
+`.github/workflows/newsletter-e2e.yml` checks the whole signup path every Monday: `e2e/newsletter-live.spec.ts` subscribes on the live site (waiting out the fill time) with a `delivered+e2e-<timestamp>@resend.dev` address, finds the confirmation email through the Resend API (`GET /emails`, then `GET /emails/{id}` for its HTML), checks no contact exists yet, opens the confirm link, checks the confirm page and that there's still no contact, presses "Yes, subscribe me" and checks the confirmed page, then polls until the contact is in the `RESEND_SEGMENT_ID` segment, and deletes it. The confirm route skips the Slack ping for `@resend.dev` addresses. `RESEND_API_KEY` there needs full access (it reads sent emails and contacts)
 - Run it by hand: Actions → **Newsletter signup (live)** → Run workflow (optionally with another site URL)
 - Locally: `NEWSLETTER_E2E_URL=https://www.francescoronel.com RESEND_API_KEY=... RESEND_SEGMENT_ID=... npx playwright test --config playwright.newsletter.config.ts`. Without `NEWSLETTER_E2E_URL` and `RESEND_API_KEY` it skips, and `npm run test:e2e` never runs it
 
