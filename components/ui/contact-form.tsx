@@ -265,7 +265,7 @@ export function ContactForm() {
                 checked={values.topic === opt.value}
                 onChange={set("topic")}
                 disabled={status === "loading"}
-                aria-required="true"
+                required
                 className="accent-horchata-700"
               />
               {opt.label}
