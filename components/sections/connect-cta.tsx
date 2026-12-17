@@ -81,7 +81,7 @@ const variants: Record<
   projects: {
     heading: "Let's Build Something 🛠️",
     description:
-      "Have a project idea, want to collaborate, or interested in open-source work? I'd love to hear about it.",
+      "Using one of my open source projects, or want to contribute? I\u2019d love to hear about it.",
     primaryLabel: "Get in Touch",
     primaryHref: "/contact",
     secondaryLabel: "View on GitHub",
@@ -91,7 +91,7 @@ const variants: Record<
   contact: {
     heading: "Let's Connect 📨",
     description:
-      "Have a question, a speaking invite, or just want to say hi? I\u2019d love to hear from you.",
+      "Want me to speak, have a question about coaching, or just want to say hi? I\u2019d love to hear from you.",
     primaryLabel: "Send a Message",
     primaryHref: "/contact",
     secondaryLabel: "Read the Essays",
