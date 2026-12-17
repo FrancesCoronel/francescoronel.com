@@ -40,10 +40,9 @@ export function VideoEmbed({ youtubeId, title, poster, posterAlt = "", sizes = "
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play video: ${title}`}
-          className="group absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-horchata-700 dark:focus-visible:ring-accent-light"
+          className="group absolute inset-0 h-full w-full cursor-pointer"
         >
           <Image src={poster} alt={posterAlt} fill sizes={sizes} className="object-cover" />
-          <span className="absolute inset-0 bg-navy-950/25 transition-colors group-hover:bg-navy-950/10" aria-hidden="true" />
           <span
             className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-horchata-700 text-white shadow-lg transition-transform group-hover:scale-110 motion-reduce:transition-none dark:bg-accent-light dark:text-navy-950"
             aria-hidden="true"

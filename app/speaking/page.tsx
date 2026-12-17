@@ -181,17 +181,15 @@ export default function SpeakingPage() {
                   >
                     {offer.video ? (
                       // The talk's recording sits beside its pitch on wide screens, above it on phones
-                      <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-center lg:gap-8">
-                        <div className="lg:w-1/2 lg:shrink-0">
-                          <VideoEmbed
-                            youtubeId={offer.video.youtubeId}
-                            title={offer.video.title}
-                            poster={offer.video.poster}
-                            posterAlt={offer.video.posterAlt}
-                            sizes="(min-width: 1024px) 420px, (min-width: 640px) 90vw, 100vw"
-                          />
-                        </div>
+                      <div className="flex flex-col-reverse gap-6 lg:grid lg:grid-cols-2 lg:items-center">
                         <div className="flex flex-col gap-3">{text}</div>
+                        <VideoEmbed
+                          youtubeId={offer.video.youtubeId}
+                          title={offer.video.title}
+                          poster={offer.video.poster}
+                          posterAlt={offer.video.posterAlt}
+                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 90vw, 100vw"
+                        />
                       </div>
                     ) : (
                       text
