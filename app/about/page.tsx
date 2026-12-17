@@ -38,7 +38,7 @@ import { SectionJumpNav } from "@/components/ui/section-jump-nav";
 import { ProfilePageJsonLd } from "@/components/layout/json-ld";
 
 const ABOUT_DESCRIPTION =
-  "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Former engineering manager and proud Peruvian-American.";
+  "Frances Coronel is a product engineer turned developer experience AI engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Proud Peruvian-American.";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
@@ -62,6 +62,34 @@ const awardBlogPosts: Record<string, string> = {
   "best-device-privacy-hack-kent-hack-enough": "kent-hack-enough",
   "treehacks-dropbox-social-impact": "treehacks",
 };
+
+/** Outcomes from the Agentic SDLC role page (content/experience.json), kept in step with it. */
+const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
+const AI_OUTCOMES = [
+  { stat: "350+", label: "People at Tidepool Day", sublabel: "a full day of AI tooling I led", icon: "🌊" },
+  { stat: "8", label: "Services on the AI model gateway", sublabel: "taken from design spec to production", icon: "🚦" },
+  { stat: "17", label: "Repos on shared Claude Code actions", sublabel: "replacing 21 copy-pasted workflows", icon: "⚙️" },
+];
+
+type Stat = { stat: string; label: string; sublabel: string; icon: string; href: string };
+
+function StatCard({ stat, label, sublabel, icon, href }: Stat) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
+    >
+      <span className="text-3xl" aria-hidden="true">{icon}</span>
+      <div className="min-w-0">
+        <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
+          {stat}
+        </p>
+        <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
+        <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
+      </div>
+    </Link>
+  );
+}
 
 const bioVariants = [
   {
@@ -254,7 +282,7 @@ export default function AboutPage() {
       <PageHeader
         label="Engineer, Writer & Speaker"
         heading="About 👩🏽‍💻"
-        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help engineers and everyone else build with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
+        description={`I'm Frances Coronel, a product engineer turned developer experience AI engineer with ${YEARS_OF_EXPERIENCE}+ years in industry. On Slack's Agentic SDLC team, I build the AI tooling, MCP servers and agent workflows that help engineers and everyone else work with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
         aside={
           <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 dark:bg-navy-700 dark:ring-navy-600 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Image
@@ -408,6 +436,11 @@ export default function AboutPage() {
           <div className="mb-10 text-center">
             <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
           </div>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-ink-muted">AI work outcomes</h3>
+          <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {AI_OUTCOMES.map((item) => <StatCard key={item.label} {...item} href={AGENTIC_ROLE_HREF} />)}
+          </div>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-ink-muted">Community and career</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
@@ -416,22 +449,7 @@ export default function AboutPage() {
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
               { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
               { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
-            ].map(({ stat, label, sublabel, icon, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
-              >
-                <span className="text-3xl" aria-hidden="true">{icon}</span>
-                <div className="min-w-0">
-                  <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
-                </div>
-              </Link>
-            ))}
+            ].map((item) => <StatCard key={item.label} {...item} />)}
           </div>
         </div>
       </section>
