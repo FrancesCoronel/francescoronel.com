@@ -57,7 +57,7 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
   },
 ];
 
-/** What Frances is doing with AI right now, as four linked cards, plus teammates' quotes about it when there are any */
+/** What Frances is doing with AI right now, as four linked cards, plus peers' quotes about it when there are any */
 export function AiWork({
   items = AI_WORK_ITEMS,
   testimonials = [],
@@ -118,7 +118,7 @@ export function AiWork({
         {testimonials.length > 0 && (
           <div className="mt-12">
             <h3 className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
-              What teammates say
+              What peers say
             </h3>
             <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {testimonials.map((t) => (

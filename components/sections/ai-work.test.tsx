@@ -42,8 +42,8 @@ describe("AiWork", () => {
     expect(html).toContain('alt=""');
   });
 
-  it("shows teammates' quotes only when it gets some", () => {
-    expect(renderToStaticMarkup(<AiWork />)).not.toContain("What teammates say");
+  it("shows peers' quotes only when it gets some", () => {
+    expect(renderToStaticMarkup(<AiWork />)).not.toContain("What peers say");
     const quote = {
       name: "Ada Lovelace",
       slug: "ada-lovelace",
@@ -55,7 +55,7 @@ describe("AiWork", () => {
       featured: false,
     };
     const html = renderToStaticMarkup(<AiWork testimonials={[quote]} />);
-    expect(html).toContain("What teammates say");
+    expect(html).toContain("What peers say");
     expect(html).toContain("Frances made our agents useful.");
   });
 });
