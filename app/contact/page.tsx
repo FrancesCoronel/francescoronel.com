@@ -12,7 +12,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Get in touch with Frances Coronel for speaking, mentoring, or collaboration.",
+    "Get in touch with Frances Coronel about speaking, coaching or press.",
   path: "/contact",
   ogImage: pageOgImage("/images/og/contact.jpg"),
 });
@@ -94,7 +94,7 @@ export default function ContactPage() {
                 Send me a message 💌
               </h2>
               <p className="mt-3 text-lg text-navy-600 dark:text-white/70">
-                Have a question, a speaking invite, or just want to say hi? I&apos;d love to hear from you.
+                Want me to speak, have a question about coaching, or read something here that stuck with you? Tell me about it. A quick hi is great too. I don&apos;t publish guest posts, sponsored posts or paid links.
               </p>
               <div className="mt-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">Find me online</p>
