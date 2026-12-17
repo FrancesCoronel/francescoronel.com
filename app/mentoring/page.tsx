@@ -268,6 +268,16 @@ export default function MentoringPage() {
               Book on cal.com
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </a>
+            <p className="mt-4 text-sm text-ink-muted">
+              Already booked?{" "}
+              <Link
+                href="/mentoring/portal"
+                className="font-medium text-horchata-600 underline hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300"
+              >
+                See your sessions and notes
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
