@@ -64,8 +64,12 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
       // Double opt-in: the API emails a confirmation link, and the
       // subscription only starts once it's opened
       setStatus("success");
-      trackEvent("newsletter_signup", { status: "success", form: variant });
-      setMessage("Almost there! Check your inbox to confirm. 🎉");
+      trackEvent("newsletter_signup", { status: data?.alreadySent ? "already_sent" : "success", form: variant });
+      setMessage(
+        data?.alreadySent
+          ? "I just sent a link to that address. Check your spam folder, or try again in a few minutes."
+          : "Almost there! Check your inbox to confirm. 🎉",
+      );
       setEmail("");
     } else {
       fail(typeof data?.reason === "string" ? data.reason : `http_${res.status}`, typeof data?.error === "string" ? data.error : "");

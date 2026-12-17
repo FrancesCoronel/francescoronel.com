@@ -82,6 +82,16 @@ describe("NewsletterForm", () => {
       expect(trackEvent).toHaveBeenLastCalledWith("newsletter_signup", { status: "success", form: variant });
     });
 
+    it("says to check spam when a link went to that address moments ago", async () => {
+      stubFetch(respond(true, { success: true, pending: true, alreadySent: true }));
+      render(<NewsletterForm variant={variant} />);
+      await subscribe();
+      expect(await screen.findByRole("status")).toHaveTextContent(
+        "I just sent a link to that address. Check your spam folder, or try again in a few minutes.",
+      );
+      expect(trackEvent).toHaveBeenLastCalledWith("newsletter_signup", { status: "already_sent", form: variant });
+    });
+
     it("shows the API error and keeps the email for a retry", async () => {
       stubFetch(respond(false, { error: "Please enter a valid email address.", reason: "invalid" }));
       render(<NewsletterForm variant={variant} />);

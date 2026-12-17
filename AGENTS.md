@@ -159,7 +159,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
-| `newsletter_signup` | The newsletter form, with `status`, `form` (which variant) and, when it didn't send, `reason` (`invalid`, `rate_limited`, `send_failed`, `not_configured`, `http_<status>` or `network`). Never the address |
+| `newsletter_signup` | The newsletter form, with `status` (`success`, `already_sent` or `error`), `form` (which variant) and, when it didn't send, `reason` (`invalid`, `rate_limited`, `send_failed`, `not_configured`, `http_<status>` or `network`). Never the address |
 | `contact_form_submit` | The contact form, with `status` |
 | `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
@@ -354,7 +354,7 @@ Resend is wired up with double opt-in. Signing up on the site (`POST /api/newsle
 - Opening the link must stay side-effect free: mail providers' link scanners prefetch every URL in an email, so a link that subscribed on open would sign people up without them clicking. `GET /api/newsletter/confirm` (in links sent before this change) only redirects to the page with the same token
 - The link carries a stateless signed token (`lib/newsletter-token.ts`: the email and a 7-day expiry, HMAC-SHA256). The key is `NEWSLETTER_CONFIRM_SECRET` when set, otherwise derived from `RESEND_API_KEY`, so no extra env var is required. Changing either one voids links already sent
 - The link uses the signup request's own origin, so preview deployments confirm against themselves
-- **Spam traps on signup**: a hidden `website` honeypot, a 2-second fill time from when the form loads (a missing one counts as too fast), 3 signups per IP per minute, and one confirmation email per address per hour (only sent emails count, so a failed send can be retried). Bots and repeat addresses get a normal success. Each hit logs one `newsletter_signup_blocked` line with only its `reason` (`honeypot`, `too_fast`, `rate_limited`, `repeat_address`). The limits are per server instance
+- **Spam traps on signup**: a hidden `website` honeypot, a 2-second fill time from when the form loads (a missing one counts as too fast), 3 signups per IP per minute, and one confirmation email per address per 10 minutes (a failed send frees the address for a retry). Bots get a normal success; a repeat address is told to check spam. Each hit logs one `newsletter_signup_blocked` line with only its `reason` (`honeypot`, `too_fast`, `rate_limited`, `repeat_address`). The limits are kept in memory per server instance, so they are best-effort; a Vercel Firewall rule is the firm limit
 - Visitors see a generic error when Resend fails; Resend's message, and missing env vars, go to Sentry
 - Requires `RESEND_API_KEY` and `RESEND_FROM` (signup returns 500 without them); `RESEND_SEGMENT_ID` and `NEWSLETTER_CONFIRM_SECRET` are optional
 

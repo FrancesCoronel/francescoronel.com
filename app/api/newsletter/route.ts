@@ -6,10 +6,11 @@ import { clientIp, createRateLimiter } from "@/lib/rate-limit";
 
 // Max 3 signups per IP per 60 seconds
 const isRateLimited = createRateLimiter({ limit: 3, windowMs: 60_000 });
-// One confirmation email per address per hour, so the form can't be used to
-// flood someone else's inbox from many IPs. Only sent emails count, so a
-// failed send can be retried. Per server instance, like the IP limit.
-const RESEND_AFTER_MS = 60 * 60_000;
+// One confirmation email per address per 10 minutes, so the form can't be
+// used to flood someone else's inbox from many IPs, while someone whose first
+// email went to spam can ask again soon. A failed send frees the address for a
+// retry. Kept per server instance like the IP limit, so it's best-effort.
+const RESEND_AFTER_MS = 10 * 60_000;
 const lastSent = new Map<string, number>();
 
 /** People take longer than this to find the form and type an address; bots don't */
@@ -67,14 +68,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: GENERIC_ERROR, reason: "not_configured" }, { status: 500 });
   }
 
-  // The address already has a link from the last hour: say it's on its way
-  // without sending another
+  // The address had a link in the last 10 minutes: say so without sending
+  // another, so the person knows to check spam rather than wait
   const address = email.toLowerCase();
+  const now = Date.now();
   const sentAt = lastSent.get(address);
-  if (sentAt !== undefined && Date.now() - sentAt < RESEND_AFTER_MS) {
+  if (sentAt !== undefined && now - sentAt < RESEND_AFTER_MS) {
     logBlocked("repeat_address");
-    return NextResponse.json(OK);
+    return NextResponse.json({ ...OK, alreadySent: true });
   }
+  // Reserve the address before sending, so parallel requests send once.
+  // Old entries go first to keep the map small on a long-lived instance.
+  for (const [old, at] of lastSent) if (now - at >= RESEND_AFTER_MS) lastSent.delete(old);
+  lastSent.set(address, now);
 
   // Double opt-in: nothing is stored yet. The link in this email opens
   // /newsletter/confirmed, where a click on "Yes, subscribe me" POSTs the token
@@ -98,13 +104,10 @@ export async function POST(request: Request) {
     }),
   }).catch(() => null);
 
-  if (res?.ok) {
-    const now = Date.now();
-    // Keep the map small on a long-lived instance
-    for (const [old, at] of lastSent) if (now - at >= RESEND_AFTER_MS) lastSent.delete(old);
-    lastSent.set(address, now);
-    return NextResponse.json(OK);
-  }
+  if (res?.ok) return NextResponse.json(OK);
+
+  // Free the address so the person can try again straight away
+  lastSent.delete(address);
 
   // Resend's message goes to Sentry, never to the visitor
   const data = res ? await res.json().catch(() => null) : null;

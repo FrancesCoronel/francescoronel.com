@@ -105,7 +105,7 @@ describe("POST /api/newsletter", () => {
     expect(JSON.stringify(info.mock.calls)).not.toContain("example.com");
   });
 
-  it("sends one link per address per hour, counting only sent emails", async () => {
+  it("sends one link per address per 10 minutes, and frees the address when a send fails", async () => {
     vi.useFakeTimers({ now: new Date("2024-02-01T00:00:00Z"), toFake: ["Date"] });
     configure();
     const fetchMock = vi
@@ -116,20 +116,35 @@ describe("POST /api/newsletter", () => {
     const email = nextEmail();
 
     // A failed send can be retried at once
-    expect((await POST(subscribeRequest({ email, fillMs: MIN_FILL_MS }))).status).toBe(502);
+    expect((await POST(subscribeRequest({ email }))).status).toBe(502);
     expect((await POST(subscribeRequest({ email }))).status).toBe(200);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
-    // Then the same address, in any case, waits an hour
+    // Then the same address, in any case, is told a link is already on its way
     const repeat = await POST(subscribeRequest({ email: email.toUpperCase() }));
-    expect(await repeat.json()).toEqual({ success: true, pending: true });
+    expect(await repeat.json()).toEqual({ success: true, pending: true, alreadySent: true });
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(blocked()).toEqual([{ event: "newsletter_signup_blocked", reason: "repeat_address" }]);
 
-    vi.setSystemTime(new Date("2024-02-01T01:00:01Z"));
+    vi.setSystemTime(new Date("2024-02-01T00:10:01Z"));
     await POST(subscribeRequest({ email: nextEmail() }));
     await POST(subscribeRequest({ email }));
     expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("sends once when the same address arrives twice at the same time", async () => {
+    configure();
+    let release!: (r: Response) => void;
+    const fetchMock = vi.fn(() => new Promise<Response>((r) => (release = r)));
+    vi.stubGlobal("fetch", fetchMock);
+    const email = nextEmail();
+
+    const first = POST(subscribeRequest({ email }));
+    const second = await POST(subscribeRequest({ email }));
+    expect(await second.json()).toMatchObject({ alreadySent: true });
+    release(resendResponse(200));
+    expect((await first).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("returns 500 when Resend is not configured", async () => {
