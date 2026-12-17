@@ -43,7 +43,10 @@ export async function POST(request: Request) {
     logBlocked("honeypot");
     return NextResponse.json(OK);
   }
-  if (typeof fields.fillMs === "number" && fields.fillMs < MIN_FILL_MS) {
+  // A missing or non-numeric fill time counts as too fast, as on the contact
+  // and invite forms, so a script posting just an email doesn't skip the check
+  const fillMs = Number(fields.fillMs);
+  if (!Number.isFinite(fillMs) || fillMs < MIN_FILL_MS) {
     logBlocked("too_fast");
     return NextResponse.json(OK);
   }

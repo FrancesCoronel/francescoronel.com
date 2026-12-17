@@ -18,7 +18,10 @@ function nextIp() {
   return `10.0.0.${ipCounter}`;
 }
 
-function subscribeRequest(body: unknown, ip: string | null = nextIp()) {
+/** Adds a human fill time to object bodies that don't set one */
+function subscribeRequest(rawBody: unknown, ip: string | null = nextIp()) {
+  const body =
+    rawBody && typeof rawBody === "object" && !("fillMs" in rawBody) ? { ...rawBody, fillMs: MIN_FILL_MS } : rawBody;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (ip) headers["x-forwarded-for"] = `${ip}, 192.168.0.1`;
   return new Request("https://francescoronel.com/api/newsletter", {
@@ -55,18 +58,27 @@ const blocked = () => info.mock.calls.map(([line]) => JSON.parse(line as string)
 
 describe("POST /api/newsletter", () => {
   it("rejects missing, non-string and malformed emails", async () => {
-    for (const body of [{}, null, { email: 42 }, { email: "not-an-email" }, { email: "a@b" }, { email: "   " }, { email: `${"a".repeat(250)}@example.com` }]) {
+    for (const body of [{}, { email: 42 }, { email: "not-an-email" }, { email: "a@b" }, { email: "   " }, { email: `${"a".repeat(250)}@example.com` }]) {
       const res = await POST(subscribeRequest(body));
       expect(res.status).toBe(400);
       expect(await res.json()).toEqual({ error: "Please enter a valid email address.", reason: "invalid" });
     }
   });
 
-  it("answers a body that isn't JSON with a 400, not a crash", async () => {
-    const res = await POST(
-      new Request("https://francescoronel.com/api/newsletter", { method: "POST", headers: { "x-forwarded-for": nextIp() }, body: "{oops" }),
-    );
-    expect(res.status).toBe(400);
+  it("treats a body that isn't JSON like a bot instead of crashing", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const body of ["{oops", "null"]) {
+      const res = await POST(
+        new Request("https://francescoronel.com/api/newsletter", { method: "POST", headers: { "x-forwarded-for": nextIp() }, body }),
+      );
+      expect(res.status).toBe(200);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(blocked()).toEqual([
+      { event: "newsletter_signup_blocked", reason: "too_fast" },
+      { event: "newsletter_signup_blocked", reason: "too_fast" },
+    ]);
   });
 
   it("gives bots a normal success without sending, and logs only the reason", async () => {
@@ -76,6 +88,8 @@ describe("POST /api/newsletter", () => {
     for (const body of [
       { email: nextEmail(), website: "spam.example" },
       { email: nextEmail(), fillMs: MIN_FILL_MS - 1 },
+      { email: nextEmail(), fillMs: undefined },
+      { email: nextEmail(), fillMs: "soon" },
     ]) {
       const res = await POST(subscribeRequest(body));
       expect(res.status).toBe(200);
@@ -84,6 +98,8 @@ describe("POST /api/newsletter", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(blocked()).toEqual([
       { event: "newsletter_signup_blocked", reason: "honeypot" },
+      { event: "newsletter_signup_blocked", reason: "too_fast" },
+      { event: "newsletter_signup_blocked", reason: "too_fast" },
       { event: "newsletter_signup_blocked", reason: "too_fast" },
     ]);
     expect(JSON.stringify(info.mock.calls)).not.toContain("example.com");
@@ -171,7 +187,7 @@ describe("POST /api/newsletter", () => {
     const req = new Request("https://preview-123.vercel.app/api/newsletter", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": nextIp() },
-      body: JSON.stringify({ email: "p@example.com" }),
+      body: JSON.stringify({ email: "p@example.com", fillMs: MIN_FILL_MS }),
     });
     await POST(req);
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
