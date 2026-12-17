@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Badge, type BadgeTone } from "@/components/ui/badge";
 import {
   IDEA_KINDS,
   IDEA_TOPICS,
@@ -15,11 +14,14 @@ import { trackEvent } from "@/lib/analytics";
 import styles from "./ideas-board.module.css";
 
 /** Each kind gets one of the status hues, so the colors follow the palette and flip with dark mode */
-const KIND_TONES: Record<IdeaKind, BadgeTone> = {
-  story: "info",
-  startup: "warning",
-  post: "success",
-  talk: "danger",
+/** One pill style for every tag on a card */
+const pill = "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold";
+
+const KIND_PILLS: Record<IdeaKind, string> = {
+  story: "bg-info-soft text-info",
+  startup: "bg-warning-soft text-warning",
+  post: "bg-success-soft text-success",
+  talk: "bg-danger-soft text-danger",
 };
 
 const KIND_STRIPES: Record<IdeaKind, string> = {
@@ -32,9 +34,6 @@ const KIND_STRIPES: Record<IdeaKind, string> = {
 /** A small, repeating set of tilts so the board looks pinned up by hand */
 /** Phones show this many cards at first, and this many more per "Show more" tap */
 const PHONE_PAGE = 12;
-
-/** Blurbs longer than this get cut to three lines on phones, with a Read more button */
-const LONG_BLURB = 110;
 
 const TILTS = ["-1.2deg", "0.8deg", "-0.4deg", "1.3deg", "-0.9deg", "0.5deg"];
 
@@ -64,17 +63,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [rolls, setRolls] = useState(0);
   const cardRefs = useRef(new Map<string, HTMLElement>());
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [phoneShown, setPhoneShown] = useState(PHONE_PAGE);
-
-  function toggleExpanded(slug: string) {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(slug)) next.delete(slug);
-      else next.add(slug);
-      return next;
-    });
-  }
 
   const q = search.trim().toLowerCase();
   const visible = useMemo(
@@ -275,20 +264,12 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                   style={{ "--tilt": TILTS[i % TILTS.length] } as React.CSSProperties}
                   className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full scroll-mt-40 flex-col rounded-2xl border border-t-[6px] border-line bg-surface-raised p-4 shadow-sm sm:scroll-mt-24 sm:border-t-8 sm:p-6 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
                 >
-                  <div className="hidden items-start justify-between gap-3 sm:flex">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-3xl"
-                    >
-                      {idea.emoji}
-                    </span>
-                    <div className="flex flex-wrap items-center justify-end gap-2">
-                      <Badge tone={KIND_TONES[idea.kind]}>{KIND_LABELS[idea.kind].singular}</Badge>
-                      {idea.year && (
-                        <span className="text-xs font-medium text-ink-muted">{idea.year}</span>
-                      )}
-                    </div>
-                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-3xl sm:flex"
+                  >
+                    {idea.emoji}
+                  </span>
                   <h3 className="flex items-start gap-2 text-lg font-bold text-ink sm:mt-4 sm:block">
                     <span aria-hidden="true" className="sm:hidden">
                       {idea.emoji}
@@ -297,43 +278,20 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                       {idea.title}
                     </a>
                   </h3>
-                  {idea.blurb && (
-                    <>
-                      <p
-                        id={`${idea.slug}-blurb`}
-                        className={`mt-2 text-sm leading-relaxed text-ink-muted ${expanded.has(idea.slug) ? "" : "line-clamp-3 sm:line-clamp-none"}`}
-                      >
-                        {idea.blurb}
-                      </p>
-                      {idea.blurb.length > LONG_BLURB && (
-                        <button
-                          type="button"
-                          aria-expanded={expanded.has(idea.slug)}
-                          aria-controls={`${idea.slug}-blurb`}
-                          aria-label={`${expanded.has(idea.slug) ? "Show less" : "Read more"} about ${idea.title}`}
-                          onClick={() => toggleExpanded(idea.slug)}
-                          className="mt-1 self-start text-sm font-semibold text-brand underline underline-offset-2 sm:hidden"
-                        >
-                          {expanded.has(idea.slug) ? "Show less" : "Read more"}
-                        </button>
-                      )}
-                    </>
-                  )}
-                  <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 sm:pt-4">
-                    {/* On phones the kind and year move down here, so the card starts with its title */}
-                    <span className="sm:hidden">
-                      <Badge tone={KIND_TONES[idea.kind]}>{KIND_LABELS[idea.kind].singular}</Badge>
-                    </span>
-                    {idea.year && <span className="mr-1 text-xs font-medium text-ink-muted sm:hidden">{idea.year}</span>}
+                  {idea.blurb && <p className="mt-2 text-sm leading-relaxed text-ink-muted">{idea.blurb}</p>}
+                  {/* Kind, year and topics share one pill style; only the kind is colored */}
+                  <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
+                    <span className={`${pill} ${KIND_PILLS[idea.kind]}`}>{KIND_LABELS[idea.kind].singular}</span>
+                    {idea.year && <span className={`${pill} bg-surface-muted text-ink-muted`}>{idea.year}</span>}
                     {idea.topics.map((t) => (
                       <button
                         key={t}
                         type="button"
                         onClick={() => pickTopic(t)}
                         aria-label={`Show ${TOPIC_LABELS[t]} ideas`}
-                        className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:text-brand"
+                        className={`${pill} bg-surface-muted text-ink-muted transition-colors hover:text-brand`}
                       >
-                        #{TOPIC_LABELS[t]}
+                        {TOPIC_LABELS[t]}
                       </button>
                     ))}
                   </div>

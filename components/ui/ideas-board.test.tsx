@@ -113,25 +113,6 @@ describe("IdeasBoard", () => {
     vi.mocked(Math.random).mockRestore();
   });
 
-  it("cuts long blurbs on phones and expands them with Read more", async () => {
-    const user = userEvent.setup();
-    render(<IdeasBoard ideas={ideas} />);
-
-    expect(screen.getAllByRole("button", { name: /Read more/ })).toHaveLength(1);
-    const more = screen.getByRole("button", { name: "Read more about Dog App" });
-    const blurb = document.getElementById("dog-app-blurb")!;
-    expect(more).toHaveAttribute("aria-controls", "dog-app-blurb");
-    expect(blurb).toHaveClass("line-clamp-3");
-
-    await user.click(more);
-    expect(more).toHaveAttribute("aria-expanded", "true");
-    expect(more).toHaveTextContent("Show less");
-    expect(blurb).not.toHaveClass("line-clamp-3");
-
-    await user.click(more);
-    expect(blurb).toHaveClass("line-clamp-3");
-  });
-
   it("shows phones 12 cards at a time, and reveals a Surprise pick further down", async () => {
     const user = userEvent.setup();
     const many: Idea[] = Array.from({ length: 30 }, (_, n) => ({
