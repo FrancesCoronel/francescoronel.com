@@ -41,6 +41,8 @@ export default async function CategoryPage({ params }: PageProps) {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
 
