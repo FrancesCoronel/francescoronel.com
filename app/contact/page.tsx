@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { blogPostStat, roundDown } from "@/lib/stats";
 import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { ContactForm } from "@/components/ui/contact-form";
 import { PageHeader } from "@/components/ui/page-header";
-import { getAllBlogPosts, getBlogPostsByCategory, getAwards, getTestimonials } from "@/lib/content";
+import { getBlogPostsByCategory, getAwards, getTestimonials } from "@/lib/content";
 import mentoringData from "@/content/mentoring-sessions.json";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -16,17 +17,15 @@ export const metadata: Metadata = buildMetadata({
   ogImage: pageOgImage("/images/og/contact.jpg"),
 });
 
-const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
 
 export default function ContactPage() {
-  const allPosts = getAllBlogPosts();
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
 
   const stats = [
-    { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
+    { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
     { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
     { stat: `${YEARS_OF_EXPERIENCE}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
     { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
