@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactForm } from "./contact-form";
@@ -92,6 +92,10 @@ describe("ContactForm", () => {
     // Enter in a field can't send it either
     await user.type(screen.getByLabelText(/^Name/), "{enter}");
     expect(fetchMock).not.toHaveBeenCalled();
+    // Nor a script submitting the form directly
+    fireEvent.submit(send().closest("form")!);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(trackEvent).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole("radio", { name: "Press" }));
     expect(send()).toBeEnabled();
@@ -116,6 +120,11 @@ describe("ContactForm", () => {
       topic: "none",
       reason: "email,message,name,topic",
     });
+
+    // Fixing a field clears its error
+    await user.type(screen.getByLabelText(/^Email address/), ".com");
+    expect(screen.getByLabelText(/^Email address/)).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/^Name/)).toHaveAttribute("aria-invalid", "true");
   });
 
   it("posts to /api/contact with the honeypot and fill time, then shows the success message", async () => {

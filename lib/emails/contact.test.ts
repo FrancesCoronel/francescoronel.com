@@ -23,4 +23,9 @@ describe("contactNotificationEmail", () => {
     expect(email.text).toContain("Flag:");
     expect(email.html).toContain("Likely pitch");
   });
+
+  it("falls back to the raw topic when it isn't one of the known ones", () => {
+    const email = contactNotificationEmail({ ...contact, topic: "other" as never }, { likelyPitch: false, receivedAt });
+    expect(email.subject).toBe("💌 other: message from Test Sender");
+  });
 });
