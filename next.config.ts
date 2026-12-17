@@ -38,9 +38,9 @@ function contentSecurityPolicy() {
     "img-src 'self' data: https:",
     "font-src 'self'",
     // API calls: Vercel Analytics/Speed Insights, Buttondown newsletter
-    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://formspree.io https://o188643.ingest.us.sentry.io`,
-    // Cal.com booking embed + YouTube/Instagram MDX embeds
-    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com`,
+    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://o188643.ingest.us.sentry.io`,
+    // Cal.com booking embed + YouTube/Instagram/Spotify MDX embeds
+    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com https://open.spotify.com`,
     "object-src 'none'",
     "base-uri 'self'",
   ].join("; ");
