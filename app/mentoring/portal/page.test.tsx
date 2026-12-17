@@ -13,7 +13,7 @@ const EMAIL = "ana@example.com";
 const TITLE = "1-Hour Mentoring Call — Frances Coronel <> Ana Test";
 const GEMINI_DOC = "### Summary\n\nWe planned the job search.\n\n### Next steps\n\n- Ana: update the resume.\n";
 
-function booking(uid: string, start: string, status = "accepted") {
+function booking(uid: string, start: string, status = "accepted", eventTypeId = 995707) {
   const end = new Date(Date.parse(start) + 3600_000).toISOString();
   return {
     uid,
@@ -23,16 +23,20 @@ function booking(uid: string, start: string, status = "accepted") {
     duration: 60,
     status,
     meetingUrl: "https://meet.google.com/abc",
+    eventTypeId,
     attendees: [{ email: EMAIL, timeZone: "America/Chicago" }],
     bookingFieldsResponses: { reason: "Job search" },
   };
 }
 
-function stubApis(bookings: unknown[] | null) {
+function stubApis(bookings: unknown[] | null, checkouts: unknown[] = []) {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string | URL) => {
       const u = String(url);
+      if (new URL(u).hostname === "api.stripe.com") {
+        return { ok: true, json: async () => ({ data: checkouts, has_more: false }) } as unknown as Response;
+      }
       if (new URL(u).hostname === "api.cal.com") {
         return bookings ? ({ ok: true, json: async () => ({ data: bookings }) } as unknown as Response) : ({ ok: false, status: 500 } as Response);
       }
@@ -52,6 +56,7 @@ beforeEach(() => {
   vi.stubEnv("RESEND_API_KEY", "re-key");
   vi.stubEnv("MENTEE_PORTAL_SECRET", "");
   vi.stubEnv("CAL_COM_API_KEY", "cal-key");
+  vi.stubEnv("STRIPE_READ_KEY", "");
   cookieValue.current = undefined;
 });
 
@@ -101,9 +106,43 @@ describe("app/mentoring/portal/page", () => {
     expect(html).toContain("Ana: update the resume.");
     expect(html).toContain("Cancelled calls");
     expect(html).toContain('action="/api/portal/sign-out"');
+    // 3 calls that weren't cancelled; no Stripe key, so no package panel
+    expect(html).toMatch(/Calls booked<\/dt><dd[^>]*>3<\/dd><dd[^>]*>2 coming up/);
+    expect(html).not.toContain("Prepaid");
     // Times show in the mentee's booking time zone
     expect(html).toContain("CST");
     expect(html).not.toContain("—");
+  });
+
+  it("shows prepaid calls left from Stripe package purchases", async () => {
+    vi.stubEnv("STRIPE_READ_KEY", "rk_test");
+    cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
+    stubApis(
+      [
+        booking("p1", "2026-01-05T18:00:00Z", "accepted", 995711),
+        booking("p2", "2099-01-05T18:00:00Z", "accepted", 995711),
+        booking("p3", "2026-02-05T18:00:00Z", "cancelled", 995711),
+        booking("half", "2026-03-05T18:00:00Z", "accepted", 995648),
+      ],
+      [
+        { status: "complete", payment_status: "paid", payment_link: "plink_1QvPnbJOE15tvMHYLh2vRdgo", customer_details: { email: "Ana@Example.com" } },
+        { status: "complete", payment_status: "paid", payment_link: "plink_1MMFuWJOE15tvMHYbYoWn77I", customer_details: { email: EMAIL } },
+      ]
+    );
+    const html = await render();
+    expect(html).toContain("Prepaid 1-hour calls left");
+    expect(html).toMatch(/>1 <span[^>]*>of 3<\/span>/);
+    expect(html).toContain('href="https://cal.com/francescoronel/mentoring-hour-prepaid"');
+    expect(html).toContain("Prepaid 30-minute calls left");
+    expect(html).toContain("All used. Thank you!");
+  });
+
+  it("leaves out the counts when no call is coming up and Cal.com fails", async () => {
+    cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
+    stubApis([booking("past", "2026-01-05T18:00:00Z")]);
+    expect(await render()).toContain("None coming up");
+    stubApis(null);
+    expect(await render()).not.toContain("Calls booked");
   });
 
   it("shows empty states and a load error", async () => {

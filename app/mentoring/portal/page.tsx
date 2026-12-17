@@ -6,6 +6,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { PORTAL_COOKIE, portalKey, verifyPortalToken } from "@/lib/portal-auth";
 import { fetchMenteeSessions, type MenteeSession } from "@/lib/mentee-sessions";
 import { fetchGeminiNotes, type GeminiNotes } from "@/lib/gemini-notes";
+import { fetchCallsBought, packageCredits, type PackageCredits } from "@/lib/mentoring-credits";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -175,20 +176,55 @@ function SessionList({
   );
 }
 
+function CallCounts({ booked, upcoming, credits }: { booked: number; upcoming: number; credits: PackageCredits[] }) {
+  const stat = "rounded-2xl border border-line bg-surface-raised p-5";
+  return (
+    <dl className="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
+      <div className={stat}>
+        <dt className="text-sm font-medium text-ink-muted">Calls booked</dt>
+        <dd className="mt-1 text-3xl font-bold text-ink">{booked}</dd>
+        <dd className="mt-1 text-sm text-ink-muted">{upcoming ? `${upcoming} coming up` : "None coming up"}</dd>
+      </div>
+      {credits.map((c) => (
+        <div key={c.length} className={stat}>
+          <dt className="text-sm font-medium text-ink-muted">
+            Prepaid {c.length === "hour" ? "1-hour" : "30-minute"} calls left
+          </dt>
+          <dd className="mt-1 text-3xl font-bold text-ink">
+            {c.left} <span className="text-base font-medium text-ink-muted">of {c.bought}</span>
+          </dd>
+          <dd className="mt-2">
+            {c.left > 0 ? (
+              <a href={c.bookUrl} className={linkClass}>
+                Book a prepaid call
+              </a>
+            ) : (
+              <span className="text-sm text-ink-muted">All used. Thank you!</span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 async function Dashboard({ email }: { email: string }) {
   let sessions: MenteeSession[] = [];
   let failed = false;
-  try {
-    sessions = await fetchMenteeSessions(email);
-  } catch {
-    failed = true;
-  }
+  const [sessionsResult, bought] = await Promise.all([
+    fetchMenteeSessions(email).catch(() => null),
+    fetchCallsBought(email),
+  ]);
+  if (sessionsResult) sessions = sessionsResult;
+  else failed = true;
 
   const upcoming = sessions
     .filter((s) => s.status === "upcoming" || s.status === "pending")
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const past = sessions.filter((s) => s.status === "past");
   const cancelled = sessions.filter((s) => s.status === "cancelled");
+  // Prepaid credits need both Stripe and Cal.com, or "calls left" would be wrong
+  const credits = bought && !failed ? packageCredits(bought, sessions) : [];
 
   const withNotes = past.slice(0, NOTES_LIMIT);
   const notes = new Map(
@@ -218,6 +254,9 @@ async function Dashboard({ email }: { email: string }) {
         <p className="mt-4 text-sm text-ink-muted">
           Signed in as <strong className="break-all font-bold text-ink">{email}</strong>
         </p>
+        {!failed && (
+          <CallCounts booked={upcoming.length + past.length} upcoming={upcoming.length} credits={credits} />
+        )}
         {failed && (
           <p role="status" className="mt-6 max-w-xl rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
             I couldn&apos;t load your calls from cal.com just now. Refresh in a few minutes.

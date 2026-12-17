@@ -25,6 +25,8 @@ export interface MenteeSession {
   reason: string | null;
   /** The mentee's own time zone from their booking, for showing times */
   timeZone: string;
+  /** Cal.com event type, which tells prepaid calls from paid-on-booking ones */
+  eventTypeId: number | null;
 }
 
 interface CalAttendee {
@@ -40,6 +42,8 @@ interface CalBooking {
   duration?: number;
   status?: string;
   meetingUrl?: string;
+  eventTypeId?: number;
+  eventType?: { id?: number };
   attendees?: CalAttendee[];
   bookingFieldsResponses?: Record<string, unknown>;
 }
@@ -100,6 +104,7 @@ export function toMenteeSessions(bookings: CalBooking[], email: string, now = Da
       status,
       meetingUrl,
       timeZone: validTimeZone(attendee.timeZone),
+      eventTypeId: booking.eventType?.id ?? booking.eventTypeId ?? null,
       reason: typeof reason === "string" && reason.trim() && reason.trim() !== "**" ? reason.trim() : null,
     });
   }

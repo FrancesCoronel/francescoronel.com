@@ -13,6 +13,7 @@ function booking(overrides: Record<string, unknown> = {}) {
     duration: 30,
     status: "accepted",
     meetingUrl: "https://meet.google.com/abc-defg-hij",
+    eventTypeId: 22726,
     attendees: [{ email: "Ana@Example.com", timeZone: "America/New_York" }],
     bookingFieldsResponses: { reason: "  Resume help  " },
     ...overrides,
@@ -35,6 +36,7 @@ describe("toMenteeSessions", () => {
       meetingUrl: "https://meet.google.com/abc-defg-hij",
       reason: "Resume help",
       timeZone: "America/New_York",
+      eventTypeId: 22726,
     });
   });
 
@@ -74,6 +76,7 @@ describe("toMenteeSessions", () => {
           title: undefined,
           duration: undefined,
           meetingUrl: "integrations:google:meet",
+          eventTypeId: undefined,
           attendees: [{ email: EMAIL, timeZone: "Not/AZone" }],
           bookingFieldsResponses: { reason: "**" },
         }),
@@ -88,13 +91,14 @@ describe("toMenteeSessions", () => {
       meetingUrl: null,
       reason: null,
       timeZone: "America/Los_Angeles",
+      eventTypeId: null,
     });
     const [chat] = toMenteeSessions(
-      [booking({ title: "Chat between Frances Coronel and Ana", attendees: [{ email: EMAIL }], bookingFieldsResponses: { notes: "Hi" } })],
+      [booking({ title: "Chat between Frances Coronel and Ana", attendees: [{ email: EMAIL }], bookingFieldsResponses: { notes: "Hi" }, eventType: { id: 1172492 } })],
       EMAIL,
       NOW
     );
-    expect(chat).toMatchObject({ title: "Chat", reason: "Hi", timeZone: "America/Los_Angeles" });
+    expect(chat).toMatchObject({ title: "Chat", reason: "Hi", timeZone: "America/Los_Angeles", eventTypeId: 1172492 });
   });
 });
 
