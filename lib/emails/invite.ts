@@ -100,18 +100,22 @@ export function inviteNotificationEmail(invite: Invite, meta: { ref?: string; re
   return { subject, text, html };
 }
 
+/** A greeting name only when it reads as a name: letters, apostrophes and hyphens */
+const NAME_RE = /^[\p{L}\p{M}'’-]{1,40}$/u;
+
 /**
- * The organizer's auto-reply. It holds only fixed text plus their first name
- * and event name, both capped, so the form can't be used to send strangers
- * someone else's message.
+ * The organizer's auto-reply. It goes to whatever address was typed in, so it
+ * holds only fixed text and, when it looks like a name, their first name. No
+ * event name, links or other typed text, so the form can't be used to send
+ * strangers a message through this domain.
  */
-export function inviteAutoReplyEmail(invite: Pick<Invite, "name" | "eventName">) {
-  const name = firstName(invite.name);
-  const eventName = invite.eventName.slice(0, 80);
-  const subject = `Got your invite for ${eventName} 🙌🏽`;
+export function inviteAutoReplyEmail(invite: Pick<Invite, "name">) {
+  const first = firstName(invite.name);
+  const greeting = NAME_RE.test(first) ? `Hi ${first},` : "Hi there,";
+  const subject = "Got your invite 🙌🏽";
   const lines = [
-    `Hi ${name},`,
-    `Thank you for inviting me to ${eventName}. I read every invite myself, and I'll get back to you within a week.`,
+    greeting,
+    "Thank you for the invite. I read every invite myself, and I'll get back to you within a week.",
     "If anything changes or you want to add details, just reply to this email.",
     "Talk soon,\nFrances 👋🏽",
   ];
