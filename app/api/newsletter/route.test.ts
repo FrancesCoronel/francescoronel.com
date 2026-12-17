@@ -6,7 +6,7 @@ const { captureMessage } = vi.hoisted(() => ({ captureMessage: vi.fn() }));
 vi.mock("@sentry/nextjs", () => ({ captureMessage }));
 
 let emailCounter = 0;
-/** A fresh address each time, since each one gets one link per hour */
+/** A fresh address each time, since each one gets one link per 10 minutes */
 function nextEmail(name = "reader") {
   emailCounter += 1;
   return `${name}${emailCounter}@example.com`;

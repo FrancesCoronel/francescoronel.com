@@ -22,6 +22,9 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  // Only an error about the address marks the field invalid; a network or
+  // server error says nothing about what was typed
+  const [badEmail, setBadEmail] = useState(false);
   const startedAt = useRef(0);
   const successRef = useRef<HTMLDivElement>(null);
   const errorId = useId();
@@ -39,10 +42,12 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
     e.preventDefault();
     setStatus("loading");
     setMessage("");
+    setBadEmail(false);
 
     // Never the address: only whether it worked and why not
     const fail = (reason: string, text?: string) => {
       setStatus("error");
+      setBadEmail(reason === "invalid");
       trackEvent("newsletter_signup", { status: "error", form: variant, reason });
       setMessage(text || "Something went wrong. Please try again.");
     };
@@ -101,7 +106,7 @@ export function NewsletterForm({ variant = "section" }: NewsletterFormProps) {
     placeholder: "your@email.com",
     required: true,
     disabled: status === "loading",
-    "aria-invalid": status === "error" || undefined,
+    "aria-invalid": badEmail || undefined,
     "aria-describedby": status === "error" ? errorId : undefined,
   };
 

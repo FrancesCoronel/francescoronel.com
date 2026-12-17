@@ -110,8 +110,13 @@ describe("NewsletterForm", () => {
       stubFetch(() => Promise.resolve({ ok: false, status: 504, json: () => Promise.reject(new Error("not json")) }));
       render(<NewsletterForm variant={variant} />);
       await subscribe();
-      expect(await screen.findByRole("alert")).toHaveTextContent(GENERIC_ERROR);
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent(GENERIC_ERROR);
       expect(trackEvent).toHaveBeenLastCalledWith("newsletter_signup", { status: "error", form: variant, reason: "http_504" });
+      // The address wasn't the problem, so the field isn't marked invalid, but still points at the message
+      const input = screen.getByLabelText("Email address");
+      expect(input).not.toHaveAttribute("aria-invalid");
+      expect(input).toHaveAttribute("aria-describedby", alert.id);
     });
 
     it("shows a generic error when the request fails", async () => {
