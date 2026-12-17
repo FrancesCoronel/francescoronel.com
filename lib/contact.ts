@@ -6,6 +6,9 @@
 
 import { inviteHref } from "@/lib/speaking";
 
+/** Real people take longer than this to fill the form; bots post at once. The form waits out the rest before sending */
+export const MIN_FILL_MS = 3_000;
+
 export interface TopicNote {
   /** Text before the link */
   before: string;

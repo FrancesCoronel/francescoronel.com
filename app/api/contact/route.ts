@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
-import { isBlockedTopic, isLikelyPitch, validateContact } from "@/lib/contact";
+import { isBlockedTopic, isLikelyPitch, MIN_FILL_MS, validateContact } from "@/lib/contact";
 import { contactNotificationEmail } from "@/lib/emails/contact";
 import { clientIp, createRateLimiter } from "@/lib/rate-limit";
 
 // Messages from the form on /contact (components/ui/contact-form.tsx), emailed
 // to Frances through Resend with reply-to the sender. Needs RESEND_API_KEY,
 // RESEND_FROM and INVITE_TO_EMAIL, the same as POST /api/invite.
-
-/** Real people take longer than this to fill the form; bots post at once */
-export const MIN_FILL_MS = 3_000;
 
 // Max 3 messages per IP per 10 minutes
 const isRateLimited = createRateLimiter({ limit: 3, windowMs: 10 * 60_000 });
@@ -25,19 +22,12 @@ function logBlocked(reason: SpamReason) {
 }
 
 export async function POST(request: Request) {
-  if (isRateLimited(clientIp(request))) {
-    logBlocked("rate_limited");
-    return NextResponse.json(
-      { error: "You've sent a few messages in a row. Please wait a few minutes and try again.", reason: "rate_limited" },
-      { status: 429 },
-    );
-  }
-
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
 
   // Spam traps: a hidden field only bots fill, and a form sent faster than a
   // person could type it. Bots get a normal success so they don't adapt.
-  // Measured in the browser so a skewed device clock can't drop a real message.
+  // Measured in the browser so a skewed device clock can't drop a real message,
+  // and the form waits out the minimum before sending, so people never land here.
   if (typeof body?.website === "string" && body.website !== "") {
     logBlocked("honeypot");
     return NextResponse.json({ success: true });
@@ -62,6 +52,15 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "I don't take these requests, so this message wasn't sent.", reason: "blocked_topic" },
       { status: 422 },
+    );
+  }
+
+  // Counted only for messages that would send, so typos and bot hits don't use it up
+  if (isRateLimited(clientIp(request))) {
+    logBlocked("rate_limited");
+    return NextResponse.json(
+      { error: "You've sent a few messages in a row. Please wait a few minutes and try again.", reason: "rate_limited" },
+      { status: 429 },
     );
   }
 

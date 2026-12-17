@@ -23,7 +23,7 @@ export const PITCH_SUBJECT_PREFIX = "[Likely pitch]";
 export function contactNotificationEmail(contact: ContactMessage, meta: { likelyPitch: boolean; receivedAt: Date }) {
   const topic = findTopic(contact.topic)?.label ?? contact.topic;
   const prefix = meta.likelyPitch ? `${PITCH_SUBJECT_PREFIX} ` : "";
-  const subject = `${prefix}💌 ${topic}: message from ${contact.name}`.slice(0, 200);
+  const subject = `${prefix}💌 ${topic}: message from ${contact.name.replace(/\s+/g, " ").trim()}`.slice(0, 200);
 
   const rows: [string, string][] = [
     ["From", `${contact.name} (${contact.email})`],

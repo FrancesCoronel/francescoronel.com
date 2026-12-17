@@ -24,6 +24,11 @@ describe("contactNotificationEmail", () => {
     expect(email.html).toContain("Likely pitch");
   });
 
+  it("keeps the subject on one line whatever is typed in the name", () => {
+    const email = contactNotificationEmail({ ...contact, name: " Test\r\nBcc:  Sender\t" }, { likelyPitch: true, receivedAt });
+    expect(email.subject).toBe("[Likely pitch] 💌 Press: message from Test Bcc: Sender");
+  });
+
   it("falls back to the raw topic when it isn't one of the known ones", () => {
     const email = contactNotificationEmail({ ...contact, topic: "other" as never }, { likelyPitch: false, receivedAt });
     expect(email.subject).toBe("💌 other: message from Test Sender");

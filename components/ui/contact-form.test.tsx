@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactForm } from "./contact-form";
@@ -26,6 +26,14 @@ async function fillForm(user: ReturnType<typeof userEvent.setup>, topic = "Just 
 }
 
 const send = () => screen.getByRole("button", { name: "Send Message" });
+
+/** The error summary: focused rather than a live region, so it's read once */
+const findSummary = () =>
+  waitFor(() => {
+    const title = document.getElementById("contact-error-title");
+    if (!title?.parentElement) throw new Error("no error summary");
+    return title.parentElement;
+  });
 
 beforeEach(() => {
   // Past the server's 3 second minimum without waiting in tests
@@ -108,7 +116,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText(/^Email address/), "sender@example");
     await user.click(send());
 
-    const alert = screen.getByRole("alert");
+    const alert = await findSummary();
     expect(alert).toHaveTextContent("Please fix the fields below.");
     expect(alert).toHaveTextContent("Email address: That email doesn't look right. Please check it.");
     expect(alert).toHaveTextContent("What's this about?: Please pick what this is about.");
@@ -125,6 +133,31 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText(/^Email address/), ".com");
     expect(screen.getByLabelText(/^Email address/)).not.toHaveAttribute("aria-invalid", "true");
     expect(screen.getByLabelText(/^Name/)).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("waits out the spam timer when someone sends faster than it", async () => {
+    let now = 1_000_000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    const fetchMock = stubFetch(async () => json(200, { success: true }));
+    render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText(/^Name/), { target: { value: "Test Sender" } });
+    fireEvent.change(screen.getByLabelText(/^Email address/), { target: { value: "sender@example.com" } });
+    fireEvent.click(screen.getByRole("radio", { name: "Just saying hi" }));
+    fireEvent.change(screen.getByLabelText(/^Message/), { target: { value: "Hello there" } });
+    now += 1_000;
+    fireEvent.click(send());
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    now += 2_250;
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).fillMs).toBe(3_250);
+    vi.useRealTimers();
   });
 
   it("posts to /api/contact with the honeypot and fill time, then shows the success message", async () => {
@@ -184,7 +217,7 @@ describe("ContactForm", () => {
     await fillForm(user);
     await user.click(send());
 
-    expect((await screen.findByRole("alert")).textContent).toMatch(expected);
+    expect((await findSummary()).textContent).toMatch(expected);
     expect(trackEvent).toHaveBeenLastCalledWith("contact_form_submit", event);
     expect(screen.getByLabelText(/^Name/)).toHaveValue("Test Sender");
     expect(send()).toBeEnabled();
@@ -196,7 +229,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     await fillForm(user);
     await user.click(send());
-    expect(await screen.findByRole("alert")).toHaveTextContent("I don't take these requests");
+    expect(await findSummary()).toHaveTextContent("I don't take these requests");
   });
 
   it("shows a generic error when the request fails", async () => {
@@ -205,7 +238,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     await fillForm(user);
     await user.click(send());
-    expect((await screen.findByRole("alert")).textContent).toMatch(GENERIC_ERROR);
+    expect((await findSummary()).textContent).toMatch(GENERIC_ERROR);
     expect(trackEvent).toHaveBeenLastCalledWith("contact_form_submit", { status: "error", topic: "hi", reason: "network" });
   });
 });

@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const { captureMessage } = vi.hoisted(() => ({ captureMessage: vi.fn() }));
 vi.mock("@sentry/nextjs", () => ({ captureMessage }));
 
-import { MIN_FILL_MS, POST } from "./route";
+import { MIN_FILL_MS } from "@/lib/contact";
+import { POST } from "./route";
 
 let ipCounter = 0;
 
@@ -126,6 +127,17 @@ describe("POST /api/contact", () => {
     expect(res.status).toBe(429);
     expect((await res.json()).reason).toBe("rate_limited");
     expect(info).toHaveBeenCalledWith(JSON.stringify({ event: "contact_form_blocked", reason: "rate_limited" }));
+  });
+
+  it("doesn't count invalid messages or bot hits against the limit", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => resend()));
+    const ip = "10.9.9.11";
+    for (let i = 0; i < 4; i++) {
+      expect((await POST(contactRequest(filled({ email: "nope" }), ip))).status).toBe(400);
+      expect((await POST(contactRequest(filled({ website: "x" }), ip))).status).toBe(200);
+    }
+    expect((await POST(contactRequest(filled(), ip))).status).toBe(200);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it("returns 500 and reports to Sentry when env vars are missing", async () => {

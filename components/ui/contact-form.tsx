@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import {
   LABELS,
   MAX_LENGTHS,
+  MIN_FILL_MS,
   TOPICS,
   findTopic,
   validateContact,
@@ -119,6 +120,10 @@ export function ContactForm() {
     setErrors({});
     setErrorMessage("");
     try {
+      // A fast typist or autofill can beat the server's spam timer: wait out the rest
+      // rather than send early, since an early message is dropped as a bot's
+      const wait = MIN_FILL_MS + 250 - (Date.now() - startedAt.current);
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -199,10 +204,11 @@ export function ContactForm() {
         <div
           ref={summaryRef}
           tabIndex={-1}
-          role="alert"
+          role="group"
+          aria-labelledby="contact-error-title"
           className="rounded-xl border border-danger bg-danger-soft px-4 py-3 text-danger focus:outline-none focus:ring-2 focus:ring-danger"
         >
-          <p className="font-bold">{errorMessage}</p>
+          <p id="contact-error-title" className="font-bold">{errorMessage}</p>
           {errorList.length > 0 && (
             <ul className="mt-2 list-disc pl-5 text-sm">
               {errorList.map((f) => (
