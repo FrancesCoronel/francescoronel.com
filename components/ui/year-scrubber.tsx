@@ -65,7 +65,6 @@ export function YearScrubber({ years, activeYear, onJump }: YearScrubberProps) {
               type="button"
               onClick={() => onJump(year)}
               aria-current={active ? "true" : undefined}
-              aria-label={`${year}, ${count} ${count === 1 ? "post" : "posts"}`}
               data-track={`Jump to ${year}`}
               className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 active
@@ -77,6 +76,8 @@ export function YearScrubber({ years, activeYear, onJump }: YearScrubberProps) {
               <span className={`ml-1.5 ${active ? "" : "text-ink-muted"}`} aria-hidden="true">
                 {count}
               </span>
+              {/* The name screen readers hear matches the visible text, with the count spelled out */}
+              <span className="sr-only">{`, ${count} ${count === 1 ? "post" : "posts"}`}</span>
             </button>
           );
         })}
