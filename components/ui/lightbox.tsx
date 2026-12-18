@@ -142,7 +142,7 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
     const dy = e.clientY - s.startY;
     if (s.axis) swiped.current = true; // so the click that follows doesn't zoom or close
     let action: "next" | "previous" | "close" | null = null;
-    if (!cancelled && s.axis === "x" && Math.abs(dx) >= SWIPE_NEXT && (lb?.images.length ?? 0) > 1) {
+    if (!cancelled && s.axis === "x" && Math.abs(dx) >= SWIPE_NEXT && lb!.images.length > 1) {
       action = dx < 0 ? "next" : "previous";
     } else if (!cancelled && s.axis === "y" && dy >= SWIPE_CLOSE) {
       action = "close";
@@ -154,7 +154,7 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
     if (action === "close") close();
     else if (action === "next") next();
     else prev();
-  }, [lb?.images.length, close, next, prev]);
+  }, [lb, close, next, prev]);
 
   // A swipe ends with a click on whatever was under the finger: swallow it
   const onClickCapture = useCallback((e: React.MouseEvent) => {

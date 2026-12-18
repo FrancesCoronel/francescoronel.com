@@ -289,6 +289,8 @@ describe("Lightbox", () => {
       expect(viewerImage().style.transition).toContain("transform");
       fireEvent.transitionEnd(viewerImage());
       expect(viewerImage().style.transform).toBe("");
+      fireEvent.transitionEnd(viewerImage()); // a stray second one changes nothing
+      expect(viewerImage().style.transform).toBe("");
       // The click after a swipe neither zooms nor closes
       expect(viewerImage()).toHaveClass("max-w-[90vw]");
       expect(trackEvent).not.toHaveBeenCalledWith("photo_swipe", expect.anything());
@@ -326,9 +328,14 @@ describe("Lightbox", () => {
       fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 2, clientX: 100, clientY: 200 });
       fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 1, clientX: 100, clientY: 200 });
       expect(screen.getByText("1 / 3")).toBeInTheDocument();
+      // ...also before the first finger has moved
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 4, clientX: 300, clientY: 200 });
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 5, clientX: 100, clientY: 200 });
+      expect(viewerImage().style.transform).toBe("");
 
       // A finger that barely moves is a tap: it zooms like a click
       fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 3, clientX: 200, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 3, clientX: 203, clientY: 202 });
       fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 3, clientX: 203, clientY: 202 });
       fireEvent.click(img);
       expect(viewerImage()).toHaveClass("max-w-none");
