@@ -15,6 +15,19 @@ function lockPageScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? "hidden" : "";
 }
 
+/**
+ * Sheet position as inline styles, so the phone-only sheet adds almost nothing
+ * to the shared CSS file every page loads.
+ */
+const SHEET_STYLE = {
+  position: "fixed",
+  inset: "auto 0 0 0",
+  margin: "0 auto",
+  width: "100%",
+  maxWidth: "36rem",
+  maxHeight: "75dvh",
+} as const;
+
 /** How far down the page, in px, before the Contents button shows. */
 const SHOW_AFTER = 400;
 
@@ -72,11 +85,12 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
           aria-haspopup="dialog"
           aria-label={current ? `Contents, now reading: ${tocLabel(current.text)}` : "Contents"}
           data-track="Open contents sheet"
-          className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-4 z-50 flex h-11 max-w-[calc(100vw-6.5rem)] items-center gap-2 rounded-full border border-line bg-surface-raised pl-3 pr-4 text-xs font-semibold text-ink shadow-lg transition-colors hover:border-brand sm:bottom-20 sm:left-6"
+          style={{ maxWidth: "calc(100vw - 6.5rem)" }}
+          className="fixed bottom-16 left-4 z-50 flex h-11 items-center gap-2 rounded-full border border-line bg-surface-raised pl-3 pr-4 text-xs font-semibold text-ink shadow-lg transition-colors hover:border-brand sm:bottom-20"
         >
           <svg
             aria-hidden="true"
-            className="size-5 shrink-0 text-brand"
+            className="h-5 w-5 shrink-0 text-brand"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -109,9 +123,10 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
           // A tap on the backdrop lands on the <dialog> itself
           if (e.target === e.currentTarget) close();
         }}
-        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[75dvh] w-full max-w-none overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-black/50 transition-transform duration-200 ease-out starting:open:translate-y-full motion-reduce:transition-none sm:mx-auto sm:max-w-xl"
+        style={SHEET_STYLE}
+        className="overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-black/50"
       >
-        <div className="flex max-h-[75dvh] flex-col">
+        <div className="flex flex-col" style={{ maxHeight: "75dvh" }}>
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 pb-3 pt-2">
             <div>
               <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-full bg-line" />
@@ -130,11 +145,11 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
               onClick={close}
               aria-label="Close contents"
               data-track="Close contents sheet"
-              className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink"
             >
               <svg
                 aria-hidden="true"
-                className="size-5"
+                className="h-5 w-5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -145,7 +160,10 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
               </svg>
             </button>
           </div>
-          <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2">
+          <div
+            className="overflow-y-auto overscroll-contain px-5 pt-2"
+            style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+          >
             <TableOfContents headings={headings} size="lg" onNavigate={close} />
           </div>
         </div>

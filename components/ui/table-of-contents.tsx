@@ -101,10 +101,9 @@ export function TableOfContents({ headings, size = "sm", onNavigate }: TableOfCo
                 <span
                   aria-hidden="true"
                   data-testid="toc-line"
+                  style={lg ? { top: "1.65rem", bottom: "-1.15rem" } : undefined}
                   className={[
-                    lg
-                      ? "absolute bottom-[-1.15rem] left-[5px] top-[1.65rem] w-px transition-colors"
-                      : "absolute bottom-[-0.45rem] left-[5px] top-[0.95rem] w-px transition-colors",
+                    "absolute bottom-[-0.45rem] left-[5px] top-[0.95rem] w-px transition-colors",
                     isRead ? "bg-brand" : "bg-line",
                   ].join(" ")}
                 />
@@ -112,8 +111,9 @@ export function TableOfContents({ headings, size = "sm", onNavigate }: TableOfCo
               <span
                 aria-hidden="true"
                 data-testid="toc-dot"
+                style={lg ? { top: "1.15rem" } : undefined}
                 className={[
-                  lg ? "absolute top-[1.15rem] rounded-full transition-colors" : "absolute top-[0.45rem] rounded-full transition-colors",
+                  "absolute top-[0.45rem] rounded-full transition-colors",
                   isTop ? "left-0 size-[11px] border-2" : "left-[2px] size-[7px] border",
                   isActive
                     ? "border-brand bg-brand ring-4 ring-brand/15"
