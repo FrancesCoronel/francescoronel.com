@@ -5,6 +5,10 @@ import type { Heading } from "@/lib/extract-headings";
 
 interface TableOfContentsProps {
   headings: Heading[];
+  /** `sm` for the desktop rail; `lg` for the phone sheet, with 20px text and bigger tap targets. */
+  size?: "sm" | "lg";
+  /** Called before scrolling to a section, e.g. to close the phone sheet first. */
+  onNavigate?: (id: string) => void;
 }
 
 /** Share of the viewport, from the top, a heading must pass to count as the current section. */
@@ -19,7 +23,7 @@ export function tocLabel(text: string) {
  * The current section is the last heading that has scrolled above ACTIVE_LINE.
  * Before the first heading nothing is active.
  */
-function useActiveHeading(headings: Heading[]) {
+export function useActiveHeading(headings: Heading[]) {
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
@@ -60,16 +64,23 @@ function useActiveHeading(headings: Heading[]) {
  * "On this page" progress rail: sections you've passed fill in with the accent,
  * the line fills down to the current section, and a counter shows how far along you are.
  */
-export function TableOfContents({ headings }: TableOfContentsProps) {
+export function TableOfContents({ headings, size = "sm", onNavigate }: TableOfContentsProps) {
   const [activeId, setActiveId] = useActiveHeading(headings);
 
   if (headings.length === 0) return null;
 
   const activeIndex = headings.findIndex((h) => h.id === activeId);
+  const lg = size === "lg";
 
   return (
     <nav aria-label="Table of contents">
-      <div className="mb-4 flex items-baseline justify-between gap-3 text-2xs font-semibold uppercase tracking-widest text-ink-muted">
+      <div
+        className={
+          lg
+            ? "sr-only"
+            : "mb-4 flex items-baseline justify-between gap-3 text-2xs font-semibold uppercase tracking-widest text-ink-muted"
+        }
+      >
         <p>On this page</p>
         {activeIndex >= 0 && (
           <p className="font-normal normal-case tracking-normal tabular-nums">
@@ -85,11 +96,12 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
           const isLast = i === headings.length - 1;
           const isTop = level === 2;
           return (
-            <li key={id} className="relative pb-3 pl-7">
+            <li key={id} className={lg ? "relative pl-8" : "relative pb-3 pl-7"}>
               {!isLast && (
                 <span
                   aria-hidden="true"
                   data-testid="toc-line"
+                  style={lg ? { top: "1.65rem", bottom: "-1.15rem" } : undefined}
                   className={[
                     "absolute bottom-[-0.45rem] left-[5px] top-[0.95rem] w-px transition-colors",
                     isRead ? "bg-brand" : "bg-line",
@@ -99,6 +111,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
               <span
                 aria-hidden="true"
                 data-testid="toc-dot"
+                style={lg ? { top: "1.15rem" } : undefined}
                 className={[
                   "absolute top-[0.45rem] rounded-full transition-colors",
                   isTop ? "left-0 size-[11px] border-2" : "left-[2px] size-[7px] border",
@@ -113,12 +126,13 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                 href={`#${id}`}
                 onClick={(e) => {
                   e.preventDefault();
+                  onNavigate?.(id);
                   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
                   setActiveId(id);
                 }}
                 aria-current={isActive ? "location" : undefined}
                 className={[
-                  "block text-2xs leading-snug transition-colors",
+                  lg ? "block py-2.5 text-sm transition-colors" : "block text-2xs leading-snug transition-colors",
                   isActive ? "font-semibold text-ink" : "text-ink-muted hover:text-ink",
                 ].join(" ")}
               >
