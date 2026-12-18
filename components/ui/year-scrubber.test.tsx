@@ -43,4 +43,29 @@ describe("YearScrubber", () => {
     const { container } = render(<YearScrubber years={[years[0]]} activeYear="2026" onJump={() => {}} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it("scrolls the row sideways to show the active chip, and leaves it when no chip is active", () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ year: String(2026 - i), count: 1 }));
+    const { rerender, container } = render(<YearScrubber years={many} activeYear={null} onJump={() => {}} />);
+    const row = container.querySelector("nav > div") as HTMLDivElement;
+    Object.defineProperty(row, "clientWidth", { value: 200 });
+    row.querySelectorAll("button").forEach((b, i) => {
+      Object.defineProperty(b, "offsetLeft", { value: i * 100 });
+      Object.defineProperty(b, "offsetWidth", { value: 80 });
+    });
+    expect(row.scrollLeft).toBe(0);
+
+    rerender(<YearScrubber years={many} activeYear="2018" onJump={() => {}} />);
+    // Chip 8 starts at 800: centered in the 200px row
+    expect(row.scrollLeft).toBe(740);
+
+    row.scrollLeft = 0;
+    rerender(<YearScrubber years={many} activeYear="2025" onJump={() => {}} />);
+    // Chip 1 (100 to 180) already fits, so the row stays put
+    expect(row.scrollLeft).toBe(0);
+
+    row.scrollLeft = 500;
+    rerender(<YearScrubber years={many} activeYear="2026" onJump={() => {}} />);
+    expect(row.scrollLeft).toBe(-60);
+  });
 });

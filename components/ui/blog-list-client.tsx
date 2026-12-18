@@ -62,8 +62,8 @@ export function BlogListClient({
   }
 
   function handleYearJump(year: string) {
+    // Always found: the chips come from these same posts
     const index = filtered.findIndex((p) => postYear(p.date) === year);
-    if (index < 0) return;
     setJumpedYear(year);
     setPage(Math.floor(index / POSTS_PER_PAGE) + 1);
     scrollToCard.current = index % POSTS_PER_PAGE;
@@ -75,8 +75,7 @@ export function BlogListClient({
     const i = scrollToCard.current;
     if (i == null) return;
     scrollToCard.current = null;
-    const card = gridRef.current?.children[i];
-    if (!card) return;
+    const card = gridRef.current!.children[i];
     window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 128 });
   });
 
