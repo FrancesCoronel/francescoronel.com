@@ -30,10 +30,10 @@ describe("YearScrubber", () => {
     const onJump = vi.fn();
     render(<YearScrubber years={years} activeYear="2019" onJump={onJump} />);
     expect(screen.getByRole("navigation", { name: "Jump to year" })).toBeInTheDocument();
-    const y2019 = screen.getByRole("button", { name: "2019, 1 post" });
+    const y2019 = screen.getByRole("button", { name: "2019 1 post" });
     expect(y2019).toHaveAttribute("aria-current", "true");
     expect(y2019).toHaveAttribute("data-track", "Jump to 2019");
-    const y2026 = screen.getByRole("button", { name: "2026, 2 posts" });
+    const y2026 = screen.getByRole("button", { name: "2026 2 posts" });
     expect(y2026).not.toHaveAttribute("aria-current");
     await userEvent.setup().click(y2026);
     expect(onJump).toHaveBeenCalledWith("2026");

@@ -72,12 +72,11 @@ export function YearScrubber({ years, activeYear, onJump }: YearScrubberProps) {
                   : "bg-surface-raised text-ink hover:text-brand"
               }`}
             >
-              {year}
-              <span className={`ml-1.5 ${active ? "" : "text-ink-muted"}`} aria-hidden="true">
-                {count}
-              </span>
-              {/* The name screen readers hear matches the visible text, with the count spelled out */}
-              <span className="sr-only">{`, ${count} ${count === 1 ? "post" : "posts"}`}</span>
+              {/* Read as "2016 70 posts": the visible text plus a hidden word */}
+              {year}{" "}
+              <span className={active ? "" : "text-ink-muted"}>{count}</span>
+              {" "}
+              <span className="sr-only">{count === 1 ? "post" : "posts"}</span>
             </button>
           );
         })}

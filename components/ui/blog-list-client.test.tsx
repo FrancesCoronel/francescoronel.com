@@ -124,17 +124,17 @@ describe("BlogListClient", () => {
       categories: [],
     }));
     render(<BlogListClient posts={archive} categories={[]} />);
-    expect(screen.getByRole("button", { name: "2026, 30 posts" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "2026 30 posts" })).toHaveAttribute("aria-current", "true");
 
-    await user.click(screen.getByRole("button", { name: "2019, 10 posts" }));
+    await user.click(screen.getByRole("button", { name: "2019 10 posts" }));
     expect(cardTitles()[0]).toBe("A 19");
     expect(cardTitles()[12]).toBe("A 31");
-    expect(screen.getByRole("button", { name: "2019, 10 posts" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "2019 10 posts" })).toHaveAttribute("aria-current", "true");
     expect(scrollTo).toHaveBeenCalledTimes(1);
 
     // Paging on its own goes back to following the first post's year
     await user.click(screen.getByRole("button", { name: "1" }));
-    expect(screen.getByRole("button", { name: "2026, 30 posts" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "2026 30 posts" })).toHaveAttribute("aria-current", "true");
     vi.unstubAllGlobals();
   });
 });
