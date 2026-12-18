@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Heading } from "@/lib/extract-headings";
+import { TableOfContents, tocLabel, useActiveHeading } from "./table-of-contents";
+
+interface ContentsSheetProps {
+  headings: Heading[];
+  /** Show the button right away instead of after the reader scrolls. For Storybook. */
+  initiallyVisible?: boolean;
+}
+
+/** Keeps the page behind the open sheet from scrolling. */
+function lockPageScroll(locked: boolean) {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+}
+
+/** How far down the page, in px, before the Contents button shows. */
+const SHOW_AFTER = 400;
+
+/**
+ * Phone and tablet table of contents (below xl, where the rail is hidden).
+ * A floating "Contents" pill names the current section; tapping it opens a
+ * bottom sheet with the same progress list as the desktop rail. The sheet is
+ * a native modal <dialog>, so focus stays inside, Escape closes it and the
+ * page behind is inert. Tapping a section closes the sheet and scrolls there.
+ */
+export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSheetProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [visible, setVisible] = useState(initiallyVisible);
+  const [open, setOpen] = useState(false);
+  const [activeId] = useActiveHeading(headings);
+
+  useEffect(() => {
+    if (initiallyVisible) return;
+    const onScroll = () => {
+      // Hide once the post body has scrolled away (related posts, newsletter)
+      const end = document.querySelector("[data-post-end]");
+      const pastEnd = end ? end.getBoundingClientRect().top < window.innerHeight * 0.5 : false;
+      setVisible(window.scrollY > SHOW_AFTER && !pastEnd);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [initiallyVisible]);
+
+  // Unlock page scroll if the post unmounts with the sheet open
+  useEffect(() => () => lockPageScroll(false), []);
+
+  if (headings.length === 0) return null;
+
+  const activeIndex = headings.findIndex((h) => h.id === activeId);
+  const current = activeIndex >= 0 ? headings[activeIndex] : null;
+
+  const show = () => {
+    dialogRef.current?.showModal();
+    lockPageScroll(true);
+    setOpen(true);
+  };
+  // Unlock right away (not on the async close event) so a section tap can scroll the page
+  const close = () => {
+    lockPageScroll(false);
+    dialogRef.current?.close();
+  };
+
+  return (
+    <div className="xl:hidden">
+      {visible && !open && (
+        <button
+          type="button"
+          onClick={show}
+          aria-haspopup="dialog"
+          aria-label={current ? `Contents, now reading: ${tocLabel(current.text)}` : "Contents"}
+          data-track="Open contents sheet"
+          className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-4 z-50 flex h-11 max-w-[calc(100vw-6.5rem)] items-center gap-2 rounded-full border border-line bg-surface-raised pl-3 pr-4 text-xs font-semibold text-ink shadow-lg transition-colors hover:border-brand sm:bottom-20 sm:left-6"
+        >
+          <svg
+            aria-hidden="true"
+            className="size-5 shrink-0 text-brand"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          >
+            <path d="M9 6h11M9 12h11M9 18h11" />
+            <circle cx="4" cy="6" r="1" fill="currentColor" />
+            <circle cx="4" cy="12" r="1" fill="currentColor" />
+            <circle cx="4" cy="18" r="1" fill="currentColor" />
+          </svg>
+          <span className="truncate">{current ? tocLabel(current.text) : "Contents"}</span>
+          {current && (
+            <span className="shrink-0 font-normal tabular-nums text-ink-muted">
+              {activeIndex + 1}/{headings.length}
+            </span>
+          )}
+        </button>
+      )}
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="contents-sheet-title"
+        data-track="Contents sheet"
+        onClose={() => {
+          lockPageScroll(false);
+          setOpen(false);
+        }}
+        onClick={(e) => {
+          // A tap on the backdrop lands on the <dialog> itself
+          if (e.target === e.currentTarget) close();
+        }}
+        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[75dvh] w-full max-w-none overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-black/50 transition-transform duration-200 ease-out starting:open:translate-y-full motion-reduce:transition-none sm:mx-auto sm:max-w-xl"
+      >
+        <div className="flex max-h-[75dvh] flex-col">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-5 pb-3 pt-2">
+            <div>
+              <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-full bg-line" />
+              <h2 id="contents-sheet-title" className="text-sm font-bold">
+                On this page
+                {current && (
+                  <span className="ml-2 font-normal tabular-nums text-ink-muted">
+                    <span className="sr-only">, section </span>
+                    {activeIndex + 1} of {headings.length}
+                  </span>
+                )}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close contents"
+              data-track="Close contents sheet"
+              className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+            >
+              <svg
+                aria-hidden="true"
+                className="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2">
+            <TableOfContents headings={headings} size="lg" onNavigate={close} />
+          </div>
+        </div>
+      </dialog>
+    </div>
+  );
+}
