@@ -66,12 +66,12 @@ const awardBlogPosts: Record<string, string> = {
 /** Shareable outcomes from the Agentic SDLC role (gateway, catalog and PR numbers Frances cleared for public use). */
 const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
 const AI_OUTCOMES = [
-  { stat: "350+", label: "People at Tidepool Day", sublabel: "a full day of AI tooling I led", icon: "🌊" },
-  { stat: "98%", label: "Of the team's AI traffic on the gateway", sublabel: "up from 5.5% in eight weeks", icon: "🚦" },
-  { stat: "99.98%", label: "Gateway success rate", sublabel: "against a 99.95% target", icon: "✅" },
-  { stat: "25 → 1", label: "Repos touched per model rollout", sublabel: "now a single config change", icon: "🔁" },
-  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "plus 60 MCP servers from 33 teams", icon: "🗂️" },
-  { stat: "19x", label: "More merged PRs in 2026 than 2025", sublabel: "across 70+ repos, up from 4", icon: "🚀" },
+  { stat: "350+", label: "People at Tidepool Day", sublabel: "A full day of AI tooling I led", icon: "🌊" },
+  { stat: "98%", label: "Team AI traffic on the gateway", sublabel: "Up from 5.5% in eight weeks", icon: "🚦" },
+  { stat: "99.98%", label: "Gateway success rate", sublabel: "Against a 99.95% target", icon: "✅" },
+  { stat: "25→1", label: "Repos touched per model rollout", sublabel: "Now a single config change", icon: "🔁" },
+  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "Plus 60 MCP servers from 33 teams", icon: "🗂️" },
+  { stat: "19x", label: "More merged PRs in 2026 than 2025", sublabel: "Across 70+ repos, up from 4", icon: "🚀" },
 ];
 
 type Stat = { stat: string; label: string; sublabel: string; icon: string; href: string };
@@ -88,7 +88,7 @@ function StatCard({ stat, label, sublabel, icon, href }: Stat) {
           {stat}
         </p>
         <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-        <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
+        <p className="mt-1 text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
       </div>
     </Link>
   );
@@ -446,11 +446,11 @@ export default function AboutPage() {
           <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-ink-muted">Community and career</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
-              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
-              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
-              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+              { stat: blogPostStat(), label: "Blog posts", sublabel: "Published since 2013", icon: "✍🏽", href: "/posts" },
+              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "At conferences since 2015", icon: "🎤", href: "/speaking" },
+              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "Full-time in industry", icon: "💼", href: "#experience" },
+              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "From organizations & publications", icon: "🏆", href: "/awards" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "From teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
               { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
             ].map((item) => <StatCard key={item.label} {...item} />)}
           </div>
