@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { IdeasBoard } from "@/components/ui/ideas-board";
 import { IdeasJsonLd } from "@/components/layout/json-ld";
 import { ConnectCTA } from "@/components/sections/connect-cta";
+import styles from "@/components/ui/ideas-board.module.css";
 
 const DESCRIPTION =
   "Ideas Frances Coronel hasn't built or written yet: AI story premises, startup ideas, and the posts and talks on her list.";
@@ -18,9 +19,9 @@ export const metadata: Metadata = buildMetadata({
 
 /** Three pinned notes for the header, one per main kind of idea */
 const HEADER_NOTES = [
-  { emoji: "🤖", label: "Stories", className: "-rotate-6 bg-info-soft" },
-  { emoji: "🚀", label: "Startups", className: "rotate-3 bg-warning-soft" },
-  { emoji: "✍🏽", label: "Posts", className: "-rotate-2 bg-success-soft" },
+  { emoji: "🤖", label: "Stories", tilt: -6, className: "bg-info-soft" },
+  { emoji: "🚀", label: "Startups", tilt: 3, className: "bg-warning-soft" },
+  { emoji: "✍🏽", label: "Posts", tilt: -3, className: "bg-success-soft" },
 ];
 
 export default function IdeasPage() {
@@ -42,10 +43,11 @@ export default function IdeasPage() {
             {HEADER_NOTES.map((note) => (
               <div
                 key={note.label}
-                className={`flex h-28 w-24 flex-col items-center justify-center gap-2 rounded-2xl border border-line shadow-md sm:h-36 sm:w-32 ${note.className}`}
+                className={`flex flex-col items-center justify-center gap-2 rounded-2xl border border-line shadow-md ${styles.headerNote} ${note.className}`}
+                style={{ transform: `rotate(${note.tilt}deg)` }}
               >
                 <span className="text-4xl sm:text-5xl">{note.emoji}</span>
-                <span className="text-[11px] font-bold uppercase tracking-wide text-ink sm:text-xs sm:tracking-widest">
+                <span className={`font-bold uppercase text-ink ${styles.headerNoteLabel}`}>
                   {note.label}
                 </span>
               </div>

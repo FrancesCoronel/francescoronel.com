@@ -25,10 +25,10 @@ const KIND_PILLS: Record<IdeaKind, string> = {
 };
 
 const KIND_STRIPES: Record<IdeaKind, string> = {
-  story: "border-t-info",
-  startup: "border-t-warning",
-  post: "border-t-success",
-  talk: "border-t-danger",
+  story: styles.stripeInfo,
+  startup: styles.stripeWarning,
+  post: styles.stripeSuccess,
+  talk: styles.stripeDanger,
 };
 
 /** A small, repeating set of tilts so the board looks pinned up by hand */
@@ -159,7 +159,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
   return (
     <div>
       <div className="flex items-end gap-3 md:justify-between">
-        <div className="min-w-0 flex-1 md:max-w-sm">
+        <div className={`min-w-0 flex-1 ${styles.search}`}>
           <label htmlFor="ideas-search" className="text-sm font-semibold text-ink">
             Search ideas
           </label>
@@ -169,7 +169,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Try “AI”"
-            className="mt-2 block min-h-11 w-full rounded-xl border border-line bg-surface-raised px-4 py-2 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className={`mt-2 block min-h-11 w-full rounded-xl border border-line bg-surface-raised px-4 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${styles.searchInput}`}
           />
         </div>
         <button
@@ -178,7 +178,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
           disabled={visible.length === 0}
           data-track="Ideas surprise me"
           aria-label="Surprise me"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-fill px-4 py-2 text-base font-bold sm:px-6 sm:py-3 text-on-brand transition-colors hover:bg-brand-fill-hover disabled:opacity-50"
+          className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-fill px-4 py-2 text-base font-bold sm:px-6 text-on-brand transition-colors hover:bg-brand-fill-hover ${styles.surprise}`}
         >
           <span key={rolls} aria-hidden="true" className={rolls > 0 ? styles.rolling : undefined}>
             🎲
@@ -249,7 +249,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
       </p>
 
       {visible.length > 0 && (
-        <ul className="mt-4 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visible.map((idea, i) => {
             const isPicked = idea.slug === picked;
             return (
@@ -262,11 +262,11 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                     else cardRefs.current.delete(idea.slug);
                   }}
                   style={{ "--tilt": TILTS[i % TILTS.length] } as React.CSSProperties}
-                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full scroll-mt-40 flex-col rounded-2xl border border-t-[6px] border-line bg-surface-raised p-4 shadow-sm sm:scroll-mt-24 sm:border-t-8 sm:p-6 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
+                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-6 ${styles.card} hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-3xl sm:flex"
+                    className={`h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-3xl ${styles.cardEmoji}`}
                   >
                     {idea.emoji}
                   </span>

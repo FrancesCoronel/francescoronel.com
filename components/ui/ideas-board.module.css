@@ -64,3 +64,78 @@
     animation: none;
   }
 }
+
+/* Page-only layout lives here, not in Tailwind classes, because the shared CSS budget (e2e/page-weight.spec.ts) is full */
+.searchInput::placeholder {
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .search {
+    max-width: 24rem;
+  }
+}
+
+.surprise:disabled {
+  opacity: 0.5;
+}
+
+.headerNote {
+  width: 6rem;
+  height: 7rem;
+}
+
+.headerNoteLabel {
+  font-size: 11px;
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 640px) {
+  .headerNote {
+    width: 8rem;
+    height: 9rem;
+  }
+
+  .headerNoteLabel {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Each card has a colored top stripe for its kind */
+.card {
+  border-top-width: 6px;
+  scroll-margin-top: 10rem;
+}
+
+.stripeInfo {
+  border-top-color: var(--color-info);
+}
+
+.stripeWarning {
+  border-top-color: var(--color-warning);
+}
+
+.stripeSuccess {
+  border-top-color: var(--color-success);
+}
+
+.stripeDanger {
+  border-top-color: var(--color-danger);
+}
+
+/* The big emoji tile only shows from tablet width; phones show the emoji in the title */
+.cardEmoji {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .card {
+    border-top-width: 8px;
+    scroll-margin-top: 6rem;
+  }
+
+  .cardEmoji {
+    display: flex;
+  }
+}
