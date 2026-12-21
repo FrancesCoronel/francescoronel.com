@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import Image, { alt, contentType, generateStaticParams, size } from "./opengraph-image";
 import SpeakingImage from "../../speaking/opengraph-image";
 import * as content from "@/lib/content";
-import { getPostSlugs } from "@/lib/content";
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
@@ -26,11 +25,11 @@ const localPost = () => {
 };
 
 describe("post share card", () => {
-  it("declares a 1200x630 JPEG for every post", () => {
+  it("declares a 1200x630 JPEG, rendered on demand rather than at build", () => {
     expect(size).toEqual({ width: 1200, height: 630 });
     expect(contentType).toBe("image/jpeg");
     expect(alt).toBeTruthy();
-    expect(generateStaticParams()).toHaveLength(getPostSlugs().length);
+    expect(generateStaticParams()).toEqual([]);
   });
 
   it("shows a post's featured image when it has one", async () => {
