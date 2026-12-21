@@ -63,12 +63,15 @@ const awardBlogPosts: Record<string, string> = {
   "treehacks-dropbox-social-impact": "treehacks",
 };
 
-/** Outcomes from the Agentic SDLC role page (content/experience.json), kept in step with it. */
+/** Shareable outcomes from the Agentic SDLC role (gateway, catalog and PR numbers Frances cleared for public use). */
 const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
 const AI_OUTCOMES = [
   { stat: "350+", label: "People at Tidepool Day", sublabel: "a full day of AI tooling I led", icon: "🌊" },
-  { stat: "8", label: "Services on the AI model gateway", sublabel: "taken from design spec to production", icon: "🚦" },
-  { stat: "17", label: "Repos on shared Claude Code actions", sublabel: "replacing 21 copy-pasted workflows", icon: "⚙️" },
+  { stat: "98%", label: "Of the team's AI traffic on the gateway", sublabel: "up from 5.5% in eight weeks", icon: "🚦" },
+  { stat: "99.98%", label: "Gateway success rate", sublabel: "against a 99.95% target", icon: "✅" },
+  { stat: "25 → 1", label: "Repos touched per model rollout", sublabel: "now a single config change", icon: "🔁" },
+  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "plus 60 MCP servers from 33 teams", icon: "🗂️" },
+  { stat: "19x", label: "More merged PRs in 2026 than 2025", sublabel: "across 70+ repos, up from 4", icon: "🚀" },
 ];
 
 type Stat = { stat: string; label: string; sublabel: string; icon: string; href: string };
