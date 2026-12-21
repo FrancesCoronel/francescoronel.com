@@ -34,7 +34,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
     href: "/experience/senior-software-engineer-agentic-sdlc",
-    emoji: "🛣️",
+    image: "/images/blog/ai-model-gateway-litellm.jpeg",
+    imageAlt: "The LiteLLM logo in white on a blue background",
   },
   {
     kind: "Coding agent",
