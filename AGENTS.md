@@ -479,7 +479,7 @@ Always use **medium-brown skin tone** (🏽, modifier U+1F3FD) for ANY emoji tha
 - Links: `text-horchata-600 hover:text-horchata-800` styling
 - Nav has active page detection via `usePathname()`
 - Testimonial cards truncate to 280 chars with "Read more" expand/collapse
-- Blog uses Pagefind for full-text search + client-side category filtering + pagination (18 per page)
+- Blog uses Pagefind for full-text search + client-side category filtering + pagination (18 per page). On `/posts` a sticky year row (`components/ui/year-scrubber.tsx`) jumps to the page and card where a year starts
 
 ## Section Header Format 🏷️
 
