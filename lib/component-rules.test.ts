@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
  *    text-ink, text-ink-muted, border-line, text-brand, bg-brand-fill,
  *    text-on-brand, success/info/warning/danger) flip on their own and pass.
  *    White or black text on a filled background (a bg-* class in the same
- *    string) passes too.
+ *    string) passes too, and so does a see-through black scrim (bg-black/50).
  *
  * Components that predate these rules are listed below. The lists only
  * get shorter: when you add a story or fix a component's dark colors, take it off
@@ -158,6 +158,8 @@ function unpairedColors(classString: string): string[] {
     const m = c.match(RAW);
     if (!m) return false;
     if (/^text-(white|black)(\/\d+)?$/.test(c.split(":").pop()!) && hasBg) return false;
+    // A see-through black scrim behind a dialog dims the page in both themes
+    if (/^bg-black\/\d+$/.test(c.split(":").pop()!)) return false;
     return !darkProps.has(m[1]);
   });
 }
@@ -212,6 +214,8 @@ describe("component rules", () => {
     expect(unpairedColors("bg-surface-raised text-ink border-line")).toEqual([]);
     expect(unpairedColors("hover:text-horchata-800 dark:hover:text-horchata-400")).toEqual([]);
     expect(unpairedColors("bg-brand-fill text-white")).toEqual([]);
+    expect(unpairedColors("fixed inset-0 bg-black/50")).toEqual([]);
+    expect(unpairedColors("bg-black")).toEqual(["bg-black"]);
     expect(unpairedColors("text-xs text-sm text-2xs")).toEqual([]);
   });
 });
