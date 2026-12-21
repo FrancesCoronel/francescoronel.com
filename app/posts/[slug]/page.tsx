@@ -38,6 +38,7 @@ import { BlogCard } from "@/components/ui/blog-card";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { TrackPostRead } from "@/components/ui/track-post-read";
 import { TableOfContents } from "@/components/ui/table-of-contents";
+import { ContentsSheet } from "@/components/ui/contents-sheet";
 import { extractHeadings } from "@/lib/extract-headings";
 import { Lightbox } from "@/components/ui/lightbox";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
@@ -1029,6 +1030,7 @@ export default async function PostPage({ params }: PageProps) {
               </div>
             </aside>
           )}
+          {headings.length >= 3 && <ContentsSheet headings={headings} />}
         </div>
       </div>
 
