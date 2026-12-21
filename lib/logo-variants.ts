@@ -4,6 +4,7 @@
  * `<LogoImage>` swaps in when the site is in dark mode.
  */
 const LOGOS_WITH_DARK_VARIANT = new Set([
+  "/images/organizations/100devs.png",
   "/images/organizations/anthropic.svg",
   "/images/organizations/aspen-institute.png",
   "/images/organizations/aspen-institute-latinos-and-society-program-ailas.png",
@@ -12,12 +13,14 @@ const LOGOS_WITH_DARK_VARIANT = new Set([
   "/images/organizations/cmx-academy.png",
   "/images/organizations/deep-atlas.svg",
   "/images/organizations/doximity.png",
+  "/images/organizations/elevenlabs.svg",
   "/images/organizations/github.png",
   "/images/organizations/hack-reactor.png",
   "/images/organizations/leland.svg",
   "/images/organizations/notion.svg",
   "/images/organizations/sabio.png",
   "/images/organizations/tidewater-community-college.png",
+  "/images/organizations/tiktok.svg",
   "/images/organizations/unidos-us.png",
   "/images/organizations/women-who-code.png",
 ]);
