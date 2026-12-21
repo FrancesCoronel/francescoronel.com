@@ -76,11 +76,15 @@ export interface Testimonial {
   slug: string;
   role: string;
   organization: string;
+  /** When they wrote it (YYYY-MM-DD), from LinkedIn or the old site; /testimonials lists newest first */
+  date?: string;
   quote: string;
   /** At least one; lib/testimonials.test.ts checks every entry */
   topics: TestimonialTopic[];
   image: string;
   featured: boolean;
+  /** The organization's logo, filled in by getTestimonials(), never stored in the JSON */
+  logo?: string;
 }
 
 export interface Organization {
