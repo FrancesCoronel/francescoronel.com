@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { EscapeRoomCard } from "@/components/ui/escape-room-card";
 import { getEscapeRoomStats, getEscapeRooms } from "@/lib/escape-rooms";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Escape Rooms",
@@ -37,7 +38,7 @@ export default function EscapeRoomsPage() {
               className="flex flex-col rounded-2xl border border-line bg-surface-raised p-4"
             >
               <dt className="text-sm text-ink-muted">{tile.label}</dt>
-              <dd className="order-first text-2xl font-black text-brand">
+              <dd className={`${styles.value} text-2xl font-black text-brand`}>
                 {tile.value}
               </dd>
             </div>
@@ -48,7 +49,7 @@ export default function EscapeRoomsPage() {
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader label="Victory Wall" title="Every Room 🧩" />
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className={`${styles.wall} mt-10`}>
             {rooms.map((room, i) => (
               <EscapeRoomCard key={`${room.name}-${room.date}`} room={room} index={i} />
             ))}
