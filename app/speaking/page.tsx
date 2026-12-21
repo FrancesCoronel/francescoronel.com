@@ -14,6 +14,7 @@ import { PressSection } from "@/components/sections/press-section";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { VideoEmbed } from "@/components/ui/video-embed";
 import { InviteForm } from "@/components/ui/invite-form";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 import {
@@ -157,11 +158,9 @@ export default function SpeakingPage() {
             Developer conferences first, then engineering teams, podcasts and community events. Tell me about yours and I&apos;ll reply within a week.
           </p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {speakingOffers.map((offer, i) => (
-              <li key={offer.id} className={i === 0 ? "sm:col-span-2" : undefined}>
-                <Card
-                  className={`flex h-full flex-col gap-3 p-6 ${i === 0 ? "border-horchata-400 dark:border-accent-light/60" : ""}`}
-                >
+            {speakingOffers.map((offer, i) => {
+              const text = (
+                <>
                   <div className="flex items-start justify-between gap-3">
                     <span className={i === 0 ? "text-5xl" : "text-3xl"} aria-hidden="true">
                       {offer.emoji}
@@ -173,9 +172,32 @@ export default function SpeakingPage() {
                   </p>
                   <h3 className={`font-bold text-ink ${i === 0 ? "text-2xl" : "text-lg"}`}>{offer.title}</h3>
                   <p className="text-sm text-ink-muted">{offer.description}</p>
-                </Card>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={offer.id} className={i === 0 ? "sm:col-span-2" : undefined}>
+                  <Card
+                    className={`flex h-full flex-col gap-3 p-6 ${i === 0 ? "border-horchata-400 dark:border-accent-light/60" : ""}`}
+                  >
+                    {offer.video ? (
+                      // The talk's recording sits beside its pitch on wide screens, above it on phones
+                      <div className="flex flex-col-reverse gap-6 lg:grid lg:grid-cols-2 lg:items-center">
+                        <div className="flex flex-col gap-3">{text}</div>
+                        <VideoEmbed
+                          youtubeId={offer.video.youtubeId}
+                          title={offer.video.title}
+                          poster={offer.video.poster}
+                          posterAlt={offer.video.posterAlt}
+                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 90vw, 100vw"
+                        />
+                      </div>
+                    ) : (
+                      text
+                    )}
+                  </Card>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-base font-medium text-ink">
