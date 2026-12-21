@@ -25,6 +25,7 @@ const testimonial = (slug: string, quote: string): Testimonial => ({
   role: "Engineer",
   organization: "",
   quote,
+  topics: ["teamwork"],
   image: "",
   featured: false,
 });
@@ -81,6 +82,7 @@ describe("app/speaking/page", () => {
     expect(titles.every((i) => i > 0)).toBe(true);
     expect(titles[0]).toBe(Math.min(...titles));
     expect(html).toContain("GitHub Universe 2026");
+    expect(html).toContain("Play video: How a personal AI productivity hack");
     expect(html).not.toContain("Easiest yes");
     expect(html).toContain(EVENT_FORMAT_NOTE);
   });
