@@ -168,6 +168,7 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
 | `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
+| `photo_swipe` | A finished swipe in the post photo viewer (`components/ui/lightbox.tsx`), with `action` (`next`, `previous` or `close`). Taps on its buttons are already `ui_click` |
 
 **Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
 
