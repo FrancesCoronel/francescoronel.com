@@ -111,4 +111,35 @@ describe("BlogListClient", () => {
     expect(screen.getByText("Showing 2 of 2 posts")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Posts", level: 2 })).toHaveClass("sr-only");
   });
+  it("jumps to the page holding a year's first post and scrolls to its card", async () => {
+    const user = userEvent.setup();
+    const scrollTo = vi.fn();
+    vi.stubGlobal("scrollTo", scrollTo);
+    // 30 posts in 2026, then 10 in 2019: 2019 starts at post 31, card 13 on page 2
+    const archive = Array.from({ length: 40 }, (_, i) => ({
+      ...posts[0],
+      slug: `a-${i + 1}`,
+      title: `A ${i + 1}`,
+      date: i < 30 ? "2026-06-01" : "2019-06-01",
+      categories: [],
+    }));
+    render(<BlogListClient posts={archive} categories={[]} />);
+    expect(screen.getByRole("button", { name: "2026 30 posts" })).toHaveAttribute("aria-current", "true");
+
+    await user.click(screen.getByRole("button", { name: "2019 10 posts" }));
+    expect(cardTitles()[0]).toBe("A 19");
+    expect(cardTitles()[12]).toBe("A 31");
+    expect(screen.getByRole("button", { name: "2019 10 posts" })).toHaveAttribute("aria-current", "true");
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+
+    // Tapping the year already shown scrolls back to its card
+    await user.click(screen.getByRole("button", { name: "2019 10 posts" }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+
+    // Paging on its own goes back to following the first post's year, without scrolling
+    await user.click(screen.getByRole("button", { name: "1" }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "2026 30 posts" })).toHaveAttribute("aria-current", "true");
+    vi.unstubAllGlobals();
+  });
 });
