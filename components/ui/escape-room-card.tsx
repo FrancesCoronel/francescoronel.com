@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { formatRoomDate, type EscapeRoom } from "@/lib/escape-rooms";
 import styles from "./escape-room-card.module.css";
 
@@ -8,8 +9,9 @@ const STAMPS: Record<EscapeRoom["result"], string | null> = {
 };
 
 /**
- * One polaroid on the /escape-rooms victory wall: the room's emoji poster,
- * an ESCAPED or SO CLOSE stamp, and where and when it was played.
+ * One polaroid on the /escape-rooms victory wall: the team photo (or the
+ * room's emoji poster), an ESCAPED, SO CLOSE or BONUS stamp, and where and
+ * when it was played.
  * Colors come from semantic tokens only, so the card flips with dark mode.
  */
 export function EscapeRoomCard({
@@ -19,16 +21,26 @@ export function EscapeRoomCard({
   room: EscapeRoom;
   index?: number;
 }) {
-  const stamp = STAMPS[room.result];
+  const stamp = room.bonus ? "Bonus" : STAMPS[room.result];
   const tilt = index % 2 === 0 ? styles.even : styles.odd;
   return (
     <li
       className={`${styles.card} ${tilt} list-none rounded-md border border-line bg-surface-raised text-ink`}
     >
       <div className={`${styles.poster} rounded-sm bg-surface-muted`}>
-        <span aria-hidden="true" className={styles.emoji}>
-          {room.emoji}
-        </span>
+        {room.photo ? (
+          <Image
+            src={room.photo}
+            alt={room.photoAlt ?? ""}
+            fill
+            sizes="(min-width: 80rem) 280px, (min-width: 40rem) 45vw, 112px"
+            className="object-cover"
+          />
+        ) : (
+          <span aria-hidden="true" className={styles.emoji}>
+            {room.emoji}
+          </span>
+        )}
         {stamp && (
           <span className={`${styles.stamp} rounded-md text-2xs font-black uppercase tracking-wide text-brand sm:text-sm`}>
             {stamp}

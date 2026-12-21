@@ -33,6 +33,24 @@ const longName: EscapeRoom = {
   note: "A wizard school herbology classroom",
 };
 
+const withPhoto: EscapeRoom = {
+  ...escaped,
+  photo: "/images/escape-rooms/fair-game.webp",
+  photoAlt: "Frances and a teammate holding Escaped and Fair Game signs in front of a blue maze wall",
+};
+
+const bonus: EscapeRoom = {
+  name: "The Great Big Game Show",
+  venue: "The Escape Game",
+  city: "San Francisco",
+  state: "CA",
+  date: "2025-07",
+  result: "unknown",
+  emoji: "🎤",
+  bonus: true,
+  note: "A game show, not a room",
+};
+
 const meta: Meta<typeof EscapeRoomCard> = {
   title: "UI/EscapeRoomCard",
   component: EscapeRoomCard,
@@ -52,6 +70,12 @@ type Story = StoryObj<typeof EscapeRoomCard>;
 export const Escaped: Story = { args: { room: escaped, index: 0 } };
 export const SoClose: Story = { args: { room: soClose, index: 1 } };
 export const LongNameWithNote: Story = { args: { room: longName, index: 0 } };
+export const WithPhoto: Story = { args: { room: withPhoto, index: 1 } };
+export const Bonus: Story = { args: { room: bonus, index: 0 } };
+export const DarkWithPhoto: Story = {
+  args: { room: withPhoto, index: 0 },
+  globals: { darkMode: "dark" },
+};
 export const Dark: Story = {
   args: { room: longName, index: 1 },
   globals: { darkMode: "dark" },

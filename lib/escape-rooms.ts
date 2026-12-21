@@ -12,6 +12,12 @@ export interface EscapeRoom {
   result: EscapeResult;
   emoji: string;
   note?: string;
+  /** A team photo under /images/escape-rooms/, shown in place of the emoji */
+  photo?: string;
+  /** Alt text for the photo; never names anyone but Frances */
+  photoAlt?: string;
+  /** Not an escape room (a game show, say): shown with a Bonus stamp, left out of the stats */
+  bonus?: boolean;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -27,7 +33,8 @@ export function formatRoomDate(date: string): string {
   return `${MONTHS[Number(month) - 1]} ${year}`;
 }
 
-export function getEscapeRoomStats(list: EscapeRoom[] = getEscapeRooms()) {
+export function getEscapeRoomStats(all: EscapeRoom[] = getEscapeRooms()) {
+  const list = all.filter((r) => !r.bonus);
   const known = list.filter((r) => r.result !== "unknown");
   return {
     rooms: list.length,

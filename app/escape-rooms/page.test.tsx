@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import rooms from "@/content/escape-rooms.json";
@@ -36,6 +38,21 @@ describe("app/escape-rooms/page", () => {
     }
     expect(JSON.stringify(rooms)).not.toContain("—");
   });
+
+  it("gives every photo a real file and alt text", () => {
+    for (const room of rooms as { photo?: string; photoAlt?: string }[]) {
+      if (!room.photo) continue;
+      expect(room.photo).toMatch(/^\/images\/escape-rooms\/.+\.webp$/);
+      expect(fs.existsSync(path.join(process.cwd(), "public", room.photo))).toBe(true);
+      expect(room.photoAlt?.length ?? 0).toBeGreaterThan(10);
+    }
+  });
+
+  it("stamps bonus cards", () => {
+    const html = renderToStaticMarkup(<EscapeRoomsPage />);
+    const bonus = (rooms as { bonus?: boolean }[]).filter((r) => r.bonus).length;
+    expect(html.match(/>Bonus</g) ?? []).toHaveLength(bonus);
+  });
 });
 
 describe("lib/escape-rooms", () => {
@@ -52,5 +69,13 @@ describe("lib/escape-rooms", () => {
       { name: "C", venue: "W", city: "C", state: "OH", date: "2021-05", result: "unknown", emoji: "🔐" },
     ]);
     expect(stats).toEqual({ rooms: 3, escaped: 1, known: 2, states: 2, venues: 2, firstYear: 2018 });
+  });
+
+  it("leaves bonus cards out of the stats", () => {
+    const stats = getEscapeRoomStats([
+      { name: "A", venue: "V", city: "C", state: "CA", date: "2020-01", result: "escaped", emoji: "🔐" },
+      { name: "Show", venue: "W", city: "D", state: "NY", date: "2010-01", result: "unknown", emoji: "🎤", bonus: true },
+    ]);
+    expect(stats).toEqual({ rooms: 1, escaped: 1, known: 1, states: 1, venues: 1, firstYear: 2020 });
   });
 });
