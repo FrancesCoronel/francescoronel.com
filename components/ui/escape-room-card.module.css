@@ -5,6 +5,7 @@
  * they flip with dark mode on their own.
  */
 .card {
+  list-style: none;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -33,7 +34,7 @@
   display: flex;
   aspect-ratio: 1;
   width: 6rem;
-  flex-shrink: 0;
+  flex: none;
   align-items: center;
   justify-content: center;
   overflow: hidden;

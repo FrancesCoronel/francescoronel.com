@@ -25,7 +25,7 @@ export function EscapeRoomCard({
   const tilt = index % 2 === 0 ? styles.even : styles.odd;
   return (
     <li
-      className={`${styles.card} ${tilt} list-none rounded-md border border-line bg-surface-raised text-ink`}
+      className={`${styles.card} ${tilt} rounded-md border border-line bg-surface-raised text-ink`}
     >
       <div className={`${styles.poster} rounded-sm bg-surface-muted`}>
         {room.photo ? (

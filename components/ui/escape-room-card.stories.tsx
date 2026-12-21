@@ -59,7 +59,7 @@ const meta: Meta<typeof EscapeRoomCard> = {
   parameters: { layout: "padded" },
   decorators: [
     (Story) => (
-      <ul className="grid max-w-[22rem] grid-cols-2 gap-3 bg-surface-muted p-4">
+      <ul className="grid max-w-sm grid-cols-2 gap-3 bg-surface-muted p-4">
         <Story />
       </ul>
     ),

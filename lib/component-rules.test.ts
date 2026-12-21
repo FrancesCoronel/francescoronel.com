@@ -13,11 +13,11 @@ import { describe, expect, it } from "vitest";
  *    property in the same class string. Semantic tokens (bg-surface-raised,
  *    text-ink, text-ink-muted, border-line, text-brand, bg-brand-fill,
  *    text-on-brand, success/info/warning/danger) flip on their own and pass.
- *    text-white or text-black on a filled background (a bg-* class in the same
+ *    White or black text on a filled background (a bg-* class in the same
  *    string) passes too.
  *
  * Components that predate these rules are listed below. The lists only
- * shrink: when you add a story or fix a component's dark colors, take it off
+ * get shorter: when you add a story or fix a component's dark colors, take it off
  * its list, and the test fails if you forget.
  */
 
