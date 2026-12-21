@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
+import { testimonialsByTopic } from "@/lib/testimonials";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { COACHING_CALLS } from "@/lib/offers";
@@ -124,15 +125,8 @@ export default function MentoringPage() {
   const { totalSessions, totalHours } = (mentoringData as { _meta: { totalSessions: number; totalHours: number } })._meta;
   const hoursDisplay = Math.floor(totalHours);
   const allTestimonials = getTestimonials();
-  // Show testimonials from mentoring-related roles or just the first 6
-  const mentoringTestimonials = allTestimonials
-    .filter(
-      (t) =>
-        t.quote.toLowerCase().includes("mentor") ||
-        t.quote.toLowerCase().includes("career") ||
-        t.quote.toLowerCase().includes("guidance")
-    )
-    .slice(0, 6);
+  // Quotes from people Frances mentored (topic "mentoring"), or the first 6 if too few
+  const mentoringTestimonials = testimonialsByTopic(allTestimonials, "mentoring", 6);
   const testimonials =
     mentoringTestimonials.length >= 3
       ? mentoringTestimonials
