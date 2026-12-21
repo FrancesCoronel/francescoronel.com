@@ -962,7 +962,7 @@ export default async function PostPage({ params }: PageProps) {
             <div className="mt-10">
               <Link
                 href="/about"
-                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
+                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
               >
                 <Image
                   src={HEADSHOT.src}

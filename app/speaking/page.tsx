@@ -332,7 +332,7 @@ export default function SpeakingPage() {
                 <Link
                   key={talk.org + talk.talk}
                   href={href}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                  className="group cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   <div className="flex items-start gap-4 p-5">
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-horchata-50 dark:bg-navy-700">
@@ -374,7 +374,7 @@ export default function SpeakingPage() {
               <li key={role.event}>
                 <Link
                   href={`/posts/${role.postSlug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 shadow-card transition-all hover:border-horchata-400 hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   <span className="text-xs font-medium text-ink-muted">{role.years}</span>
                   <span className="mt-0.5 text-sm font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-300">

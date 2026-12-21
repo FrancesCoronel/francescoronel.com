@@ -91,7 +91,7 @@ export default function PortfolioPage() {
               <Link
                 key={project.slug}
                 href={`/posts/${project.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow hover:shadow-lg"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow shadow-card hover:shadow-card-hover"
               >
                 {/* Featured image */}
                 <div

@@ -37,7 +37,7 @@ export function OrganizationsPreview({
             <Link
               key={org.slug}
               href={`/organizations/${org.slug}`}
-              className="flex flex-col items-center justify-center gap-3 rounded-xl border border-horchata-200 bg-white p-5 text-center transition-shadow hover:shadow-lg dark:border-navy-700 dark:bg-navy-800"
+              className="flex flex-col items-center justify-center gap-3 rounded-xl border border-horchata-200 bg-white p-5 text-center transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800"
             >
               <OrgLogo
                 src={org.logo}

@@ -18,7 +18,7 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
     ? post.categories.filter((cat) => !hideCategories.includes(cat))
     : post.categories;
   return (
-    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow hover:shadow-lg">
+    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow shadow-card hover:shadow-card-hover">
       <Link
         href={`${basePath}/${encodeURIComponent(post.slug)}`}
         className="absolute inset-0 z-10"
