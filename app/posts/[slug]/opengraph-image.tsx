@@ -1,13 +1,18 @@
 import { renderShareCard } from "@/components/og/share-card";
-import { getCategoryBySlug, getPost, getPostSlugs } from "@/lib/content";
+import { getCategoryBySlug, getPost } from "@/lib/content";
 import { SHARE_CARD_SIZE, shareCardLabel } from "@/lib/share-card";
 
 export const size = SHARE_CARD_SIZE;
 export const contentType = "image/jpeg";
 export const alt = "Blog post by Frances Coronel";
 
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+/**
+ * Cards render on the first request and are then cached, instead of at build time. Drawing all
+ * ~700 cards took about two thirds of `next build`; a card is only fetched when a post is shared.
+ * An empty list (rather than no export) keeps the route cached instead of rendering every request.
+ */
+export function generateStaticParams(): { slug: string }[] {
+  return [];
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
