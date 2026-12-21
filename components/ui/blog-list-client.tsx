@@ -54,7 +54,8 @@ export function BlogListClient({
   const [jumpedYear, setJumpedYear] = useState<string | null>(null);
   const activeYear = jumpedYear ?? (paginated[0] ? postYear(paginated[0].date) : null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const scrollToCard = useRef<number | null>(null);
+  // A new object on every tap, so tapping the year already shown still scrolls
+  const [jump, setJump] = useState<{ card: number } | null>(null);
 
   function goToPage(p: number) {
     setJumpedYear(null);
@@ -66,18 +67,17 @@ export function BlogListClient({
     const index = filtered.findIndex((p) => postYear(p.date) === year);
     setJumpedYear(year);
     setPage(Math.floor(index / POSTS_PER_PAGE) + 1);
-    scrollToCard.current = index % POSTS_PER_PAGE;
+    setJump({ card: index % POSTS_PER_PAGE });
   }
 
   // After a year jump renders, bring that year's first card to the top,
   // below the sticky nav and year row
   useEffect(() => {
-    const i = scrollToCard.current;
-    if (i == null) return;
-    scrollToCard.current = null;
-    const card = gridRef.current!.children[i];
+    if (!jump) return;
+    // The card exists: the jump set the page that holds it in the same render
+    const card = gridRef.current!.children[jump.card];
     window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 128 });
-  });
+  }, [jump]);
 
   function handleCategoryClick(slug: string) {
     if (activeCategory !== slug) trackEvent("filter_posts", { category: slug });

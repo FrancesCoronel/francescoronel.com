@@ -132,8 +132,13 @@ describe("BlogListClient", () => {
     expect(screen.getByRole("button", { name: "2019 10 posts" })).toHaveAttribute("aria-current", "true");
     expect(scrollTo).toHaveBeenCalledTimes(1);
 
-    // Paging on its own goes back to following the first post's year
+    // Tapping the year already shown scrolls back to its card
+    await user.click(screen.getByRole("button", { name: "2019 10 posts" }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+
+    // Paging on its own goes back to following the first post's year, without scrolling
     await user.click(screen.getByRole("button", { name: "1" }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
     expect(screen.getByRole("button", { name: "2026 30 posts" })).toHaveAttribute("aria-current", "true");
     vi.unstubAllGlobals();
   });
