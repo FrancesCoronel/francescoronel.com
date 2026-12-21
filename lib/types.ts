@@ -68,12 +68,17 @@ export interface BlogPostFrontmatter {
   organization?: string;
 }
 
+/** What a testimonial speaks to, so each page can show the quotes that fit it */
+export type TestimonialTopic = "ai" | "mentoring" | "teaching" | "teamwork" | "community";
+
 export interface Testimonial {
   name: string;
   slug: string;
   role: string;
   organization: string;
   quote: string;
+  /** At least one; lib/testimonials.test.ts checks every entry */
+  topics: TestimonialTopic[];
   image: string;
   featured: boolean;
 }
