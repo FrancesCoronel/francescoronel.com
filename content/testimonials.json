@@ -580,6 +580,46 @@
     "featured": false
   },
   {
+    "name": "Slack colleague",
+    "slug": "slack-colleague-staff-engineer",
+    "role": "Senior Staff Software Engineer",
+    "organization": "Slack",
+    "quote": "Huge Kudos to Frances Coronel for always... building new tools for people to use and make their working lives better; explaining things patiently, proactively knowledge sharing ... I really think you exemplify a lot of Slack's best cultural values",
+    "topics": ["ai", "teamwork"],
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "Slack colleague",
+    "slug": "slack-colleague-session-organizer",
+    "role": "Learning session organizer",
+    "organization": "Slack",
+    "quote": "people are still reaching out to me about your session ... I think of the two sessions you have been folks' favorite speaker by far",
+    "topics": ["ai", "teaching"],
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "Slack colleague",
+    "slug": "slack-colleague-universe-session",
+    "role": "Colleague",
+    "organization": "Slack",
+    "quote": "Special shoutout to Frances Coronel for delivering such an excellent session - really enjoyed it.",
+    "topics": ["ai", "teaching"],
+    "image": "",
+    "featured": false
+  },
+  {
+    "name": "Slack colleague",
+    "slug": "slack-colleague-product-director",
+    "role": "Product Management Director",
+    "organization": "Slack",
+    "quote": "It was your heart and passion that brought tidepool to life",
+    "topics": ["ai", "community"],
+    "image": "",
+    "featured": false
+  },
+  {
     "name": "Deep Atlas classmate",
     "slug": "deep-atlas-classmate-lightning-talk",
     "role": "Classmate, Machine Learning Intensive",
