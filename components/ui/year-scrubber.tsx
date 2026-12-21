@@ -54,7 +54,7 @@ export function YearScrubber({ years, activeYear, onJump }: YearScrubberProps) {
   return (
     <nav
       aria-label="Jump to year"
-      className="sticky top-14 z-10 -mx-6 mt-4 border-b border-line bg-surface-muted/95 px-6 py-3 backdrop-blur-lg lg:static lg:border-b-0"
+      className="sticky top-[57px] z-10 mt-4 border-b border-line bg-surface-muted py-3 lg:static"
     >
       <div ref={rowRef} className="relative flex gap-2 overflow-x-auto lg:flex-wrap">
         {years.map(({ year, count }) => {
