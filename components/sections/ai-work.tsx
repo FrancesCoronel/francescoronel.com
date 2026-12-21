@@ -42,7 +42,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "Features for Slack's coding agent: reply styles, PR descriptions that follow your repo's template, screenshots in replies and a What's New changelog.",
     href: "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
-    emoji: "🛠️",
+    image: "/images/blog/speck-slack-engineering.jpeg",
+    imageAlt: "The Speck pixel logo in a code window between a Slack channel and a pull request",
   },
   {
     kind: "Event",
