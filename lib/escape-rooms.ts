@@ -12,10 +12,8 @@ export interface EscapeRoom {
   result: EscapeResult;
   emoji: string;
   note?: string;
-  /** A team photo under /images/escape-rooms/, shown in place of the emoji */
-  photo?: string;
-  /** Alt text for the photo; never names anyone but Frances */
-  photoAlt?: string;
+  /** A team photo under /images/escape-rooms/, shown in place of the emoji. Alt text never names anyone but Frances */
+  photo?: { src: string; alt: string };
   /** Not an escape room (a game show, say): shown with a Bonus stamp, left out of the stats */
   bonus?: boolean;
 }

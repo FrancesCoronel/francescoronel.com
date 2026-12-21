@@ -35,8 +35,10 @@ const longName: EscapeRoom = {
 
 const withPhoto: EscapeRoom = {
   ...escaped,
-  photo: "/images/escape-rooms/fair-game.webp",
-  photoAlt: "Frances and a teammate holding Escaped and Fair Game signs in front of a blue maze wall",
+  photo: {
+    src: "/images/escape-rooms/fair-game.webp",
+    alt: "Frances and a teammate holding Escaped and Fair Game signs in front of a blue maze wall",
+  },
 };
 
 const bonus: EscapeRoom = {

@@ -40,11 +40,12 @@ describe("app/escape-rooms/page", () => {
   });
 
   it("gives every photo a real file and alt text", () => {
-    for (const room of rooms as { photo?: string; photoAlt?: string }[]) {
-      if (!room.photo) continue;
-      expect(room.photo).toMatch(/^\/images\/escape-rooms\/.+\.webp$/);
-      expect(fs.existsSync(path.join(process.cwd(), "public", room.photo))).toBe(true);
-      expect(room.photoAlt?.length ?? 0).toBeGreaterThan(10);
+    const photos = (rooms as { photo?: { src: string; alt: string } }[]).flatMap((r) => (r.photo ? [r.photo] : []));
+    expect(photos.length).toBeGreaterThan(0);
+    for (const photo of photos) {
+      expect(photo.src).toMatch(/^\/images\/escape-rooms\/.+\.webp$/);
+      expect(fs.existsSync(path.join(process.cwd(), "public", photo.src))).toBe(true);
+      expect(photo.alt.length).toBeGreaterThan(10);
     }
   });
 

@@ -30,8 +30,8 @@ export function EscapeRoomCard({
       <div className={`${styles.poster} rounded-sm bg-surface-muted`}>
         {room.photo ? (
           <Image
-            src={room.photo}
-            alt={room.photoAlt ?? ""}
+            src={room.photo.src}
+            alt={room.photo.alt}
             fill
             sizes="(min-width: 80rem) 280px, (min-width: 40rem) 45vw, 112px"
             className="object-cover"
