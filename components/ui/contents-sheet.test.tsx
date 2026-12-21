@@ -12,6 +12,8 @@ const headings: Heading[] = [
 ];
 
 let tops: Record<string, number>;
+/** Whether the viewport is wide enough for the desktop rail. */
+let wide: boolean;
 
 beforeEach(() => {
   tops = { intro: 1000, details: 2000, "wrap-up": 3000 };
@@ -23,6 +25,12 @@ beforeEach(() => {
     return { top: tops[this.id] ?? 5000 } as DOMRect;
   });
   vi.stubGlobal("innerHeight", 1000);
+  wide = false;
+  vi.stubGlobal("matchMedia", () => ({
+    matches: wide,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
     cb(0);
     return 0;
@@ -56,6 +64,12 @@ function scrollTo(y: number) {
 describe("ContentsSheet", () => {
   it("renders nothing without headings", () => {
     const { container } = render(<ContentsSheet headings={[]} initiallyVisible />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("renders nothing where the desktop rail shows", () => {
+    wide = true;
+    const { container } = render(<ContentsSheet headings={headings} initiallyVisible />);
     expect(container).toBeEmptyDOMElement();
   });
 

@@ -15,18 +15,28 @@ function lockPageScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? "hidden" : "";
 }
 
-/**
- * Sheet position as inline styles, so the phone-only sheet adds almost nothing
- * to the shared CSS file every page loads.
- */
-const SHEET_STYLE = {
+/** The dialog fills the screen as a dimmed backdrop; taps on it close the sheet. */
+const DIALOG_STYLE = {
   position: "fixed",
+  inset: 0,
+  width: "100%",
+  height: "100%",
+  maxWidth: "none",
+  maxHeight: "none",
+  margin: 0,
+} as const;
+
+/** The sheet itself, pinned to the bottom. */
+const SHEET_STYLE = {
+  position: "absolute",
   inset: "auto 0 0 0",
   margin: "0 auto",
-  width: "100%",
   maxWidth: "36rem",
   maxHeight: "75dvh",
 } as const;
+
+/** Where the desktop rail takes over (Tailwind's xl). */
+const RAIL_QUERY = "(min-width: 1280px)";
 
 /** How far down the page, in px, before the Contents button shows. */
 const SHOW_AFTER = 400;
@@ -43,6 +53,17 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
   const [visible, setVisible] = useState(initiallyVisible);
   const [open, setOpen] = useState(false);
   const [activeId] = useActiveHeading(headings);
+  const [hasRail, setHasRail] = useState(false);
+
+  // Inline styles and a media query instead of new utility classes keep the
+  // shared CSS file every page loads within its budget (e2e/page-weight.spec.ts)
+  useEffect(() => {
+    const query = window.matchMedia(RAIL_QUERY);
+    const update = () => setHasRail(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (initiallyVisible) return;
@@ -60,7 +81,7 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
   // Unlock page scroll if the post unmounts with the sheet open
   useEffect(() => () => lockPageScroll(false), []);
 
-  if (headings.length === 0) return null;
+  if (headings.length === 0 || hasRail) return null;
 
   const activeIndex = headings.findIndex((h) => h.id === activeId);
   const current = activeIndex >= 0 ? headings[activeIndex] : null;
@@ -77,7 +98,7 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
   };
 
   return (
-    <div className="xl:hidden">
+    <div>
       {visible && !open && (
         <button
           type="button"
@@ -123,10 +144,13 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
           // A tap on the backdrop lands on the <dialog> itself
           if (e.target === e.currentTarget) close();
         }}
-        style={SHEET_STYLE}
-        className="overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-black/50"
+        style={DIALOG_STYLE}
+        className="border-0 bg-black/50 p-0 text-ink"
       >
-        <div className="flex flex-col" style={{ maxHeight: "75dvh" }}>
+        <div
+          style={SHEET_STYLE}
+          className="flex flex-col overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised shadow-2xl"
+        >
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 pb-3 pt-2">
             <div>
               <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-full bg-line" />
