@@ -73,6 +73,24 @@ describe("ContentsSheet", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("closes the sheet and unlocks scroll if the window widens to the rail", () => {
+    let onChange = () => {};
+    vi.stubGlobal("matchMedia", () => ({
+      get matches() {
+        return wide;
+      },
+      addEventListener: (_: string, cb: () => void) => (onChange = cb),
+      removeEventListener: vi.fn(),
+    }));
+    const { container } = render(<ContentsSheet headings={headings} initiallyVisible />);
+    fireEvent.click(screen.getByRole("button", { name: "Contents" }));
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    wide = true;
+    act(() => onChange());
+    expect(document.documentElement.style.overflow).toBe("");
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("shows the button only after the reader scrolls down", () => {
     render(<ContentsSheet headings={headings} />);
     expect(screen.queryByRole("button", { name: /Contents/ })).not.toBeInTheDocument();
@@ -110,6 +128,7 @@ describe("ContentsSheet", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Wrap up" }));
     expect(dialog.open).toBe(false);
+    expect(screen.getByRole("button", { name: /Contents/ })).toHaveFocus();
     expect(document.documentElement.style.overflow).toBe("");
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: /Contents/ })).toBeInTheDocument();

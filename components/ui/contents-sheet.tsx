@@ -50,6 +50,7 @@ const SHOW_AFTER = 400;
  */
 export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [visible, setVisible] = useState(initiallyVisible);
   const [open, setOpen] = useState(false);
   const [activeId] = useActiveHeading(headings);
@@ -59,7 +60,16 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
   // shared CSS file every page loads within its budget (e2e/page-weight.spec.ts)
   useEffect(() => {
     const query = window.matchMedia(RAIL_QUERY);
-    const update = () => setHasRail(query.matches);
+    const update = () => {
+      // Widening to the rail unmounts the sheet, so close it first or the
+      // page would stay scroll-locked
+      if (query.matches && dialogRef.current?.open) {
+        lockPageScroll(false);
+        dialogRef.current.close();
+        setOpen(false);
+      }
+      setHasRail(query.matches);
+    };
     update();
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
@@ -99,14 +109,16 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
 
   return (
     <div>
-      {visible && !open && (
+      {visible && (
         <button
+          ref={buttonRef}
           type="button"
           onClick={show}
           aria-haspopup="dialog"
           aria-label={current ? `Contents, now reading: ${tocLabel(current.text)}` : "Contents"}
           data-track="Open contents sheet"
-          style={{ maxWidth: "calc(100vw - 6.5rem)" }}
+          // Stays mounted (hidden) while the sheet is open so focus can return to it
+          style={{ maxWidth: "calc(100vw - 6.5rem)", visibility: open ? "hidden" : undefined }}
           className="fixed bottom-16 left-4 z-50 flex h-11 items-center gap-2 rounded-full border border-line bg-surface-raised pl-3 pr-4 text-xs font-semibold text-ink shadow-lg transition-colors hover:border-brand sm:bottom-20"
         >
           <svg
@@ -139,6 +151,8 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
         onClose={() => {
           lockPageScroll(false);
           setOpen(false);
+          // Give focus back to the Contents button once it shows again
+          requestAnimationFrame(() => buttonRef.current?.focus({ preventScroll: true }));
         }}
         onClick={(e) => {
           // A tap on the backdrop lands on the <dialog> itself
