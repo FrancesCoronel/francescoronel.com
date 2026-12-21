@@ -16,6 +16,8 @@ import {
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
+import { blogPostStat, roundDown } from "@/lib/stats";
+import { SKILL_GROUPS } from "@/lib/skill-groups";
 import { buildMetadata, pageOgImage, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
@@ -190,9 +192,7 @@ const bioVariants = [
 export default function AboutPage() {
   const experiences = getExperiences();
   const education = getEducation();
-  const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
-  const allPostsCount = roundDown(getAllBlogPosts().length);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const pressPosts = getBlogPostsByCategory("press");
   const { categoryImages } = getCategoryMaps();
@@ -359,26 +359,37 @@ export default function AboutPage() {
           <h2 className="mt-1 text-lg font-bold text-navy-900 dark:text-horchata-100 sm:text-2xl">
             Skills &amp; Technologies 🛠️
           </h2>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {skills.map((skill) => {
-              // Skills are tags: link to the tag page when one exists
-              const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
-              const emoji = getSkillEmoji(skill.slug);
-              const isInternal = url?.startsWith("/");
-              const inner = (
-                <>
-                  <SkillIcon slug={skill.slug} size={18} />
-                  {emoji && !hasSkillIcon(skill.slug) && (
-                    <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
-                  )}
-                  {skill.name}
-                </>
-              );
-              const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
-              if (!url) return <span key={skill.slug} className={cls + " cursor-default"}>{inner}</span>;
-              if (isInternal) return <Link key={skill.slug} href={url} className={cls}>{inner}</Link>;
-              return <a key={skill.slug} href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
-            })}
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.category}>
+                <h3 className="text-base font-bold text-navy-900 dark:text-horchata-100">
+                  {group.title}
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {skills.filter((skill) => skill.category === group.category).map((skill) => {
+                    // Skills are tags: link to the tag page when one exists
+                    const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
+                    const emoji = getSkillEmoji(skill.slug);
+                    const isInternal = url?.startsWith("/");
+                    const inner = (
+                      <>
+                        <SkillIcon slug={skill.slug} size={18} />
+                        {emoji && !hasSkillIcon(skill.slug) && (
+                          <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
+                        )}
+                        {skill.name}
+                      </>
+                    );
+                    const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
+                    let pill;
+                    if (!url) pill = <span className={cls + " cursor-default"}>{inner}</span>;
+                    else if (isInternal) pill = <Link href={url} className={cls}>{inner}</Link>;
+                    else pill = <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
+                    return <li key={skill.slug}>{pill}</li>;
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -399,7 +410,7 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
+              { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
               { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
               { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
               { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },

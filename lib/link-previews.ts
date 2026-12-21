@@ -37,6 +37,12 @@ export function extractInstagramId(url: string): string | null {
   return match ? match[1] : null;
 }
 
+/** A Spotify episode or show URL, as `{ kind, id }`, for the Spotify embed player. */
+export function extractSpotifyEmbed(url: string): { kind: "episode" | "show"; id: string } | null {
+  const match = url.match(/open\.spotify\.com\/(episode|show)\/([A-Za-z0-9]{22})/);
+  return match ? { kind: match[1] as "episode" | "show", id: match[2] } : null;
+}
+
 export function extractTweetId(url: string): string | null {
   const match = url.match(/(?:twitter\.com|x\.com)\/\w+\/status\/(\d+)/);
   return match ? match[1] : null;
@@ -46,13 +52,14 @@ export function isExternalHref(href: string): boolean {
   return href.startsWith("http") || href.startsWith("//");
 }
 
-/** True when a bare link (its text is its URL) renders as a preview card rather than an embed. */
+/** True when a bare link (its text is its URL) renders as a preview card rather than an embed (tweet, YouTube, Instagram, Spotify). */
 export function isPreviewCardUrl(href: string): boolean {
   return (
     isExternalHref(href) &&
     !extractTweetId(href) &&
     !extractYouTubeId(href) &&
-    !extractInstagramId(href)
+    !extractInstagramId(href) &&
+    !extractSpotifyEmbed(href)
   );
 }
 

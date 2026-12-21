@@ -49,15 +49,26 @@ describe("inviteNotificationEmail", () => {
 });
 
 describe("inviteAutoReplyEmail", () => {
-  it("greets by first name and only echoes the capped event name", () => {
-    const email = inviteAutoReplyEmail({ name: "Ada Lovelace", eventName: "E".repeat(120) });
-    expect(email.subject).toBe(`Got your invite for ${"E".repeat(80)} 🙌🏽`);
+  it("greets by first name and echoes nothing else the organizer typed", () => {
+    const email = inviteAutoReplyEmail({ name: "Ada Lovelace" });
+    expect(email.subject).toBe("Got your invite 🙌🏽");
     expect(email.text.startsWith("Hi Ada,")).toBe(true);
     expect(email.text).toContain("within a week");
+    expect(inviteAutoReplyEmail({ name: "José-María O’Neil" }).text.startsWith("Hi José-María,")).toBe(true);
   });
 
+  it.each(["scam.example.com", "https://example.com", "Win$$$", "@everyone"])(
+    "says hi there when the name doesn't read as a name: %s",
+    (name) => {
+      const email = inviteAutoReplyEmail({ name });
+      expect(email.text.startsWith("Hi there,")).toBe(true);
+      expect(email.text).not.toContain(name);
+      expect(email.html).not.toContain(name);
+    },
+  );
+
   it("escapes the name in HTML", () => {
-    expect(inviteAutoReplyEmail({ name: "<b>Ada</b>", eventName: "X" }).html).not.toContain("<b>Ada");
+    expect(inviteAutoReplyEmail({ name: "<b>Ada</b>" }).html).not.toContain("<b>Ada");
     expect(escapeHtml(`'"<>&`)).toBe("&#39;&quot;&lt;&gt;&amp;");
   });
 });
