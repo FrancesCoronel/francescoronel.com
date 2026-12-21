@@ -266,6 +266,14 @@ Rules for eggs, old and new:
 - Write the PR body with the headings in `.github/PULL_REQUEST_TEMPLATE.md` (agents opening PRs through the API don't get it filled in for them). Keep any attribution lines your instructions put first. Say what the diff can't: why, what visitors notice, what to look at. Don't list changed files or restate the code, and don't tick off checks CI already runs.
 - Every PR has before and after screenshots, including CI, test and docs PRs (show the output or rendered doc that changed).
 
+### Merging a PR 🔀
+
+The ruleset on `main` requires the branch to be up to date and the required checks to pass, but admins can bypass it, and agents merge with Frances's admin rights. A PR whose checks ran against an older `main` can then merge and turn `main` red when a rule added in the meantime fails on its files (PR #469 merged after #474 added the card-image post check). So agents never merge on a green check alone:
+- Run `npm run pr:ready -- <number>` (`scripts/pr-merge-check.js`) right before merging. It fails when the branch is behind `main`, or when any check the ruleset requires hasn't passed on the PR's latest commit
+- Behind? Merge `main` in (`gh api -X PUT repos/FrancesCoronel/francescoronel.com/pulls/<number>/update-branch`, or merge it locally and push), wait for the checks, run it again. Never merge with `--admin` or another bypass to skip it
+- A clean git merge can still break a post: two PRs that each add the same frontmatter key leave it twice, which fails the YAML parse. After merging `main` in by hand, read the frontmatter of any post both sides touched
+- Merge with the head SHA you checked (`gh api -X PUT .../pulls/<number>/merge -f merge_method=squash -f sha=<head sha>`), so a push in between makes the merge fail instead of slipping through
+
 ### Screenshots in PRs 🖼️
 
 - Before from production (`https://www.francescoronel.com`), after from the PR's Vercel preview or a local `npm run build && npm run start`. Same page, scroll position and viewport in both: phone 390×844 and desktop 1280×800, plus dark mode when colors, backgrounds or images change. Shoot the part that changed, not the whole page.
@@ -293,6 +301,7 @@ npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
 npm run deck:import      # turn a slide deck PDF into /talks/<slug> (see Slides)
+npm run pr:ready -- <n>  # is PR <n> up to date with main and green on its required checks? (see Merging a PR)
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
 npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
