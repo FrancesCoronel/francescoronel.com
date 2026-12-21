@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
+import { EmojiTile } from "@/components/ui/emoji-tile";
 
 export interface FeaturedProject {
   /** Short label shown above the title, like "Slack" or "Open source" */
@@ -9,10 +10,13 @@ export interface FeaturedProject {
   title: string;
   description: string;
   href: string;
-  image: string;
-  imageAlt: string;
+  /** A photo for the card. Leave it out and set emoji when there's no photo */
+  image?: string;
+  imageAlt?: string;
   /** CSS object-position for the cover, for images that aren't 16:9 */
   imagePosition?: string;
+  /** Shown as a textless emoji tile instead of a photo (components/ui/emoji-tile.tsx) */
+  emoji?: string;
   /** Slug in content/projects.json; the card hides once that project is archived */
   projectSlug?: string;
 }
@@ -24,9 +28,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "A remote MCP server that connects Splitwise to Claude, so I can check balances, groups and expenses without opening the app.",
     href: "/posts/splitwise-mcp",
-    image: "/images/projects/splitwise-mcp-hero.jpg",
-    imageAlt: "Splitwise MCP banner: a chat asks to split a $90 dinner three ways and the connector logs it in Splitwise",
-    imagePosition: "center",
+    emoji: "💸",
     projectSlug: "splitwise-mcp",
   },
   {
@@ -35,9 +37,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
-    image: "/images/projects/madrina-cover.jpg",
-    imageAlt: "Madrina cover: the app icon, a mother and baby owl with heart faces, next to the name and \"Spanish for godmother\"",
-    imagePosition: "center",
+    emoji: "🦉",
   },
   {
     kind: "Open source",
@@ -45,9 +45,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "This site, which I change by prompting Claude. It also serves llms.txt and every post as Markdown, so AI agents can read it too.",
     href: "/posts/francescoronel-com",
-    image: "/images/projects/francescoronel-com-cover.jpg",
-    imageAlt:
-      "A terminal prompt asking Claude to add a Join the Conversation section, with checks passing, next to the francescoronel.com name and chips for llms.txt, posts as Markdown, agent skills and auto cross-posting",
+    emoji: "🌐",
     projectSlug: "francescoronel-com",
   },
 ];
@@ -70,14 +68,18 @@ export function FeaturedProjects({ items = FEATURED_PROJECTS }: { items?: Featur
           {items.map((item) => (
             <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col overflow-hidden">
               <div className="relative aspect-[16/9] w-full bg-surface-muted">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
+                {item.emoji || !item.image ? (
+                  <EmojiTile emoji={item.emoji ?? "🛠️"} />
+                ) : (
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt ?? ""}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">

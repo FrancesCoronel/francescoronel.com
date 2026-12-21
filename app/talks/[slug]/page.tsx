@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
 import { getAllTalks, getTalk, slideTextParts, type Talk } from "@/lib/talks";
 import { getPost } from "@/lib/content";
 import { buildMetadata, siteConfig } from "@/lib/metadata";
 import { canOptimize, formatDate } from "@/lib/utils";
-import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
-import { mdxComponents } from "@/components/mdx/mdx-components";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ButtonLink } from "@/components/ui/button";
-import { SlideViewer, type ViewerSlide } from "@/components/ui/slide-viewer";
+import { SlideViewer } from "@/components/ui/slide-viewer";
+import { buildViewerSlides } from "./viewer-slides";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { BreadcrumbJsonLd } from "@/components/layout/json-ld";
@@ -43,25 +40,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/talks/${slug}`,
     ...(talk.cover ? { ogImage: talk.cover } : {}),
   });
-}
-
-/** First line of a slide's text, for its alt text. */
-function slideAlt(text: string, number: number, title: string): string {
-  const first = text.split("\n").map((l) => l.trim()).find(Boolean);
-  return first ? `Slide ${number}: ${first.slice(0, 140)}` : `Slide ${number} of ${title}`;
-}
-
-async function renderHtmlSlide(mdx: string) {
-  try {
-    const { content } = await compileMDX({
-      source: sanitizeMdxContent(mdx),
-      components: mdxComponents,
-      options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
-    });
-    return content;
-  } catch {
-    return <p className="whitespace-pre-wrap">{mdx}</p>;
-  }
 }
 
 /** One line of slide text, with its URLs as links. */
@@ -120,14 +98,7 @@ export default async function TalkPage({ params }: PageProps) {
   const talk = getTalk(slug);
   if (!talk) notFound();
 
-  const viewerSlides: ViewerSlide[] = await Promise.all(
-    talk.slides.map(async (s) => ({
-      number: s.number,
-      alt: slideAlt(s.text, s.number, talk.title),
-      ...(s.image ? { image: s.image } : {}),
-      ...(s.mdx ? { html: await renderHtmlSlide(s.mdx) } : {}),
-    })),
-  );
+  const viewerSlides = await buildViewerSlides(talk);
   const post = talk.post ? getPost(talk.post) : null;
   const meta = [talk.event, talk.location, formatDate(talk.date)].filter(Boolean).join(" · ");
 
@@ -166,9 +137,9 @@ export default async function TalkPage({ params }: PageProps) {
 
       <section className="border-y border-horchata-200 bg-horchata-100 py-10 md:py-14 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6">
-          <SlideViewer title={talk.title} slides={viewerSlides} />
+          <SlideViewer title={talk.title} slides={viewerSlides} slug={slug} />
           <p className="mt-3 hidden text-center text-sm text-ink-muted md:block">
-            Use the arrow keys to move, or press F to present full screen.
+            Use the arrow keys to move, press F to present full screen, or P to open the presenter view with your notes.
           </p>
         </div>
       </section>
@@ -190,7 +161,7 @@ export default async function TalkPage({ params }: PageProps) {
                       )}
                     </div>
                   ) : (
-                    <div className="flex aspect-video items-center justify-center bg-white p-4 text-center text-sm font-bold text-navy-900">
+                    <div className="flex aspect-video items-center justify-center bg-surface-muted p-4 text-center text-sm font-bold text-ink">
                       {s.text.split("\n")[0]}
                     </div>
                   )}

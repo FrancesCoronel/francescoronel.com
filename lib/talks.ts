@@ -10,7 +10,8 @@ import matter from "gray-matter";
  *   writes these from a PDF (Keynote, Google Slides, Speaker Deck, SlideShare,
  *   Scribd), with each slide's text kept for search and screen readers.
  * - HTML slides, written in the MDX body and separated by a line with only `---`.
- *   They come after the image slides.
+ *   They come after the image slides. A line starting `Notes:` ends the slide;
+ *   what follows it is the slide's speaker notes.
  */
 
 export interface TalkSlideFrontmatter {
@@ -18,7 +19,7 @@ export interface TalkSlideFrontmatter {
   image: string;
   /** Text on the slide, as extracted from the PDF or typed by hand */
   text?: string;
-  /** Speaker notes, shown under the slide in the "All slides" list */
+  /** Speaker notes, shown under the slide in the "All slides" list and in the presenter view */
   notes?: string;
 }
 
@@ -36,6 +37,8 @@ export interface TalkFrontmatter {
   /** Where the deck lived before (Speaker Deck, SlideShare, Scribd, Google Slides) */
   originalUrl?: string;
   slides?: TalkSlideFrontmatter[];
+  /** Picture for cards and share previews; defaults to the first image slide (set it for decks of only HTML slides) */
+  cover?: string;
   draft?: boolean;
 }
 
@@ -61,7 +64,7 @@ export interface Talk {
   video?: string;
   originalUrl?: string;
   slides: TalkSlide[];
-  /** First image slide, for cards and share previews */
+  /** `cover` from the frontmatter or the first image slide, for cards and share previews */
   cover?: string;
 }
 
@@ -83,6 +86,22 @@ export function splitSlides(body: string): string[] {
   }
   slides.push(current.join("\n"));
   return slides.map((s) => s.trim()).filter(Boolean);
+}
+
+/** Splits an HTML slide into its MDX and the speaker notes after a `Notes:` line (outside code fences). */
+export function splitNotes(slide: string): { mdx: string; notes?: string } {
+  const lines = slide.split("\n");
+  let inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) inFence = !inFence;
+    const match = !inFence && /^Notes?:\s*(.*)$/i.exec(lines[i]);
+    if (match) {
+      const notes = [match[1], ...lines.slice(i + 1)].join("\n").trim();
+      const mdx = lines.slice(0, i).join("\n").trim();
+      return notes ? { mdx, notes } : { mdx };
+    }
+  }
+  return { mdx: slide };
 }
 
 /** Plain text of an MDX slide, for search and the "All slides" list. */
@@ -108,11 +127,15 @@ export function parseTalk(slug: string, raw: string): Talk | null {
     text: (s.text ?? "").trim(),
     ...(s.notes ? { notes: s.notes.trim() } : {}),
   }));
-  const htmlSlides: TalkSlide[] = splitSlides(content).map((mdx, i) => ({
-    number: imageSlides.length + i + 1,
-    text: mdxToPlainText(mdx),
-    mdx,
-  }));
+  const htmlSlides: TalkSlide[] = splitSlides(content)
+    .map(splitNotes)
+    .filter(({ mdx }) => mdx)
+    .map(({ mdx, notes }, i) => ({
+      number: imageSlides.length + i + 1,
+      text: mdxToPlainText(mdx),
+      ...(notes ? { notes } : {}),
+      mdx,
+    }));
   const slides = [...imageSlides, ...htmlSlides];
 
   return {
@@ -127,7 +150,7 @@ export function parseTalk(slug: string, raw: string): Talk | null {
     ...(fm.video ? { video: fm.video } : {}),
     ...(fm.originalUrl ? { originalUrl: fm.originalUrl } : {}),
     slides,
-    ...(imageSlides[0]?.image ? { cover: imageSlides[0].image } : {}),
+    ...(fm.cover || imageSlides[0]?.image ? { cover: fm.cover || imageSlides[0]?.image } : {}),
   };
 }
 
