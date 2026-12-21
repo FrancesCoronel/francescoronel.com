@@ -74,21 +74,18 @@ export function TableOfContents({ headings, size = "sm", onNavigate }: TableOfCo
 
   return (
     <nav aria-label="Table of contents">
-      <div
-        className={
-          lg
-            ? "sr-only"
-            : "mb-4 flex items-baseline justify-between gap-3 text-2xs font-semibold uppercase tracking-widest text-ink-muted"
-        }
-      >
-        <p>On this page</p>
-        {activeIndex >= 0 && (
-          <p className="font-normal normal-case tracking-normal tabular-nums">
-            <span className="sr-only">Section </span>
-            {activeIndex + 1} of {headings.length}
-          </p>
-        )}
-      </div>
+      {/* The phone sheet shows its own title and counter */}
+      {!lg && (
+        <div className="mb-4 flex items-baseline justify-between gap-3 text-2xs font-semibold uppercase tracking-widest text-ink-muted">
+          <p>On this page</p>
+          {activeIndex >= 0 && (
+            <p className="font-normal normal-case tracking-normal tabular-nums">
+              <span className="sr-only">Section </span>
+              {activeIndex + 1} of {headings.length}
+            </p>
+          )}
+        </div>
+      )}
       <ol>
         {headings.map(({ id, text, level }, i) => {
           const isActive = i === activeIndex;
