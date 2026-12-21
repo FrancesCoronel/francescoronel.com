@@ -18,6 +18,7 @@ import type {
 } from "./types";
 import { formatSlugLabel } from "./utils";
 import { discussionLinks } from "./discussion";
+import { testimonialLogo } from "./testimonials";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const BLOG_DIR = path.join(CONTENT_DIR, "posts");
@@ -160,8 +161,26 @@ function loadJSON<T>(filename: string): T[] {
   }
 }
 
+/** Testimonials with logos filled in, per loaded file, so callers share one array like other loaders */
+const _testimonialsWithLogos = new WeakMap<Testimonial[], Testimonial[]>();
+
 export function getTestimonials(): Testimonial[] {
-  return loadJSON<Testimonial>("testimonials.json");
+  const raw = loadJSON<Testimonial>("testimonials.json");
+  const cached = _testimonialsWithLogos.get(raw);
+  if (cached) return cached;
+  const orgLogos = new Map(
+    getOrganizations()
+      .filter((o) => o.logo)
+      .map((o) => [o.name.toLowerCase(), o.logo] as const),
+  );
+  const publicDir = path.join(process.cwd(), "public");
+  const fileExists = (publicPath: string) => fs.existsSync(path.join(publicDir, publicPath));
+  const withLogos = raw.map((t) => {
+    const logo = testimonialLogo(t.organization, orgLogos, fileExists);
+    return logo ? { ...t, logo } : t;
+  });
+  _testimonialsWithLogos.set(raw, withLogos);
+  return withLogos;
 }
 
 export function getOrganizations(): Organization[] {
