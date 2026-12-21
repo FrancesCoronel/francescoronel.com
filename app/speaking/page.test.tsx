@@ -25,6 +25,7 @@ const testimonial = (slug: string, quote: string): Testimonial => ({
   role: "Engineer",
   organization: "",
   quote,
+  topics: ["teamwork"],
   image: "",
   featured: false,
 });

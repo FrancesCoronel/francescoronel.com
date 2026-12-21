@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero";
 import { CredentialsMarquee } from "@/components/sections/credentials-marquee";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
+import { testimonialsByTopic } from "@/lib/testimonials";
 import { AiWork } from "@/components/sections/ai-work";
 import { FeaturedProjects, FEATURED_PROJECTS } from "@/components/sections/featured-projects";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -42,6 +43,7 @@ export default async function HomePage() {
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
+  const aiTestimonials = testimonialsByTopic(getTestimonials(), "ai", 3);
   const experiences = getExperiences().filter((exp) => {
     const t = exp.title.toLowerCase();
     if (t.includes("mentor")) return false;
@@ -72,7 +74,7 @@ export default async function HomePage() {
       </div>
 
       {/* AI work: dark */}
-      <AiWork />
+      <AiWork testimonials={aiTestimonials} />
 
       {/* Featured Essays: light */}
       {featuredEssays.length > 0 && (
