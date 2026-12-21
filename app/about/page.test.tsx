@@ -48,6 +48,9 @@ describe("app/about/page", () => {
     expect(html).toContain('id="awards"');
     expect(html).toContain("Impact at a Glance 📊");
     expect(html).toContain('href="#experience"');
+    expect(html).toContain("AI work outcomes");
+    expect(html).toContain('href="/experience/senior-software-engineer-agentic-sdlc"');
+    expect(html).toContain("product engineer turned developer experience AI engineer");
     // Experiences of type "project" are not part of the timeline
     const projectExp = content.getExperiences().find((e) => e.type === "project");
     if (projectExp) expect(html).not.toContain(`href="/experience/${projectExp.slug}"`);
