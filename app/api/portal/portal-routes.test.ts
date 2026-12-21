@@ -1,4 +1,26 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// after() needs a live Next request; collect its callbacks and run them by hand
+const { pending, captureMessage, captureException } = vi.hoisted(() => ({
+  pending: [] as Array<() => Promise<void>>,
+  captureMessage: vi.fn(),
+  captureException: vi.fn(),
+}));
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: (task: () => Promise<void>) => pending.push(task),
+}));
+vi.mock("@sentry/nextjs", () => ({ captureMessage, captureException }));
+
+async function runBackground() {
+  while (pending.length) await pending.shift()!();
+}
+
+beforeEach(() => {
+  pending.length = 0;
+  captureMessage.mockClear();
+  captureException.mockClear();
+});
 import { createPortalToken, portalKey, verifyPortalToken } from "@/lib/portal-auth";
 import { POST as signIn } from "./sign-in/route";
 import { POST as startSession } from "./session/route";
@@ -18,7 +40,7 @@ function configure() {
   vi.stubEnv("RESEND_API_KEY", "re-key");
   vi.stubEnv("RESEND_FROM", "Frances <hello@example.com>");
   vi.stubEnv("CAL_COM_API_KEY", "cal-key");
-  vi.stubEnv("MENTEE_PORTAL_SECRET", "");
+  vi.stubEnv("MENTEE_PORTAL_SECRET", "x".repeat(32));
 }
 
 function calAnswer(attendeeEmail: string | null) {
@@ -65,7 +87,9 @@ describe("POST /api/portal/sign-in", () => {
     const res = await signIn(form("/api/portal/sign-in", { email: " Ana@Example.com " }));
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe("https://francescoronel.com/mentoring/portal?status=sent");
+    expect(fetchMock).not.toHaveBeenCalled();
 
+    await runBackground();
     const [, init] = fetchMock.mock.calls[1] as unknown as [string, RequestInit];
     const body = JSON.parse(init.body as string);
     expect(body.to).toEqual(["ana@example.com"]);
@@ -80,24 +104,40 @@ describe("POST /api/portal/sign-in", () => {
     vi.stubGlobal("fetch", fetchMock);
     const res = await signIn(form("/api/portal/sign-in", { email: "eve@example.com" }));
     expect(res.headers.get("location")).toContain("status=sent");
+    await runBackground();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("reports bad input, missing config and upstream failures", async () => {
-    vi.stubEnv("RESEND_API_KEY", "");
+  it("reports bad input and missing config to the visitor", async () => {
+    configure();
     vi.stubGlobal("fetch", vi.fn());
     expect((await signIn(form("/api/portal/sign-in", { email: "nope" }))).headers.get("location")).toContain("status=invalid");
-    expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=error");
 
+    for (const name of ["RESEND_API_KEY", "MENTEE_PORTAL_SECRET"]) {
+      configure();
+      vi.stubEnv(name, "");
+      expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=error");
+    }
+    expect(pending).toHaveLength(0);
+    expect(captureMessage).toHaveBeenCalledTimes(2);
+  });
+
+  it("answers sent even when Cal.com or Resend fail later, and tells Sentry", async () => {
     configure();
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 500 }) as Response));
-    expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=error");
+    expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=sent");
+    await runBackground();
+    expect(captureException).toHaveBeenCalledTimes(1);
 
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string | URL) => (new URL(url).hostname === "api.cal.com" ? calAnswer("a@b.co") : ({ ok: false } as Response)))
+      vi.fn(async (url: string | URL) =>
+        new URL(url).hostname === "api.cal.com" ? calAnswer("a@b.co") : ({ ok: false, status: 422 } as Response)
+      )
     );
-    expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=error");
+    expect((await signIn(form("/api/portal/sign-in", { email: "a@b.co" }))).headers.get("location")).toContain("status=sent");
+    await runBackground();
+    expect(captureMessage).toHaveBeenCalledWith("Mentee portal sign-in email failed (422)", "error");
   });
 
   it("rate limits one address to 3 requests per 10 minutes", async () => {
@@ -138,7 +178,7 @@ describe("POST /api/portal/session", () => {
       expect(res.headers.get("location")).toContain("status=invalid");
       expect(res.headers.get("set-cookie")).toBeNull();
     }
-    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("MENTEE_PORTAL_SECRET", "");
     expect((await startSession(form("/api/portal/session", { token: "x" }))).headers.get("location")).toContain("status=error");
   });
 });

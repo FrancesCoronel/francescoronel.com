@@ -11,7 +11,7 @@ import { portalRedirect } from "../redirect";
 /**
  * Second step of the mentee portal sign-in: the "Sign in" button on
  * /mentoring/portal/sign-in posts the emailed token here, and a valid one is
- * swapped for a 30-day session cookie. No CSRF token is needed: this only acts
+ * swapped for a 7-day session cookie. No CSRF token is needed: this only acts
  * on a link token signed by this site, so a forged POST can at most sign
  * someone in to their own sessions.
  */

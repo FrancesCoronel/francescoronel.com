@@ -54,7 +54,7 @@ async function render(status?: string) {
 
 beforeEach(() => {
   vi.stubEnv("RESEND_API_KEY", "re-key");
-  vi.stubEnv("MENTEE_PORTAL_SECRET", "");
+  vi.stubEnv("MENTEE_PORTAL_SECRET", "x".repeat(32));
   vi.stubEnv("CAL_COM_API_KEY", "cal-key");
   vi.stubEnv("STRIPE_READ_KEY", "");
   cookieValue.current = undefined;
@@ -76,7 +76,7 @@ describe("app/mentoring/portal/page", () => {
 
   it("shows the sign-in form when the portal has no signing key", async () => {
     cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
-    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("MENTEE_PORTAL_SECRET", "");
     expect(await render()).toContain('action="/api/portal/sign-in"');
   });
 

@@ -14,7 +14,7 @@ export type PortalTokenPurpose = "link" | "session";
 
 export const PORTAL_TTL_SECONDS: Record<PortalTokenPurpose, number> = {
   link: 30 * 60, // the emailed link works for 30 minutes
-  session: 30 * 24 * 60 * 60, // a sign-in lasts 30 days
+  session: 7 * 24 * 60 * 60, // a sign-in lasts 7 days
 };
 
 export const PORTAL_COOKIE = "mentee_session";
@@ -25,17 +25,19 @@ interface TokenPayload {
   exp: number;
 }
 
+/** Shortest MENTEE_PORTAL_SECRET accepted, e.g. `openssl rand -hex 32` gives 64 */
+export const MIN_SECRET_LENGTH = 32;
+
 /**
- * The HMAC key: MENTEE_PORTAL_SECRET when set, otherwise an HMAC of a fixed
- * label keyed with RESEND_API_KEY (which the portal needs anyway to send the
- * link). Rotating either one signs everyone out. Null when neither is set.
+ * The HMAC key: MENTEE_PORTAL_SECRET, used for nothing else, so a leak of
+ * another key (Resend's, say) can't be used to sign in as a mentee. Rotating it
+ * signs everyone out. Null, and the portal stays closed, when it's unset or
+ * shorter than MIN_SECRET_LENGTH.
  */
 export function portalKey(env: Record<string, string | undefined> = process.env): Buffer | null {
-  if (env.MENTEE_PORTAL_SECRET) return Buffer.from(env.MENTEE_PORTAL_SECRET);
-  if (env.RESEND_API_KEY) {
-    return createHmac("sha256", env.RESEND_API_KEY).update("mentee-portal").digest();
-  }
-  return null;
+  const secret = env.MENTEE_PORTAL_SECRET;
+  if (!secret || secret.length < MIN_SECRET_LENGTH) return null;
+  return Buffer.from(secret);
 }
 
 /** Lowercased and trimmed, or null when it doesn't look like an email address */

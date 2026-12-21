@@ -9,7 +9,7 @@ async function render(token?: string | string[]) {
 
 beforeEach(() => {
   vi.stubEnv("RESEND_API_KEY", "re-key");
-  vi.stubEnv("MENTEE_PORTAL_SECRET", "");
+  vi.stubEnv("MENTEE_PORTAL_SECRET", "x".repeat(32));
 });
 
 describe("app/mentoring/portal/sign-in/page", () => {

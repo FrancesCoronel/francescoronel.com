@@ -13,11 +13,11 @@ const key = Buffer.from("test-key");
 const NOW = Date.UTC(2026, 11, 15, 12);
 
 describe("portalKey", () => {
-  it("prefers MENTEE_PORTAL_SECRET, falls back to a key derived from RESEND_API_KEY, else null", () => {
-    expect(portalKey({ MENTEE_PORTAL_SECRET: "s", RESEND_API_KEY: "r" })).toEqual(Buffer.from("s"));
-    const derived = portalKey({ RESEND_API_KEY: "r" });
-    expect(derived).toHaveLength(32);
-    expect(derived?.equals(Buffer.from("r"))).toBe(false);
+  it("uses only a long enough MENTEE_PORTAL_SECRET, never RESEND_API_KEY", () => {
+    const secret = "s".repeat(32);
+    expect(portalKey({ MENTEE_PORTAL_SECRET: secret, RESEND_API_KEY: "r" })).toEqual(Buffer.from(secret));
+    expect(portalKey({ MENTEE_PORTAL_SECRET: "s".repeat(31) })).toBeNull();
+    expect(portalKey({ RESEND_API_KEY: "r" })).toBeNull();
     expect(portalKey({})).toBeNull();
   });
 });
@@ -36,7 +36,8 @@ describe("portal tokens", () => {
     const link = createPortalToken("ana@example.com", "link", key, NOW);
     expect(verifyPortalToken(link, "link", key, NOW)).toBe("ana@example.com");
     const session = createPortalToken("ana@example.com", "session", key, NOW);
-    expect(verifyPortalToken(session, "session", key, NOW + 29 * 24 * 3600_000)).toBe("ana@example.com");
+    expect(verifyPortalToken(session, "session", key, NOW + 6 * 24 * 3600_000)).toBe("ana@example.com");
+    expect(verifyPortalToken(session, "session", key, NOW + 8 * 24 * 3600_000)).toBeNull();
   });
 
   it("refuses a link token as a session and the other way round", () => {
@@ -79,8 +80,8 @@ describe("portal tokens", () => {
 });
 
 describe("sessionCookieOptions", () => {
-  it("is HttpOnly, lax and lasts 30 days unless told otherwise", () => {
-    expect(sessionCookieOptions()).toMatchObject({ httpOnly: true, sameSite: "lax", path: "/", maxAge: 2592000 });
+  it("is HttpOnly, lax and lasts 7 days unless told otherwise", () => {
+    expect(sessionCookieOptions()).toMatchObject({ httpOnly: true, sameSite: "lax", path: "/", maxAge: 604800 });
     expect(sessionCookieOptions(0).maxAge).toBe(0);
   });
 });
