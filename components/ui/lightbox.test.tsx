@@ -2,7 +2,8 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { trackEvent } from "@/lib/analytics";
 import { Lightbox } from "./lightbox";
 import { ZoomableImage } from "./zoomable-image";
 
@@ -26,7 +27,26 @@ function viewerImage() {
   return screen.getByRole("dialog", { name: "Image viewer" }).querySelector("img")!;
 }
 
-afterEach(cleanup);
+vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
+
+afterEach(() => {
+  cleanup();
+  vi.mocked(trackEvent).mockClear();
+  vi.unstubAllGlobals();
+});
+
+/** One finger from (x1, y1) to (x2, y2), then the click the browser sends after it */
+function swipe(target: Element, [x1, y1]: [number, number], [x2, y2]: [number, number], { pointerType = "touch", pointerId = 1 } = {}) {
+  fireEvent.pointerDown(target, { pointerType, pointerId, clientX: x1, clientY: y1 });
+  fireEvent.pointerMove(target, { pointerType, pointerId, clientX: (x1 + x2) / 2, clientY: (y1 + y2) / 2 });
+  fireEvent.pointerMove(target, { pointerType, pointerId, clientX: x2, clientY: y2 });
+  fireEvent.pointerUp(target, { pointerType, pointerId, clientX: x2, clientY: y2 });
+  fireEvent.click(target);
+}
+
+function reduceMotion(reduce: boolean) {
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: reduce && query.includes("reduce") }));
+}
 
 describe("Lightbox", () => {
   it("wraps children in a container and marks only unlinked images as zoomable", () => {
@@ -224,5 +244,146 @@ describe("Lightbox", () => {
     screen.getByRole("button", { name: "Plain button" }).focus();
     await user.keyboard("{Enter}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  describe("swipes", () => {
+    it("moves to the next photo on a swipe left and back on a swipe right, without zooming", async () => {
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+
+      swipe(viewerImage(), [300, 200], [150, 210]);
+      expect(screen.getByText("2 / 3")).toBeInTheDocument();
+      expect(viewerImage()).toHaveClass("max-w-[90vw]");
+      expect(trackEvent).toHaveBeenCalledWith("photo_swipe", { action: "next" });
+
+      swipe(viewerImage(), [100, 200], [260, 190]);
+      swipe(viewerImage(), [100, 200], [260, 190]);
+      expect(screen.getByText("3 / 3")).toBeInTheDocument();
+      expect(trackEvent).toHaveBeenLastCalledWith("photo_swipe", { action: "previous" });
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+    });
+
+    it("closes on a swipe down, even from the backdrop", async () => {
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+      swipe(viewerImage(), [200, 100], [205, 260]);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(trackEvent).toHaveBeenCalledWith("photo_swipe", { action: "close" });
+    });
+
+    it("follows the finger, then snaps back when the swipe is too short", async () => {
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+      const img = viewerImage();
+
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 1, clientX: 200, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 1, clientX: 170, clientY: 202 });
+      expect(viewerImage().style.transform).toContain("translate3d(-30px, 0px, 0px)");
+      fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 1, clientX: 170, clientY: 202 });
+      fireEvent.click(img);
+
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+      expect(viewerImage().style.transition).toContain("transform");
+      fireEvent.transitionEnd(viewerImage());
+      expect(viewerImage().style.transform).toBe("");
+      fireEvent.transitionEnd(viewerImage()); // a stray second one changes nothing
+      expect(viewerImage().style.transform).toBe("");
+      // The click after a swipe neither zooms nor closes
+      expect(viewerImage()).toHaveClass("max-w-[90vw]");
+      expect(trackEvent).not.toHaveBeenCalledWith("photo_swipe", expect.anything());
+
+      // Pulling down dims the backdrop
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 2, clientX: 200, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 2, clientX: 200, clientY: 260 });
+      expect(screen.getByRole("dialog").style.backgroundColor).not.toBe("");
+      fireEvent.pointerCancel(img, { pointerType: "touch", pointerId: 2, clientX: 200, clientY: 400 });
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+    });
+
+    it("keeps a tap a tap, ignores the mouse, a zoomed photo and a second finger", async () => {
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+
+      swipe(viewerImage(), [300, 200], [100, 200], { pointerType: "mouse" });
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+      // That mouse "swipe" ended in a plain click on the photo, which zooms it
+      expect(viewerImage()).toHaveClass("max-w-none");
+
+      // Zoomed photos pan with the finger instead (the browser cancels the pointer, no click follows)
+      const zoomed = viewerImage();
+      fireEvent.pointerDown(zoomed, { pointerType: "touch", pointerId: 9, clientX: 300, clientY: 200 });
+      fireEvent.pointerMove(zoomed, { pointerType: "touch", pointerId: 9, clientX: 100, clientY: 200 });
+      fireEvent.pointerUp(zoomed, { pointerType: "touch", pointerId: 9, clientX: 100, clientY: 200 });
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Fit to screen" }));
+
+      // A second finger turns it into a pinch
+      const img = viewerImage();
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 1, clientX: 300, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 1, clientX: 250, clientY: 200 });
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 2, clientX: 100, clientY: 200 });
+      fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 1, clientX: 100, clientY: 200 });
+      expect(screen.getByText("1 / 3")).toBeInTheDocument();
+      // ...also before the first finger has moved
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 4, clientX: 300, clientY: 200 });
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 5, clientX: 100, clientY: 200 });
+      expect(viewerImage().style.transform).toBe("");
+
+      // A finger that barely moves is a tap: it zooms like a click
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 3, clientX: 200, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 3, clientX: 203, clientY: 202 });
+      fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 3, clientX: 203, clientY: 202 });
+      fireEvent.click(img);
+      expect(viewerImage()).toHaveClass("max-w-none");
+    });
+
+    it("with reduced motion, changes photos on release without moving them", async () => {
+      reduceMotion(true);
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+      const img = viewerImage();
+
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 1, clientX: 300, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 1, clientX: 150, clientY: 200 });
+      expect(viewerImage().style.transform).toBe("");
+      fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 1, clientX: 150, clientY: 200 });
+      expect(screen.getByText("2 / 3")).toBeInTheDocument();
+      expect(viewerImage().style.transform).toBe("");
+    });
+
+    it("still zooms on the next tap when no click followed the swipe", async () => {
+      const user = userEvent.setup();
+      render(<Gallery />);
+      await user.click(screen.getByAltText("First photo"));
+      const img = viewerImage();
+      fireEvent.pointerDown(img, { pointerType: "touch", pointerId: 1, clientX: 300, clientY: 200 });
+      fireEvent.pointerMove(img, { pointerType: "touch", pointerId: 1, clientX: 100, clientY: 200 });
+      fireEvent.pointerUp(img, { pointerType: "touch", pointerId: 1, clientX: 100, clientY: 200 });
+      expect(screen.getByText("2 / 3")).toBeInTheDocument();
+
+      fireEvent.pointerDown(viewerImage(), { pointerType: "touch", pointerId: 2, clientX: 200, clientY: 200 });
+      fireEvent.pointerUp(viewerImage(), { pointerType: "touch", pointerId: 2, clientX: 200, clientY: 200 });
+      fireEvent.click(viewerImage());
+      expect(viewerImage()).toHaveClass("max-w-none");
+    });
+
+    it("doesn't move between photos when there's only one", async () => {
+      const user = userEvent.setup();
+      render(
+        <Lightbox>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://example.com/solo.png" alt="Solo" />
+        </Lightbox>
+      );
+      await user.click(screen.getByAltText("Solo"));
+      swipe(viewerImage(), [300, 200], [100, 200]);
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      expect(trackEvent).not.toHaveBeenCalled();
+    });
   });
 });
