@@ -13,6 +13,7 @@ const base: Testimonial = {
   role: "Engineer",
   organization: "Slack",
   quote: "Frances is great.",
+  topics: ["teamwork"],
   image: "",
   featured: false,
 };
