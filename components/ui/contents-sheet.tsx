@@ -24,6 +24,7 @@ const DIALOG_STYLE = {
   maxWidth: "none",
   maxHeight: "none",
   margin: 0,
+  border: "none",
 } as const;
 
 /** The sheet itself, pinned to the bottom. */
@@ -33,6 +34,7 @@ const SHEET_STYLE = {
   margin: "0 auto",
   maxWidth: "36rem",
   maxHeight: "75dvh",
+  borderRadius: "1rem 1rem 0 0",
 } as const;
 
 /** Where the desktop rail takes over (Tailwind's xl). */
@@ -159,13 +161,13 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
           if (e.target === e.currentTarget) close();
         }}
         style={DIALOG_STYLE}
-        className="border-0 bg-black/50 p-0 text-ink"
+        className="bg-black/50 p-0 text-ink"
       >
         <div
           style={SHEET_STYLE}
-          className="flex flex-col overflow-hidden rounded-t-2xl border-t border-line bg-surface-raised shadow-2xl"
+          className="flex flex-col overflow-hidden border-t border-line bg-surface-raised shadow-2xl"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-line px-5 pb-3 pt-2">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-5 pb-3" style={{ paddingTop: "0.5rem" }}>
             <div>
               <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-full bg-line" />
               <h2 id="contents-sheet-title" className="text-sm font-bold">
@@ -199,8 +201,8 @@ export function ContentsSheet({ headings, initiallyVisible = false }: ContentsSh
             </button>
           </div>
           <div
-            className="overflow-y-auto overscroll-contain px-5 pt-2"
-            style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+            className="overflow-y-auto overscroll-contain px-5"
+            style={{ paddingTop: "0.5rem", paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
           >
             <TableOfContents headings={headings} size="lg" onNavigate={close} />
           </div>

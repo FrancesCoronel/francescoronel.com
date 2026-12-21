@@ -93,7 +93,11 @@ export function TableOfContents({ headings, size = "sm", onNavigate }: TableOfCo
           const isLast = i === headings.length - 1;
           const isTop = level === 2;
           return (
-            <li key={id} className={lg ? "relative pl-8" : "relative pb-3 pl-7"}>
+            <li
+              key={id}
+              className={lg ? "relative" : "relative pb-3 pl-7"}
+              style={lg ? { paddingLeft: "2rem" } : undefined}
+            >
               {!isLast && (
                 <span
                   aria-hidden="true"
