@@ -41,6 +41,7 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 - Work With Me: https://francescoronel.com/mentoring
 - About: https://francescoronel.com/about
 - Now: https://francescoronel.com/now
+- Ideas (story, startup, post and talk ideas not built yet): https://francescoronel.com/ideas
 - Contact: https://francescoronel.com/contact
 - Organizations: https://francescoronel.com/organizations
 - Organizations (JSON): https://francescoronel.com/organizations.json

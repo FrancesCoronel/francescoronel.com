@@ -25,6 +25,8 @@ const movedPosts: [string, string][] = [
   ["im-obsessed-with-labs", "im-obsessed-with-labs-f3e5b"],
   // duplicate post merged in the 2026-12 Search Console audit
   ["ai-dev-tools-night-salesforce-tower", "bringing-builders-together-ai-dev-tools-night-at-salesforce-tower"],
+  // project page and its WordPress write-up merged 2026-12
+  ["techquerias-job-board", "techqueria-job-board"],
 ];
 
 function contentSecurityPolicy() {
