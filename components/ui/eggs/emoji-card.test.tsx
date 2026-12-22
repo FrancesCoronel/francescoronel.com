@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { EXIT_MS } from "./use-egg-dismiss";
 
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
@@ -51,5 +52,23 @@ describe("EmojiCard", () => {
     fireEvent.click(button());
     fireEvent.blur(button());
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("animates out, then closes by itself after a few seconds", () => {
+    vi.useFakeTimers();
+    render(<EmojiCard emoji="🎤" name="Microphone" />);
+    const card = () => screen.queryByText("U+1F3A4", { selector: ".font-mono" });
+    fireEvent.blur(button()); // nothing to close yet
+    fireEvent.click(button());
+    fireEvent.click(button());
+    expect(card()).not.toBeNull();
+    act(() => vi.advanceTimersByTime(EXIT_MS));
+    expect(card()).toBeNull();
+    expect(button()).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(button());
+    act(() => vi.advanceTimersByTime(6000));
+    act(() => vi.advanceTimersByTime(EXIT_MS));
+    expect(card()).toBeNull();
+    vi.useRealTimers();
   });
 });

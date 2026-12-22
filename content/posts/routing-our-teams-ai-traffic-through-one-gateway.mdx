@@ -1,0 +1,68 @@
+---
+title: "Routing Our Team's AI Traffic Through One Gateway 🚦"
+slug: "routing-our-teams-ai-traffic-through-one-gateway"
+date: "2026-12-21"
+excerpt: "How I took a self-hosted AI model gateway from design spec to production: one place for auth, model access, rate limits and spend tracking."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog-covers/routing-our-teams-ai-traffic-through-one-gateway-df5QAKXVdwmrZZ4NSzBjcSQzuLS24M.jpg"
+cardEmoji: "🚦"
+categories: ["portfolio"]
+tags: ["ai", "software-engineering"]
+organizations: ["slack"]
+skills: []
+source: "nextjs"
+---
+
+**Role:** Led · August 2026 to now
+
+In August 2026 I started building a self-hosted gateway for my team's AI model traffic. Every request now goes through one place for auth, model access, rate limits and spend tracking. It's my deepest AI infrastructure work yet. 🚦
+
+## The problem 🧩
+
+AI clients called the model provider directly. That made usage hard to measure, and nothing in the request path could enforce limits or defaults. Every client was on its own.
+
+## What I built 🛠️
+
+I wrote the design spec and took the gateway from an empty repo to production.
+
+![Diagram titled Our team's AI traffic, one front door. The coding CLI, Slack AI agents, Slack apps, CI checks, MCP servers and internal tools connect through one bracket into the model gateway, built with Python and LiteLLM. It handles auth and per-key model access, shared rate limits, spend tracking and prompt-cache accounting, then branches to Amazon Bedrock, Google Vertex AI and more providers. Below, the stack with a one-line summary of each: Python, LiteLLM, Amazon Aurora for keys, budgets and spend logs, Redis for shared rate limits, Amazon S3 for nightly spend exports, Docker, Kubernetes, canary and rollback gates, Prometheus, Grafana, OpenTelemetry and Apache Airflow.](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/routing-our-teams-ai-traffic-through-one-gateway-diagram-LETb44mViNfX4DWrFkJCNn01v9miIE.png)
+
+- **The platform:** deployment, databases, CI, canary and rollback gates, alerting and runbooks.
+- **The controls:** per-key model restrictions, shared rate limits and prompt-cache accounting. Each key reaches only the models it should, and spend tracking counts cached prompts too.
+- **The migration:** I led moving services and the coding CLI onto the gateway.
+
+**Stack:** Python and LiteLLM, Amazon Aurora (PostgreSQL), Redis and Amazon S3, Apache Airflow, Amazon Bedrock and Google Vertex AI, Docker and Kubernetes, with Prometheus, Grafana and OpenTelemetry for observability.
+
+## What my teammates built 🤝🏽
+
+Once the foundation was in, my teammates took it further. They added later auth and attribution work, streaming fixes, more providers and models, safer rollouts and the staged rollout of the coding CLI. Client teams onboarded their own services.
+
+## The result 📈
+
+- About **100%** of the inference my team owns runs through the gateway. Our most important services and tooling rely on it.
+- The gateway's share of my team's tokens went from **5.5% to 98%** in eight weeks (October 16 to December 17).
+- Requests succeeded **99.98%** of the time against a 99.95% SLO, and the SLO held **five weeks out of five**.
+- Rolling out a new model went from a change across **about 25 repos** to **one config change**.
+- **8 services** moved off direct provider calls.
+- I wrote about **half** of the merged PRs overall, and about **87%** in the first 7 weeks.
+
+Now my team has one place to answer "who's using which model, and how much?" and one place to change the answer. 💡
+
+## Design note 📐
+
+### Key decisions and tradeoffs
+
+**LiteLLM instead of a proxy built in house.** LiteLLM already spoke to Amazon Bedrock, Google Vertex AI and more, so we spent our time on controls instead of provider adapters. It's also open source, so we run it on our own infrastructure and keep the code and the request data in our hands.
+
+**Fail open, with an alarm.** If the gateway's database blips, auth lets requests through and pages us. Failing closed would turn every database blip into a full outage for every AI tool.
+
+**Keep a way around the gateway.** Direct provider access stayed as the fallback. A remote switch can send the coding agent straight to the provider if the gateway goes down, and model-to-model fallbacks cover a single model's outage.
+
+**Each store does one job.** Amazon Aurora (PostgreSQL) holds keys, budgets and spend logs. Redis shares rate limits and budgets across replicas, so a limit means the same thing on every pod. A nightly export lands spend logs in Amazon S3, and an Airflow DAG loads them into the data warehouse.
+
+**Rollouts are gated.** Every deploy goes out as a canary with rollback gates. A synthetic prober sends steady traffic so the gates stay armed even when real traffic is quiet. Each service moved behind a remote switch, so a migration could be undone without a deploy.
+
+### What I learned
+
+- **Put the safety nets in before the traffic.** Paging, rollback gates and runbooks went in before the first real service moved over.
+- **Slow down to speed up.** When the team asked to slow down, I cut the first move to one low-risk service and reset the plan into gated phases after a retro. I also published that retro, including what we got wrong. After that, the share of traffic went from 5.5% to 98% in eight weeks.
+- **Migration is a people problem too.** I audited every place that called a model directly and messaged the people still on the old path. New direct-access grants were blocked in infrastructure code, and a weekly status update named an owner for each step.

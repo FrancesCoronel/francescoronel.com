@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { EXIT_MS } from "./use-egg-dismiss";
 
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
@@ -72,6 +73,7 @@ describe("PupHello", () => {
     act(() => vi.advanceTimersByTime(3500));
     fireEvent.click(button); // a boop doesn't keep them around longer
     act(() => vi.advanceTimersByTime(500));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     expect(pups()).toBeNull();
     fireEvent.click(button);
     expect(screen.getByRole("status")).toHaveTextContent("say hi");
