@@ -3,7 +3,7 @@ title: "Routing Our Team's AI Traffic Through One Gateway 🚦"
 slug: "routing-our-teams-ai-traffic-through-one-gateway"
 date: "2026-12-22"
 excerpt: "How I took a self-hosted AI model gateway from design spec to production: one place for auth, model access, rate limits and spend tracking."
-featuredImage: "/images/blog-covers/routing-our-teams-ai-traffic-through-one-gateway.jpg"
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog-covers/routing-our-teams-ai-traffic-through-one-gateway-df5QAKXVdwmrZZ4NSzBjcSQzuLS24M.jpg"
 cardEmoji: "🚦"
 categories: ["portfolio"]
 tags: ["ai", "software-engineering"]
@@ -24,7 +24,7 @@ AI clients called the model provider directly. That made usage hard to measure, 
 
 I wrote the design spec and took the gateway from an empty repo to production.
 
-![Diagram titled Our team's AI traffic, one front door. The coding CLI, Slack AI agents, Slack apps, CI checks, MCP servers and internal tools connect through one bracket into the model gateway, built with Python and LiteLLM. It handles auth and per-key model access, shared rate limits, spend tracking and prompt-cache accounting, then branches to Amazon Bedrock, Google Vertex AI and more providers. Below, the stack with a one-line summary of each: Python, LiteLLM, Amazon Aurora for keys, budgets and spend logs, Redis for shared rate limits, Amazon S3 for nightly spend exports, Docker, Kubernetes, canary and rollback gates, Prometheus, Grafana, OpenTelemetry and Apache Airflow.](/images/projects/routing-our-teams-ai-traffic-through-one-gateway-diagram.png)
+![Diagram titled Our team's AI traffic, one front door. The coding CLI, Slack AI agents, Slack apps, CI checks, MCP servers and internal tools connect through one bracket into the model gateway, built with Python and LiteLLM. It handles auth and per-key model access, shared rate limits, spend tracking and prompt-cache accounting, then branches to Amazon Bedrock, Google Vertex AI and more providers. Below, the stack with a one-line summary of each: Python, LiteLLM, Amazon Aurora for keys, budgets and spend logs, Redis for shared rate limits, Amazon S3 for nightly spend exports, Docker, Kubernetes, canary and rollback gates, Prometheus, Grafana, OpenTelemetry and Apache Airflow.](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/routing-our-teams-ai-traffic-through-one-gateway-diagram-LETb44mViNfX4DWrFkJCNn01v9miIE.png)
 
 - **The platform:** deployment, databases, CI, canary and rollback gates, alerting and runbooks.
 - **The controls:** per-key model restrictions, shared rate limits and prompt-cache accounting. Each key reaches only the models it should, and spend tracking counts cached prompts too.
