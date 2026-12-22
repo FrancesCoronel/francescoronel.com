@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { EXIT_MS } from "./use-egg-dismiss";
 
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
@@ -41,6 +42,7 @@ describe("OrangeTree", () => {
     tap();
     tap();
     act(() => vi.advanceTimersByTime(3500));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     expect(tree()).toBeNull();
     tap();
     expect(oranges()).toBe(3);
@@ -56,6 +58,7 @@ describe("OrangeTree", () => {
     expect(oranges()).toBe(1);
     for (let i = 0; i < 4; i++) tap();
     act(() => vi.advanceTimersByTime(3500));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     tap();
     expect(oranges()).toBe(1);
   });
