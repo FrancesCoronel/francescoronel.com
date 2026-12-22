@@ -39,6 +39,7 @@
     "tokens": "tsx scripts/generate-tokens.mts",
     "docs:check": "node scripts/check-docs.mjs",
     "deck:import": "node scripts/import-deck.mjs",
+    "card:logo": "node scripts/make-card-logo.mjs",
     "pr:ready": "node scripts/pr-merge-check.js"
   },
   "dependencies": {
@@ -65,9 +66,9 @@
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
     "shiki": "^4.6.1",
     "unified": "^11.0.5",
-    "sharp": "^0.35.6",
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
@@ -95,6 +96,7 @@
     "markdownlint-cli2": "^0.24.2",
     "pagefind": "^1.6.0",
     "playwright": "^1.58.2",
+    "simple-icons": "^16.41.0",
     "storybook": "^10.4.2",
     "tailwindcss": "^4",
     "tsx": "4.23.15",
