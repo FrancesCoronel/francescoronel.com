@@ -1,0 +1,47 @@
+---
+title: "Building One Home for Every AI Tool at Slack"
+slug: "building-one-home-for-every-ai-tool-at-slack"
+date: "2026-12-21"
+excerpt: "How I built a catalog site, MCP server and Slack app that help people at Slack find AI tools, set them up and see adoption."
+featuredImage: "/images/blog/building-one-home-for-every-ai-tool-at-slack.jpeg"
+categories: ["portfolio"]
+tags: ["ai", "software-engineering"]
+organizations: ["slack"]
+skills: ["mcp-servers", "react", "typescript", "python", "fastapi", "nodejs", "slack-apps", "docker", "kubernetes"]
+source: "nextjs"
+---
+
+**Role:** Led · March 2026 to now
+
+In March 2026 I started a repo with one goal: give everyone at Slack a single place to find AI tools. Today it's an internal site, an MCP server and a Slack app, all fed by the same catalog. I told the story of how it started at [GitHub Universe 2026](/posts/github-universe-2026-ship-and-tell) ([slides](/talks/universe-2026-ship-and-tell), [recording](https://youtu.be/3Qyd9cIuULA)). This post goes deeper on what's inside. 🧰
+
+## The problem 🧩
+
+Information about AI tools was scattered across canvases, READMEs and threads. There was no single source of truth. If you wanted to try a new MCP server or skill, you first had to figure out where it was written down, and whether that page was still current.
+
+## What I built 🛠️
+
+I started the repo and launched the site in March 2026. From there it grew into one system with a few front doors:
+
+- **A directory** of MCP servers, plugins, skills, agents and setup guides. Data syncs from GitHub and our internal service registry on a schedule, so nobody has to update it by hand.
+- **An MCP server** that lets AI agents query the catalog: search, install commands, adoption, the org directory, page content and feedback. An agent can look up the right tool mid-task instead of a person digging through threads.
+- **Adoption views**: I moved a teammate's standalone usage dashboard into the catalog, then built adoption, retention and weekly report views for our AI coding tools.
+- **A Slack app** with link previews, a Home tab and weekly reports, so the catalog shows up where people already work.
+- **Production basics**: a library of talk recordings, error monitoring across the front end, backend and MCP server, and blue-green deploys.
+
+**Stack:** React 19, React Router 7, TypeScript, Vite, Tailwind CSS v4, Redux Toolkit, Recharts, Storybook, Vitest, Playwright and axe-core on the front end. Python, FastAPI, SQLAlchemy, Trino, Amazon S3, Prometheus, Sentry and Slack Bolt on the backend. TypeScript, Node.js and the MCP SDK over Streamable HTTP for the MCP server. Docker, nginx, Kubernetes and Buildkite to run it all.
+
+## What my teammates built 🤝🏽
+
+This was a team effort. My teammates built the original usage dashboard and fixed how it counted metrics, built dashboards for individual coding tools and a combined view, rebuilt the cost view, repackaged the Python backend and added a code review preferences page, plus many smaller fixes along the way.
+
+## The result 📈
+
+- The MCP server grew from **8 tools to 26**.
+- Skills indexed roughly **doubled, from 196 to 386**.
+- **60 MCP servers** listed (as of September 2026).
+- **19 talk recordings** published.
+- **94.8%** backend test coverage, with a 94% floor in CI.
+- I wrote about **59%** of the merged PRs.
+
+It's one system that touches AI, MCP, automation and full stack work at once, and it's still growing. When the source of truth keeps itself up to date, people actually trust it. ✨

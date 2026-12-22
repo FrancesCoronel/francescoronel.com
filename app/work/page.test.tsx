@@ -60,7 +60,9 @@ describe("app/work/page", () => {
     }
     expect(html).not.toContain("total GitHub stars");
     expect(html).not.toContain(" stars</div>");
-    expect(html).toContain(`(${getBlogPostsByCategory("portfolio").length})`);
+    // Published case studies show in their own section, so the list leaves them out
+    const listed = getBlogPostsByCategory("portfolio").filter((p) => !CASE_STUDY_SLUGS.includes(p.slug));
+    expect(html).toContain(`(${listed.length})`);
   });
 
   it("totals stars across repos and shows per-project counts", async () => {
