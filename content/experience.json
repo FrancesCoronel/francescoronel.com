@@ -37,7 +37,8 @@
         "period": "Aug 2026 to now",
         "summary": "A self-hosted gateway that sends the team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I wrote the design spec and took it from an empty repo to production.",
         "teammates": "Teammates added auth and attribution work, streaming fixes, more providers and safer rollouts, and client teams onboarded their own services.",
-        "result": "8 services moved off direct provider calls."
+        "result": "8 services moved off direct provider calls.",
+        "writeUp": "routing-our-teams-ai-traffic-through-one-gateway"
       },
       {
         "emoji": "🔌",
