@@ -6,18 +6,6 @@ import { getAllTalks } from "@/lib/talks";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
 
-  const staticPages = [
-    "", "/essays", "/about", "/posts", "/contact", "/speaking",
-    "/mentoring", "/work", "/organizations",
-    // /testimonials is left out on purpose: it is noindex
-    "/for-llms", "/uses", "/now", "/giving", "/talks", "/ideas",
-  ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1.0 : 0.8,
-  }));
-
   const allPosts = getAllPosts();
 
   // Google only trusts lastmod when it reflects real changes, so derive it from content
@@ -27,6 +15,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const d = new Date(p.updated ?? p.date);
       return !latest || d > latest ? d : latest;
     }, undefined);
+
+  // Pages that list posts change when a post does; the rest have no real date, and a
+  // lastmod that moves on every build teaches Google and Bing to ignore it.
+  const newestPost = latestDate(allPosts);
+  const essays = latestDate(allPosts.filter((p) => p.categories.includes("essays")));
+  const listsPosts: Record<string, Date | undefined> = {
+    "": newestPost, "/posts": newestPost, "/essays": essays,
+    "/categories": newestPost, "/tags": newestPost,
+  };
+
+  const staticPages = [
+    "", "/essays", "/about", "/posts", "/contact", "/speaking",
+    "/mentoring", "/work", "/organizations",
+    // /testimonials and /mentoring/sessions are left out on purpose: they are noindex
+    "/for-llms", "/uses", "/now", "/giving", "/talks", "/ideas",
+    "/categories", "/tags", "/design-system",
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    ...(listsPosts[path] ? { lastModified: listsPosts[path] } : {}),
+    changeFrequency: "weekly" as const,
+    priority: path === "" ? 1.0 : 0.8,
+  }));
 
   const posts = allPosts.map((post) => ({
     url: `${baseUrl}/posts/${post.slug}`,

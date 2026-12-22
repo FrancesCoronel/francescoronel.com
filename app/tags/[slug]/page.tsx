@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tag = getTagBySlug(slug);
   if (!tag) return {};
   return buildMetadata({
-    title: `${tag.name}`,
+    title: `${tag.name} | Tags`,
     description: `Posts, projects and roles tagged with ${tag.name}.`,
     path: `/tags/${slug}`,
   });
