@@ -45,13 +45,6 @@
   transform: translateY(-0.75rem);
 }
 
-@media (max-width: 39.99rem) {
-  .zoomed {
-    transform: scale(var(--zoom));
-    transform-origin: var(--origin);
-  }
-}
-
 .stamp {
   position: absolute;
   right: -0.25rem;

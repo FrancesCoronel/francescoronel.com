@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { formatRoomDate, type EscapeRoom } from "@/lib/escape-rooms";
 import styles from "./escape-room-card.module.css";
 
@@ -23,6 +22,8 @@ export function EscapeRoomCard({
   index?: number;
 }) {
   const stamp = room.bonus ? "Bonus" : STAMPS[room.result];
+  const zoom = room.photo?.zoom ?? 1;
+  const px = (width: number) => Math.round(width * zoom);
   const tilt = index % 2 === 0 ? styles.even : styles.odd;
   return (
     <li
@@ -34,15 +35,13 @@ export function EscapeRoomCard({
             src={room.photo.src}
             alt={room.photo.alt}
             fill
-            sizes="(min-width: 80rem) 280px, (min-width: 40rem) 45vw, 224px"
-            className={`object-cover ${room.photo.zoom ? styles.zoomed : ""}`}
-            style={
-              {
-                objectPosition: room.photo.position,
-                "--zoom": room.photo.zoom,
-                "--origin": room.photo.origin,
-              } as CSSProperties
-            }
+            sizes={`(min-width: 80rem) ${px(280)}px, (min-width: 40rem) ${px(520)}px, ${px(112)}px`}
+            className="object-cover"
+            style={{
+              objectPosition: room.photo.position,
+              transformOrigin: room.photo.position,
+              transform: `scale(${zoom})`,
+            }}
           />
         ) : (
           <span aria-hidden="true" className={styles.emoji}>
