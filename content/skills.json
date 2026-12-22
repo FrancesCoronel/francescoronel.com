@@ -446,5 +446,33 @@
     "category": "",
     "icon": "",
     "proficiency": 0
+  },
+  {
+    "name": "Hugo",
+    "slug": "hugo",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Express",
+    "slug": "express",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "MongoDB",
+    "slug": "mongodb",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Leap Motion",
+    "slug": "leap-motion",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
   }
 ]
