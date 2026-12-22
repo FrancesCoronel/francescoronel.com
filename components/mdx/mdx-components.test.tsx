@@ -249,6 +249,23 @@ describe("other MDX components", () => {
     expect(html(<Callout>note</Callout>)).toContain(">note</div>");
   });
 
+  it("puts DeviceShots side by side in a labelled group", () => {
+    const DeviceShots = c.DeviceShots;
+    const out = html(
+      <DeviceShots label="Pricing page">
+        <p>desktop</p>
+        <p>phone</p>
+      </DeviceShots>,
+    );
+    expect(out).toContain('role="group"');
+    expect(out).toContain('aria-label="Pricing page"');
+    expect(out).toContain("grid-cols-[13fr_6fr]");
+    expect(out).toContain("<p>desktop</p><p>phone</p>");
+    // Same as Gallery: the full-size image in the zoom dialog stays uncropped
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
+  });
+
   it("lays a Gallery out as a labelled two-column grid", () => {
     const Gallery = c.Gallery;
     const out = html(

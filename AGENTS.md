@@ -225,7 +225,7 @@ Rules for eggs, old and new:
 | `lib/metadata.ts` | Site config, `buildMetadata()` helper |
 | `lib/sanitize-mdx.ts` | Escapes `<` in MDX content |
 | `lib/link-previews.ts` | Link preview cache lookup, bare-URL detection and the `<head>`-only fetcher behind `npm run links:refresh` |
-| `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
+| `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts). Put desktop and phone screenshots of a page in `<DeviceShots>` so they sit side by side |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
 | `design-tokens/tokens.json` | Source of truth for colors (light and `.dark` graphite), fonts, spacing and radii. `npm run tokens` writes them into `app/globals.css` |
