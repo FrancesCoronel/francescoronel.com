@@ -246,7 +246,7 @@ function Gallery({
     <div
       role="group"
       aria-label={label}
-      className="not-prose my-6 grid gap-4 sm:grid-cols-2 [&_.group]:my-0 [&_.group]:block [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:object-cover [&_img]:object-top [&>p]:my-0"
+      className="not-prose my-6 grid gap-4 sm:grid-cols-2 [&_.group]:my-0 [&_.group]:block [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_.group_img]:aspect-[4/3] [&_.group_img]:w-full [&_.group_img]:object-cover [&_.group_img]:object-top [&>p]:my-0"
     >
       {children}
     </div>

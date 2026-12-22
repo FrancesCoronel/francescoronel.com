@@ -261,6 +261,10 @@ describe("other MDX components", () => {
     expect(out).toContain('aria-label="Job board pages"');
     expect(out).toContain("sm:grid-cols-2");
     expect(out).toContain("<p>one</p><p>two</p>");
+    // Tile crops apply only to the image inside the tile (.group), not to the
+    // full-size image in the zoom dialog, which sits beside the tile.
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
   });
 
   it("renders styled headings h1-h4 and forwards props", () => {
