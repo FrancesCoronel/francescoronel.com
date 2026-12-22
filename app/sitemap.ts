@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "", "/essays", "/about", "/posts", "/contact", "/speaking",
     "/mentoring", "/work", "/organizations",
     // /testimonials and /mentoring/sessions are left out on purpose: they are noindex
-    "/for-llms", "/uses", "/now", "/giving", "/talks", "/ideas",
+    "/for-llms", "/uses", "/now", "/giving", "/talks", "/escape-rooms", "/ideas",
     "/categories", "/tags", "/design-system",
   ].map((path) => ({
     url: `${baseUrl}${path}`,

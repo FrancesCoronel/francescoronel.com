@@ -25,7 +25,7 @@ export function VideoEmbed({ youtubeId, title, poster, posterAlt = "", sizes = "
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className={`relative aspect-video w-full overflow-hidden rounded-xl bg-navy-900 ${className}`}>
+    <div className={`relative aspect-video w-full overflow-hidden rounded-xl bg-navy-900 dark:bg-navy-950 ${className}`}>
       {playing ? (
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
