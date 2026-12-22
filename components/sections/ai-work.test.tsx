@@ -41,4 +41,21 @@ describe("AiWork", () => {
     expect(html).toContain('data-emoji-tile="🤖"');
     expect(html).toContain('alt=""');
   });
+
+  it("shows peers' quotes only when it gets some", () => {
+    expect(renderToStaticMarkup(<AiWork />)).not.toContain("What peers say");
+    const quote = {
+      name: "Ada Lovelace",
+      slug: "ada-lovelace",
+      role: "Engineer",
+      organization: "",
+      quote: "Frances made our agents useful.",
+      topics: ["ai" as const],
+      image: "",
+      featured: false,
+    };
+    const html = renderToStaticMarkup(<AiWork testimonials={[quote]} />);
+    expect(html).toContain("What peers say");
+    expect(html).toContain("Frances made our agents useful.");
+  });
 });

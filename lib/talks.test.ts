@@ -45,6 +45,11 @@ describe("parseTalk", () => {
     expect(talk.slides).toEqual([{ number: 1, text: "Hello", mdx: "# Hello" }]);
   });
 
+  it("uses the cover from the frontmatter for a deck of HTML slides", () => {
+    const talk = parseTalk("html", '---\ntitle: "Only HTML"\ndate: "2024-05-01"\ncover: "/images/talks/html/cover.webp"\n---\n# Hello\n')!;
+    expect(talk.cover).toBe("/images/talks/html/cover.webp");
+  });
+
   it("skips drafts", () => {
     expect(parseTalk("demo", deck().replace('title: "Demo"', 'title: "Demo"\ndraft: true'))).toBeNull();
   });

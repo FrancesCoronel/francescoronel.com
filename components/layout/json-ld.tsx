@@ -2,6 +2,7 @@ import { HEADSHOT, siteConfig } from "@/lib/metadata";
 import type { Organization } from "@/lib/types";
 import { COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
 import { speakingOffers, type TalkEvent } from "@/lib/speaking";
+import { KIND_LABELS, type Idea } from "@/lib/ideas";
 
 /** One id for Frances, so posts and the site point at the same Person entity */
 export const PERSON_ID = `${siteConfig.siteUrl}/#person`;
@@ -84,6 +85,9 @@ export function PersonJsonLd() {
       "Agentic AI",
       "AI Adoption",
       "AI Agents",
+      "AI Coding Agents",
+      "Claude Code",
+      "Model Context Protocol (MCP)",
       "Developer Experience",
       "Developer Productivity",
       "Software Engineering",
@@ -337,6 +341,46 @@ export function TalkEventsJsonLd({ events }: { events: TalkEvent[] }) {
       performer: PERSON_REF,
     };
   });
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+/** The /ideas page as a CollectionPage whose ItemList points at each idea's anchor */
+export function IdeasJsonLd({ ideas, description }: { ideas: Idea[]; description: string }) {
+  const url = `${siteConfig.siteUrl}/ideas`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#page`,
+    url,
+    name: "Ideas",
+    description,
+    author: PERSON_REF,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: ideas.length,
+      itemListElement: ideas.map((idea, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          "@id": `${url}#${idea.slug}`,
+          url: `${url}#${idea.slug}`,
+          name: idea.title,
+          genre: KIND_LABELS[idea.kind].singular,
+          ...(idea.blurb ? { abstract: idea.blurb } : {}),
+          ...(idea.year ? { dateCreated: String(idea.year) } : {}),
+          creativeWorkStatus: "Idea",
+          author: PERSON_REF,
+        },
+      })),
+    },
+  };
 
   return (
     <script
