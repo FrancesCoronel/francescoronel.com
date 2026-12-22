@@ -18,6 +18,10 @@ export interface EscapeRoom {
     alt: string;
     /** CSS object-position for the square crop, to keep Frances in frame, e.g. "left" or "30% 50%" */
     position?: string;
+    /** How far to zoom in on phones, where the picture is small, e.g. 1.5 */
+    zoom?: number;
+    /** CSS transform-origin for that zoom, e.g. "40% 90%" */
+    origin?: string;
   };
   /** Not an escape room (a game show, say): shown with a Bonus stamp, left out of the stats */
   bonus?: boolean;

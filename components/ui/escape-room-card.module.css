@@ -42,13 +42,20 @@
 }
 
 .emoji {
-  transform: translateY(0.75rem);
+  transform: translateY(-0.75rem);
+}
+
+@media (max-width: 39.99rem) {
+  .zoomed {
+    transform: scale(var(--zoom));
+    transform-origin: var(--origin);
+  }
 }
 
 .stamp {
   position: absolute;
   right: -0.25rem;
-  top: 0.25rem;
+  bottom: 0.25rem;
   transform: rotate(-6deg);
   border: 2px solid var(--color-brand);
   background: color-mix(in oklab, var(--color-surface-raised) 90%, transparent);
@@ -89,6 +96,7 @@
   .stamp {
     right: 0.75rem;
     top: 1rem;
+    bottom: auto;
     transform: rotate(-12deg);
     border-width: 3px;
     padding: 0 0.5rem;
