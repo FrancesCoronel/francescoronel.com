@@ -21,6 +21,8 @@ export type DesignTokens = {
   font: { family: Group<string>; size: Group<TokenValue> };
   spacing: Group<TokenValue>;
   radius: Group<TokenValue>;
+  /** Box shadows that flip with the theme: shadow-<name> reads var(--elevation-<name>) */
+  shadow: Group<ThemedToken>;
 };
 
 export const tokens = rawTokens as unknown as DesignTokens;
@@ -120,9 +122,13 @@ function themed(group: Group<ThemedToken>, mode: "light" | "dark", t: DesignToke
   return entries(group).map(([name, token]) => decl(`--${name}`, resolveValue(token[mode], t)));
 }
 
+function elevation(group: Group<ThemedToken>, mode: "light" | "dark"): string[] {
+  return entries(group).map(([name, token]) => decl(`--elevation-${name}`, token[mode]));
+}
+
 /** The CSS that goes between the BEGIN/END markers in app/globals.css */
 export function renderTokenCss(t: DesignTokens = tokens): string {
-  const { color, font, spacing, radius } = t;
+  const { color, font, spacing, radius, shadow } = t;
 
   const theme: string[][] = [
     ...(color.light.$comment ? [wrapComment(color.light.$comment, INDENT)] : []),
@@ -163,10 +169,15 @@ export function renderTokenCss(t: DesignTokens = tokens): string {
         return decl(`--radius-${name}`, value, comment);
       }),
     ),
+    section(
+      shadow.$comment,
+      entries(shadow).map(([name, token]) => decl(`--shadow-${name}`, `var(--elevation-${name})`, token.comment)),
+    ),
   ];
 
   const root: string[][] = [
     [...themed(color.semantic, "light", t), ...themed(color.status, "light", t)],
+    elevation(shadow, "light"),
     section(
       color.alias.$comment,
       entries(color.alias).map(([name, value]) => decl(`--${name}`, resolveValue(value, t))),
@@ -177,6 +188,7 @@ export function renderTokenCss(t: DesignTokens = tokens): string {
     ...(color.dark.$comment ? [wrapComment(color.dark.$comment, INDENT)] : []),
     ...paletteLines(color.dark, t),
     [...themed(color.semantic, "dark", t), ...themed(color.status, "dark", t)],
+    elevation(shadow, "dark"),
   ];
 
   const block = (selector: string, sections: string[][]) =>

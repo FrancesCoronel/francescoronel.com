@@ -6,6 +6,10 @@ export interface BlogPost {
   updated?: string;
   excerpt: string;
   featuredImage: string;
+  /** Emoji shown as a textless tile on cards instead of the featured image (lib/card-emoji.ts) */
+  cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];
@@ -32,6 +36,10 @@ export interface BlogPostFrontmatter {
   updated?: string;
   excerpt: string;
   featuredImage: string;
+  /** Emoji for the card tile when the featured image isn't a photo, e.g. "🔔" */
+  cardEmoji?: string;
+  /** A photo or low-text picture from the post, shown on cards instead of featuredImage */
+  cardImage?: string;
   categories: string[];
   tags: string[];
   organizations: string[];
@@ -60,14 +68,23 @@ export interface BlogPostFrontmatter {
   organization?: string;
 }
 
+/** What a testimonial speaks to, so each page can show the quotes that fit it */
+export type TestimonialTopic = "ai" | "mentoring" | "teaching" | "teamwork" | "community";
+
 export interface Testimonial {
   name: string;
   slug: string;
   role: string;
   organization: string;
+  /** When they wrote it (YYYY-MM-DD), from LinkedIn or the old site; /testimonials lists newest first */
+  date?: string;
   quote: string;
+  /** At least one; lib/testimonials.test.ts checks every entry */
+  topics: TestimonialTopic[];
   image: string;
   featured: boolean;
+  /** The organization's logo, filled in by getTestimonials(), never stored in the JSON */
+  logo?: string;
 }
 
 export interface Organization {
@@ -194,6 +211,8 @@ export interface Project {
   category: "open-source" | "podcast" | "hackathon" | "work-project" | "side-project";
   status?: "active" | "complete" | "abandoned" | "archived";
   github?: string;
+  /** Private repo (owner/name) tracked by scripts/sync-github-projects.js; never linked on the site */
+  repo?: string;
   blogSlug?: string;
   organization?: string;
 }

@@ -37,7 +37,9 @@
     "test:e2e:layout": "playwright test e2e/mobile-layout.spec.ts --project=chromium",
     "links:refresh": "tsx scripts/refresh-link-previews.mts",
     "tokens": "tsx scripts/generate-tokens.mts",
-    "docs:check": "node scripts/check-docs.mjs"
+    "docs:check": "node scripts/check-docs.mjs",
+    "deck:import": "node scripts/import-deck.mjs",
+    "pr:ready": "node scripts/pr-merge-check.js"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.23.0",

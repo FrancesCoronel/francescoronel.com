@@ -24,6 +24,8 @@ export default function EssaysPage() {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
   const { categoryImages } = getCategoryMaps();

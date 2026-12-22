@@ -122,6 +122,20 @@ describe("mdxComponents.a", () => {
     }
   });
 
+  it("embeds naked Spotify episode and show links as the Spotify player", () => {
+    const cases: [string, string, string][] = [
+      ["episode", "6X7q1lqZ1jysvNVknSG8fe", "152"],
+      ["show", "7l8cX4bI4aLvWqIr4lqzXh", "352"],
+    ];
+    for (const [kind, id, height] of cases) {
+      const href = `https://open.spotify.com/${kind}/${id}`;
+      const out = html(<A href={href}>{href}</A>);
+      expect(out).toContain(`src="https://open.spotify.com/embed/${kind}/${id}"`);
+      expect(out).toContain(`title="Spotify ${kind} player"`);
+      expect(out).toContain(`height="${height}"`);
+    }
+  });
+
   it("wraps other naked links in a cached link preview, never fetching", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
