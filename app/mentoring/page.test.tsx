@@ -13,12 +13,13 @@ afterEach(() => {
   vi.mocked(getTestimonials).mockReset();
 });
 
-const testimonial = (slug: string, role: string, quote: string): Testimonial => ({
+const testimonial = (slug: string, role: string, quote: string, topics: Testimonial["topics"] = ["teamwork"]): Testimonial => ({
   name: slug,
   slug,
   role,
   organization: "",
   quote,
+  topics,
   image: "",
   featured: false,
 });
@@ -61,9 +62,9 @@ describe("app/mentoring/page", () => {
     expect(html).toContain("Refund Policy 📋");
   });
 
-  it("shows up to six mentoring-related testimonials", () => {
+  it("shows up to six testimonials tagged mentoring", () => {
     const mentoring = getTestimonials()
-      .filter((t) => /mentor|career|guidance/.test(t.quote.toLowerCase()))
+      .filter((t) => t.topics.includes("mentoring"))
       .slice(0, 6);
     expect(mentoring.length).toBeGreaterThanOrEqual(3);
     const html = renderToStaticMarkup(<MentoringPage />);
@@ -71,9 +72,9 @@ describe("app/mentoring/page", () => {
     for (const t of mentoring) expect(html).toContain(`href="/testimonials/${t.slug}"`);
   });
 
-  it("falls back to the first testimonials when fewer than three mention mentoring", () => {
+  it("falls back to the first testimonials when fewer than three are tagged mentoring", () => {
     vi.mocked(getTestimonials).mockReturnValue([
-      testimonial("a", "Role A", "Great mentor"),
+      testimonial("a", "Role A", "Great mentor", ["mentoring"]),
       testimonial("b", "Role B", "Lovely person"),
       testimonial("c", "Role C", "Very kind"),
     ]);

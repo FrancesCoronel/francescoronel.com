@@ -3,7 +3,9 @@ import { Hero } from "@/components/sections/hero";
 import { CredentialsMarquee } from "@/components/sections/credentials-marquee";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
+import { testimonialsByTopic } from "@/lib/testimonials";
 import { AiWork } from "@/components/sections/ai-work";
+import { FeaturedProjects, FEATURED_PROJECTS } from "@/components/sections/featured-projects";
 import { BlogCard } from "@/components/ui/blog-card";
 import { Timeline } from "@/components/ui/timeline";
 import {
@@ -16,19 +18,16 @@ import {
   getAwards,
   getTestimonials,
 } from "@/lib/content";
-import { formatDateRange } from "@/lib/utils";
-import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { blogPostStat, roundDown } from "@/lib/stats";
+import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import Link from "next/link";
-import Image from "next/image";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
-import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = buildMetadata({
   path: "/",
   ogType: "profile",
-  ogImage: "/images/og/home.jpg",
+  ogImage: pageOgImage("/images/og/home.jpg"),
 });
 
 export default async function HomePage() {
@@ -39,12 +38,12 @@ export default async function HomePage() {
     "how-claude-helped-me-navigate-a-travel-nightmare",
   ];
   const featuredEssays = FEATURED_ESSAYS.map((slug) => allPosts.find((p) => p.slug === slug)).filter(Boolean) as typeof allPosts;
-  const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
+  const aiTestimonials = testimonialsByTopic(getTestimonials(), "ai", 3);
   const experiences = getExperiences().filter((exp) => {
     const t = exp.title.toLowerCase();
     if (t.includes("mentor")) return false;
@@ -56,15 +55,13 @@ export default async function HomePage() {
   }).slice(0, 3);
   const { categoryImages } = getCategoryMaps();
 
-  const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
-  const allProjects = getProjects();
-  const featuredProjects = FEATURED_SLUGS.map((slug) => allProjects.find((p) => p.slug === slug)).filter(Boolean) as typeof allProjects;
-
-  // Fetch GitHub stars for featured projects
-  const featuredProjectRepos = Object.fromEntries(
-    featuredProjects.filter((p) => p.github).map((p) => [p.slug, p.github as string])
+  // Only active work belongs on the homepage; an archived pick drops out on its own
+  const inactiveProjects = new Set(
+    getProjects()
+      .filter((p) => p.status === "archived" || p.status === "abandoned" || p.status === "complete")
+      .map((p) => p.slug),
   );
-  const featuredProjectStars = await getMultipleRepoStars(featuredProjectRepos);
+  const featuredProjects = FEATURED_PROJECTS.filter((item) => !item.projectSlug || !inactiveProjects.has(item.projectSlug));
 
   return (
     <>
@@ -77,7 +74,7 @@ export default async function HomePage() {
       </div>
 
       {/* AI work: dark */}
-      <AiWork />
+      <AiWork testimonials={aiTestimonials} />
 
       {/* Featured Essays: light */}
       {featuredEssays.length > 0 && (
@@ -85,7 +82,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[var(--container-max)] px-6">
             <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <SectionHeader label="Essays" title="AI is fertilizer. I help teams learn to prune. 🌳" />
+                <SectionHeader label="Essays" title="How Teams Adopt AI Agents 🌳" />
               </div>
               <div className="flex gap-4">
                 <Link
@@ -155,68 +152,7 @@ export default async function HomePage() {
       })()}
 
       {/* Featured Projects */}
-      {featuredProjects.length > 0 && (
-        <section className="py-16 md:py-20">
-          <div className="mx-auto max-w-[var(--container-max)] px-6">
-            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <SectionHeader label="Pinned" title="Featured Projects ⭐" />
-              </div>
-              <Link
-                href="/projects"
-                className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
-              >
-                All projects →
-              </Link>
-            </div>
-            <div className="overflow-hidden">
-              {featuredProjects.map((project) => {
-                const stars = featuredProjectStars[project.slug];
-                return (
-                  <div key={project.slug} className="group relative flex items-start gap-4 border-b border-horchata-200 py-5 last:border-b-0 sm:gap-6 sm:py-8 dark:border-navy-700">
-                    <div className="absolute -inset-x-4 inset-y-2 z-0 rounded-2xl border border-horchata-300 bg-white opacity-0 shadow-sm transition group-hover:opacity-100 dark:border-navy-600 dark:bg-navy-800" />
-                    <Link href={`/posts/${project.slug}`} className="absolute inset-0 z-20" aria-label={project.title} />
-                    <div className="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-navy-900/5 shadow-navy-900/10 sm:h-12 sm:w-12 dark:bg-navy-700 dark:ring-white/10">
-                      {project.logo ? (
-                        <Image src={project.logo} alt={project.title} width={32} height={32} className="h-8 w-8 rounded-full object-contain" />
-                      ) : (
-                        <span className="text-xl">{project.emoji ?? "🛠️"}</span>
-                      )}
-                    </div>
-                    <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <h3 className="truncate text-base font-semibold tracking-tight text-navy-800 dark:text-horchata-100">
-                          {project.title}
-                        </h3>
-                        {project.status === "active" && (
-                          <Badge tone="success" className="shrink-0">
-                            Active
-                          </Badge>
-                        )}
-                      </div>
-                      <p className="mt-1.5 text-sm text-navy-600 dark:text-white/60">{project.tagline}</p>
-                      <div className="mt-2 flex flex-col gap-1 text-xs text-navy-600 sm:flex-row sm:items-center sm:gap-3 dark:text-white/60">
-                        <span>{formatDateRange(project.startDate, project.endDate)}</span>
-                        {stars != null && stars > 0 && (
-                          <span className="flex items-center gap-1">
-                            <svg className="h-3 w-3 fill-current text-horchata-500" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                            {stars.toLocaleString()}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="relative z-10 flex-shrink-0 self-center">
-                      <svg className="h-5 w-5 text-navy-300 transition-colors group-hover:text-horchata-700 dark:text-navy-600 dark:group-hover:text-horchata-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+      {featuredProjects.length > 0 && <FeaturedProjects items={featuredProjects} />}
 
       {/* Stats */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
@@ -224,28 +160,31 @@ export default async function HomePage() {
           <div className="mb-10 text-center">
             <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {[
-              { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
-              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
-              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
-              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
-              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
-            ].map(({ stat, label, sublabel, icon, href }) => (
+              { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", tone: "bg-info-soft ring-info/20", bar: "bg-info", href: "/posts" },
+              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", tone: "bg-danger-soft ring-danger/20", bar: "bg-danger", href: "/speaking" },
+              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", tone: "bg-success-soft ring-success/20", bar: "bg-success", href: "/about#experience" },
+              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", tone: "bg-warning-soft ring-warning/20", bar: "bg-warning", href: "/awards" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "🌟", tone: "bg-danger-soft ring-danger/20", bar: "bg-danger", href: "/testimonials" },
+              { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "🤝🏽", tone: "bg-info-soft ring-info/20", bar: "bg-info", href: "/mentoring" },
+            ].map(({ stat, label, sublabel, icon, tone, bar, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-surface-raised px-4 py-3 transition-all hover:border-horchata-400 hover:shadow-md sm:gap-5 sm:px-6 sm:py-5 dark:hover:border-navy-500"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 shadow-card hover:shadow-card-hover sm:p-6 dark:hover:border-navy-500"
               >
-                <span className="hidden text-3xl sm:inline" aria-hidden="true">{icon}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-navy-900 group-hover:text-horchata-700 sm:text-3xl dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="hidden text-xs text-navy-600 sm:block dark:text-white/60">{sublabel}</p>
-                </div>
+                <span className={`absolute inset-x-0 top-0 h-1 ${bar}`} aria-hidden="true" />
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ring-1 transition-transform group-hover:scale-110 sm:h-14 sm:w-14 sm:text-3xl ${tone}`}
+                  aria-hidden="true"
+                >
+                  {icon}
+                </span>
+                <p className="mt-3 text-2xl font-bold text-navy-900 group-hover:text-horchata-700 sm:mt-4 sm:text-4xl dark:text-horchata-100 dark:group-hover:text-horchata-400">
+                  {stat}
+                </p><p className="mt-0.5 text-sm font-semibold text-navy-700 dark:text-white/80">{label}</p>
+                <p className="mt-0.5 text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
               </Link>
             ))}
           </div>

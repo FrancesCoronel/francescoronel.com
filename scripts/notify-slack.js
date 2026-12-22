@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post a Slack reminder with the manual sharing steps for a new blog post.
+ * Post a one-line Slack note with the link to a new blog post.
  *
  * Usage:
  *   node scripts/notify-slack.js content/posts/my-post.mdx [--dry-run]
@@ -13,20 +13,13 @@ const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 
-const SITE_URL = "https://www.francescoronel.com";
+const SITE_URL = "https://francescoronel.com";
 
 function buildMessage(filePath) {
   const { data } = matter(fs.readFileSync(filePath, "utf8"));
   const slug = data.slug || path.basename(filePath, path.extname(filePath));
   const url = `${SITE_URL}/posts/${slug}`;
-  return [
-    `📣 *New post is live:* <${url}|${data.title || slug}>`,
-    "",
-    "Your manual sharing steps:",
-    "• Review and schedule the Buffer drafts (LinkedIn, Substack): https://publish.buffer.com",
-    "• If it's a flagship essay, republish it as a LinkedIn Newsletter issue",
-    "• Share it on Reddit in a relevant subreddit, in your own words",
-  ].join("\n");
+  return `📣 *New post is live:* <${url}|${data.title || slug}>`;
 }
 
 async function notify(filePath, { dryRun }) {
@@ -54,7 +47,7 @@ async function notify(filePath, { dryRun }) {
     console.error(`Slack ${res.status}: ${await res.text()}`);
     process.exit(1);
   }
-  console.log("✓ Slack reminder sent");
+  console.log("✓ Slack note sent");
 }
 
 const args = process.argv.slice(2);

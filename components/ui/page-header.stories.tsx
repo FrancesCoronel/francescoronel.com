@@ -40,7 +40,7 @@ export const WithPhoto: Story = {
       aside={
         <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 sm:h-72 sm:w-72">
           <img
-            src="/images/assets/frances-slack.jpg"
+            src="/images/frances-coronel-headshot-square.jpg"
             alt="Frances Coronel"
             className="h-full w-full object-cover"
           />

@@ -58,7 +58,7 @@ function AwardCard({
   );
 
   const linkedClassName =
-    "group rounded-2xl border border-horchata-200 bg-white p-4 transition-shadow hover:shadow-lg dark:border-navy-700 dark:bg-navy-800";
+    "group rounded-2xl border border-horchata-200 bg-white p-4 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800";
   if (isExternal) {
     return (
       <a

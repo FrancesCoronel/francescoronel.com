@@ -1,0 +1,31 @@
+/* Easter egg on /now: bubbles rise from the bottom of the screen. Only transform and opacity animate, so it stays on the compositor. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate3d(var(--drift), -115vh, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -3rem;
+  border-radius: 9999px;
+  border: 2px solid rgb(125 211 252 / 0.9);
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.9), rgb(125 211 252 / 0.25) 60%);
+  opacity: 0;
+  animation: rise linear forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    display: none;
+  }
+}

@@ -18,6 +18,10 @@ describe("app/uses/page", () => {
     expect(html).toContain('<span class="mt-0.5 text-2xl">📬</span>');
   });
 
+  it("anchors the Claude Code section so the Work page can link to it", () => {
+    expect(renderToStaticMarkup(<UsesPage />)).toContain('id="claude-code"');
+  });
+
   it("renders MCP servers with pluralised tool counts", () => {
     const html = renderToStaticMarkup(<UsesPage />);
     expect(html).toContain('href="https://docs.slack.dev/ai/slack-mcp-server/"');

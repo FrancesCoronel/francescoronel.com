@@ -430,7 +430,7 @@ export default function UsesPage() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                     >
                       {"image" in item && item.image ? (
                         <Image
@@ -445,7 +445,7 @@ export default function UsesPage() {
                           {"icon" in item && item.icon}
                         </span>
                       )}
-                      <div className="flex-1">
+                      <div className="min-w-0 flex-1">
                         <p className="font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                           {item.name}
                         </p>
@@ -474,7 +474,7 @@ export default function UsesPage() {
       </section>
 
       {/* Claude Code Section */}
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+      <section id="claude-code" className="scroll-mt-20 border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader label="AI Workflow" title="Claude Code Setup" />
           <p className="mt-4 max-w-2xl text-sm text-navy-600 dark:text-white/70">
@@ -506,7 +506,7 @@ export default function UsesPage() {
                     height={32}
                     className="mt-0.5 h-8 w-8 flex-shrink-0 rounded-lg object-contain"
                   />
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <p className="text-lg font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                       {server.name}
                     </p>
@@ -525,7 +525,7 @@ export default function UsesPage() {
                   href={server.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                  className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   {inner}
                 </a>
@@ -544,7 +544,7 @@ export default function UsesPage() {
                 href={plugin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                className="group rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
               >
                 <div className="flex items-start gap-4">
                   <span className="mt-0.5 text-2xl">{plugin.icon}</span>
@@ -591,14 +591,14 @@ export default function UsesPage() {
                 className="group flex items-start gap-4 p-5 transition-colors hover:bg-horchata-50 first:rounded-t-2xl last:rounded-b-2xl dark:hover:bg-navy-700"
               >
                 <span className="mt-0.5 text-2xl">{skill.icon}</span>
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <p className="font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                     {skill.name}
                   </p>
                   <p className="mt-1 text-sm text-navy-600 dark:text-white/70">
                     {skill.description}
                   </p>
-                  <div className="mt-3 flex items-center gap-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
                     <code className="rounded-lg bg-horchata-100 px-2.5 py-1 text-xs font-medium text-navy-700 dark:bg-navy-700 dark:text-white/70">
                       {skill.command}
                     </code>

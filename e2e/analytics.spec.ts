@@ -95,9 +95,24 @@ test("sending an event invite logs it with where the visitor came from", async (
   await form.getByLabel(/^Organization/).fill("Cal Hacks");
   await form.getByLabel(/^Event name/).fill("Cal Hacks 12");
   await form.getByLabel(/^Event date/).fill("March 14, 2027");
+  await form.getByLabel("Travel only").check();
   await form.getByRole("button", { name: "Send my invite" }).click();
   await expect(form.getByRole("heading", { name: /Invite sent/ })).toBeVisible();
   await expect.poll(() => events(page, "invite_submit")).toEqual([
-    { status: "success", ask_type: "talk", format: "in-person", audience: "unknown", ref: "footer" },
+    { status: "success", ask_type: "talk", format: "in-person", audience: "unknown", travel: "travel", ref: "footer" },
   ]);
+  // Choices inside the form travel with the submit, not as separate changes
+  expect(await events(page, "ui_change")).toEqual([]);
+  // Every form also logs a plain submit, and its submit button isn't counted twice
+  expect(await events(page, "form_submit")).toEqual([{ form: "Send my invite", page: "/speaking" }]);
+  expect(await events(page, "ui_click")).not.toContainEqual(expect.objectContaining({ label: "Send my invite" }));
+});
+
+test("every button click is logged by default, under its name", async ({ page }) => {
+  await page.goto("/posts");
+  const button = page.locator("main button:visible").first();
+  const label = ((await button.getAttribute("aria-label")) ?? (await button.innerText())).replace(/\s+/g, " ").trim();
+  expect(label).not.toBe("");
+  await button.click();
+  await expect.poll(() => events(page, "ui_click")).toContainEqual({ label, element: "button", page: "/posts" });
 });

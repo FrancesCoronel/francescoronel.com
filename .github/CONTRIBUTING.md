@@ -4,7 +4,7 @@ This is a personal website. External contributions are welcome for:
 
 - **Bug reports** — broken links, rendering issues, accessibility problems
 - **Typo or content fixes** — small corrections to existing posts or pages
-- **Performance or a11y improvements** — measurable wins with Lighthouse or pa11y evidence
+- **Performance or a11y improvements** — measurable wins with Lighthouse or axe evidence
 
 ## What I won't accept
 
@@ -16,16 +16,17 @@ This is a personal website. External contributions are welcome for:
 
 1. [Get in touch](https://francescoronel.com/contact) first for anything beyond a one-line fix
 2. Fork the repo and create a branch off `main`
-3. Make your change, run `npm run lint` and `npm run build` locally
-4. Open a pull request — describe what and why
+3. Make your change, then run `npm run lint`, `npm run typecheck` and `npm run test:coverage` locally (and `npm run build` for routing, config or content changes)
+4. Open a pull request and fill in the template: why, what visitors notice, and before and after screenshots (phone and desktop) pasted into the description. Skip anything the diff already shows
 
 ## Local setup
 
 ```bash
-npm install
+npm ci
 npm run dev       # http://localhost:3000
 npm run build     # full build + Pagefind index
-npm run lint      # ESLint + Markdown lint
+npm run lint      # ESLint
+npm run lint:md   # Markdown lint for posts
 ```
 
 ## Code style

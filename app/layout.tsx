@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { EasterEggs } from "@/components/ui/easter-eggs";
 import { AnalyticsProviders } from "@/components/layout/analytics";
 import { AnalyticsEvents } from "@/components/layout/analytics-events";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -57,7 +58,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* IndieWeb rel="me" for IndieLogin identity verification */}
         <link rel="me" href="https://github.com/FrancesCoronel" />
@@ -74,6 +75,7 @@ export default function RootLayout({
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
           <BackToTop />
+          <EasterEggs />
           <AnalyticsProviders vercel={Boolean(process.env.VERCEL)} />
           <AnalyticsEvents />
         </ThemeProvider>

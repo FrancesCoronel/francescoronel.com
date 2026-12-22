@@ -11,12 +11,24 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("@/lib/content", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/content")>();
-  return { ...actual, getBlogPostsByCategory: vi.fn(actual.getBlogPostsByCategory) };
+  return {
+    ...actual,
+    getBlogPostsByCategory: vi.fn(actual.getBlogPostsByCategory),
+    getCategoryBySlug: vi.fn(actual.getCategoryBySlug),
+  };
 });
 
 afterEach(() => {
   vi.mocked(content.getBlogPostsByCategory).mockReset();
+  vi.mocked(content.getCategoryBySlug).mockReset();
 });
+
+// Every real category has a description, so the fallback tests blank one out
+const withoutDescription = (slug: string) => {
+  const actual = vi.mocked(content.getCategoryBySlug).getMockImplementation()!;
+  const category = actual(slug)!;
+  vi.mocked(content.getCategoryBySlug).mockReturnValue({ ...category, description: "" });
+};
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
@@ -34,6 +46,7 @@ describe("app/categories/[slug]/page", () => {
     });
 
     it("uses a fallback description and the category image", async () => {
+      withoutDescription("speaking");
       const meta = await generateMetadata(params("speaking"));
       expect(meta.title).toBe("Speaking");
       expect(meta.description).toBe("Blog posts in the Speaking category.");
@@ -62,6 +75,7 @@ describe("app/categories/[slug]/page", () => {
     });
 
     it("renders a category with an image, fallback description and post list", async () => {
+      withoutDescription("speaking");
       const html = renderToStaticMarkup(await CategoryPage(params("speaking")));
       const posts = content.getBlogPostsByCategory("speaking");
       expect(html).toContain("Speaking");

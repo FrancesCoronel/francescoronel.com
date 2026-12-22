@@ -1,0 +1,54 @@
+---
+title: "LARA: A Decentralized Research App Built on Web5"
+slug: los-alamos-research-app
+date: "2023-08-10"
+excerpt: "A 2023 side project: a Next.js app where scientists sign in with decentralized identifiers and keep research documents in Web5 decentralized web nodes."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/los-alamos-research-app/login-LWhpiCKxfrZWHXpWOwashWTTUixSnX.png"
+cardEmoji: "🔬"
+categories:
+  - portfolio
+tags:
+  - react
+  - typescript
+organizations: []
+skills:
+  - next
+  - react
+  - typescript
+  - vercel
+type: project
+tagline: Decentralized research collaboration app built on Web5, DIDs and DWNs
+projectCategory: side-project
+startDate: "2023-08-09"
+endDate: "2023-08-10"
+status: archived
+github: FrancesCoronel/los-alamos-research-app
+emoji: ⚛️
+highlights:
+  - Built in August 2023 to try out the Web5 developer tools
+  - Sign in with decentralized identifiers (DIDs), mocked for now
+  - Research documents stored in decentralized web nodes (DWNs) using Web5
+  - Built in about 5 hours with Next.js, React and TypeScript
+---
+
+## Overview
+
+I built this in August 2023 to learn Web5, the decentralized identity and storage tools from TBD. I gave myself an open brief: build something real with them.
+
+I had just watched Oppenheimer, which is three hours of character development and five minutes of the bomb. Identity verification mattered a lot to those scientists, so I asked what an app would look like if they could collaborate and manage their research without a central server. That became LARA, the Los Alamos Research App.
+
+![LARA login screen with buttons to mock a successful or failed login](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/los-alamos-research-app/login-LWhpiCKxfrZWHXpWOwashWTTUixSnX.png)
+
+## How it works
+
+- **Sign in with a DID.** Each scientist gets a decentralized identifier instead of a username and password. For now I mocked the verification step with a simple check.
+- **Documents live in a DWN.** Research documents are records in a decentralized web node, so the app can add, edit, list and delete them without its own database.
+- **Raw records on screen.** Under the document list, the app shows the Web5 records themselves, so reviewers could see the author DID, schema and timestamps behind each document.
+
+![LARA system design: the user interface talks to DID management and a decentralized web node](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/los-alamos-research-app/system-design-t45OWd3wqvgh8mhq8Qz92N27doawb4.png)
+
+![Managing documents in LARA: a form to add a document, a list of three documents and the raw Web5 records below](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/projects/los-alamos-research-app/documents-lMcPzCOjEviaGxNzflFU9mpDdwo8gb.png)
+
+## What I would do next
+
+I spent about five hours on it: one hour picking the idea and scaffolding, a few hours on the UI and the Web5 wiring, and the last hour cleaning up and writing the README. I left out real DID authentication and tests. Web5 had no TypeScript types yet, and its native build didn't support the newest Next.js, so the app ran locally but never deployed. With more time I'd add Cypress or Jest tests and real DID verification.

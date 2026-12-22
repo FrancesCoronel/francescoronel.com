@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { buildMetadata } from "@/lib/metadata";
+import { OrangeTree } from "@/components/ui/eggs/orange-tree";
 import { ConnectCTA } from "@/components/sections/connect-cta";
+import { MemojiMoods } from "@/components/ui/eggs/memoji-moods";
 import { PageHeader } from "@/components/ui/page-header";
+import { RightNow } from "@/components/ui/right-now";
+import { ScubaBubbles } from "@/components/ui/eggs/scuba-bubbles";
 
 export const metadata: Metadata = buildMetadata({
   title: "Now",
@@ -67,8 +70,8 @@ const entries = [
         label: "Personal",
         items: [
           <>
-            Learning to grow two <strong>Washington navel orange trees</strong> 🍊
-            with Andrew. Still working on that green thumb.
+            Learning to grow two <strong>Washington navel orange trees</strong>{" "}
+            <OrangeTree /> with Andrew. Still working on that green thumb.
           </>,
           <>
             Spending most of my free time with Andrew and my corgis{" "}
@@ -76,7 +79,8 @@ const entries = [
             the house.
           </>,
           <>
-            Still working toward my <strong>PADI Divemaster</strong> 🤿, with the
+            Still working toward my <strong>PADI Divemaster</strong>{" "}
+            <ScubaBubbles />, with the
             instructor development course (IDC) on deck for next year.
           </>,
         ],
@@ -153,16 +157,11 @@ export default function NowPage() {
         heading="Now 📍"
         description="A snapshot of what I'm currently focused on, updated whenever something changes."
         aside={
-          <Image
-            src="/images/assets/memoji-laptop.png"
-            alt=""
-            width={256}
-            height={256}
-            className="h-48 w-48 object-contain drop-shadow-lg md:h-56 md:w-56"
-            aria-hidden="true"
-          />
+          <MemojiMoods className="h-48 w-48 object-contain drop-shadow-lg md:h-56 md:w-56" />
         }
-      />
+      >
+        <RightNow className="mt-6" />
+      </PageHeader>
 
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-3xl px-6">

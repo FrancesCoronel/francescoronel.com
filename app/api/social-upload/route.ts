@@ -2,9 +2,9 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
-// Lets a Claude session (or any script) host a social media graphic without
-// holding the Blob token: POST the image bytes with the x-upload-token header
-// and get back a public Blob URL to attach to a Buffer post.
+// Lets a Claude session (or any script) host a social media graphic or short
+// clip without holding the Blob token: POST the file's bytes with the
+// x-upload-token header and get back a public Blob URL to attach to a Buffer post.
 //
 //   curl -X POST "https://francescoronel.com/api/social-upload?name=my-graphic" \
 //     -H "x-upload-token: $SOCIAL_UPLOAD_TOKEN" --data-binary @my-graphic.png
@@ -12,11 +12,14 @@ import { NextResponse } from "next/server";
 // Vercel rejects request bodies over 4.5 MB before they reach the function
 const MAX_BYTES = 4 * 1024 * 1024;
 
-type ImageType = { ext: string; contentType: string };
+type MediaType = { ext: string; contentType: string };
+
+// Major brands phones, ffmpeg and editors write for MP4 video
+const MP4_VIDEO_BRANDS = new Set(["isom", "iso2", "iso4", "iso5", "iso6", "mp41", "mp42", "avc1", "M4V ", "dash"]);
 
 // The type comes from the file's own bytes, not from a header the caller picks,
-// so the endpoint can only ever store real images
-function detectImageType(bytes: Uint8Array): ImageType | null {
+// so the endpoint can only ever store real images and videos
+function detectMediaType(bytes: Uint8Array): MediaType | null {
   const startsWith = (signature: number[], offset = 0) =>
     signature.every((byte, i) => bytes[offset + i] === byte);
 
@@ -33,6 +36,18 @@ function detectImageType(bytes: Uint8Array): ImageType | null {
   // "RIFF" .... "WEBP"
   if (startsWith([0x52, 0x49, 0x46, 0x46]) && startsWith([0x57, 0x45, 0x42, 0x50], 8)) {
     return { ext: "webp", contentType: "image/webp" };
+  }
+  // ISO base media: "....ftyp" then a major brand. Only video brands count, so
+  // audio-only files in the same container (M4A, M4B) are turned away
+  if (startsWith([0x66, 0x74, 0x79, 0x70], 4) && bytes.length >= 12) {
+    const brand = String.fromCharCode(...bytes.slice(8, 12));
+    if (brand === "qt  ") return { ext: "mov", contentType: "video/quicktime" };
+    if (MP4_VIDEO_BRANDS.has(brand)) return { ext: "mp4", contentType: "video/mp4" };
+    return null;
+  }
+  // EBML header (Matroska/WebM)
+  if (startsWith([0x1a, 0x45, 0xdf, 0xa3])) {
+    return { ext: "webm", contentType: "video/webm" };
   }
   return null;
 }
@@ -69,25 +84,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const tooLarge = NextResponse.json({ error: "Image must be 4 MB or smaller" }, { status: 413 });
+  const tooLarge = NextResponse.json({ error: "File must be 4 MB or smaller" }, { status: 413 });
   if (Number(request.headers.get("content-length")) > MAX_BYTES) return tooLarge;
 
   const bytes = new Uint8Array(await request.arrayBuffer());
   if (bytes.byteLength > MAX_BYTES) return tooLarge;
 
-  const type = detectImageType(bytes);
+  const type = detectMediaType(bytes);
   if (!type) {
     return NextResponse.json(
-      { error: "Body must be a PNG, JPEG, GIF or WebP image" },
+      { error: "Body must be a PNG, JPEG, GIF or WebP image, or an MP4, MOV or WebM video" },
       { status: 415 }
     );
   }
 
-  const name = slugify(new URL(request.url).searchParams.get("name") ?? "") || "graphic";
+  const fallbackName = type.contentType.startsWith("video/") ? "clip" : "graphic";
+  const name = slugify(new URL(request.url).searchParams.get("name") ?? "") || fallbackName;
   const date = new Date().toISOString().slice(0, 10);
 
   try {
-    // The random suffix means an upload can never overwrite an image an
+    // The random suffix means an upload can never overwrite a file an
     // already-scheduled post points at
     const blob = await put(`social/${date}-${name}.${type.ext}`, Buffer.from(bytes), {
       access: "public",
