@@ -39,7 +39,7 @@ export default function TalksPage() {
               <li key={talk.slug}>
                 <Link
                   href={`/talks/${talk.slug}`}
-                  className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                  className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   <div className="relative aspect-video border-b border-line bg-white">
                     {talk.cover &&

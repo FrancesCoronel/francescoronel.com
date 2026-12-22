@@ -288,8 +288,9 @@ const nextConfig: NextConfig = {
       { source: "/categories/philanthrophy", destination: "/categories/community", permanent: true },
 
       // ── Tag consolidation redirects ────────────────────────
-      // canonical: latinx-in-tech
-      { source: "/tags/latina-in-tech", destination: "/tags/latinx-in-tech", permanent: true },
+      // canonical: latinos-in-tech (renamed from latinx-in-tech 2026-11)
+      { source: "/tags/latinx-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/latina-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
       // webflow hash-slug duplicates
       { source: "/tags/mentoring-087f7", destination: "/tags/mentoring", permanent: true },
       { source: "/tags/design-systems-c4aed", destination: "/tags/design-systems", permanent: true },
@@ -297,8 +298,8 @@ const nextConfig: NextConfig = {
       { source: "/tags/ai-agents", destination: "/tags/ai", permanent: true },
       { source: "/tags/developer-productivity", destination: "/tags/developer-tips", permanent: true },
       { source: "/tags/yearly-reflection", destination: "/tags/personal-life", permanent: true },
-      { source: "/tags/job-board", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/employee-resource-group", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/job-board", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/employee-resource-group", destination: "/tags/latinos-in-tech", permanent: true },
       { source: "/tags/customer-acquisition", destination: "/tags/growth-engineering", permanent: true },
       // dropped tags that repeated a category go to that category
       { source: "/tags/event-recap", destination: "/categories/events", permanent: true },
@@ -307,15 +308,17 @@ const nextConfig: NextConfig = {
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },
+      // one-off tags
+      { source: "/tags/mobile", destination: "/tags/software-engineering", permanent: true },
       // empty Webflow tags that were still published when Webflow was retired
       { source: "/tags/webinars", destination: "/categories/events", permanent: true },
       { source: "/tags/linkedin-audio", destination: "/categories/events", permanent: true },
       { source: "/tags/company-retreat", destination: "/categories/events", permanent: true },
       { source: "/tags/nonprofit", destination: "/categories/community", permanent: true },
       { source: "/tags/elementary-school", destination: "/categories/community", permanent: true },
-      { source: "/tags/latinas", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/latinx-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/latinas", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/latinx-heritage-month", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinos-in-tech", permanent: true },
       { source: "/tags/first-generation", destination: "/tags/diversity-and-inclusion", permanent: true },
       { source: "/tags/remote-work", destination: "/tags/career-advice", permanent: true },
       { source: "/tags/layoffs", destination: "/tags/career-advice", permanent: true },

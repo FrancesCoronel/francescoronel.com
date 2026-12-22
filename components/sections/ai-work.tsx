@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { EmojiTile } from "@/components/ui/emoji-tile";
+import { TestimonialCard } from "@/components/ui/testimonial-card";
+import type { Testimonial } from "@/lib/types";
 
 export type AiWorkItem = {
   /** Short kind label shown above the title, like "Talk" */
@@ -34,7 +36,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
     href: "/experience/senior-software-engineer-agentic-sdlc",
-    emoji: "🛣️",
+    image: "/images/blog/ai-model-gateway-litellm.jpeg",
+    imageAlt: "The LiteLLM logo in white on a blue background",
   },
   {
     kind: "Coding agent",
@@ -42,7 +45,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "Features for Slack's coding agent: reply styles, PR descriptions that follow your repo's template, screenshots in replies and a What's New changelog.",
     href: "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
-    emoji: "🛠️",
+    image: "/images/blog/speck-slack-engineering.jpeg",
+    imageAlt: "The Speck pixel logo in a code window between a Slack channel and a pull request",
   },
   {
     kind: "Event",
@@ -55,12 +59,15 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
   },
 ];
 
-/** What Frances is doing with AI right now, as four linked cards */
+/** What Frances is doing with AI right now, as four linked cards, plus peers' quotes about it when there are any */
 export function AiWork({
   items = AI_WORK_ITEMS,
+  testimonials = [],
   sectionClassName = "border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950",
 }: {
   items?: AiWorkItem[];
+  /** Testimonials tagged "ai" (lib/testimonials.ts); the row is left out when empty */
+  testimonials?: Testimonial[];
   sectionClassName?: string;
 }) {
   return (
@@ -110,6 +117,18 @@ export function AiWork({
             </Card>
           ))}
         </div>
+        {testimonials.length > 0 && (
+          <div className="mt-12">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
+              What peers say
+            </h3>
+            <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((t) => (
+                <TestimonialCard key={t.slug} testimonial={t} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

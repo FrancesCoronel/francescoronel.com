@@ -17,7 +17,7 @@ export function Card<T extends ElementType = "div">({
   children: ReactNode;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children">) {
   const Tag: ElementType = as ?? "div";
-  const hover = interactive ? "transition-shadow hover:shadow-md" : "";
+  const hover = interactive ? "shadow-card transition-shadow hover:shadow-card-hover" : "";
   return (
     <Tag className={`${cardClasses} ${hover} ${className}`.replace(/\s+/g, " ").trim()} {...props}>
       {children}

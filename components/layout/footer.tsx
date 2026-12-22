@@ -102,6 +102,7 @@ const footerNav = [
     heading: "Resources",
     links: [
       { href: "/for-llms", label: "For LLMs" },
+      { href: "/ideas", label: "Ideas" },
       { href: "/now", label: "Now" },
       { href: "/feed", label: "RSS Feed" },
       { href: "/sitemap.xml", label: "Sitemap" },

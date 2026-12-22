@@ -12,7 +12,7 @@ describe("Card", () => {
     const card = screen.getByText("Body");
     expect(card.tagName).toBe("DIV");
     expect(card).toHaveClass("rounded-2xl", "border-line", "bg-surface-raised", "p-6");
-    expect(card).not.toHaveClass("hover:shadow-md");
+    expect(card).not.toHaveClass("shadow-card");
   });
 
   it("renders as another element with the hover lift", () => {
@@ -23,7 +23,7 @@ describe("Card", () => {
     );
     const link = screen.getByRole("link", { name: "Work" });
     expect(link).toHaveAttribute("href", "/work");
-    expect(link).toHaveClass("hover:shadow-md");
+    expect(link).toHaveClass("shadow-card", "hover:shadow-card-hover");
     expect(cardClasses).toBe("rounded-2xl border border-line bg-surface-raised");
   });
 });

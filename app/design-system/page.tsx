@@ -494,7 +494,7 @@ export default function DesignSystemPage() {
             </div>
 
             {/* Hover Card */}
-            <div className="group cursor-pointer rounded-2xl border border-horchata-200 bg-white p-6 transition-all hover:border-horchata-400 hover:shadow-lg dark:border-navy-700 dark:bg-navy-800 dark:hover:border-navy-500">
+            <div className="group cursor-pointer rounded-2xl border border-horchata-200 bg-white p-6 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800 dark:hover:border-navy-500">
               <h3 className="text-lg font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                 Interactive Card
               </h3>
@@ -537,13 +537,13 @@ export default function DesignSystemPage() {
               <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-sm</p>
               <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Subtle elevation</p>
             </div>
-            <div className="rounded-xl bg-white p-6 shadow-md dark:bg-navy-800">
-              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-md</p>
-              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Default card shadow</p>
+            <div className="rounded-xl bg-white p-6 shadow-card dark:bg-navy-800">
+              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-card</p>
+              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Clickable cards at rest (token, flips with the theme)</p>
             </div>
-            <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-navy-800">
-              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-lg</p>
-              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Hover state shadow</p>
+            <div className="rounded-xl bg-white p-6 shadow-card-hover dark:bg-navy-800">
+              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-card-hover</p>
+              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Clickable cards on hover</p>
             </div>
           </div>
         </div>

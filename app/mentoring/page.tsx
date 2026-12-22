@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getTestimonials } from "@/lib/content";
+import { testimonialsByTopic } from "@/lib/testimonials";
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { COACHING_CALLS } from "@/lib/offers";
@@ -124,15 +125,8 @@ export default function MentoringPage() {
   const { totalSessions, totalHours } = (mentoringData as { _meta: { totalSessions: number; totalHours: number } })._meta;
   const hoursDisplay = Math.floor(totalHours);
   const allTestimonials = getTestimonials();
-  // Show testimonials from mentoring-related roles or just the first 6
-  const mentoringTestimonials = allTestimonials
-    .filter(
-      (t) =>
-        t.quote.toLowerCase().includes("mentor") ||
-        t.quote.toLowerCase().includes("career") ||
-        t.quote.toLowerCase().includes("guidance")
-    )
-    .slice(0, 6);
+  // Quotes from people Frances mentored (topic "mentoring"), or the first 6 if too few
+  const mentoringTestimonials = testimonialsByTopic(allTestimonials, "mentoring", 6);
   const testimonials =
     mentoringTestimonials.length >= 3
       ? mentoringTestimonials
@@ -195,7 +189,7 @@ export default function MentoringPage() {
                 href={tier.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative flex flex-col rounded-2xl border p-6 transition-shadow hover:shadow-lg ${
+                className={`group relative flex flex-col rounded-2xl border p-6 transition-shadow shadow-card hover:shadow-card-hover ${
                   tier.featured
                     ? "border-horchata-400 bg-horchata-50 ring-2 ring-horchata-400 dark:border-horchata-500 dark:bg-navy-800 dark:ring-horchata-500"
                     : "border-horchata-200 bg-white dark:border-navy-700 dark:bg-navy-800"
@@ -233,7 +227,7 @@ export default function MentoringPage() {
                 key={offer.title}
                 href={offer.href}
                 {...(offer.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow hover:shadow-lg"
+                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow shadow-card hover:shadow-card-hover"
               >
                 <span className="text-3xl leading-none" aria-hidden="true">{offer.emoji}</span>
                 <h3 className="mt-4 text-lg font-bold text-ink">{offer.title}</h3>
@@ -268,6 +262,16 @@ export default function MentoringPage() {
               Book on cal.com
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </a>
+            <p className="mt-4 text-sm text-ink-muted">
+              Already booked?{" "}
+              <Link
+                href="/mentoring/portal"
+                className="font-medium text-horchata-600 underline hover:text-horchata-800 dark:text-horchata-400 dark:hover:text-horchata-300"
+              >
+                See your sessions and notes
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

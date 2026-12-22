@@ -38,7 +38,9 @@
       "Listed on Product Hunt: producthunt.com/posts/apprenticeships-me"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "next",
+      "typescript"
     ],
     "status": "active",
     "github": "FrancesCoronel/apprenticeships"
@@ -111,7 +113,11 @@
       "Won Best Use of Dropbox API and Best Social Impact Prize at TreeHacks 2016",
       "Devpost: devpost.com/software/ammalia"
     ],
-    "skills": []
+    "skills": [
+      "javascript",
+      "python",
+      "leap-motion"
+    ]
   },
   {
     "title": "Salesforce Day 1 Web Campaign",
@@ -242,7 +248,10 @@
       "122+ GitHub stars",
       "GitHub: github.com/FrancesCoronel/nyt-comm"
     ],
-    "skills": [],
+    "skills": [
+      "html",
+      "javascript"
+    ],
     "organization": "cornell-tech",
     "github": "FrancesCoronel/nyt-comm"
   },
@@ -741,7 +750,10 @@
       "GitHub: github.com/FrancesCoronel/wordpress-website"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "wordpress",
+      "sass",
+      "css"
     ],
     "github": "FrancesCoronel/wordpress-website",
     "emoji": "📝"
@@ -762,7 +774,8 @@
       "GitHub: github.com/FrancesCoronel/francescoronel.github.io"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/francescoronel.github.io",
     "emoji": "🌐"
@@ -782,7 +795,9 @@
       "GitHub: github.com/FrancesCoronel/personal-website-v2"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "hugo",
+      "html"
     ],
     "github": "FrancesCoronel/personal-website-v2",
     "emoji": "🌐"
@@ -803,7 +818,10 @@
       "GitHub: github.com/FrancesCoronel/hugoma"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "hugo",
+      "sass",
+      "css"
     ],
     "github": "FrancesCoronel/hugoma",
     "emoji": "🎨"
@@ -824,7 +842,9 @@
       "GitHub: github.com/FrancesCoronel/maintain-me"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "nodejs",
+      "javascript"
     ],
     "github": "FrancesCoronel/maintain-me",
     "emoji": "🔧"
@@ -845,7 +865,8 @@
       "GitHub: github.com/FrancesCoronel/slack-front-end"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/slack-front-end",
     "emoji": "💬"
@@ -866,7 +887,8 @@
       "GitHub: github.com/FrancesCoronel/typescript-book"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "typescript"
     ],
     "github": "FrancesCoronel/typescript-book",
     "emoji": "📚"
@@ -886,7 +908,8 @@
       "GitHub: github.com/FrancesCoronel/vanilla-box"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/vanilla-box",
     "emoji": "📦"
@@ -906,7 +929,9 @@
       "GitHub: github.com/FrancesCoronel/personal-website-v1"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html",
+      "css"
     ],
     "github": "FrancesCoronel/personal-website-v1",
     "emoji": "🌐"
@@ -927,7 +952,8 @@
       "GitHub: github.com/FrancesCoronel/coding-interviews"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/coding-interviews",
     "emoji": "💻"
@@ -948,7 +974,8 @@
       "GitHub: github.com/FrancesCoronel/docsify-starter"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/docsify-starter",
     "emoji": "📖"
@@ -990,7 +1017,8 @@
       "GitHub: github.com/FrancesCoronel/ga-super-proxy"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "python"
     ],
     "github": "FrancesCoronel/ga-super-proxy",
     "emoji": "📊"
@@ -1011,7 +1039,9 @@
       "GitHub: github.com/FrancesCoronel/pacific-shores-shuttle"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "angular",
+      "typescript"
     ],
     "github": "FrancesCoronel/pacific-shores-shuttle",
     "emoji": "🚌"
@@ -1032,7 +1062,8 @@
       "GitHub: github.com/FrancesCoronel/accenture-alexa-hackathon"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/accenture-alexa-hackathon",
     "emoji": "🗣️"
@@ -1095,7 +1126,8 @@
       "GitHub: github.com/FrancesCoronel/sukromia"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/sukromia",
     "emoji": "✨"
@@ -1116,7 +1148,8 @@
       "GitHub: github.com/FrancesCoronel/todo-app"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/todo-app",
     "emoji": "✅"
@@ -1137,7 +1170,8 @@
       "GitHub: github.com/FrancesCoronel/holberton-website"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/holberton-website",
     "emoji": "🏫"
@@ -1179,7 +1213,8 @@
       "GitHub: github.com/FrancesCoronel/git-guardian"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/git-guardian",
     "emoji": "🔐"
@@ -1220,7 +1255,8 @@
       "GitHub: github.com/FrancesCoronel/duolingo-delights"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "css"
     ],
     "github": "FrancesCoronel/duolingo-delights",
     "emoji": "🦉"
@@ -1282,7 +1318,8 @@
       "GitHub: github.com/FrancesCoronel/num-colors"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "python"
     ],
     "github": "FrancesCoronel/num-colors",
     "emoji": "🎨"
@@ -1302,7 +1339,9 @@
       "GitHub: github.com/FrancesCoronel/anagram"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "sass"
     ],
     "github": "FrancesCoronel/anagram",
     "emoji": "🔤"
@@ -1322,7 +1361,8 @@
       "GitHub: github.com/FrancesCoronel/time"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "python"
     ],
     "github": "FrancesCoronel/time",
     "emoji": "⏱️"
@@ -1342,7 +1382,9 @@
       "GitHub: github.com/FrancesCoronel/leap-auth-home"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "leap-motion"
     ],
     "github": "FrancesCoronel/leap-auth-home",
     "emoji": "🔑"
@@ -1402,7 +1444,9 @@
       "GitHub: github.com/FrancesCoronel/startup-systems"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html",
+      "css"
     ],
     "github": "FrancesCoronel/startup-systems",
     "emoji": "🚀"
@@ -1444,7 +1488,8 @@
       "GitHub: github.com/FrancesCoronel/beato"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/beato",
     "emoji": "🎵"
@@ -1465,7 +1510,8 @@
       "GitHub: github.com/FrancesCoronel/bebop-me"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "python"
     ],
     "github": "FrancesCoronel/bebop-me",
     "emoji": "🎺"
@@ -1549,7 +1595,8 @@
       "GitHub: github.com/FrancesCoronel/slack-invites"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "css"
     ],
     "github": "FrancesCoronel/slack-invites",
     "emoji": "💬"
@@ -1591,7 +1638,8 @@
       "GitHub: github.com/FrancesCoronel/weyland-corp"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html"
     ],
     "github": "FrancesCoronel/weyland-corp",
     "emoji": "🚀"
@@ -1633,7 +1681,8 @@
       "GitHub: github.com/FrancesCoronel/fullstack-academy"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/fullstack-academy",
     "emoji": "🏫"
@@ -1654,7 +1703,14 @@
       "GitHub: github.com/FrancesCoronel/rankme"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "angular",
+      "nodejs",
+      "express",
+      "mongodb",
+      "bootstrap",
+      "sass"
     ],
     "github": "FrancesCoronel/rankme",
     "emoji": "🏆"
@@ -1675,7 +1731,8 @@
       "GitHub: github.com/FrancesCoronel/codewars-kata"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/codewars-kata",
     "emoji": "⚔️"
@@ -1696,7 +1753,9 @@
       "GitHub: github.com/FrancesCoronel/flashcards"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "angular",
+      "javascript"
     ],
     "github": "FrancesCoronel/flashcards",
     "emoji": "🃏"
@@ -1717,7 +1776,12 @@
       "GitHub: github.com/FrancesCoronel/trip-planner-live-ui"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "nodejs",
+      "express",
+      "mongodb",
+      "sass"
     ],
     "github": "FrancesCoronel/trip-planner-live-ui",
     "emoji": "✈️"
@@ -1738,7 +1802,12 @@
       "GitHub: github.com/FrancesCoronel/trip-planner-persistent"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "nodejs",
+      "express",
+      "mongodb",
+      "sass"
     ],
     "github": "FrancesCoronel/trip-planner-persistent",
     "emoji": "✈️"
@@ -1759,7 +1828,11 @@
       "GitHub: github.com/FrancesCoronel/wikistack"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "nodejs",
+      "express",
+      "mongodb"
     ],
     "github": "FrancesCoronel/wikistack",
     "emoji": "📖"
@@ -1780,7 +1853,10 @@
       "GitHub: github.com/FrancesCoronel/twitter-clone"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript",
+      "nodejs",
+      "express"
     ],
     "github": "FrancesCoronel/twitter-clone",
     "emoji": "🐦"
@@ -1801,7 +1877,8 @@
       "GitHub: github.com/FrancesCoronel/guessing-game"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "javascript"
     ],
     "github": "FrancesCoronel/guessing-game",
     "emoji": "🎮"
@@ -1843,7 +1920,9 @@
       "GitHub: github.com/FrancesCoronel/personal-website-v3"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "hugo",
+      "html"
     ],
     "github": "FrancesCoronel/personal-website-v3",
     "emoji": "🌐"
@@ -1864,7 +1943,11 @@
       "GitHub: github.com/FrancesCoronel/coder-bits"
     ],
     "skills": [
-      "open-source"
+      "open-source",
+      "html",
+      "javascript",
+      "python",
+      "php"
     ],
     "github": "FrancesCoronel/coder-bits",
     "emoji": "💡"

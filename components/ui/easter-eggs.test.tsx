@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { EXIT_MS } from "./eggs/use-egg-dismiss";
 
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
@@ -68,6 +69,7 @@ describe("EasterEggs", () => {
     expect(shower.querySelector("[aria-hidden='true']")).toContainElement(shower.querySelector(".confetti-red") as HTMLElement);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "peru", trigger: "konami" });
     act(() => vi.advanceTimersByTime(3800));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     expect(confetti()).toBeNull();
   });
 
@@ -110,6 +112,7 @@ describe("EasterEggs", () => {
     expect(confetti()).toBeInTheDocument();
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "peru", trigger: "hero_flag" });
     act(() => vi.advanceTimersByTime(3000));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     expect(confetti()).toBeNull();
   });
 });

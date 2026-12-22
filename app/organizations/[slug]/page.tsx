@@ -162,7 +162,7 @@ export default async function OrganizationDetailPage({
                 <Link
                   key={exp.slug}
                   href={`/experience/${exp.slug}`}
-                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800"
+                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800"
                 >
                   <p className="text-xs font-medium text-navy-600 dark:text-horchata-400">
                     {formatDateRange(exp.startDate, exp.endDate)}
@@ -202,7 +202,7 @@ export default async function OrganizationDetailPage({
                 <Link
                   key={edu.slug}
                   href={`/education/${edu.slug}`}
-                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800"
+                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800"
                 >
                   <p className="text-xs font-medium text-navy-600 dark:text-horchata-400">
                     {formatDateRange(edu.startDate, edu.endDate)}
@@ -237,7 +237,7 @@ export default async function OrganizationDetailPage({
                 <Link
                   key={project.slug}
                   href={`/posts/${project.slug}`}
-                  className="group relative flex flex-col items-start rounded-2xl border border-horchata-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800/50"
+                  className="group relative flex flex-col items-start rounded-2xl border border-horchata-200 bg-white p-6 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800/50"
                 >
                   <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-horchata-100 text-xl dark:bg-navy-700">
                     {project.emoji ?? "🛠️"}
@@ -308,7 +308,7 @@ export default async function OrganizationDetailPage({
                 <Link
                   key={award.slug}
                   href={`/awards/${award.slug}`}
-                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800"
+                  className="group rounded-xl border border-horchata-200 bg-white p-6 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800"
                 >
                   <h3 className="text-lg font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                     {award.title}

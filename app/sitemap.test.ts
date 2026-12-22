@@ -25,6 +25,7 @@ describe("sitemap", () => {
     expect(entries[0]).toMatchObject({ url: base, priority: 1.0, changeFrequency: "weekly" });
     expect(byUrl.get(`${base}/about`)).toMatchObject({ priority: 0.8, changeFrequency: "weekly" });
     expect(byUrl.has(`${base}/now`)).toBe(true);
+    expect(byUrl.has(`${base}/ideas`)).toBe(true);
   });
 
   it("lists every post, ranking projects above blog posts", () => {

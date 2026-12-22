@@ -50,21 +50,45 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
 ];
 
-/** Pinned projects on the homepage, as picture cards */
-export function FeaturedProjects({ items = FEATURED_PROJECTS }: { items?: FeaturedProject[] }) {
+/** Pinned projects as picture cards: the homepage's pick by default, or any list with its own heading */
+export function FeaturedProjects({
+  items = FEATURED_PROJECTS,
+  label = "Pinned",
+  title = "Featured AI Projects ⭐",
+  headingId = "featured-projects-heading",
+  description,
+  moreLink = { href: "/work", label: "All projects →" },
+  sectionClassName = "py-16 md:py-20",
+}: {
+  items?: FeaturedProject[];
+  label?: string;
+  title?: string;
+  /** id for the heading; give each list on a page its own */
+  headingId?: string;
+  /** One line under the heading */
+  description?: string;
+  /** The link beside the heading; null leaves it out */
+  moreLink?: { href: string; label: string } | null;
+  sectionClassName?: string;
+}) {
   return (
-    <section className="py-16 md:py-20" aria-labelledby="featured-projects-heading">
+    <section className={sectionClassName} aria-labelledby={headingId}>
       <div className="mx-auto max-w-[var(--container-max)] px-6">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader id="featured-projects-heading" label="Pinned" title="Featured AI Projects ⭐" />
-          <Link
-            href="/work"
-            className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
-          >
-            All projects →
-          </Link>
+          <div>
+            <SectionHeader id={headingId} label={label} title={title} />
+            {description && <p className="mt-3 max-w-2xl text-ink-muted">{description}</p>}
+          </div>
+          {moreLink && (
+            <Link
+              href={moreLink.href}
+              className="text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
+            >
+              {moreLink.label}
+            </Link>
+          )}
         </div>
-        <div className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+        <div className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : items.length === 4 ? "lg:grid-cols-4" : ""}`}>
           {items.map((item) => (
             <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col overflow-hidden">
               <div className="relative aspect-[16/9] w-full bg-surface-muted">

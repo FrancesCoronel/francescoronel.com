@@ -35,11 +35,13 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 - Any post as Markdown: add .md to its URL, e.g. https://francescoronel.com/posts/ai-is-fertilizer-learn-to-prune.md (title, dates and canonical URL at the top)
 - Speaking: https://francescoronel.com/speaking
 - Speaker kit (bio, headshot, talks): https://francescoronel.com/speaker-kit.txt
+- Talk recording, "How a personal AI productivity hack became Slack's internal tool" (GitHub Universe 2026): https://youtu.be/3Qyd9cIuULA
 - Invite Frances to speak: https://francescoronel.com/speaking#invite-form
 - Work: https://francescoronel.com/work
 - Work With Me: https://francescoronel.com/mentoring
 - About: https://francescoronel.com/about
 - Now: https://francescoronel.com/now
+- Ideas (story, startup, post and talk ideas not built yet): https://francescoronel.com/ideas
 - Contact: https://francescoronel.com/contact
 - Organizations: https://francescoronel.com/organizations
 - Organizations (JSON): https://francescoronel.com/organizations.json
