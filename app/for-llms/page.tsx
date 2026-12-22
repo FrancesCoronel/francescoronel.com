@@ -7,6 +7,7 @@ import {
 } from "@/lib/content";
 import { siteConfig, buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { agentBookingDoc, CAL_PROFILE_URL, COACHING_CALLS, COACHING_SUMMARY } from "@/lib/offers";
+import { SKILL_GROUPS } from "@/lib/skill-groups";
 
 export const metadata: Metadata = buildMetadata({
   title: "For LLMs: About Frances Coronel",
@@ -64,6 +65,9 @@ export default function ForLlmsPage() {
           healthy. She has {YEARS_OF_EXPERIENCE}+ years of experience in
           software engineering. She started as a product engineer in React and
           TypeScript before moving into developer experience and AI tooling.
+          Her day-to-day agent tooling includes Claude Code, MCP (Model Context
+          Protocol) servers and the skills, hooks and workflows that let coding
+          agents work safely in real codebases.
         </p>
         <p>
           Beyond engineering, Frances has spoken at 100+ events, including
@@ -107,7 +111,14 @@ export default function ForLlmsPage() {
 
       <section>
         <h2>Skills</h2>
-        <p>{skills.map((s) => s.name).join(", ")}</p>
+        <ul>
+          {SKILL_GROUPS.map((group) => (
+            <li key={group.category}>
+              <strong>{group.name}:</strong>{" "}
+              {skills.filter((s) => s.category === group.category).map((s) => s.name).join(", ")}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

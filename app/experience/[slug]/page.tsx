@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import {
   getExperienceBySlug,
   getExperiences,
   getOrganizationByName,
+  getPost,
   getTagHref,
   getTagName,
 } from "@/lib/content";
@@ -13,9 +15,158 @@ import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 import { formatDateRange } from "@/lib/utils";
 import { LogoImage } from "@/components/ui/logo-image";
+import { Card } from "@/components/ui/card";
+import { SectionHeader } from "@/components/ui/section-header";
+import type { ReactNode } from "react";
+import type { ExperienceProject, ExperienceSpotlight, WorkExperience } from "@/lib/types";
+
+/** Sections after the overview alternate light, dark, light... (see AGENTS.md) */
+const LIGHT_SECTION = "bg-horchata-50 py-16 md:py-20 dark:bg-navy-900";
+const DARK_SECTION =
+  "border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950";
+
+const smallLabel = "text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light";
+
+function ProjectCard({ project }: { project: ExperienceProject }) {
+  const writeUp = project.writeUp ? getPost(project.writeUp) : null;
+  return (
+    <Card as="article" className="flex flex-col p-6">
+      <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">
+        {project.role} &middot; {project.period}
+      </p>
+      <h3 className="mt-2 text-lg font-bold text-ink">
+        {project.title} <span aria-hidden="true">{project.emoji}</span>
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.summary}</p>
+      {project.built && (
+        <>
+          <p className={`mt-4 ${smallLabel}`}>What I built</p>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink marker:text-horchata-500">
+            {project.built.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className={`mt-4 ${smallLabel}`}>
+        With my teammates
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.teammates}</p>
+      {project.result && (
+        <p className="mt-4 text-sm font-medium text-ink">
+          <span aria-hidden="true">📈 </span>
+          {project.result}
+        </p>
+      )}
+      {writeUp && (
+        <Link
+          href={`/posts/${writeUp.slug}`}
+          className="mt-4 text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
+        >
+          Read the full story →
+        </Link>
+      )}
+    </Card>
+  );
+}
+
+function Spotlight({ spotlight, className }: { spotlight: ExperienceSpotlight; className: string }) {
+  const external = spotlight.link.href.startsWith("http");
+  return (
+    <section className={className}>
+      <div
+        className={`mx-auto grid max-w-[var(--container-max)] gap-8 px-6 ${spotlight.image ? "md:grid-cols-2 md:items-center" : ""}`}
+      >
+        <div>
+          <SectionHeader label={spotlight.label} title={spotlight.title} />
+          {spotlight.paragraphs.map((para) => (
+            <p key={para} className="mt-4 max-w-3xl text-base leading-relaxed text-ink-muted">
+              {para}
+            </p>
+          ))}
+          {spotlight.bullets && (
+            <ul className="mt-4 grid max-w-4xl list-disc gap-x-10 gap-y-2 pl-5 text-sm leading-relaxed text-ink marker:text-horchata-500 sm:grid-cols-2">
+              {spotlight.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          )}
+          <a
+            href={spotlight.link.href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400 dark:hover:text-horchata-200"
+          >
+            {spotlight.link.label} {external ? "↗" : "→"}
+          </a>
+        </div>
+        {spotlight.image && (
+          <Image
+            src={spotlight.image.src}
+            alt={spotlight.image.alt}
+            width={1000}
+            height={562}
+            sizes="(min-width: 768px) 600px, 100vw"
+            className="h-auto w-full rounded-2xl border border-line object-cover"
+          />
+        )}
+      </div>
+    </section>
+  );
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+
+/** Projects, spotlights and stack, alternating light and dark after the overview */
+function extraSections(exp: WorkExperience): ReactNode[] {
+  const sections: ReactNode[] = [];
+  const bg = () => (sections.length % 2 === 0 ? LIGHT_SECTION : DARK_SECTION);
+  if (exp.projects?.length) {
+    sections.push(
+      <section key="projects" className={bg()}>
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <SectionHeader label="Projects" title="What I Build 🛠️" />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {exp.projects.map((p) => (
+              <ProjectCard key={p.title} project={p} />
+            ))}
+          </div>
+        </div>
+      </section>,
+    );
+  }
+  for (const s of exp.spotlights ?? []) {
+    sections.push(<Spotlight key={s.title} spotlight={s} className={bg()} />);
+  }
+  if (exp.stack?.length) {
+    sections.push(
+      <section key="stack" className={bg()}>
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <SectionHeader label="Stack" title="Full Stack, Front to Back 🧰" />
+          <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {exp.stack.map((g) => (
+              <div key={g.group}>
+                <dt className={smallLabel}>{g.group}</dt>
+                <dd className="mt-3 flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-line bg-surface-raised px-3 py-1 text-xs font-medium text-ink"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>,
+    );
+  }
+  return sections;
 }
 
 export async function generateStaticParams() {
@@ -157,6 +308,8 @@ export default async function ExperiencePage({ params }: PageProps) {
           )}
         </div>
       </section>
+
+      {extraSections(exp)}
 
       <NewsletterCTA />
 

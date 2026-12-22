@@ -1,32 +1,31 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { blogPostStat, roundDown } from "@/lib/stats";
 import { buildMetadata, pageOgImage, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { ContactForm } from "@/components/ui/contact-form";
 import { PageHeader } from "@/components/ui/page-header";
-import { getAllBlogPosts, getBlogPostsByCategory, getAwards, getTestimonials } from "@/lib/content";
+import { getBlogPostsByCategory, getAwards, getTestimonials } from "@/lib/content";
 import mentoringData from "@/content/mentoring-sessions.json";
 import { SectionHeader } from "@/components/ui/section-header";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Get in touch with Frances Coronel for speaking, mentoring, or collaboration.",
+    "Get in touch with Frances Coronel about speaking, coaching or press.",
   path: "/contact",
   ogImage: pageOgImage("/images/og/contact.jpg"),
 });
 
-const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
 
 export default function ContactPage() {
-  const allPosts = getAllBlogPosts();
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
 
   const stats = [
-    { stat: `${roundDown(allPosts.length)}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
+    { stat: blogPostStat(), label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
     { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
     { stat: `${YEARS_OF_EXPERIENCE}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "/about#experience" },
     { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
@@ -55,39 +54,12 @@ export default function ContactPage() {
         }
       />
 
-      {/* Stats */}
+      {/* Contact Form + CTA */}
       <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
-          <div className="mb-10 text-center">
-            <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {stats.map(({ stat, label, sublabel, icon, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
-              >
-                <span className="text-3xl" aria-hidden="true">{icon}</span>
-                <div className="min-w-0">
-                  <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form + CTA */}
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-[var(--container-max)] px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Left: CTA copy */}
-            <div className="flex flex-col">
+          <div className="grid gap-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+            {/* Copy: first on phones, top left on desktop */}
+            <div className="lg:col-start-1 lg:row-start-1">
               <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
                 Let&apos;s Work Together
               </p>
@@ -95,9 +67,17 @@ export default function ContactPage() {
                 Send me a message 💌
               </h2>
               <p className="mt-3 text-lg text-navy-600 dark:text-white/70">
-                Have a question, a speaking invite, or just want to say hi? I&apos;d love to hear from you.
+                Want me to speak, have a question about coaching, or read something here that stuck with you? Tell me about it. A quick hi is great too. I don&apos;t publish guest posts, sponsored posts or paid links.
               </p>
-              <div className="mt-8">
+            </div>
+
+            {/* Form: right after the copy on phones, right column on desktop */}
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <ContactForm />
+            </div>
+
+            {/* Social links: after the form on phones, under the copy on desktop */}
+            <div className="lg:col-start-1 lg:row-start-2">
                 <p className="text-xs font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">Find me online</p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   {[
@@ -121,13 +101,35 @@ export default function ContactPage() {
                     </a>
                   ))}
                 </div>
-              </div>
             </div>
 
-            {/* Right: Form */}
-            <div>
-              <ContactForm />
-            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto max-w-[var(--container-max)] px-6">
+          <div className="mb-10 text-center">
+            <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {stats.map(({ stat, label, sublabel, icon, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
+              >
+                <span className="text-3xl" aria-hidden="true">{icon}</span>
+                <div className="min-w-0">
+                  <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
+                    {stat}
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
+                  <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

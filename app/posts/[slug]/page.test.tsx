@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import PostPage, { generateMetadata, generateStaticParams } from "./page";
 import * as content from "@/lib/content";
 import { getRepoData, type RepoData } from "@/lib/github";
+import { getTalksForPost } from "@/lib/talks";
 import type { Organization, Post } from "@/lib/types";
 import nailedItEpisodes from "@/content/nailed-it-episodes.json";
 import nailedItContestants from "@/content/nailed-it-contestants.json";
@@ -28,6 +29,10 @@ vi.mock("@/content/nailed-it-episodes.json", async (importOriginal) => {
   };
 });
 
+vi.mock("@/lib/talks", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/talks")>();
+  return { ...actual, getTalksForPost: vi.fn(actual.getTalksForPost) };
+});
 vi.mock("@/lib/content", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/content")>();
   return {
@@ -100,6 +105,19 @@ describe("app/posts/[slug]/page", () => {
     expect(result).toEqual(newest.map(({ slug }) => ({ slug })));
     // newest first
     expect(newest[0].date >= newest[19].date).toBe(true);
+  });
+
+  it("links a talk's write-up to its slides", async () => {
+    const html = await render("typescript-101");
+    expect(html).toContain('href="/talks/typescript-101"');
+    expect(html).toContain("View the slides");
+    servePost(basePost);
+    expect(await render("synthetic-post")).not.toContain("View the slides");
+    const deck = (slug: string, title: string) => ({ slug, title, date: "2020-01-01", excerpt: "", slides: [] });
+    vi.mocked(getTalksForPost).mockReturnValueOnce([deck("one", "Deck One"), deck("two", "Deck Two")]);
+    const two = await render("synthetic-post");
+    expect(two).toContain("View the slides: Deck One");
+    expect(two).toContain('href="/talks/two"');
   });
 
   it("ends event recaps with an invite and other posts with the follow CTA", async () => {

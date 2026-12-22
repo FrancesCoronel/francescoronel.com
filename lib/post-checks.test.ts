@@ -76,23 +76,6 @@ function linkResolves(slug: string): boolean {
   return postSlugs.has(slug) || redirectSources.has(slug) || NEXT_CONFIG.includes(`"${slug}"`) || NEXT_CONFIG.includes(`/${slug}"`);
 }
 
-/** Old WordPress uploads that 404 on this site; remove each once the file is restored. */
-const KNOWN_MISSING_UPLOADS = new Set([
-  "https://francescoronel.com/wp-content/uploads/2018/09/HorizonsOne-ProgramOverview.pdf",
-  "https://francescoronel.com/wp-content/uploads/2018/09/Horizons_Immersive.pdf",
-  "https://francescoronel.com/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms-Presenter-Notes.pdf",
-  "https://francescoronel.com/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf",
-  "https://francescoronel.com/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf",
-  "https://francescoronel.com/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf",
-  "https://francescoronel.com/wp-content/uploads/2021/11/Aspen_Roundtable_on_Latino_Tech_Talent_3_Agenda__.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/12/2021-11-10-Customer-Acquisition-Engineering-Hybrid-Team-Gathering.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf",
-  "https://francescoronel.com/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf",
-]);
-
 /** Sites with no working https (gone, or refusing it); everything else must use https. */
 const HTTP_ONLY = new Set([
   "http://codenation.org/",
@@ -194,6 +177,17 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
+  it("has a 50 to 200 character excerpt for cards, search results and share previews", () => {
+    expect(
+      failures(posts, ({ data }) => {
+        const excerpt = String(data.excerpt ?? "").trim();
+        return excerpt.length < 50 || excerpt.length > 200
+          ? [`excerpt is ${excerpt.length} characters; write one or two sentences (50 to 200) from the post`]
+          : [];
+      })
+    ).toEqual([]);
+  });
+
   it("links only to posts that exist", () => {
     // Inline links, href attributes, reference definitions ([x]: /posts/...) and <autolinks>
     const link = /(?:\]\(\s*<?|href=["']|^\s*\[[^\]]+\]:\s*<?|<)(?:https?:\/\/(?:www\.)?francescoronel\.com)?\/(?:posts|blog)\/(?:\d{4}\/\d{2}\/\d{2}\/)?([\w-]+)\/?(?=[)#?"'\s>]|$)/gm;
@@ -213,13 +207,26 @@ describe("every post", () => {
           .map((m) => m[1])
           .flatMap((url) => {
             if (/^https?:\/\/(www\.)?francescoronel\.com/i.test(url)) {
-              return KNOWN_MISSING_UPLOADS.has(url) ? [] : [`use a relative path instead of ${url}`];
+              return [`use a relative path instead of ${url}`];
             }
             if (/^\/blog\//.test(url)) return [`use /posts/ instead of ${url}`];
             if (/^\/\d{4}\/\d{2}\/\d{2}\//.test(url)) return [`use the /posts/<slug> path instead of ${url}`];
             if (/^http:\/\//i.test(url) && !HTTP_ONLY.has(url)) return [`use https:// for ${url}`];
             return [];
           })
+      )
+    ).toEqual([]);
+  });
+
+  it("links only to downloads that exist in public/", () => {
+    // PDFs and other files a post offers for download, like /files/slides.pdf
+    const download = /\]\(\s*<?(\/(?!images\/)[^\s)>#?]+\.(?:pdf|zip|pptx?|docx?|key))/gi;
+    expect(
+      failures(posts, ({ prose }) =>
+        [...prose.matchAll(download)]
+          .map((m) => m[1])
+          .filter((file) => !fs.existsSync(path.join(process.cwd(), "public", decodeURIComponent(file))))
+          .map((file) => `download ${file} is not in public/`)
       )
     ).toEqual([]);
   });
@@ -294,6 +301,28 @@ describe("every post", () => {
       })
     ).toEqual([]);
   });
+
+  it("picks a card picture without text: a photo from the post (cardImage) or an emoji tile (cardEmoji)", () => {
+    // Cards show the featured image unless the post sets one of these (see Card Images in
+    // AGENTS.md). A generated title cover is all text, so it always needs one.
+    const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
+    expect(
+      failures(posts, ({ data, prose }) => {
+        const featured = String(data.featuredImage ?? "");
+        const cardImage = String(data.cardImage ?? "");
+        const problems: string[] = [];
+        if (data.cardImage && data.cardEmoji) problems.push("set cardImage or cardEmoji, not both");
+        if (/\/blog-covers\//.test(featured) && !data.cardImage && !data.cardEmoji)
+          problems.push("featuredImage is a generated title cover; add cardImage (a photo from the post) or cardEmoji");
+        if (cardImage) {
+          if (!hosted(cardImage)) problems.push("cardImage must be on Vercel Blob or under /images/");
+          else if (!prose.includes(cardImage) && cardImage !== featured)
+            problems.push("cardImage should be one of the post's own images");
+        }
+        return problems;
+      })
+    ).toEqual([]);
+  });
 });
 
 describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
@@ -306,15 +335,6 @@ describe(`new posts (dated ${NEW_POST_CUTOFF} or later)`, () => {
           ...[...prose.matchAll(/<(?:img|Image)\b[^>]*>/g)].map((m) => m[0].match(/src=["{]+([^"'}]+)/)?.[1] ?? ""),
         ];
         return sources.filter((src) => src && !hosted(src)).map((src) => `image ${src} is hotlinked; upload it to Vercel Blob`);
-      })
-    ).toEqual([]);
-  });
-
-  it("has a 50 to 200 character excerpt", () => {
-    expect(
-      failures(newPosts, ({ data }) => {
-        const excerpt = String(data.excerpt ?? "").trim();
-        return excerpt.length < 50 || excerpt.length > 200 ? [`excerpt is ${excerpt.length} characters`] : [];
       })
     ).toEqual([]);
   });

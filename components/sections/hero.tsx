@@ -113,8 +113,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* CTA Cards */}
-        <div className="mt-12">
+        {/* CTA Cards: phones get the same two links as buttons under the tagline */}
+        <div className="mt-12 hidden md:block">
           <ActionCards />
         </div>
       </div>

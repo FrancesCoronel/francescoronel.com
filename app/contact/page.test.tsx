@@ -32,7 +32,7 @@ describe("app/contact/page", () => {
     const html = renderToStaticMarkup(<ContactPage />);
     expect(html).toContain("Contact 📨");
     expect(statFor(html, "Coaching sessions")).toBe("500+");
-    expect(statFor(html, "Blog posts")).toBe(`${roundDown(getAllBlogPosts().length)}+`);
+    expect(statFor(html, "Blog posts")).toBe(`${Math.floor(getAllBlogPosts().length / 10) * 10}+`);
     expect(statFor(html, "Speaking events")).toBe(`${roundDown(getBlogPostsByCategory("speaking").length)}+`);
     expect(statFor(html, "Years of experience")).toBe(`${YEARS_OF_EXPERIENCE}+`);
     expect(statFor(html, "Awards &amp; recognition")).toBe(`${roundDown(getAwards().length)}+`);
@@ -41,12 +41,12 @@ describe("app/contact/page", () => {
     expect(statFor(html, "Awards &amp; recognition")).toBe("20+");
   });
 
-  it("rounds counts of a thousand or more down to the nearest thousand", () => {
+  it("rounds the blog post count down to the nearest ten", () => {
     vi.mocked(getAllBlogPosts).mockReturnValue(
       new Array(1234).fill(null) as unknown as ReturnType<typeof getAllBlogPosts>,
     );
     const html = renderToStaticMarkup(<ContactPage />);
-    expect(statFor(html, "Blog posts")).toBe("1000+");
+    expect(statFor(html, "Blog posts")).toBe("1230+");
   });
 
   it("links each stat card and every social profile", () => {
