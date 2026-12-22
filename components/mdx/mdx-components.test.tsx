@@ -261,6 +261,27 @@ describe("other MDX components", () => {
     expect(out).toContain('aria-label="Pricing page"');
     expect(out).toContain("grid-cols-[13fr_6fr]");
     expect(out).toContain("<p>desktop</p><p>phone</p>");
+    // Same as Gallery: the full-size image in the zoom dialog stays uncropped
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
+  });
+
+  it("lays a Gallery out as a labelled two-column grid", () => {
+    const Gallery = c.Gallery;
+    const out = html(
+      <Gallery label="Job board pages">
+        <p>one</p>
+        <p>two</p>
+      </Gallery>,
+    );
+    expect(out).toContain('role="group"');
+    expect(out).toContain('aria-label="Job board pages"');
+    expect(out).toContain("sm:grid-cols-2");
+    expect(out).toContain("<p>one</p><p>two</p>");
+    // Tile crops apply only to the image inside the tile (.group), not to the
+    // full-size image in the zoom dialog, which sits beside the tile.
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
   });
 
   it("renders styled headings h1-h4 and forwards props", () => {

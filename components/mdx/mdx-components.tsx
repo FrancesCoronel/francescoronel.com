@@ -221,6 +221,39 @@ function Callout({
 }
 
 /**
+ * A grid of screenshots or photos. Put each image on its own line with a
+ * blank line between them, so each one becomes its own tile:
+ *
+ *   <Gallery label="Job board pages">
+ *
+ *   ![Alt text](/images/a.jpg)
+ *
+ *   ![Alt text](/images/b.jpg)
+ *
+ *   </Gallery>
+ *
+ * Tiles crop to the top of the image at 4:3 so tall full-page captures line
+ * up; tapping one opens the whole image.
+ */
+function Gallery({
+  children,
+  label,
+}: {
+  children: React.ReactNode;
+  label?: string;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="not-prose my-6 grid gap-4 sm:grid-cols-2 [&_.group]:my-0 [&_.group]:block [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_.group_img]:aspect-[4/3] [&_.group_img]:w-full [&_.group_img]:object-cover [&_.group_img]:object-top [&>p]:my-0"
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
  * Desktop and phone screenshots of the same page, side by side at the same
  * height on every screen size. Alternate them, desktop first, each on its own
  * line with a blank line between:
@@ -247,7 +280,7 @@ function DeviceShots({
     <div
       role="group"
       aria-label={label}
-      className="not-prose my-6 grid grid-cols-[13fr_6fr] gap-3 sm:gap-4 [&_.group]:my-0 [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_img]:h-full [&_img]:w-full [&_img]:rounded-none [&_img]:object-cover [&_img]:object-top [&>*]:my-0 [&>*:nth-child(odd)_.group]:aspect-square [&>*:nth-child(even)_.group]:aspect-[6/13] [&>.group:nth-child(odd)]:aspect-square [&>.group:nth-child(even)]:aspect-[6/13]"
+      className="not-prose my-6 grid grid-cols-[13fr_6fr] gap-3 sm:gap-4 [&_.group]:my-0 [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_.group_img]:h-full [&_.group_img]:w-full [&_.group_img]:rounded-none [&_.group_img]:object-cover [&_.group_img]:object-top [&>*]:my-0 [&>*:nth-child(odd)_.group]:aspect-square [&>*:nth-child(even)_.group]:aspect-[6/13] [&>.group:nth-child(odd)]:aspect-square [&>.group:nth-child(even)]:aspect-[6/13]"
     >
       {children}
     </div>
@@ -291,6 +324,7 @@ export const mdxComponents: MDXComponents = {
   p: MdxParagraph,
   Callout,
   DeviceShots,
+  Gallery,
   Image: MdxImage,
   Tweet: SafeTweet,
   LinkedInEmbed,
