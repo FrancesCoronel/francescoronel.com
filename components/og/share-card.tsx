@@ -53,6 +53,7 @@ export async function renderShareCard({
 const QUALITY = 82;
 // A 600px-wide or 400px-tall image is the smallest that still looks sharp on the card
 const MAX_UPSCALE = 1.6;
+const IMAGE_FETCH_TIMEOUT_MS = 5_000;
 
 async function toJpeg(png: Response): Promise<Buffer> {
   return sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: QUALITY, mozjpeg: true }).toBuffer();
@@ -60,7 +61,8 @@ async function toJpeg(png: Response): Promise<Buffer> {
 
 async function loadImage(src: string): Promise<Buffer> {
   if (src.startsWith("/")) return readFile(join(process.cwd(), "public", decodeURI(src)));
-  const res = await fetch(src, { signal: AbortSignal.timeout(15_000) });
+  // Cards render while a link-preview crawler waits, so give up early and use the title card
+  const res = await fetch(src, { signal: AbortSignal.timeout(IMAGE_FETCH_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${res.status} ${src}`);
   return Buffer.from(await res.arrayBuffer());
 }

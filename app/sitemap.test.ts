@@ -7,6 +7,7 @@ import {
   getOrganizations,
   getTags,
 } from "@/lib/content";
+import { getAllTalks } from "@/lib/talks";
 import sitemap from "./sitemap";
 
 const base = "https://francescoronel.com";
@@ -24,6 +25,7 @@ describe("sitemap", () => {
     expect(entries[0]).toMatchObject({ url: base, priority: 1.0, changeFrequency: "weekly" });
     expect(byUrl.get(`${base}/about`)).toMatchObject({ priority: 0.8, changeFrequency: "weekly" });
     expect(byUrl.has(`${base}/now`)).toBe(true);
+    expect(byUrl.has(`${base}/ideas`)).toBe(true);
   });
 
   it("lists every post, ranking projects above blog posts", () => {
@@ -39,6 +41,13 @@ describe("sitemap", () => {
     expect(byUrl.get(`${base}/posts/${project.slug}`)).toMatchObject({ priority: 0.7 });
   });
 
+  it("lists the slides index and every talk deck", () => {
+    expect(byUrl.has(`${base}/talks`)).toBe(true);
+    for (const talk of getAllTalks()) {
+      expect(byUrl.get(`${base}/talks/${talk.slug}`)).toMatchObject({ priority: 0.6, changeFrequency: "yearly" });
+    }
+  });
+
   it("lists taxonomy, experience, education and organization pages", () => {
     const expected = [
       ...getCategories().filter((c) => c.count! > 0).map((c) => [`${base}/categories/${c.slug}`, 0.5]),
@@ -50,7 +59,7 @@ describe("sitemap", () => {
     for (const [url, priority] of expected) {
       expect(byUrl.get(url as string)?.priority).toBe(priority);
     }
-    expect(entries).toHaveLength(13 + getAllPosts().length + expected.length);
+    expect(entries).toHaveLength(15 + getAllPosts().length + getAllTalks().length + expected.length);
   });
 
   it("leaves out pages that redirect or would be empty", () => {

@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getBlogPostsByCategory, getProjects } from "@/lib/content";
+import { getBlogPost, getBlogPostsByCategory, getPostSlugs, getProjects } from "@/lib/content";
 import { getMultipleRepoStars } from "@/lib/github";
 import type { Project } from "@/lib/types";
 import WorkPage, { metadata } from "./page";
+import { CASE_STUDY_SLUGS, WORK_AI_PROJECTS } from "./work-content";
 
 vi.mock("@/lib/github", () => ({
   getMultipleRepoStars: vi.fn(async () => ({})),
@@ -11,11 +12,12 @@ vi.mock("@/lib/github", () => ({
 
 vi.mock("@/lib/content", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/content")>();
-  return { ...actual, getProjects: vi.fn(actual.getProjects) };
+  return { ...actual, getProjects: vi.fn(actual.getProjects), getBlogPost: vi.fn(actual.getBlogPost) };
 });
 
 afterEach(() => {
   vi.mocked(getProjects).mockReset();
+  vi.mocked(getBlogPost).mockReset();
   vi.mocked(getMultipleRepoStars).mockReset();
 });
 
@@ -53,7 +55,7 @@ describe("app/work/page", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({ "latina-dev": null });
     const html = renderToStaticMarkup(await WorkPage());
     expect(html).toContain("Work 🛠️");
-    for (const slug of ["latina-dev", "apprenticeships-me", "hire-me"]) {
+    for (const slug of ["latina-dev", "apprenticeships-me", "francescoronel-com"]) {
       expect(html).toContain(`href="/posts/${slug}"`);
     }
     expect(html).not.toContain("total GitHub stars");
@@ -64,7 +66,7 @@ describe("app/work/page", () => {
   it("totals stars across repos and shows per-project counts", async () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({
       "latina-dev": 1200,
-      "hire-me": 34,
+      "francescoronel-com": 34,
       "apprenticeships-me": null,
     });
     const html = renderToStaticMarkup(await WorkPage());
@@ -78,7 +80,7 @@ describe("app/work/page", () => {
     vi.mocked(getMultipleRepoStars).mockResolvedValue({});
     vi.mocked(getProjects).mockReturnValue([
       project({ slug: "latina-dev", title: "Latina Dev", logo: "/images/p/latina.png", category: "open-source", status: "active" }),
-      project({ slug: "hire-me", title: "Hire Me", category: "mystery" as Project["category"], status: "archived" }),
+      project({ slug: "francescoronel-com", title: "francescoronel.com", category: "mystery" as Project["category"], status: "archived" }),
       project({ slug: "not-featured", title: "Not Featured" }),
     ]);
     const html = renderToStaticMarkup(await WorkPage());
@@ -88,5 +90,44 @@ describe("app/work/page", () => {
     expect(html).toMatch(/bg-horchata-100[^"]*">mystery<\/span>/);
     expect(html.match(/>Active<\/span>/g)).toHaveLength(1);
     expect(html).not.toContain("Not Featured");
+  });
+
+  it("leads with AI projects, before the day-job AI work and open source", async () => {
+    vi.mocked(getMultipleRepoStars).mockResolvedValue({});
+    const html = renderToStaticMarkup(await WorkPage());
+    expect(WORK_AI_PROJECTS.map((p) => p.title)).toEqual(["Madrina", "Splitwise MCP", "Latina Dev MCP", "My Claude Code setup"]);
+    for (const item of WORK_AI_PROJECTS) expect(html).toContain(`href="${item.href}"`);
+    const ai = html.indexOf('id="ai-projects-heading"');
+    expect(ai).toBeGreaterThan(-1);
+    expect(ai).toBeLessThan(html.indexOf('id="ai-work-heading"'));
+    expect(html.indexOf('id="ai-work-heading"')).toBeLessThan(html.indexOf("Featured Projects ⭐"));
+  });
+
+  it("links AI projects only to pages that exist", () => {
+    const posts = new Set(getPostSlugs().map((s) => `/posts/${s}`));
+    for (const { href } of WORK_AI_PROJECTS) {
+      if (href.startsWith("https://")) continue;
+      if (href === "/uses#claude-code") continue;
+      expect(posts.has(href)).toBe(true);
+    }
+  });
+
+  it("hides the case studies until one is published, then shows it first and not again in the portfolio list", async () => {
+    vi.mocked(getMultipleRepoStars).mockResolvedValue({});
+    vi.mocked(getBlogPost).mockReturnValue(null);
+    let html = renderToStaticMarkup(await WorkPage());
+    expect(html).not.toContain('id="case-studies-heading"');
+
+    const [slug] = CASE_STUDY_SLUGS;
+    const portfolio = getBlogPostsByCategory("portfolio")[0];
+    vi.mocked(getBlogPost).mockImplementation((s) =>
+      s === slug ? { ...portfolio, postType: "post", slug, title: "Pipeline case study" } : null,
+    );
+    html = renderToStaticMarkup(await WorkPage());
+    const caseStudies = html.indexOf('id="case-studies-heading"');
+    expect(caseStudies).toBeGreaterThan(-1);
+    expect(caseStudies).toBeLessThan(html.indexOf('id="ai-projects-heading"'));
+    expect(html).toContain(`href="/posts/${slug}"`);
+    expect(html.match(/Pipeline case study/g)?.length).toBeGreaterThan(0);
   });
 });
