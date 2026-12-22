@@ -43,7 +43,8 @@ export async function generateMetadata({
   const description = org.description ||
     `Everything related to ${org.name}: blog posts, experience, testimonials, and more.`;
   return buildMetadata({
-    title: org.name,
+    // Several organizations also have a project post with the same name, so say which page this is
+    title: `${org.name} | Organizations`,
     description,
     path: `/organizations/${slug}`,
     ogImage: org.logo || undefined,

@@ -27,8 +27,12 @@ describe("robots", () => {
       "Amazonbot",
       "Applebot-Extended",
       "Google-Extended",
+      "DuckAssistBot",
     ]);
-    expect(rules.slice(1).every((r) => r.allow === "/")).toBe(true);
+    // A named group replaces "*" for that crawler, so each one repeats the disallow list
+    for (const r of rules.slice(1)) {
+      expect(r).toMatchObject({ allow: "/", disallow: ["/wp-content/", "/wp-includes/", "/wp-admin/"] });
+    }
     expect(result.sitemap).toBe("https://francescoronel.com/sitemap.xml");
   });
 });

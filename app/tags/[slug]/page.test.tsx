@@ -46,7 +46,7 @@ describe("app/tags/[slug]/page", () => {
 
     it("builds metadata for a known tag", async () => {
       const meta = await generateMetadata(params("ai"));
-      expect(meta.title).toBe("AI");
+      expect(meta.title).toBe("AI | Tags");
       expect(meta.description).toBe("Posts, projects and roles tagged with AI.");
       expect(meta.alternates?.canonical).toBe("https://francescoronel.com/tags/ai");
     });
