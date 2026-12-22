@@ -249,6 +249,20 @@ describe("other MDX components", () => {
     expect(html(<Callout>note</Callout>)).toContain(">note</div>");
   });
 
+  it("puts DeviceShots side by side in a labelled group", () => {
+    const DeviceShots = c.DeviceShots;
+    const out = html(
+      <DeviceShots label="Pricing page">
+        <p>desktop</p>
+        <p>phone</p>
+      </DeviceShots>,
+    );
+    expect(out).toContain('role="group"');
+    expect(out).toContain('aria-label="Pricing page"');
+    expect(out).toContain("grid-cols-[13fr_6fr]");
+    expect(out).toContain("<p>desktop</p><p>phone</p>");
+  });
+
   it("renders styled headings h1-h4 and forwards props", () => {
     for (const tag of ["h1", "h2", "h3", "h4"]) {
       const H = c[tag];
