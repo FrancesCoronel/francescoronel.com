@@ -6,6 +6,7 @@ import { FEATURED_PROJECTS, type FeaturedProject } from "@/components/sections/f
  * so the section stays hidden until at least one is live.
  */
 export const CASE_STUDY_SLUGS = [
+  "building-one-home-for-every-ai-tool-at-slack",
   "routing-our-teams-ai-traffic-through-one-gateway",
   "automating-our-engineering-blog-pipeline-with-agent-skills",
 ];
