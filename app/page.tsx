@@ -172,7 +172,7 @@ export default async function HomePage() {
               <Link
                 key={label}
                 href={href}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 hover:shadow-md sm:p-6 dark:hover:border-navy-500"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 shadow-card hover:shadow-card-hover sm:p-6 dark:hover:border-navy-500"
               >
                 <span className={`absolute inset-x-0 top-0 h-1 ${bar}`} aria-hidden="true" />
                 <span

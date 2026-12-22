@@ -70,7 +70,7 @@ function ProjectCard({
   const categoryColor = CATEGORY_COLORS[project.category] ?? CATEGORY_COLORS["side-project"];
 
   return (
-    <div className="group relative flex flex-col items-start rounded-2xl border border-horchata-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800/50">
+    <div className="group relative flex flex-col items-start rounded-2xl border border-horchata-200 bg-white p-6 transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800/50">
       <div className="absolute inset-0 z-0 rounded-2xl bg-horchata-50 opacity-0 transition group-hover:opacity-100 dark:bg-navy-800" />
       <Link href={`/posts/${project.slug}`} className="absolute inset-0 z-20 rounded-2xl" aria-label={project.title} />
 

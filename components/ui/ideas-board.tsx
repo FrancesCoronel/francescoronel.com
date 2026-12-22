@@ -262,7 +262,7 @@ export function IdeasBoard({ ideas }: { ideas: Idea[] }) {
                     else cardRefs.current.delete(idea.slug);
                   }}
                   style={{ "--tilt": TILTS[i % TILTS.length] } as React.CSSProperties}
-                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-6 ${styles.card} hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
+                  className={`${styles.note} ${isPicked ? `${styles.picked} ring-4 ring-brand` : ""} flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-4 sm:p-6 ${styles.card} shadow-card hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${KIND_STRIPES[idea.kind]}`}
                 >
                   <span
                     aria-hidden="true"
