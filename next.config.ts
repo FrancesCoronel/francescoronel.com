@@ -70,9 +70,12 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
   },
-  // Vercel previews skip the type check (about 4s of a ~25s build): the ci job
-  // runs `npm run typecheck` on every PR, and production builds still check.
-  typescript: { ignoreBuildErrors: process.env.VERCEL_ENV === "preview" },
+  // Vercel previews and GitHub Actions builds skip the type check (about 12s
+  // on a 4-core runner, in each of the ~10 jobs that build the site): the ci
+  // job runs `npm run typecheck` on every PR, and production builds still check.
+  typescript: {
+    ignoreBuildErrors: process.env.VERCEL_ENV === "preview" || process.env.GITHUB_ACTIONS === "true",
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
