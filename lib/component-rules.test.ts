@@ -31,7 +31,6 @@ const NO_STORY_YET = new Set<string>([
   "components/layout/theme-provider.tsx",
   "components/mdx/card-list.tsx",
   "components/mdx/code-block.tsx",
-  "components/mdx/mdx-components.tsx",
   "components/og/share-card.tsx",
   "components/sections/ai-work.tsx",
   "components/sections/featured-projects.tsx",
@@ -88,7 +87,6 @@ const NO_STORY_YET = new Set<string>([
 
 /** Components with raw colors that have no dark: pair (2026-12-17). Don't add to this list. */
 const NO_DARK_PAIR_YET = new Set<string>([
-  "components/mdx/mdx-components.tsx",
   "components/sections/newsletter-cta.tsx",
   "components/talks/slide-layouts.tsx",
   "components/ui/lightbox.tsx",
