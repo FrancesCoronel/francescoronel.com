@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { EggClose } from "./eggs/egg-close";
+import motion from "./eggs/egg-motion.module.css";
 import { EggStatus } from "./eggs/egg-status";
+import { useEggDismiss } from "./eggs/use-egg-dismiss";
 
 const WAVE_MS = 4000;
 
@@ -10,8 +13,9 @@ const WAVE_MS = 4000;
  * The reading progress bar on posts. Easter egg: the first time someone
  * scrolls to the end of the post itself (the `data-post-end` marker after the
  * body, so tags, related posts and the footer don't have to be scrolled past),
- * a small robot waves from the bottom of the screen for a few seconds. Pages
- * without the marker fall back to the end of the page.
+ * a small robot pops up and waves from the bottom of the screen for a few
+ * seconds (Escape, the ✕ or a tap sends it off sooner). Pages without the
+ * marker fall back to the end of the page.
  */
 export function ReadingProgress() {
   const [progress, setProgress] = useState(0);
@@ -41,11 +45,11 @@ export function ReadingProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!waving) return;
-    const timer = window.setTimeout(() => setWaving(false), WAVE_MS);
-    return () => window.clearTimeout(timer);
-  }, [waving]);
+  const { leaving, close } = useEggDismiss({
+    open: waving,
+    onClose: () => setWaving(false),
+    hideAfterMs: WAVE_MS,
+  });
 
   return (
     <>
@@ -56,15 +60,20 @@ export function ReadingProgress() {
       />
       <EggStatus>{waving && "You read the whole thing"}</EggStatus>
       {waving && (
-        <p
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg"
+        <div
+          data-egg-popup=""
+          onClick={close}
+          className={`${leaving ? motion.leaving : ""} fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2`}
         >
-          <span className="inline-block motion-safe:animate-bounce">
-            🤖
-          </span>
-          You read the whole thing 🙌🏽
-        </p>
+          <p
+            aria-hidden="true"
+            className={`${motion.pop} flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink shadow-lg`}
+          >
+            <span className={motion.wave}>🤖</span>
+            You read the whole thing 🙌🏽
+          </p>
+          <EggClose label="Close the robot" close={close} />
+        </div>
       )}
     </>
   );

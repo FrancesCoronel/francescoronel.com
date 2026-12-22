@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { EXIT_MS } from "./use-egg-dismiss";
 
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics", () => ({ trackEvent: (...a: unknown[]) => trackEvent(...a) }));
@@ -56,6 +57,7 @@ describe("SkyClock", () => {
     expect(trackEvent).toHaveBeenCalledTimes(1);
     expect(trackEvent).toHaveBeenCalledWith("easter_egg", { name: "sky_clock", trigger: "time_chip" });
     act(() => vi.advanceTimersByTime(500));
+    act(() => vi.advanceTimersByTime(EXIT_MS)); // the exit animation
     expect(sky()).toBeNull();
   });
 

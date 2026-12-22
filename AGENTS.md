@@ -202,7 +202,9 @@ Rules for eggs, old and new:
 - **Tap first.** The trigger is a real `<button>` with an `aria-label`, and a bigger picture or chip makes a better trigger than a small emoji. Keyboard and typed triggers are a bonus.
 - **Decorative.** The animation is `aria-hidden` and `pointer-events-none`, and repeat taps while it shows don't restart it.
 - **Screen readers hear one short message.** Render `<EggStatus>` (`components/ui/eggs/egg-status.tsx`) next to the button all the time and pass the message only while the egg shows; keep the visible bubble `aria-hidden` so it isn't read twice. A live region that mounts with its text already in it is often not announced.
-- **Reduced motion** gets the message without the movement.
+- **Easy to dismiss.** Anything that pops up over the page closes by itself after a few seconds, and sooner on Escape, a tap anywhere else, a tap on the egg, or its ✕ (`<EggClose>`). `useEggDismiss()` (`components/ui/eggs/use-egg-dismiss.ts`) does all of that and plays the exit animation before unmounting; use it rather than a bare timer.
+- **Animate in and out.** Pop bubbles in and fade, sink or duck them out with the shared classes in `components/ui/eggs/egg-motion.module.css`. They animate only opacity and the `scale`/`translate` properties, so they stack on an egg's own `transform`; use `.leaving` (not `.sink`) on elements placed with Tailwind's translate utilities.
+- **Reduced motion** gets the message without the movement (exits become a plain fade).
 - **No cost until found.** Images load on the first tap (wait for `onLoad` before animating), heavy code loads with `next/dynamic`, and nothing runs on page load.
 - **Phones.** Fixed cards stay within `max-w-[calc(100vw-2rem)]` and above `env(safe-area-inset-bottom)`, and stay small on a laptop too.
 - Fire `trackEvent("easter_egg", { name, trigger })` once per opening.

@@ -33,6 +33,24 @@
   line-height: 1;
 }
 
+@keyframes shake {
+  20%,
+  60% {
+    rotate: -6deg;
+  }
+  40%,
+  80% {
+    rotate: 6deg;
+  }
+}
+
+/* Harvest time: the tree gives a little shake. */
+.harvest {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  animation: shake 0.6s ease-in-out;
+}
+
 .orange {
   position: absolute;
   font-size: 1.25rem;
@@ -42,6 +60,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
+  .harvest,
   .orange {
     animation: none;
   }
