@@ -474,7 +474,7 @@ export default function UsesPage() {
       </section>
 
       {/* Claude Code Section */}
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+      <section id="claude-code" className="scroll-mt-20 border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader label="AI Workflow" title="Claude Code Setup" />
           <p className="mt-4 max-w-2xl text-sm text-navy-600 dark:text-white/70">
