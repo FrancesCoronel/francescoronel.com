@@ -75,6 +75,7 @@ export const MOCK_NOTES: Record<string, GeminiNotes> = {
       "Ana: ask her manager for a 30/60/90 plan in their next 1:1.",
       "Frances: send the onboarding checklist template.",
     ],
+    url: "https://docs.google.com/document/d/demo/edit",
   },
   "demo-past-2": {
     summary: [

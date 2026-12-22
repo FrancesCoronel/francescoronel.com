@@ -168,6 +168,7 @@ describe("demo mode", () => {
     expect(html).toContain("Demo with made-up data");
     expect(html).toContain("ana.mentee@example.com");
     expect(html).toContain("start a brag doc");
+    expect(html).toContain("Open the full notes in Google Docs");
     expect(html).toContain("Prepaid 1-hour calls left");
     expect(fetchMock).not.toHaveBeenCalled();
   });

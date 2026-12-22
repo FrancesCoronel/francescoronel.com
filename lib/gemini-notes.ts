@@ -3,6 +3,8 @@
 // Cal.com booking title: "<booking title> - 2026/12/04 16:00 PST - Notes by Gemini".
 // The portal finds the doc for each past call and shows its Summary and Next
 // steps sections to that call's attendee. The transcript and details are left out.
+// The doc itself is linked only when Frances already shared it with that
+// attendee (or with anyone who has the link), so nobody lands on "Request access".
 //
 // Access is an OAuth refresh token for Frances's Google account limited to the
 // drive.meet.readonly scope, which can read only files Google Meet created, not
@@ -15,6 +17,22 @@ const DRIVE_FILES = "https://www.googleapis.com/drive/v3/files";
 export interface GeminiNotes {
   summary: string[];
   nextSteps: string[];
+  /** The Google Doc, set only when the viewer can already open it */
+  url?: string;
+}
+
+interface DrivePermission {
+  type?: string;
+  emailAddress?: string;
+}
+
+/** Whether a doc's sharing lets this email open it without asking for access */
+export function sharedWith(permissions: DrivePermission[] | undefined, email: string): boolean {
+  const viewer = email.trim().toLowerCase();
+  if (!viewer) return false;
+  return (permissions ?? []).some(
+    (p) => p.type === "anyone" || (p.type === "user" && p.emailAddress?.toLowerCase() === viewer)
+  );
 }
 
 interface NotesConfig {
@@ -114,10 +132,14 @@ export function parseGeminiNotes(markdown: string): GeminiNotes | null {
   return { summary, nextSteps };
 }
 
-/** The Gemini notes for one call, or null when there are none or notes aren't set up */
+/**
+ * The Gemini notes for one call, or null when there are none or notes aren't
+ * set up. With `viewer`, the result links the doc when it is shared with them.
+ */
 export async function fetchGeminiNotes(
   session: { calTitle: string; start: string; end: string },
-  config = notesConfig()
+  config = notesConfig(),
+  viewer = ""
 ): Promise<GeminiNotes | null> {
   if (!config || !session.calTitle) return null;
   try {
@@ -126,12 +148,12 @@ export async function fetchGeminiNotes(
 
     const search = new URL(DRIVE_FILES);
     search.searchParams.set("q", notesQuery(session.start, session.end));
-    search.searchParams.set("fields", "files(id,name)");
+    search.searchParams.set("fields", "files(id,name,permissions(type,emailAddress))");
     search.searchParams.set("orderBy", "createdTime");
     search.searchParams.set("pageSize", "20");
     const found = await fetch(search, { headers, cache: "no-store" });
     if (!found.ok) return null;
-    const files: Array<{ id: string; name: string }> = (await found.json())?.files ?? [];
+    const files: Array<{ id: string; name: string; permissions?: DrivePermission[] }> = (await found.json())?.files ?? [];
     const doc = files.find((f) => f.name.startsWith(`${session.calTitle} - `));
     if (!doc) return null;
 
@@ -140,7 +162,11 @@ export async function fetchGeminiNotes(
       { headers, cache: "no-store" }
     );
     if (!exported.ok) return null;
-    return parseGeminiNotes(await exported.text());
+    const notes = parseGeminiNotes(await exported.text());
+    if (notes && sharedWith(doc.permissions, viewer)) {
+      notes.url = `https://docs.google.com/document/d/${encodeURIComponent(doc.id)}/edit`;
+    }
+    return notes;
   } catch {
     return null;
   }

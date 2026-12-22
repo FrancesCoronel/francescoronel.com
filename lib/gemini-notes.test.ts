@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchGeminiNotes, notesConfig, notesQuery, parseGeminiNotes } from "./gemini-notes";
+import { fetchGeminiNotes, notesConfig, notesQuery, parseGeminiNotes, sharedWith } from "./gemini-notes";
 
 // Shaped like Google's Markdown export of a "Notes by Gemini" doc, with made-up content
 const DOC = `# **✍️ Quick notes**
@@ -97,6 +97,20 @@ describe("notesQuery", () => {
   });
 });
 
+describe("sharedWith", () => {
+  it("is true for the attendee's own email, in any case, or a link anyone can open", () => {
+    expect(sharedWith([{ type: "user", emailAddress: "Ana@Example.com" }], " ana@example.com ")).toBe(true);
+    expect(sharedWith([{ type: "anyone" }], "ana@example.com")).toBe(true);
+  });
+
+  it("is false for other people, domains, no permissions or no viewer", () => {
+    expect(sharedWith([{ type: "user", emailAddress: "someone@example.com" }], "ana@example.com")).toBe(false);
+    expect(sharedWith([{ type: "domain" }], "ana@example.com")).toBe(false);
+    expect(sharedWith(undefined, "ana@example.com")).toBe(false);
+    expect(sharedWith([{ type: "anyone" }], "")).toBe(false);
+  });
+});
+
 describe("fetchGeminiNotes", () => {
   it("returns null without config or a title, and never calls Google", async () => {
     const fetchMock = vi.fn();
@@ -123,6 +137,8 @@ describe("fetchGeminiNotes", () => {
 
     const notes = await fresh(SESSION, CONFIG);
     expect(notes?.nextSteps).toHaveLength(2);
+    expect(notes?.url).toBeUndefined();
+    expect(String(fetchMock.mock.calls[1][0])).toContain("permissions");
     expect(String(fetchMock.mock.calls[2][0])).toContain("/files/doc1/export?mimeType=text%2Fmarkdown");
     // The access token is reused for the next call
     await fresh(SESSION, CONFIG);
@@ -159,6 +175,25 @@ describe("fetchGeminiNotes", () => {
 
     vi.stubGlobal("fetch", vi.fn(async () => json({}, false)));
     expect(await fresh(SESSION, CONFIG)).toBeNull();
+  });
+
+  it("links the doc only when it is shared with the viewer", async () => {
+    const { fetchGeminiNotes: fresh } = await import("./gemini-notes");
+    const files = (permissions: unknown[]) =>
+      vi.fn(async (url: string | URL) => {
+        const u = String(url);
+        if (u.includes("oauth2")) return json({ access_token: "tok", expires_in: 3600 });
+        if (u.includes("/export")) return { ok: true, text: async () => DOC } as Response;
+        return json({ files: [{ id: "doc1", name: `${SESSION.calTitle} - x`, permissions }] });
+      });
+
+    vi.stubGlobal("fetch", files([{ type: "user", emailAddress: "ana@example.com" }]));
+    expect((await fresh(SESSION, CONFIG, "ana@example.com"))?.url).toBe(
+      "https://docs.google.com/document/d/doc1/edit"
+    );
+
+    vi.stubGlobal("fetch", files([{ type: "user", emailAddress: "other@example.com" }]));
+    expect((await fresh(SESSION, CONFIG, "ana@example.com"))?.url).toBeUndefined();
   });
 
   it("returns null when the token request fails", async () => {

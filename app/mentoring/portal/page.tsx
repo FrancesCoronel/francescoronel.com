@@ -220,7 +220,7 @@ async function Dashboard({ email }: { email: string }) {
   else failed = true;
 
   const past = sessions.filter((s) => s.status === "past").slice(0, NOTES_LIMIT);
-  const notes = new Map(await Promise.all(past.map(async (s) => [s.uid, await fetchGeminiNotes(s)] as const)));
+  const notes = new Map(await Promise.all(past.map(async (s) => [s.uid, await fetchGeminiNotes(s, undefined, email)] as const)));
   // Prepaid credits need both Stripe and Cal.com, or "calls left" would be wrong
   const credits = bought && !failed ? packageCredits(bought, sessions) : [];
   return <DashboardView email={email} sessions={sessions} failed={failed} credits={credits} notes={notes} />;

@@ -80,6 +80,11 @@ export function SessionCard({ session, notes }: { session: MenteeSession; notes?
               </ul>
             </>
           )}
+          {notes.url && (
+            <a href={notes.url} className={`${linkClass} mt-4 inline-block text-sm`}>
+              Open the full notes in Google Docs
+            </a>
+          )}
           <p className="mt-4 text-xs text-ink-muted">Written by Gemini from the call, so it may get details wrong.</p>
         </div>
       )}
