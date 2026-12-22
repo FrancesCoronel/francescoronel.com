@@ -103,6 +103,8 @@ The section stays hidden until there is at least one reply or share, even when t
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
+**Preview the mentee portal with sample calls:** open `/mentoring/portal?portal=mock` on a preview deployment or local build (`lib/portal-mock.ts`). It shows a signed-in dashboard with made-up upcoming, past and cancelled calls, Gemini notes and prepaid credits. Production ignores it.
+
 ### Slides 🎞️
 
 Talk decks live at `/talks/<slug>`, one file each in `content/talks/<slug>.mdx` (`lib/talks.ts`). The player (`components/ui/slide-viewer.tsx`) shows one 16:9 slide at a time: buttons, arrow keys, a tap or a swipe to move, F or the Present button for full screen, and `#slide-N` in the URL for any slide. Under it, "All slides" lists every slide's picture and text, so search engines, Pagefind and screen readers get the words.
