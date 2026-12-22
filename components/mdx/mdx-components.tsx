@@ -18,6 +18,7 @@ import { ZoomableImage } from "@/components/ui/zoomable-image";
 import { LinkPreview } from "@/components/ui/link-preview";
 import {
   extractInstagramId,
+  extractSpotifyEmbed,
   extractTweetId,
   extractYouTubeId,
   isExternalHref,
@@ -119,6 +120,23 @@ function MdxLink({
             height="505"
             className="rounded-xl"
             scrolling="no"
+            loading="lazy"
+          />
+        </span>
+      );
+    }
+
+    // Spotify episode or show player
+    const spotify = extractSpotifyEmbed(href);
+    if (spotify) {
+      return (
+        <span className="not-prose my-6 flex justify-center">
+          <iframe
+            src={`https://open.spotify.com/embed/${spotify.kind}/${spotify.id}`}
+            title={`Spotify ${spotify.kind} player`}
+            className="w-full max-w-2xl rounded-xl"
+            height={spotify.kind === "episode" ? 152 : 352}
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
           />
         </span>
@@ -240,7 +258,7 @@ function MdxParagraph({
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
   // When a paragraph's only child is a naked external link, MdxLink renders it
-  // as a block embed (tweet, youtube, instagram, or OG card). Those contain
+  // as a block embed (tweet, youtube, instagram, spotify, or OG card). Those contain
   // block-level elements which are invalid inside <p>, causing hydration errors.
   // Detect this case by inspecting the child element's type + props directly
   // (children are unrendered React elements at this point, not rendered HTML).

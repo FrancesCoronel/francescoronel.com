@@ -5,6 +5,7 @@ import {
   collectPreviewUrls,
   decodeHtmlEntities,
   extractInstagramId,
+  extractSpotifyEmbed,
   extractTweetId,
   extractYouTubeId,
   fetchLinkPreview,
@@ -19,7 +20,7 @@ import {
 const URL_ = "https://www.example.com/article";
 
 describe("embed and card detection", () => {
-  it("pulls IDs out of tweet, YouTube and Instagram links", () => {
+  it("pulls IDs out of tweet, YouTube, Instagram and Spotify links", () => {
     expect(extractTweetId("https://x.com/fvc/status/123")).toBe("123");
     expect(extractTweetId("https://example.com")).toBeNull();
     expect(extractYouTubeId("https://youtu.be/abc_1")).toBe("abc_1");
@@ -27,6 +28,15 @@ describe("embed and card detection", () => {
     expect(extractYouTubeId("https://example.com")).toBeNull();
     expect(extractInstagramId("https://www.instagram.com/reel/Ab-1/")).toBe("Ab-1");
     expect(extractInstagramId("https://example.com")).toBeNull();
+    expect(extractSpotifyEmbed("https://open.spotify.com/episode/6X7q1lqZ1jysvNVknSG8fe?si=x")).toEqual({
+      kind: "episode",
+      id: "6X7q1lqZ1jysvNVknSG8fe",
+    });
+    expect(extractSpotifyEmbed("https://open.spotify.com/show/7l8cX4bI4aLvWqIr4lqzXh")).toEqual({
+      kind: "show",
+      id: "7l8cX4bI4aLvWqIr4lqzXh",
+    });
+    expect(extractSpotifyEmbed("https://example.com")).toBeNull();
   });
 
   it("only gives external, non-embed links a card", () => {
@@ -37,6 +47,7 @@ describe("embed and card detection", () => {
     expect(isPreviewCardUrl("https://twitter.com/fvc/status/1")).toBe(false);
     expect(isPreviewCardUrl("https://youtu.be/abc")).toBe(false);
     expect(isPreviewCardUrl("https://instagram.com/p/abc")).toBe(false);
+    expect(isPreviewCardUrl("https://open.spotify.com/episode/6X7q1lqZ1jysvNVknSG8fe")).toBe(false);
   });
 });
 

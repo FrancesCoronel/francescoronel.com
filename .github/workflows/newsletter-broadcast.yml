@@ -50,7 +50,10 @@ jobs:
           NEW=$(git diff --name-status "$BASE" HEAD -- 'content/posts/*.mdx' \
             | awk '$1 == "A" { print $2 }' \
             | tr '\n' ' ')
-          echo "files=$NEW" >> "$GITHUB_OUTPUT"
+          # Older posts imported into the archive aren't news: announce only recent ones
+          FRESH=""
+          if [ -n "$NEW" ]; then FRESH=$(node scripts/fresh-posts.js $NEW); fi
+          echo "files=$FRESH" >> "$GITHUB_OUTPUT"
 
       - name: Create Resend broadcast drafts
         if: steps.new-posts.outputs.files != ''
