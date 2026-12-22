@@ -1,0 +1,29 @@
+/* Easter egg in the footer: the pups rise from the bottom edge. Only transform and opacity animate. */
+@keyframes peek {
+  from {
+    transform: translate3d(-50%, 100%, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Sits on the bottom edge, above the iPhone home bar. */
+.peek {
+  bottom: env(safe-area-inset-bottom, 0px);
+  transform: translate3d(-50%, 0, 0);
+  animation: peek 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* Out of sight below the screen until the sticker has loaded. */
+.waiting {
+  bottom: 0;
+  opacity: 0;
+  transform: translate3d(-50%, 110%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    animation: none;
+  }
+}

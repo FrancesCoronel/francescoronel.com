@@ -19,9 +19,65 @@ interface CalBooking {
   end: string;
   status: string;
   eventTypeId?: number;
-  attendees?: Array<{ name: string; email: string }>;
-  responses?: Record<string, { label: string; value: string | string[] }>;
+  eventType?: { id: number; slug?: string };
+  attendees?: Array<{ name: string; email: string; absent?: boolean }>;
   payment?: CalPayment[];
+}
+
+interface CalBookingsPage {
+  data?: CalBooking[];
+  pagination?: { hasNextPage?: boolean };
+}
+
+// Cal.com API v2 bookings list, version 2024-08-13. Its `status` filter only takes
+// upcoming, recurring, past, cancelled or unconfirmed (anything else is a 400), and
+// `past` already means confirmed bookings that have ended.
+const CAL_BOOKINGS_URL = "https://api.cal.com/v2/bookings";
+const CAL_API_VERSION = "2024-08-13";
+const PAGE_SIZE = 100;
+// Stops a paging bug from looping forever; 20 pages is 2,000 sessions
+const MAX_PAGES = 20;
+
+function bookingsUrl(skip: number): string {
+  const params = new URLSearchParams({
+    status: "past",
+    eventTypeIds: [...MENTORING_EVENT_TYPE_IDS].join(","),
+    sortStart: "desc",
+    take: String(PAGE_SIZE),
+    skip: String(skip),
+  });
+  return `${CAL_BOOKINGS_URL}?${params}`;
+}
+
+async function fetchPastBookings(apiKey: string): Promise<CalBooking[]> {
+  const bookings: CalBooking[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const res = await fetch(bookingsUrl(page * PAGE_SIZE), {
+      headers: {
+        "Authorization": `Bearer ${apiKey}`,
+        "cal-api-version": CAL_API_VERSION,
+      },
+      next: { revalidate: 300 },
+    });
+
+    if (!res.ok) {
+      // Cal.com says what was wrong with the request in error.message
+      const body = await res.json().catch(() => null);
+      const detail = body?.error?.message ? ` ${body.error.message}` : "";
+      throw new Error(`Cal.com API error: ${res.status}${detail}`);
+    }
+
+    const data: CalBookingsPage = await res.json();
+    bookings.push(...(data.data ?? []));
+    if (!data.pagination?.hasNextPage) break;
+  }
+  return bookings;
+}
+
+// "30-Minute Mentoring Call — Frances Coronel <> Ada Lovelace" -> "30-Minute Mentoring Call",
+// so the public response never carries a mentee's full name
+function eventName(title: string): string {
+  return title.split(/\s+[—–-]\s+|\s+<>\s+/)[0].trim();
 }
 
 function obfuscateName(fullName: string): string {
@@ -50,53 +106,22 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(
-      `https://api.cal.com/v2/bookings?status=accepted&take=100`,
-      {
-        headers: {
-          "Authorization": `Bearer ${apiKey}`,
-          "cal-api-version": "2024-08-13",
-        },
-        next: { revalidate: 300 },
-      }
-    );
-
-    if (!res.ok) {
-      throw new Error(`Cal.com API error: ${res.status}`);
-    }
-
-    const data = await res.json();
-    const bookings: CalBooking[] = data.data ?? [];
+    const bookings = await fetchPastBookings(apiKey);
 
     const sessions = bookings
       .filter(
         (b) =>
           b.status === "accepted" &&
           b.start &&
-          (!b.eventTypeId || MENTORING_EVENT_TYPE_IDS.has(b.eventTypeId))
+          MENTORING_EVENT_TYPE_IDS.has(b.eventType?.id ?? b.eventTypeId ?? -1) &&
+          // Skip no-shows: every attendee marked absent
+          !(b.attendees?.length && b.attendees.every((a) => a.absent))
       )
       .map((b) => {
         const attendeeName =
           b.attendees?.find((a) => a.email !== process.env.NEXT_PUBLIC_CAL_EMAIL)?.name ??
           b.attendees?.[0]?.name ??
           "Anonymous";
-
-        // Look for a human-written topic, skip system fields (location, email, name, integrations)
-        const SKIP_KEYS = new Set(["location", "guests", "email", "name"]);
-        const SKIP_PREFIXES = ["integrations:", "http", "zoom", "google", "tel:"];
-        let topic: string | null = null;
-        if (b.responses) {
-          for (const [key, v] of Object.entries(b.responses)) {
-            if (SKIP_KEYS.has(key.toLowerCase())) continue;
-            const val = typeof v.value === "string" ? v.value : Array.isArray(v.value) ? v.value[0] : null;
-            if (!val || typeof val !== "string") continue;
-            if (SKIP_PREFIXES.some((p) => val.toLowerCase().startsWith(p))) continue;
-            if (val.length > 4 && val.length < 300) {
-              topic = val;
-              break;
-            }
-          }
-        }
 
         // Extract cost from cal.com payment (Stripe integration — amount is in cents)
         const successfulPayment = b.payment?.find((p) => p.success && !p.refunded);
@@ -111,8 +136,9 @@ export async function GET() {
           date: b.start.split("T")[0],
           name: obfuscateName(attendeeName),
           type: categorizeTitle(b.title),
-          eventTypeName: b.title,
-          topic: topic ?? null,
+          eventTypeName: eventName(b.title),
+          // Booking notes are private, so the public feed never includes them
+          topic: null,
           source: "cal.com" as const,
           ...(cost !== undefined && { cost }),
           ...(durationMinutes !== undefined && { durationMinutes }),

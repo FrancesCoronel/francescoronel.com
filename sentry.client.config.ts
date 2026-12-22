@@ -20,3 +20,8 @@ Sentry.init({
   ],
   denyUrls: [/^chrome-extension:\/\//, /^moz-extension:\/\//, /^safari-(web-)?extension:\/\//],
 });
+
+// instrumentation-client.ts forwards Next.js navigations here once this file
+// has loaded. A global rather than an export, so the SDK stays in this chunk.
+(globalThis as { __sentryRouterTransitionStart?: typeof Sentry.captureRouterTransitionStart })
+  .__sentryRouterTransitionStart = Sentry.captureRouterTransitionStart;

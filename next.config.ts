@@ -2,30 +2,47 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import dedupRedirects from "./scripts/dedup-redirects.json";
 
-// The Google tag (Google Ads conversion tracking) only runs on the mentoring pages,
-// so only those pages get the extra Google hosts.
-const GOOGLE_TAG_HOSTS = {
-  script: " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net",
-  connect:
-    " https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com",
-  frame: " https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net",
-};
+/**
+ * Posts that were merged into or renamed to another post: [old slug, kept slug].
+ * Each gets a redirect for the HTML page and for its /posts/<slug>.md Markdown copy.
+ */
+const movedPosts: [string, string][] = [
+  ["byteboard-candidate-actions", "client-platform-candidate-actions"],
+  ["byteboard-interview-hub", "pre-interview-comms-interview-hub-revamp"],
+  ["byteboard-skills-report-redesign", "skills-report-redesign"],
+  ["byteboard-zero-state-dashboard", "zero-state-dashboard"],
+  ["fullstack-academy", "fullstack-academy-3"],
+  // duplicate posts removed in the 2026-11 tag audit
+  ["onward-maintainer-framework", "onward-a-framework-for-maintaining-maintainers"],
+  ["fullstack-academy-alumni-spotlight", "course-report-alumni-spotlight"],
+  ["pacific-shores-shuttle", "pacific-shores-shuttle-app"],
+  // same-title duplicates (Webflow and WordPress imports) merged 2026-12
+  ["a-vegas-tale-2", "a-vegas-tale"],
+  ["girl-develop-it-2", "girl-develop-it"],
+  ["fullstack-academy-summer-of-code", "fullstack-academy-3"],
+  ["giving-back", "becoming-an-open-source-project-sponsor"],
+  ["giving-back-2", "giving-back-to-the-pirate-bay"],
+  ["im-obsessed-with-labs", "im-obsessed-with-labs-f3e5b"],
+  // duplicate post merged in the 2026-12 Search Console audit
+  ["ai-dev-tools-night-salesforce-tower", "bringing-builders-together-ai-dev-tools-night-at-salesforce-tower"],
+  // project page and its WordPress write-up merged 2026-12
+  ["techquerias-job-board", "techqueria-job-board"],
+];
 
-function contentSecurityPolicy({ googleTag = false } = {}) {
-  const google = googleTag ? GOOGLE_TAG_HOSTS : { script: "", connect: "", frame: "" };
+function contentSecurityPolicy() {
   return [
     "default-src 'self'",
     // Next.js requires unsafe-inline for hydration scripts; wasm-unsafe-eval lets Pagefind
     // search compile its WebAssembly; full unsafe-eval only for dev HMR
-    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://app.cal.com https://va.vercel-scripts.com${google.script}`,
+    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://app.cal.com https://va.vercel-scripts.com`,
     "style-src 'self' 'unsafe-inline'",
     // Images come from many external CDNs across 665 blog posts
     "img-src 'self' data: https:",
     "font-src 'self'",
     // API calls: Vercel Analytics/Speed Insights, Buttondown newsletter
-    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://formspree.io https://o188643.ingest.us.sentry.io${google.connect}`,
-    // Cal.com booking embed + YouTube/Instagram MDX embeds
-    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com${google.frame}`,
+    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://o188643.ingest.us.sentry.io`,
+    // Cal.com booking embed + YouTube/Instagram/Spotify MDX embeds
+    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com https://open.spotify.com`,
     "object-src 'none'",
     "base-uri 'self'",
   ].join("; ");
@@ -53,14 +70,12 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
   },
+  // Vercel previews skip the type check (about 4s of a ~25s build): the ci job
+  // runs `npm run typecheck` on every PR, and production builds still check.
+  typescript: { ignoreBuildErrors: process.env.VERCEL_ENV === "preview" },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
-      // Later entries win, so the mentoring pages get the policy that allows the Google tag
-      ...["/mentoring", "/mentoring/thank-you"].map((source) => ({
-        source,
-        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy({ googleTag: true }) }],
-      })),
       // Font files never change in place; rename the file if a font is ever updated
       {
         source: "/fonts/:file*",
@@ -72,7 +87,7 @@ const nextConfig: NextConfig = {
     // AVIF first, WebP fallback. Quality 90 keeps photos visually lossless; next/image
     // never upscales, and srcset serves 2x sizes so retina screens stay sharp.
     formats: ["image/avif", "image/webp"],
-    qualities: [90],
+    qualities: [70, 90],
     remotePatterns: [
       // Webflow CDN (current image hosting)
       { protocol: "https", hostname: "cdn.prod.website-files.com" },
@@ -106,10 +121,21 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "gzqhczl3ehdy3foa.public.blob.vercel-storage.com" },
     ],
   },
+  async rewrites() {
+    return {
+      // /posts/<slug>.md serves the post as Markdown (app/posts-md/[slug]/route.ts).
+      // beforeFiles so it wins over the /posts/[slug] page.
+      beforeFiles: [{ source: "/posts/:slug.md", destination: "/posts-md/:slug" }],
+    };
+  },
   async redirects() {
     return [
       // Short link for slides and email signatures
       { source: "/invite", destination: "/speaking?ref=invite-link#invite", permanent: false },
+
+      // Old headshot files, kept working for profiles and caches that still point at them
+      { source: "/images/headshot.png", destination: "/images/frances-coronel-headshot-square.jpg", permanent: true },
+      { source: "/images/assets/frances-headshot.png", destination: "/images/frances-coronel-headshot-square.jpg", permanent: true },
 
       // ── Unified /posts namespace ───────────────────────────
       // More specific blog post exceptions must come BEFORE the wildcard catch-all
@@ -147,16 +173,11 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/portfolio", destination: "/work", permanent: true },
 
-      // ── Deduped project slug redirects ────────────────────
-      { source: "/posts/byteboard-candidate-actions", destination: "/posts/client-platform-candidate-actions", permanent: true },
-      { source: "/posts/byteboard-interview-hub", destination: "/posts/pre-interview-comms-interview-hub-revamp", permanent: true },
-      { source: "/posts/byteboard-skills-report-redesign", destination: "/posts/skills-report-redesign", permanent: true },
-      { source: "/posts/byteboard-zero-state-dashboard", destination: "/posts/zero-state-dashboard", permanent: true },
-      { source: "/posts/fullstack-academy", destination: "/posts/fullstack-academy-3", permanent: true },
-      // duplicate posts removed in the 2026-11 tag audit
-      { source: "/posts/onward-maintainer-framework", destination: "/posts/onward-a-framework-for-maintaining-maintainers", permanent: true },
-      { source: "/posts/fullstack-academy-alumni-spotlight", destination: "/posts/course-report-alumni-spotlight", permanent: true },
-      { source: "/posts/pacific-shores-shuttle", destination: "/posts/pacific-shores-shuttle-app", permanent: true },
+      // ── Merged and renamed posts (HTML and .md) ──────────
+      ...movedPosts.flatMap(([from, to]) => [
+        { source: `/posts/${from}`, destination: `/posts/${to}`, permanent: true },
+        { source: `/posts/${from}.md`, destination: `/posts/${to}.md`, permanent: true },
+      ]),
 
       // ── /blog and /newsletter → /posts ────────────────────
       { source: "/blog", destination: "/posts", permanent: true },
@@ -263,6 +284,8 @@ const nextConfig: NextConfig = {
       // programs + philanthropy merged into community
       { source: "/categories/programs", destination: "/categories/community", permanent: true },
       { source: "/categories/philanthropy", destination: "/categories/community", permanent: true },
+      // Webflow spelled this slug "philanthrophy"
+      { source: "/categories/philanthrophy", destination: "/categories/community", permanent: true },
 
       // ── Tag consolidation redirects ────────────────────────
       // canonical: latinx-in-tech
@@ -284,8 +307,103 @@ const nextConfig: NextConfig = {
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },
+      // empty Webflow tags that were still published when Webflow was retired
+      { source: "/tags/webinars", destination: "/categories/events", permanent: true },
+      { source: "/tags/linkedin-audio", destination: "/categories/events", permanent: true },
+      { source: "/tags/company-retreat", destination: "/categories/events", permanent: true },
+      { source: "/tags/nonprofit", destination: "/categories/community", permanent: true },
+      { source: "/tags/elementary-school", destination: "/categories/community", permanent: true },
+      { source: "/tags/latinas", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/latinx-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/first-generation", destination: "/tags/diversity-and-inclusion", permanent: true },
+      { source: "/tags/remote-work", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/layoffs", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/day-in-the-life", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/technical-interview", destination: "/tags/career-advice", permanent: true },
+      { source: "/tags/executive-coaching", destination: "/tags/mentoring", permanent: true },
+      { source: "/tags/fellowship", destination: "/tags/scholarships", permanent: true },
+      { source: "/tags/judge", destination: "/tags/hackathon", permanent: true },
+      { source: "/tags/components", destination: "/tags/design-systems", permanent: true },
+      { source: "/tags/forms", destination: "/tags/growth-engineering", permanent: true },
+      { source: "/tags/lead-generation", destination: "/tags/growth-engineering", permanent: true },
+      { source: "/tags/enterprise", destination: "/tags/growth-engineering", permanent: true },
+      // Old Webflow and Hugo tags Search Console still reports as 404 (2026-12 check)
+      { source: "/tags/claude", destination: "/tags/ai", permanent: true },
+      { source: "/tags/ai-tools", destination: "/tags/ai", permanent: true },
+      { source: "/tags/artificial-intelligence", destination: "/tags/ai", permanent: true },
+      { source: "/tags/artificially-intelligent", destination: "/tags/ai", permanent: true },
+      { source: "/tags/agentforce", destination: "/tags/ai", permanent: true },
+      { source: "/tags/ai2", destination: "/tags/ai", permanent: true },
+      { source: "/tags/aaai-2015", destination: "/tags/ai", permanent: true },
+      { source: "/tags/ibm-watson", destination: "/tags/ai", permanent: true },
+      { source: "/tags/ibm-watson-research", destination: "/tags/ai", permanent: true },
+      { source: "/tags/oren-etzioni", destination: "/tags/ai", permanent: true },
+      { source: "/tags/technological-unemployment", destination: "/tags/ai", permanent: true },
+      { source: "/tags/robocup", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/robocup-soccer", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/human-robot-collaboration", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/affordance-models", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/integrated-systems", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/research", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/csail", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/mit", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/georgia-tech", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/ut-austin", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/gates", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/academia", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/human-computer-interaction", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/crowd", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/crowdsourcing", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/crowdsourced-map", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/ourced", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/ourcing", destination: "/tags/school-project", permanent: true },
+      { source: "/tags/bootcamp.me", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/coding-bootcamp-map", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/coding-bootcamps", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/map-of-coding-bootcamps", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/map-me", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/mapme", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/google-map", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/makersquare", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/fullstack", destination: "/tags/bootcamp", permanent: true },
+      { source: "/tags/hrdevfest", destination: "/categories/events", permanent: true },
+      { source: "/tags/hampton-roads-devfest", destination: "/categories/events", permanent: true },
+      { source: "/tags/developer-festival", destination: "/categories/events", permanent: true },
+      { source: "/tags/web-design-talk", destination: "/categories/events", permanent: true },
+      { source: "/tags/operation-smile", destination: "/categories/community", permanent: true },
+      { source: "/tags/op-smile", destination: "/categories/community", permanent: true },
+      { source: "/tags/high-school-volunteering", destination: "/categories/community", permanent: true },
+      { source: "/tags/maury-high-school", destination: "/categories/community", permanent: true },
+      { source: "/tags/high-school", destination: "/categories/community", permanent: true },
+      { source: "/tags/norfolk-virginia", destination: "/categories/community", permanent: true },
+      { source: "/tags/dotfiles", destination: "/tags/developer-tips", permanent: true },
+      { source: "/tags/github", destination: "/tags/developer-tips", permanent: true },
+      { source: "/tags/what-i-use", destination: "/uses", permanent: true },
+      { source: "/tags/laptop", destination: "/uses", permanent: true },
+      { source: "/tags/monitor", destination: "/uses", permanent: true },
+      { source: "/tags/hardware", destination: "/uses", permanent: true },
+      { source: "/tags/software", destination: "/tags/software-engineering", permanent: true },
+      { source: "/tags/tech", destination: "/tags/software-engineering", permanent: true },
+      { source: "/tags/travel", destination: "/tags/personal-life", permanent: true },
+      { source: "/tags/flights", destination: "/tags/personal-life", permanent: true },
+      { source: "/tags/super-shuttle", destination: "/tags/personal-life", permanent: true },
+      { source: "/tags/mario", destination: "/tags/personal-life", permanent: true },
+      { source: "/tags/fvcproductions", destination: "/about", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
+      // PDFs that posts offered for download, restored under /files/ (must come before the catch-all below)
+      { source: "/wp-content/uploads/2018/09/HorizonsOne-ProgramOverview.pdf", destination: "/files/horizons-one-program-overview.pdf", permanent: true },
+      { source: "/wp-content/uploads/2018/09/Horizons_Immersive.pdf", destination: "/files/horizons-immersive.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms-Presenter-Notes.pdf", destination: "/files/web-forms-talk-presenter-notes.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf", destination: "/files/web-forms-talk-slides.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf", destination: "/files/cen-leadership-bootcamp-certificate.pdf", permanent: true },
+      { source: "/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf", destination: "/files/2021-01-21-asana-learning-talk.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf", destination: "/files/2020-09-24-conexion-y-cultura-con-asana.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf", destination: "/files/2021-07-16-aspen-acceptance-letter.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf", destination: "/files/2021-09-18-aspen-seminar-antigone-screenplay.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf", destination: "/files/fuego-erg-best-practices.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf", destination: "/files/techqueria-overview-for-signifyd.pdf", permanent: true },
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
       {
         source: "/wp-content/:path*",
@@ -403,19 +521,20 @@ const nextConfig: NextConfig = {
 
       // ── Blog posts migrated to projects ──────────────────
       { source: "/blog/fullstack-academy-3", destination: "/projects/fullstack-academy", permanent: true },
-      // Slack work projects
+      // Slack work projects. /blog/:slug above already forwards to /posts/:slug,
+      // so renamed ones match on /posts (the /blog entries here never fire).
       { source: "/blog/contact-sales-form", destination: "/projects/contact-sales-form", permanent: true },
       { source: "/blog/slack-interactive-demo-homepage", destination: "/projects/slack-interactive-demo-homepage", permanent: true },
       { source: "/blog/slack-native-app-homepage", destination: "/projects/slack-native-app-homepage", permanent: true },
       { source: "/blog/slack-immersive-homepage", destination: "/projects/slack-immersive-homepage", permanent: true },
       { source: "/blog/slack-simplified-homepage", destination: "/projects/slack-simplified-homepage", permanent: true },
       { source: "/blog/university-recruiting-page", destination: "/projects/university-recruiting-page", permanent: true },
-      { source: "/blog/new-enterprise-page", destination: "/projects/slack-enterprise-page", permanent: true },
-      { source: "/blog/refreshed-downloads-experience-on-slack-com", destination: "/projects/slack-downloads-page", permanent: true },
+      { source: "/posts/new-enterprise-page", destination: "/posts/slack-enterprise-page", permanent: true },
+      { source: "/posts/refreshed-downloads-experience-on-slack-com", destination: "/posts/slack-downloads-page", permanent: true },
       { source: "/blog/slack-partner-referral-form", destination: "/projects/slack-partner-referral-form", permanent: true },
-      { source: "/blog/consent-updates-on-slack-com-forms", destination: "/projects/slack-com-consent-updates", permanent: true },
-      { source: "/blog/slack-com-webinar-form-registration", destination: "/projects/slack-com-webinar-form", permanent: true },
-      { source: "/blog/lists-feature-launch-files-column", destination: "/projects/slack-lists-files-column", permanent: true },
+      { source: "/posts/consent-updates-on-slack-com-forms", destination: "/posts/slack-com-consent-updates", permanent: true },
+      { source: "/posts/slack-com-webinar-form-registration", destination: "/posts/slack-com-webinar-form", permanent: true },
+      { source: "/posts/lists-feature-launch-files-column", destination: "/posts/slack-lists-files-column", permanent: true },
       // Byteboard work projects
       { source: "/blog/skills-report-redesign", destination: "/projects/byteboard-skills-report-redesign", permanent: true },
       { source: "/blog/client-platform-candidate-actions", destination: "/projects/byteboard-candidate-actions", permanent: true },
@@ -501,6 +620,14 @@ const nextConfig: NextConfig = {
       // ── Missing organization redirects ───────────────────
       { source: "/organizations/apprenticeships-me", destination: "/posts/apprenticeships-me", permanent: true },
       { source: "/organizations/onramp", destination: "/mentoring", permanent: true },
+      // Old post-booking page; cal.com can only redirect there on a Team plan
+      { source: "/mentoring/thank-you", destination: "/mentoring", permanent: true },
+      // orgs that were on Webflow but have no page here
+      { source: "/organizations/wellfound", destination: "/organizations", permanent: true },
+      { source: "/organizations/chenmed", destination: "/organizations", permanent: true },
+      { source: "/organizations/center-for-excellence-in-nonprofits", destination: "/organizations", permanent: true },
+      { source: "/organizations/accelerated-growth", destination: "/organizations", permanent: true },
+      { source: "/organizations/gobeyondresumes", destination: "/organizations", permanent: true },
 
       // ── Podcast (Tech Queens) route ──────────────────────
       { source: "/podcast/:slug", destination: "/posts/:slug", permanent: true },
@@ -509,6 +636,10 @@ const nextConfig: NextConfig = {
       // ── Old Webflow AI writing tool pages ────────────────
       { source: "/tone-voice", destination: "/", permanent: true },
       { source: "/slack-summary", destination: "/", permanent: true },
+      // Webflow newsletter landing pages and site search
+      { source: "/lp/newsletter-subscribed", destination: "/", permanent: true },
+      { source: "/lp/newsletter-error", destination: "/", permanent: true },
+      { source: "/search", destination: "/posts", permanent: true },
       { source: "/pr-description", destination: "/", permanent: true },
       { source: "/slack-message", destination: "/", permanent: true },
       { source: "/code-review", destination: "/", permanent: true },
@@ -528,6 +659,11 @@ export default withSentryConfig(nextConfig, {
   silent: !process.env.CI,
   // Upload source maps to Sentry for readable stack traces in production
   widenClientFileUpload: true,
+  // Only production deploys upload source maps. Previews, CI and local builds
+  // skip it, which saves ~6s per Vercel preview build.
+  sourcemaps: { disable: process.env.VERCEL_ENV !== "production" },
+  // No build telemetry to Sentry: it added ~2s to every Vercel build
+  telemetry: false,
   // Automatically tree-shake Sentry logger statements
   bundleSizeOptimizations: { excludeDebugStatements: true },
 });

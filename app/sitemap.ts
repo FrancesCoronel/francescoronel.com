@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getCategories, getTags, getPostsByTag, getExperiences, getEducation, getOrganizations } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
+import { getAllTalks } from "@/lib/talks";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
@@ -9,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "", "/essays", "/about", "/posts", "/contact", "/speaking",
     "/mentoring", "/work", "/organizations",
     // /testimonials is left out on purpose: it is noindex
-    "/for-llms", "/uses", "/now", "/giving",
+    "/for-llms", "/uses", "/now", "/giving", "/talks", "/ideas",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
@@ -49,6 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
+  const talks = getAllTalks().map((talk) => ({
+    url: `${baseUrl}/talks/${talk.slug}`,
+    lastModified: new Date(talk.date),
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
   const experiences = getExperiences().map((exp) => ({
     url: `${baseUrl}/experience/${exp.slug}`,
     changeFrequency: "yearly" as const,
@@ -70,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...posts,
+    ...talks,
     ...categories,
     ...tags,
     ...experiences,

@@ -2,8 +2,9 @@
 title: "Sort Detective - Solution"
 slug: "sort-detective-solution"
 date: "2015-04-18"
-excerpt: ""
+excerpt: "Stuck on that homework assignment involving SortDetective.jar? No need to worry! A Mac friendly walkthrough. ☕"
 featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfabfe30ba792_aNVfqmh.jpeg"
+cardEmoji: "🔍"
 categories: ["blog"]
 tags: ["code-insights"]
 organizations: []
@@ -18,28 +19,28 @@ Stuck on that homework assignment involving SortDetective.jar? No need to worry!
 ## Files Provided To You
 
 - SortDetective.jar, which looks something like this:
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfac3970ba7a7_F2H9Dfn.png)> The purpose of this little HW assignment is to correctly identify the 6 Greek letters (Alpha, Beta, Gamma, Delta, Epsilon, & Zeta) with their matching sorting method (selection, insertion, bubble, quick, merge, & heap sort).
+![Sort Detective app with buttons Alpha through Zeta and list properties](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfac3970ba7a7_F2H9Dfn.png)> The purpose of this little HW assignment is to correctly identify the 6 Greek letters (Alpha, Beta, Gamma, Delta, Epsilon, & Zeta) with their matching sorting method (selection, insertion, bubble, quick, merge, & heap sort).
 
 ## Step 1 - Download JD-GUI
 
 Head over to the Java Decompiler [page located at jd.benow.ca](https://jd.benow.ca/)) and download the ZIP file for the JD-GUI.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa00770ba7a9_wbqEqEN.png)
+![JD-GUI download page with releases for each platform](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa00770ba7a9_wbqEqEN.png)
 
 ## Step 2 - Launch JD-GUI
 
 Now that you’ve downloaded the ZIP file, unzip it and launch the application.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa4b8e0ba7a8_BaxfcPN.png)
+![JD-GUI app icon, a steaming coffee cup, in a Finder window](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa4b8e0ba7a8_BaxfcPN.png)
 
 ## Step 3 - Open your SortDetective.jar file using JD-GUI
 
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa75520ba7a6_8fh8k5F.png)
+![Open dialog in JD-GUI selecting SortDetective.jar](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa75520ba7a6_8fh8k5F.png)
 
 ## Step 4 - Find the Formula That Determines The Order
 
 SortDetective.jar determines the sorting method ordering according to your student ID.It has an array defined with **5 different** orders that the sorting methods **CAN** be placed in. See Line 256 in the SortDetective.class.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa67fa0ba7a5_OhbKagg.png)
+![Decompiled SortDetective source code in JD-GUI](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa67fa0ba7a5_OhbKagg.png)
 Zooming in…
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa23730ba7aa_J4bJkr0.png)
+![Code listing the experimentOrders array of sorting method orders](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa23730ba7aa_J4bJkr0.png)
 With some minor searches, we find out that the method experimentOrders uses the variable selectedPermutation to determine what array value it will use to determine the order.
 ![Sort Detective 7](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff941bfa1cdf0ba79e_aZ3eCS2.png)
 This redirects us to the setStudentID() method. So now we’ve figured out the ordering all just depends on the formula the program uses.

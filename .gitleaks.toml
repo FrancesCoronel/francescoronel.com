@@ -6,3 +6,14 @@ useDefault = true
 description = "Public LinkedIn handle in site metadata, not a client ID"
 regexTarget = "line"
 regexes = ['''linkedin: "francescoronel"''']
+
+[[allowlists]]
+description = "Public URLs in the link preview cache that look like keys: a shared Google Photos album link and a GitHub commits-by-author link, both already in posts"
+# The Google Photos pattern stops at "?key=": with the value in it, this file would match the rule too
+condition = "AND"
+paths = ['''^content/link-previews\.json$''']
+regexTarget = "line"
+regexes = [
+  '''photos\.google\.com/share/AF1QipMz3dpIjH7jXP2iWFk0WG23P8sdYZZxr6-qNLtaS5nj32VvCMCmUXuoj2Ug3LxPtg\?key=''',
+  '''github\.com/freeCodeCamp/guide/commits\?author=fvcproductions''',
+]

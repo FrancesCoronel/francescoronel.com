@@ -56,7 +56,8 @@ describe("POST /api/invite", () => {
     expect(toFrances).toMatchObject({ to: ["frances@example.com"], reply_to: "ada@example.com", from: "Frances <hi@example.com>" });
     expect(toFrances.text).toContain("Came from: home");
     expect(toOrganizer).toMatchObject({ to: ["ada@example.com"], reply_to: "hello@francescoronel.com" });
-    expect(toOrganizer.subject).toBe("Got your invite for Cal Hacks 12 🙌🏽");
+    expect(toOrganizer.subject).toBe("Got your invite 🙌🏽");
+    expect(toOrganizer.text).not.toContain("Cal Hacks");
   });
 
   it("pings Slack when a webhook is set", async () => {

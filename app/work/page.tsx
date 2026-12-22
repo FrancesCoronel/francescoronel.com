@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getBlogPostsByCategory, getCategoryMaps, getProjects } from "@/lib/content";
+import { getBlogPost, getBlogPostsByCategory, getCategoryMaps, getProjects } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { AiWork } from "@/components/sections/ai-work";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { CASE_STUDY_SLUGS, WORK_AI_PROJECTS } from "./work-content";
+import { NewsletterCTA } from "@/components/sections/newsletter-cta";
+import { BlogCard } from "@/components/ui/blog-card";
 import { PostsListClient } from "@/components/ui/posts-list-client";
 import { getMultipleRepoStars } from "@/lib/github";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge, CATEGORY_TONES } from "@/components/ui/badge";
 
-const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "hire-me"];
+const FEATURED_SLUGS = ["latina-dev", "apprenticeships-me", "francescoronel-com"];
+
+const DARK_BAND = "border-horchata-200 bg-horchata-100 dark:border-navy-700 dark:bg-navy-950";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "open-source": "Open Source",
@@ -36,9 +42,14 @@ export default async function ProjectsPage() {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
   const { categoryImages } = getCategoryMaps();
+  const caseStudies = CASE_STUDY_SLUGS.map((slug) => getBlogPost(slug)).filter((p) => p !== null);
+  const caseStudySlugs = new Set(caseStudies.map((p) => p.slug));
+  const otherPortfolioPosts = portfolioPosts.filter((p) => !caseStudySlugs.has(p.slug));
 
   const projects = getProjects();
   const reposToFetch = Object.fromEntries(
@@ -60,14 +71,17 @@ export default async function ProjectsPage() {
             alt=""
             width={300}
             height={300}
+            sizes="(min-width: 768px) 360px, (min-width: 640px) 260px, 200px"
             className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
             aria-hidden="true"
+            priority
+            fetchPriority="high"
           />
         }
       />
 
       {totalStars > 0 && (
-        <div className="border-b border-horchata-200 bg-white py-4 dark:border-navy-700 dark:bg-navy-900">
+        <div data-live-github-stats className="border-b border-horchata-200 bg-white py-4 dark:border-navy-700 dark:bg-navy-900">
           <div className="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center gap-6 px-6 text-sm text-navy-600 dark:text-white/60">
             <a
               href="https://github.com/FrancesCoronel"
@@ -92,10 +106,33 @@ export default async function ProjectsPage() {
         </div>
       )}
 
-      <AiWork />
+      {caseStudies.length > 0 && (
+        <section className={`border-t pt-16 md:pt-20 ${DARK_BAND}`} aria-labelledby="case-studies-heading">
+          <div className="mx-auto max-w-[var(--container-max)] px-6">
+            <SectionHeader id="case-studies-heading" label="Case Studies" title="How I Built It 🔍" />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {caseStudies.map((post) => (
+                <BlogCard key={post.slug} post={post} basePath="/posts" categoryImages={categoryImages} hideCategories={["portfolio"]} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <FeaturedProjects
+        items={WORK_AI_PROJECTS}
+        label="Side Projects"
+        title="AI Projects 🧪"
+        headingId="ai-projects-heading"
+        description="What I build with Claude outside my day job: MCP servers, a career coach in Slack and the setup I use every day."
+        moreLink={null}
+        sectionClassName={`${caseStudies.length > 0 ? "border-b" : "border-y"} py-16 md:py-20 ${DARK_BAND}`}
+      />
+
+      <AiWork sectionClassName="py-16 md:py-20" />
 
       {/* Featured projects grid */}
-      <section className="py-16 md:py-20">
+      <section className={`border-y py-16 md:py-20 ${DARK_BAND}`}>
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <SectionHeader label="Featured" title="Featured Projects ⭐" size="md" />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -103,7 +140,7 @@ export default async function ProjectsPage() {
               <Link
                 key={project.slug}
                 href={`/posts/${project.slug}`}
-                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-shadow hover:shadow-lg"
+                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-shadow shadow-card hover:shadow-card-hover"
               >
                 <div className="flex items-start justify-between gap-3">
                   {project.logo ? (
@@ -150,17 +187,19 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="border-y border-horchata-200 bg-horchata-100 py-16 md:py-20 dark:border-navy-700 dark:bg-navy-950">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-[var(--container-max)] px-6">
           <p className="text-sm font-bold uppercase tracking-widest text-horchata-700 dark:text-accent-light">
             Writing & Case Studies
           </p>
           <h2 className="mt-1 mb-6 text-2xl font-bold text-navy-900 dark:text-horchata-100">
-            Portfolio Posts 📝 <span className="text-lg font-normal text-navy-600 dark:text-white/60">({portfolioPosts.length})</span>
+            Portfolio Posts 📝 <span className="text-lg font-normal text-navy-600 dark:text-white/60">({otherPortfolioPosts.length})</span>
           </h2>
-          <PostsListClient posts={portfolioPosts} categoryImages={categoryImages} hideSearch />
+          <PostsListClient posts={otherPortfolioPosts} categoryImages={categoryImages} hideSearch />
         </div>
       </section>
+
+      <NewsletterCTA />
 
       <ConnectCTA variant="projects" />
     </>

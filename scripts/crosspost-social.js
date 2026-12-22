@@ -25,6 +25,9 @@
  * Frontmatter controls:
  *   social: "Custom intro text"  — used instead of the excerpt
  *   crosspost: false             — skip this post entirely
+ *   linkedin: false              — skip one network (any network name works,
+ *                                  e.g. substack: false), for a post you
+ *                                  already shared there before blogging it
  */
 
 const fs = require("fs");
@@ -69,6 +72,16 @@ function buildAssets({ featuredImage, title }) {
   const url = absoluteUrl(typeof featuredImage === "string" ? featuredImage.trim() : "");
   if (!url) return [];
   return [{ image: { url, metadata: { altText: title } } }];
+}
+
+// The networks to post to: BUFFER_SERVICES (or the default), minus any the
+// post turns off with `<network>: false` in its frontmatter.
+function servicesFor(frontmatter = {}, envServices = DEFAULT_SERVICES) {
+  return String(envServices || DEFAULT_SERVICES)
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+    .filter((s) => frontmatter[s] !== false);
 }
 
 async function buffer(apiKey, query, variables = {}) {
@@ -150,10 +163,11 @@ async function crosspost(filePath, { dryRun }) {
   const url = `${SITE_URL}/posts/${postSlug}`;
   const intro = (social || excerpt || "").trim();
   const assets = buildAssets({ featuredImage, title });
-  const services = (process.env.BUFFER_SERVICES || DEFAULT_SERVICES)
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
+  const services = servicesFor(frontmatter, process.env.BUFFER_SERVICES);
+  if (services.length === 0) {
+    console.log(`Skipping ${filePath}: every network is turned off in frontmatter.`);
+    return;
+  }
   const saveToDraft = (process.env.BUFFER_MODE || "draft") !== "queue";
 
   if (dryRun) {
@@ -193,7 +207,7 @@ async function crosspost(filePath, { dryRun }) {
   if (failed) process.exit(1);
 }
 
-module.exports = { CHAR_LIMITS, DEFAULT_SERVICES, buildText, buildAssets };
+module.exports = { CHAR_LIMITS, DEFAULT_SERVICES, buildText, buildAssets, servicesFor };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

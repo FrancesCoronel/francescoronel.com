@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, canOptimize, formatSlugLabel } from "@/lib/utils";
+import { EmojiTile } from "./emoji-tile";
 import type { BlogPost } from "@/lib/types";
 
 interface BlogCardProps {
@@ -17,14 +18,22 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
     ? post.categories.filter((cat) => !hideCategories.includes(cat))
     : post.categories;
   return (
-    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow hover:shadow-lg">
+    <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow shadow-card hover:shadow-card-hover">
       <Link
         href={`${basePath}/${encodeURIComponent(post.slug)}`}
         className="absolute inset-0 z-10"
         aria-label={post.title}
       />
-      {post.featuredImage && (() => {
-        const imgSrc = post.featuredImage;
+      {post.cardEmoji && !post.cardImage ? (
+        <div className="h-36 overflow-hidden sm:h-48">
+          <EmojiTile emoji={post.cardEmoji} />
+        </div>
+      ) : (post.cardImage || post.featuredImage) && (() => {
+        // cardImage is a photo or low-text picture from the post body; featuredImage
+        // stays the post's hero and share image
+        const imgSrc = (post.cardImage || post.featuredImage)!;
+        // Card images are often portraits; keep faces in frame
+        const position = post.cardImage ? "object-[50%_25%]" : "";
         return (
           <div className="overflow-hidden">
             {canOptimize(imgSrc) ? (
@@ -33,7 +42,11 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
                 alt={post.title}
                 width={600}
                 height={340}
-                className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
+                // Cards are full width on phones, two across from sm, three from lg
+                // (container 1200px minus padding and gaps). Without this, every card
+                // fetched the 1200px 2x image.
+                sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+                className={`h-36 w-full object-cover ${position} transition-transform duration-300 group-hover:scale-105 sm:h-48`}
               />
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -42,7 +55,7 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
                 alt={post.title}
                 loading="lazy"
                 decoding="async"
-                className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
+                className={`h-36 w-full object-cover ${position} transition-transform duration-300 group-hover:scale-105 sm:h-48`}
               />
             )}
           </div>
@@ -61,7 +74,7 @@ export function BlogCard({ post, categoryImages, hideReadingTime, basePath = "/b
         <h3 className="mb-2 break-words text-base font-bold leading-snug text-navy-900 group-hover:text-horchata-700 sm:text-lg dark:text-white dark:group-hover:text-white/80">
           {post.title}
         </h3>
-        <p className="line-clamp-2 text-sm text-navy-600 dark:text-white/70">
+        <p className="line-clamp-2 break-words text-sm text-navy-600 dark:text-white/70">
           {post.excerpt}
         </p>
         {categories.length > 0 && (

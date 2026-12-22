@@ -1,23 +1,41 @@
-## What does this PR do?
+<!--
+Write for a reviewer who will also read the diff. Don't list files or restate
+the code: say what the diff can't show. Delete a section's comment once it's
+filled in, and drop "Review focus" if there's nothing to flag.
+Keep any lines above "## Why" (agent PRs start with an attribution line).
+-->
 
-<!-- One or two sentences. -->
+## Why
 
-## Why?
+<!-- The problem or goal in a sentence or two, and what prompted it (an issue, a bug report, a request). -->
 
-<!-- Explain the motivation. -->
+## What changes for visitors
 
-## Testing
+<!-- What someone on the site now sees or can do. For CI, tests, docs or refactors: "Nothing on the site" plus what changes for whoever works on the repo. -->
 
-- [ ] `npm run lint` and `npm run typecheck` pass
-- [ ] `npm run test:coverage` passes (coverage can't drop)
-- [ ] `npm run lint:md` passes (if touching posts)
-- [ ] Tested in the browser (dev server or production build)
-- [ ] No Lighthouse or accessibility regressions (if touching layout or performance-critical code)
+## Before and after
 
-## Screenshots
+<!--
+Required on every PR. Same page, same spot, same viewport in both columns.
+Site changes: phone (390px wide) and desktop (1280px). Add dark mode when
+colors, backgrounds or images change. Before = production, after = this
+PR's Vercel preview.
+No visible change: show what did change instead (a check's output, the
+rendered doc, a terminal run).
+How to attach images: see "Screenshots in PRs" in AGENTS.md.
+-->
 
-<!-- Before and after, if it's a UI change. -->
+| | Before | After |
+|---|---|---|
+| Phone | | |
+| Desktop | | |
 
-## Notes for review
+## Review focus
 
-- [ ] This change fits [what the site accepts](.github/CONTRIBUTING.md#what-i-wont-accept)
+<!-- Only what a reviewer could miss: a judgment call or tradeoff, anything you're unsure of, new env vars or secrets, redirects or URL changes, edits to published posts, a visual baseline update, a follow-up PR. -->
+
+## Verified
+
+<!-- What you checked by hand that CI doesn't, and the result. CI already runs lint, typecheck, unit tests, docs:check, axe, Lighthouse, Playwright and visual regression (.github/workflows/pr.yml), so don't list those. -->
+
+- [ ] Fits [what the site accepts](https://github.com/FrancesCoronel/francescoronel.com/blob/main/.github/CONTRIBUTING.md#what-i-wont-accept)

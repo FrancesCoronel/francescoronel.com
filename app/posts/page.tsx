@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getAllPosts, getCategories } from "@/lib/content";
 import { BlogListClient } from "@/components/ui/blog-list-client";
 import { PageHeader } from "@/components/ui/page-header";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
 
 export const metadata: Metadata = buildMetadata({
@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Blog posts, project write-ups and case studies by Frances Coronel on AI agents, software engineering and tech careers, since 2013.",
   path: "/posts",
-  ogImage: "/images/og/blog.jpg",
+  ogImage: pageOgImage("/images/og/blog.jpg"),
 });
 
 export default function PostsListingPage() {
@@ -23,6 +23,8 @@ export default function PostsListingPage() {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
   const categories = getCategories();
