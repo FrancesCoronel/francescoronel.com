@@ -24,6 +24,7 @@ function booking(uid: string, start: string, status = "accepted", eventTypeId = 
     status,
     meetingUrl: "https://meet.google.com/abc",
     eventTypeId,
+    hosts: [{ username: "francescoronel" }],
     attendees: [{ email: EMAIL, timeZone: "America/Chicago" }],
     bookingFieldsResponses: { reason: "Job search" },
   };

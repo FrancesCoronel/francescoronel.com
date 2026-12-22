@@ -52,6 +52,7 @@ function calAnswer(attendeeEmail: string | null) {
           start: "2026-01-01T00:00:00Z",
           end: "2026-01-01T00:30:00Z",
           status: "accepted",
+          hosts: [{ username: "francescoronel" }],
           attendees: [{ email: attendeeEmail }],
         },
       ]

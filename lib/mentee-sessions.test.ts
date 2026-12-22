@@ -14,6 +14,7 @@ function booking(overrides: Record<string, unknown> = {}) {
     status: "accepted",
     meetingUrl: "https://meet.google.com/abc-defg-hij",
     eventTypeId: 22726,
+    hosts: [{ username: "francescoronel" }],
     attendees: [{ email: "Ana@Example.com", timeZone: "America/New_York" }],
     bookingFieldsResponses: { reason: "  Resume help  " },
     ...overrides,
@@ -43,6 +44,10 @@ describe("toMenteeSessions", () => {
   it("never returns a booking the email isn't an attendee of", () => {
     const other = booking({ attendees: [{ email: "eve@example.com" }] });
     expect(toMenteeSessions([other, booking({ attendees: undefined })], EMAIL, NOW)).toEqual([]);
+  });
+
+  it("skips calls Frances booked on someone else's Cal.com page", () => {
+    expect(toMenteeSessions([booking({ hosts: [{ username: "someone-else" }] }), booking({ hosts: undefined })], EMAIL, NOW)).toEqual([]);
   });
 
   it("sorts statuses: past, pending, cancelled, and drops unconfirmed requests that already passed", () => {

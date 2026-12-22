@@ -45,6 +45,7 @@ interface CalBooking {
   eventTypeId?: number;
   eventType?: { id?: number };
   attendees?: CalAttendee[];
+  hosts?: { username?: string }[];
   bookingFieldsResponses?: Record<string, unknown>;
 }
 
@@ -79,11 +80,15 @@ function statusOf(status: string | undefined, ended: boolean): MenteeSessionStat
   }
 }
 
+/** Frances's Cal.com username. Her API key also sees calls she booked on other people's pages, which aren't mentoring */
+export const CAL_HOST_USERNAME = "francescoronel";
+
 /** Turns Cal.com bookings into the sessions `email` may see, newest first */
 export function toMenteeSessions(bookings: CalBooking[], email: string, now = Date.now()): MenteeSession[] {
   const sessions: MenteeSession[] = [];
   for (const booking of bookings) {
     if (!booking.uid || !booking.start || !booking.end) continue;
+    if (!booking.hosts?.some((host) => host.username === CAL_HOST_USERNAME)) continue;
     const attendee = booking.attendees?.find((a) => a.email?.trim().toLowerCase() === email);
     if (!attendee) continue;
     const start = Date.parse(booking.start);
