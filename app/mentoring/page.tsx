@@ -189,7 +189,7 @@ export default function MentoringPage() {
                 href={tier.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative flex flex-col rounded-2xl border p-6 transition-shadow hover:shadow-lg ${
+                className={`group relative flex flex-col rounded-2xl border p-6 transition-shadow shadow-card hover:shadow-card-hover ${
                   tier.featured
                     ? "border-horchata-400 bg-horchata-50 ring-2 ring-horchata-400 dark:border-horchata-500 dark:bg-navy-800 dark:ring-horchata-500"
                     : "border-horchata-200 bg-white dark:border-navy-700 dark:bg-navy-800"
@@ -227,7 +227,7 @@ export default function MentoringPage() {
                 key={offer.title}
                 href={offer.href}
                 {...(offer.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow hover:shadow-lg"
+                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-6 transition-shadow shadow-card hover:shadow-card-hover"
               >
                 <span className="text-3xl leading-none" aria-hidden="true">{offer.emoji}</span>
                 <h3 className="mt-4 text-lg font-bold text-ink">{offer.title}</h3>

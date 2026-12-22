@@ -430,7 +430,7 @@ export default function UsesPage() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                      className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                     >
                       {"image" in item && item.image ? (
                         <Image
@@ -525,7 +525,7 @@ export default function UsesPage() {
                   href={server.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                  className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   {inner}
                 </a>
@@ -544,7 +544,7 @@ export default function UsesPage() {
                 href={plugin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                className="group rounded-2xl border border-line bg-surface-raised p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
               >
                 <div className="flex items-start gap-4">
                   <span className="mt-0.5 text-2xl">{plugin.icon}</span>

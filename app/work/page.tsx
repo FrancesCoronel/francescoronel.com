@@ -140,7 +140,7 @@ export default async function ProjectsPage() {
               <Link
                 key={project.slug}
                 href={`/posts/${project.slug}`}
-                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-shadow hover:shadow-lg"
+                className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-shadow shadow-card hover:shadow-card-hover"
               >
                 <div className="flex items-start justify-between gap-3">
                   {project.logo ? (

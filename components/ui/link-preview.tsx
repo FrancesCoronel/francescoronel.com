@@ -28,7 +28,7 @@ export function LinkPreview({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex w-full max-w-xl overflow-hidden rounded-xl border border-horchata-200 bg-white no-underline transition-shadow hover:shadow-md dark:border-navy-700 dark:bg-navy-800"
+      className="flex w-full max-w-xl overflow-hidden rounded-xl border border-horchata-200 bg-white no-underline transition-shadow shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800"
     >
       {og.image && (
         // eslint-disable-next-line @next/next/no-img-element
