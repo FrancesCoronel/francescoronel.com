@@ -60,8 +60,8 @@ describe("app/work/page", () => {
     }
     expect(html).not.toContain("total GitHub stars");
     expect(html).not.toContain(" stars</div>");
-    const caseStudies = new Set<string>(CASE_STUDY_SLUGS);
-    const listed = getBlogPostsByCategory("portfolio").filter((p) => !caseStudies.has(p.slug));
+    // Published case studies show in their own section, so the list leaves them out
+    const listed = getBlogPostsByCategory("portfolio").filter((p) => !CASE_STUDY_SLUGS.includes(p.slug));
     expect(html).toContain(`(${listed.length})`);
   });
 
