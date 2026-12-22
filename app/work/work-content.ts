@@ -5,7 +5,11 @@ import { FEATURED_PROJECTS, type FeaturedProject } from "@/components/sections/f
  * here when its case study is published; slugs without a post yet are skipped,
  * so the section stays hidden until at least one is live.
  */
-export const CASE_STUDY_SLUGS = ["automating-our-engineering-blog-pipeline-with-agent-skills"];
+export const CASE_STUDY_SLUGS = [
+  "building-one-home-for-every-ai-tool-at-slack",
+  "routing-our-teams-ai-traffic-through-one-gateway",
+  "automating-our-engineering-blog-pipeline-with-agent-skills",
+];
 
 const splitwiseMcp = FEATURED_PROJECTS.find((p) => p.projectSlug === "splitwise-mcp")!;
 

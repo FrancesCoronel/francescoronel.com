@@ -27,7 +27,8 @@
         "period": "Mar 2026 to now",
         "summary": "One place where people at Slack find AI tools, learn to set them up and see adoption: a site, an MCP server so agents can query it, and a Slack app with weekly reports.",
         "teammates": "Teammates built the original usage dashboard, tool-specific dashboards, a rebuilt cost view and a repackaged Python backend.",
-        "result": "The MCP server grew from 8 tools to 26, and skills indexed roughly doubled, from 196 to 386."
+        "result": "The MCP server grew from 8 tools to 26, and skills indexed roughly doubled, from 196 to 386.",
+        "writeUp": "building-one-home-for-every-ai-tool-at-slack"
       },
       {
         "emoji": "🚦",
