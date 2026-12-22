@@ -5,12 +5,13 @@
  *
  * The rubric is not in this repo: it comes from the AGENT_JUDGE_RUBRIC secret. Comments and
  * logs here are public, so findings under rules listed in AGENT_JUDGE_PRIVATE_RULES (default:
- * every rule) are only counted in the comment; their details go to Slack.
+ * every rule) are only counted in the comment; their details go to a private Slack webhook.
  *
  * Runs standalone (no imports from the repo) so the workflow can run it from main's copy.
  *
  * Env: GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, AGENT_JUDGE_API_KEY, AGENT_JUDGE_RUBRIC,
- * optional AGENT_JUDGE_PRIVATE_RULES ("3,4" or "all"), SLACK_WEBHOOK_URL.
+ * optional AGENT_JUDGE_PRIVATE_RULES ("3,4" or "all") and AGENT_JUDGE_SLACK_WEBHOOK_URL
+ * (a webhook only Frances can read, such as a DM to herself; never a shared channel).
  */
 
 export const MARKER = "<!-- agent-judge -->";
@@ -100,9 +101,12 @@ export function buildComment({ publicFindings, privateCount, slackSent, failed }
   }
   for (const f of publicFindings) lines.push(`- "${oneLine(f.quote)}": ${oneLine(f.reason)}`);
   if (privateCount) {
-    const noun = privateCount === 1 ? "line needs" : "lines need";
+    // Same words whatever the rule, so a public comment says nothing about what was found.
+    const noun = privateCount === 1 ? "other note was" : "other notes were";
     lines.push(
-      `- ${privateCount} ${noun} a private review${slackSent ? ", sent to Slack" : ""}.`,
+      slackSent
+        ? `- ${privateCount} ${noun} sent privately.`
+        : `- ${privateCount} ${privateCount === 1 ? "other note" : "other notes"} couldn't be sent privately. Run this check again once AGENT_JUDGE_SLACK_WEBHOOK_URL is set.`,
     );
   }
   return lines.join("\n");
@@ -201,8 +205,8 @@ async function main() {
     parsePrivateRules(process.env.AGENT_JUDGE_PRIVATE_RULES),
   );
   let slackSent = false;
-  if (privateFindings.length && process.env.SLACK_WEBHOOK_URL) {
-    const res = await fetch(process.env.SLACK_WEBHOOK_URL, {
+  if (privateFindings.length && process.env.AGENT_JUDGE_SLACK_WEBHOOK_URL) {
+    const res = await fetch(process.env.AGENT_JUDGE_SLACK_WEBHOOK_URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text: buildSlackText(pr.html_url, privateFindings) }),

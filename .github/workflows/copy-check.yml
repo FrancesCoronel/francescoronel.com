@@ -61,5 +61,5 @@ jobs:
           AGENT_JUDGE_API_KEY: ${{ secrets.AGENT_JUDGE_API_KEY }}
           AGENT_JUDGE_RUBRIC: ${{ secrets.AGENT_JUDGE_RUBRIC }}
           AGENT_JUDGE_PRIVATE_RULES: ${{ secrets.AGENT_JUDGE_PRIVATE_RULES }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          AGENT_JUDGE_SLACK_WEBHOOK_URL: ${{ secrets.AGENT_JUDGE_SLACK_WEBHOOK_URL }}
         run: node agent-judge.mjs

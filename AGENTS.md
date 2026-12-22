@@ -386,8 +386,8 @@ Each platform is skipped when its secret isn't set, and one failing doesn't bloc
 ### Copy Check
 
 `.github/workflows/copy-check.yml` runs once per PR, when it's opened ready for review or marked ready (drafts, bots and forks are skipped), on PRs that touch `content/` or page and component `.tsx` files. `scripts/agent-judge.mjs` sends the PR description and the copy the PR adds to Claude Opus 5.6 with a rubric that lives only in the `AGENT_JUDGE_RUBRIC` secret, and leaves one comment, updated in place. It never fails the job, so it can't block a merge. Run it again by hand from Actions with a PR number.
-- **Secrets**: `AGENT_JUDGE_API_KEY` (an Anthropic API key with a monthly spend limit), `AGENT_JUDGE_RUBRIC`, optional `AGENT_JUDGE_PRIVATE_RULES` and `SLACK_WEBHOOK_URL`. Without the key or the rubric it logs one line and does nothing
-- **Public by design**: PR comments and Actions logs on this repo are public. Findings under the rule numbers in `AGENT_JUDGE_PRIVATE_RULES` (every rule when unset) show in the comment only as a count, with the details sent to Slack. Logs show token and finding counts, never what the model wrote. Keep the rubric out of the repo, PRs and comments
+- **Secrets**: `AGENT_JUDGE_API_KEY` (an Anthropic API key with a monthly spend limit), `AGENT_JUDGE_RUBRIC`, optional `AGENT_JUDGE_PRIVATE_RULES` and `AGENT_JUDGE_SLACK_WEBHOOK_URL` (a Slack webhook to a DM only Frances reads, not the shared `SLACK_WEBHOOK_URL`, whose channel others can open). Without the key or the rubric it logs one line and does nothing
+- **Public by design**: PR comments and Actions logs on this repo are public. Findings under the rule numbers in `AGENT_JUDGE_PRIVATE_RULES` (every rule when unset) show in the comment only as "N other notes were sent privately", the same words for every rule, with the details sent to that webhook. Logs show token and finding counts, never what the model wrote. Keep the rubric out of the repo, PRs and comments
 - The workflow runs `main`'s copy of the script and installs only the Anthropic SDK beside it, so a PR can't change what runs with the secrets
 
 ### Newsletter

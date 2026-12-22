@@ -102,13 +102,16 @@ describe("buildComment", () => {
       slackSent: true,
     });
     expect(body).toContain('- "Old word": Use the new word.');
-    expect(body).toContain("2 lines need a private review, sent to Slack.");
+    expect(body).toContain("- 2 other notes were sent privately.");
     expect(body).not.toContain("rule");
   });
 
-  it("uses the singular and leaves out Slack when it wasn't sent", () => {
+  it("uses the singular and says when it couldn't send", () => {
+    expect(buildComment({ publicFindings: [], privateCount: 1, slackSent: true })).toContain(
+      "- 1 other note was sent privately.",
+    );
     const body = buildComment({ publicFindings: [], privateCount: 1, slackSent: false });
-    expect(body).toContain("- 1 line needs a private review.");
+    expect(body).toContain("- 1 other note couldn't be sent privately.");
   });
 
   it("says it couldn't run, with no details", () => {
