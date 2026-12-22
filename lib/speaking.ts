@@ -16,6 +16,29 @@ export interface SpeakingOffer {
   description: string;
   /** Short pill next to the title */
   highlight?: string;
+  /** A recording of the talk, shown as a video on /speaking */
+  video?: TalkVideo;
+}
+
+export interface TalkVideo {
+  youtubeId: string;
+  /** The video's title on YouTube */
+  title: string;
+  /** Local photo shown until the visitor presses play */
+  poster: string;
+  posterAlt: string;
+}
+
+/** Recording of the GitHub Universe 2026 talk, on GitHub's YouTube channel */
+export const UNIVERSE_TALK_VIDEO: TalkVideo = {
+  youtubeId: "3Qyd9cIuULA",
+  title: "How a personal AI productivity hack became Slack's internal tool",
+  poster: "/images/speaking/github-universe-2026.jpeg",
+  posterAlt: "Frances speaking at a GitHub podium at Universe 2026, with her talk title on the screens beside her",
+};
+
+export function youtubeUrl(video: TalkVideo) {
+  return `https://youtu.be/${video.youtubeId}`;
 }
 
 export const speakingOffers: SpeakingOffer[] = [
@@ -27,6 +50,7 @@ export const speakingOffers: SpeakingOffer[] = [
     description:
       "My GitHub Universe 2026 talk. A personal AI setup I shared in one Slack channel grew into the front door to AI tooling for everyone at Slack. Here's how it happened, and how your team can grow one too.",
     highlight: "GitHub Universe 2026",
+    video: UNIVERSE_TALK_VIDEO,
   },
   {
     id: "mcp-101",
@@ -117,7 +141,11 @@ export const SPEAKER_BIO =
 export function speakerKitText(siteUrl: string) {
   const talks = speakingOffers
     .filter((offer) => offer.kind !== "Judging")
-    .map((offer) => `- ${offer.title} (${offer.kind})\n  ${offer.description}`)
+    .map(
+      (offer) =>
+        `- ${offer.title} (${offer.kind})\n  ${offer.description}` +
+        (offer.video ? `\n  Watch the recording: ${youtubeUrl(offer.video)}` : ""),
+    )
     .join("\n");
   return [
     `# ${SPEAKER_NAME}: speaker kit`,

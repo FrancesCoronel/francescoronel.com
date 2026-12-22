@@ -1,0 +1,50 @@
+name: Share older posts on Bluesky
+
+# Older posts imported into the archive skip the instant Bluesky post in
+# crosspost.yml. This shares them one per run instead, so they're spaced out
+# (scripts/bluesky-backlog.js).
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # daily, 9 AM Pacific (10 AM during daylight time)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the queue, post nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: bluesky-backlog
+  cancel-in-progress: false
+
+jobs:
+  share:
+    name: Share the next older post
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # The queue is built from when each post was added, so it needs history
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Post the next older post
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE || 'francescoronel.bsky.social' }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/bluesky-backlog.js --dry-run; exit 0; fi
+          if [ -z "$BLUESKY_APP_PASSWORD" ]; then echo "BLUESKY_APP_PASSWORD not set, skipping"; exit 0; fi
+          node scripts/bluesky-backlog.js

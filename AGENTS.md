@@ -32,9 +32,12 @@ No more vendor lock-in, full data ownership, prompt-driven editing ⚡
 ### Content System 📝
 
 - **~700 blog posts** as individual MDX files in `content/posts/`
-- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
-- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob, a 50 to 200 character excerpt and a title of 70 characters or less
+- Each has YAML frontmatter — title, date, optional `updated` (set it when you meaningfully revise a post; it feeds dateModified and the sitemap), excerpt, featuredImage, optional `cardImage` or `cardEmoji` (see Card Images), categories, tags, organizations, skills, source, and optional `bluesky`, `linkedin` and `substack` share URLs (see Discussion Under Posts)
+- `lib/post-checks.test.ts` fails CI when a post breaks the rules: every post must compile as MDX (a post that doesn't silently shows as raw text), have a title no other post uses, name a language on code blocks, use known categories/tags/orgs, link only to posts and downloads that exist, give every image alt text that says what it shows, use 🏽 on skin-tone emoji, have no em dashes outside code and “curly-quoted” words from other people, have a 50 to 200 character excerpt and a title of 70 characters or less, and have a featured image of its own (a photo, a screenshot or a branded cover, never the generic category or organization picture), hosted on Vercel Blob or under `/images/`. Posts dated from its `NEW_POST_CUTOFF` on also need images hosted on Vercel Blob
 - **Structured data** in JSON files: testimonials, organizations, skills, awards, experience, education, categories, tags
+- Every testimonial in `content/testimonials.json` has `topics` (`ai`, `mentoring`, `teaching`, `teamwork`, `community`). `/mentoring` shows the ones tagged `mentoring`, and the homepage AI Work section shows up to three tagged `ai` (`testimonialsByTopic()` in `lib/testimonials.ts`). Each has a `date` (YYYY-MM-DD) when known, and `/testimonials` lists newest first, undated ones last. Cards show the organization's logo: its `logo` in `content/organizations.json`, otherwise `public/images/organizations/<slug of the name>.svg` or `.png`, otherwise its first letter (`testimonialLogo()`). Add quotes word for word, only with the person's OK to publish
+- A skill's `category` in `content/skills.json` puts it in one of the groups on `/about` and `/for-llms` (`lib/skill-groups.ts`). Skills with no category stay tags only, so posts and roles that use them still link
+- The "N+ blog posts" stat comes from `blogPostStat()` in `lib/stats.ts` on every page, so the pages can't disagree
 - Everything loaded at build time via `lib/content.ts` — synchronous file reads, no database
 
 ### Content Sources 📚
@@ -48,9 +51,9 @@ Dedup script (`scripts/migrations/dedup-posts.js`) keeps the Webflow version whe
 
 ### Routing 🗺️
 
-- **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`
-- **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`
-- **Route handlers**: `/feed` (RSS with the full text of the 50 newest posts, rendered by `lib/feed-html.ts` with absolute image and link URLs), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/posts/<slug>.md` (any post as Markdown: `app/posts-md/[slug]/route.ts` via a rewrite in `next.config.ts`, built by `lib/post-markdown.ts`, advertised on each post with `<link rel="alternate" type="text/markdown">`), `/llms-full.txt` (every essay in full as one Markdown file, same builder), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions` (past mentoring bookings from the Cal.com v2 API, first name and last initial only and no booking notes, merged into the saved history in `content/mentoring-sessions.json` on `/mentoring` and `/mentoring/sessions`; needs `CAL_COM_API_KEY`. Cal.com's `status` filter only takes `upcoming`, `recurring`, `past`, `cancelled` or `unconfirmed`. `.github/workflows/mentoring-sessions-live.yml` runs `e2e/mentoring-sessions-live.spec.ts` against the live site daily, with `playwright.mentoring.config.ts`), `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
+- **Static pages**: `/`, `/about`, `/posts`, `/categories`, `/contact`, `/speaking`, `/mentoring`, `/mentoring/sessions`, `/newsletter/confirmed` (noindex page the newsletter confirm link lands on), `/now`, `/portfolio`, `/work`, `/uses`, `/testimonials`, `/organizations`, `/for-llms`, `/tags`, `/design-system`, `/essays`, `/talks` (every slide deck), `/ideas` (story, startup, post and talk ideas from `content/ideas.json`, filterable, each card anchored at `/ideas#<slug>`)
+- **Dynamic SSG**: `/posts/[slug]`, `/categories/[slug]`, `/tags/[slug]`, `/experience/[slug]`, `/education/[slug]`, `/awards/[slug]`, `/organizations/[slug]`, `/testimonials/[slug]`, `/talks/[slug]` (a slide deck, see Slides), `/talks/[slug]/presenter` (its noindex presenter view)
+- **Route handlers**: `/feed` (RSS with the full text of the 50 newest posts, rendered by `lib/feed-html.ts` with absolute image and link URLs), `/api/discussion/[slug]` (Bluesky replies for a post, see Discussion Under Posts), `/posts/<slug>.md` (any post as Markdown: `app/posts-md/[slug]/route.ts` via a rewrite in `next.config.ts`, built by `lib/post-markdown.ts`, advertised on each post with `<link rel="alternate" type="text/markdown">`), `/llms-full.txt` (every essay in full as one Markdown file, same builder), `/speaker-kit.txt` (plain-text bio, headshot URL and talk list from `lib/speaking.ts`, which also feeds the speaker kit card on `/speaking#speaker-kit`), `/api/newsletter` and `/api/newsletter/confirm` (double opt-in, see Newsletter), `/api/mentoring-sessions` (past mentoring bookings from the Cal.com v2 API, first name and last initial only and no booking notes, merged into the saved history in `content/mentoring-sessions.json` on `/mentoring` and `/mentoring/sessions`; needs `CAL_COM_API_KEY`. Cal.com's `status` filter only takes `upcoming`, `recurring`, `past`, `cancelled` or `unconfirmed`. `.github/workflows/mentoring-sessions-live.yml` runs `e2e/mentoring-sessions-live.spec.ts` against the live site daily, with `playwright.mentoring.config.ts`), `/api/social-upload`, `/api/stripe-webhook` (emails the cal.com booking link to prepaid mentoring package buyers through Resend; needs `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY` and `RESEND_FROM`, and its payment link IDs are listed in the route), `/api/contact` (the form on `/contact`, see Contact Form), `/api/invite` (event invites from the form on `/speaking#invite-form`: emails Frances the details with reply-to the organizer, sends the organizer an auto-reply of fixed text with at most their first name, honeypot plus a 3-second fill time and 3 invites per IP per 10 minutes; needs `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL`, `SLACK_WEBHOOK_URL` optional)
 - **Metadata routes**: `/robots.txt` (`app/robots.ts`), `/sitemap.xml` (`app/sitemap.ts`)
 - Old `/blog/...` URLs redirect to `/posts/...` in `next.config.ts`. Always link to `/posts/<slug>`.
 
@@ -77,6 +80,16 @@ Zero client-side content payload — works great even on 3G
 - Fallback `<img>` tag for unrecognized hosts
 - `components/mdx/mdx-components.tsx` has the `OPTIMIZED_HOSTS` set — must match `next.config.ts` remotePatterns
 
+### Card Images 🃏
+
+Cards should show a picture without much text. Pick the card picture in this order:
+1. **The featured image**, when it's a photo, an illustration or Frances's own design work (icons, logos, desktops) with little text. Nothing to set.
+2. **A picture from the post body** that is a photo or a graphic with little text (a device mockup, an app icon, a map, a Zoom gallery). Skip pictures that are mostly white or empty background (a product shot on white, a page with wide margins): cards crop to 16:9, so they read as blank. Set `cardImage:` to that image's exact URL from the body.
+3. **A brand logo cover**, when the post is about one product, tool or language (GitHub, TypeScript, WordPress, Asana): its logo on its brand color, from `npm run card:logo -- <slug>` (`scripts/make-card-logo.mjs`, Simple Icons slugs). Set `cardImage: "/images/card-logos/<slug>.jpg"`; on push the upload workflow moves it to Blob like any post image. Posts about the same product share one file, so first `grep -r "card-logos/<slug>-" content/posts` and reuse that Blob URL if it exists. Skip it when the brand is only the venue (a talk at a company), and for Slack, which most posts mention.
+4. **An emoji tile**, when the post has none of these (only flyers, title covers, third-party logos, UI or text screenshots). Set `cardEmoji: "🔔"`; cards show one Fluent 3D emoji on the brick blob over dotted linen (`components/ui/emoji-tile.tsx`).
+
+`cardImage` and `cardEmoji` only change cards; `featuredImage` still feeds the post page, share cards, the feed and cross-posts. `lib/post-checks.test.ts` fails when a post sets both, when `cardImage` isn't one of the post's own hosted images or a `card-logos/` cover, and when the featured image is a generated title cover (`/blog-covers/`) with neither set. Projects in `content/projects.json` with an `emoji` and no `logo` get a tile too, and homepage cards in `featured-projects.tsx` and `ai-work.tsx` take an `emoji` field. The emoji pictures live in `public/images/emoji/<code points>.webp` (MIT, github.com/microsoft/fluentui-emoji; people use the Medium tone file, and the frontmatter still writes 🏽). `lib/card-emoji.test.ts` fails when an emoji has no picture: download the 3D PNG from that repo, convert it to WebP and name it with `cardEmojiKey()`.
+
 ### Link Preview Cards 🔗
 
 A bare URL on its own line in a post renders as a preview card (`components/ui/link-preview.tsx`). The card data (title, description, image, site name) comes from `content/link-previews.json`, so builds never fetch the linked pages. After adding a post with new bare URLs, run `npm run links:refresh` and commit the JSON: it fetches only the `<head>` of pages not cached yet and skips non-HTML links. `lib/link-previews.test.ts` fails when a post links to a URL the cache is missing; an uncached URL renders as a plain link. `npm run links:refresh -- --all` refetches everything
@@ -91,6 +104,20 @@ Article posts end with a "Join the Conversation" section (`components/ui/post-di
 The section stays hidden until there is at least one reply or share, even when the buttons have somewhere to go. Once there is, a "💬 N replies" link next to the date at the top of the post jumps down to it (`#discussion`, `DiscussionJumpLink`). Commenters show by first name only (the first word of their Bluesky display name, or of their handle when they have none), linking to their Bluesky profile, with their Bluesky avatar. The API never returns full names. New posts get their Bluesky thread from the **Post to Bluesky** step in `crosspost.yml` (see Cross-posting setup). When sharing on Bluesky by hand, link the full `francescoronel.com/posts/<slug>` URL (not a shortener like lnkd.in) so the thread is found. `lib/discussion.ts` holds the parsing and moderation logic.
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
+
+### Slides 🎞️
+
+Talk decks live at `/talks/<slug>`, one file each in `content/talks/<slug>.mdx` (`lib/talks.ts`). The player (`components/ui/slide-viewer.tsx`) shows one 16:9 slide at a time: buttons, arrow keys, a tap or a swipe to move, F or the Present button for full screen, and `#slide-N` in the URL for any slide. Under it, "All slides" lists every slide's picture and text, so search engines, Pagefind and screen readers get the words.
+
+A deck holds two kinds of slides, which can mix:
+- **Imported slides** (Keynote, Google Slides, Speaker Deck, SlideShare, Scribd): export or download the deck as a PDF, then `npm run deck:import -- deck.pdf --slug <slug> --title "<title>" --date YYYY-MM-DD [--event "<event>"] [--post <post-slug>] [--original <url>]`. It writes one WebP per page to `public/images/talks/<slug>/` and the deck's `slides:` frontmatter with each page's text (`scripts/import-deck.mjs`, needs poppler). Add `notes:` to any slide by hand; running the import again keeps them. On a branch push, `upload-post-images.yml` moves the pictures to Vercel Blob like post images
+- **HTML slides**: MDX in the file's body, one slide per block separated by a line with only `---`. They come after the imported slides. A line starting `Notes:` ends a slide's MDX; the rest of the block is its speaker notes. They follow the site's light and dark mode. Lay them out with the components in `components/talks/slide-layouts.tsx` (`SlideCover`, `SlideSplit` for a photo beside text, `SlideSection`, `SlideStatement`, `SlideCards`, `OldNew`, `SlideQuote`, `Stat`), which size text to the slide. Props must be plain strings: the MDX renderer drops JS expressions, so write `columns="4"`, not `columns={4}` or a `{<>...</>}` prop. Set `cover:` in the frontmatter for a deck with no imported slides
+
+**Presenter view** (`/talks/<slug>/presenter`, noindex, `components/ui/presenter-view.tsx`): the Presenter button or P on the player opens it in a new window, with the current and next slide, the speaker notes (A−/A+ sizes, remembered), a talk timer that starts on the first move, and the time of day. Put the player window full screen on the projector and keep the presenter view on the laptop: arrow keys, Space or a clicker in either window move both, through a `BroadcastChannel` (`lib/slide-sync.ts`), so both must be in the same browser.
+
+A deck's `post:` links both ways: the deck page gets a "Read the write-up" button and the post gets "View the slides" under its excerpt. URLs and bare domains in slide text and notes show as links (`slideTextParts()` in `lib/talks.ts`); fix dead or renamed links in the text by hand after an import.
+
+`lib/talks.test.ts` fails when a deck names a post that doesn't exist or a picture that isn't there.
 
 ### Code Blocks 🧑🏽‍💻
 
@@ -134,14 +161,17 @@ Vercel Analytics (pageviews and custom events) and Speed Insights (Core Web Vita
 | `ui_change` | Selects, checkboxes, radios and text boxes outside a form (list filters), with `label`, `page` and the picked option or checked state; never typed text |
 | `search` | Search overlay, once per search (picked result or closed) |
 | `outbound_click`, `contact_click`, `file_download` | Any link on the site (`components/layout/analytics-events.tsx`) |
-| `newsletter_signup`, `contact_form_submit` | The forms, with `status` |
+| `newsletter_signup` | The newsletter form, with `status` (`success`, `already_sent` or `error`), `form` (which variant) and, when it didn't send, `reason` (`invalid`, `rate_limited`, `send_failed`, `not_configured`, `http_<status>` or `network`). Never the address |
+| `contact_form_submit` | The contact form, with `status` (`success`, `invalid`, `rate_limited` or `error`), `topic` and, when it didn't send, `reason` (the bad field names, `rate_limited`, the server's reason such as `send_failed`, `http_<status>` or `network`). Never names, emails or message text |
 | `invite_submit` | The event invite form on `/speaking`, with `status`, `ask_type`, `format`, `audience`, `travel` and `ref` (which "Invite me" link brought them) |
 | `page_not_found` | `app/not-found.tsx` |
 | `theme_change`, `filter_posts` | Theme toggle, category filter |
 | `post_read` | Scrolling 90% of the way through a blog post (`components/ui/track-post-read.tsx`, article layout only, so project pages at `/posts/<slug>` don't count) |
 | `easter_egg` | Every egg in Easter Eggs below, once each time it opens (not on repeat taps while it shows), with `name` and `trigger` (which button or key found it, e.g. `hero_flag`, `konami`, `now_chip`) |
 | `list_action` | Copy, Random and Share on a `<CardList>` in a post (`components/mdx/card-list.tsx`), with `action` |
+| `idea_surprise` | The "Surprise me" button on `/ideas` (`components/ui/ideas-board.tsx`), with the `idea` and `kind` it landed on |
 | `code_copy` | The Copy button on a code block in a post (`components/ui/copy-code-button.tsx`), with `language`, once per copy (not again while "Copied" shows) |
+| `photo_swipe` | A finished swipe in the post photo viewer (`components/ui/lightbox.tsx`), with `action` (`next`, `previous` or `close`). Taps on its buttons are already `ui_click` |
 
 **Every interaction is tracked by default.** The first three rows need no code: any `<button>` gets `ui_click` under its accessible name (set `data-track="..."` for a clearer label). A clickable element that isn't a button, link or form field needs `data-track` or `role="button"`, or the listener can't see it: `lib/analytics-coverage.test.ts` reads every component and fails CI when one is missing, and when this table and the event names in the code disagree. Components with something richer to say (a search term, a form's status) also call `trackEvent()` with their own event; add it to this table.
 
@@ -186,7 +216,7 @@ Rules for eggs, old and new:
 - `/llms.txt` — structured text for AI agents. The bio, offers and links are hand-written in `content/llms.md`; `app/llms.txt/route.ts` fills in a "Recent Writing" list of the newest posts at build time (`lib/llms-txt.ts`), so new posts show up without editing it. It also fills in "Book a Call (for AI agents)" from `lib/offers.ts`: steps that point agents at Cal.com's Markdown booking docs (`cal.com/francescoronel/<event>.md`, with a public no-key slots request) and send the person to the booking page to pay, since paid calls can't be finished through the API
 - `/llms-full.txt` — every essay in full; `/posts/<slug>.md` — any post as Markdown
 - `/for-llms` — LLM-readable page with full bio, experience, skills, posts
-- **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
+- **Share cards**: every post and `/speaking` get a generated 1200x630 JPEG from their `opengraph-image.tsx`, drawn by `components/og/share-card.tsx` (helpers in `lib/share-card.ts`). Post cards render on the first request and are cached after that, not at build time (drawing all of them took two thirds of the build). A post shows its featured image whole, over a blurred copy of itself; posts without one, or whose image is too small to scale up, and `/speaking` get a title card (title, headshot, brick accent). X falls back to og:image, so there is no `twitter-image`. Those pages pass `ogImage: false` to `buildMetadata()`. Other pages use `pageOgImage()` for a file in `public/images/og/`, which must be exactly 1200x630 (`lib/metadata.test.ts` checks), or a plain URL, which is declared without a size so LinkedIn and X don't crop it wrongly
 - `robots.ts` explicitly allows GPTBot, ChatGPT-User, Claude-Web, PerplexityBot, anthropic-ai
 
 ## Key Files 📁
@@ -197,7 +227,7 @@ Rules for eggs, old and new:
 | `lib/metadata.ts` | Site config, `buildMetadata()` helper |
 | `lib/sanitize-mdx.ts` | Escapes `<` in MDX content |
 | `lib/link-previews.ts` | Link preview cache lookup, bare-URL detection and the `<head>`-only fetcher behind `npm run links:refresh` |
-| `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts) |
+| `components/mdx/mdx-components.tsx` | Custom MDX components (images, links, callouts). Put desktop and phone screenshots of a page in `<DeviceShots>` so they sit side by side |
 | `components/ui/pagefind-search.tsx` | Pagefind search component (lazy-loaded) |
 | `next.config.ts` | Image remote patterns, redirects |
 | `design-tokens/tokens.json` | Source of truth for colors (light and `.dark` graphite), fonts, spacing and radii. `npm run tokens` writes them into `app/globals.css` |
@@ -220,12 +250,13 @@ Rules for eggs, old and new:
 | `lib/` | Content loading, metadata, types, helpers (no React) |
 | `content/posts/` | Blog posts (MDX). Written content, © Frances: don't rewrite posts unless asked |
 | `content/*.json` | Structured data (experience, orgs, testimonials, ...) |
+| `content/talks/` | Slide decks shown at `/talks/<slug>` (see Slides) |
 | `content/llms.md` | Hand-written part of `/llms.txt` (bio, flagship posts, offers, links); keep the `<!-- recent-writing -->` marker |
 | `design-tokens/` | `tokens.json`, the design token source of truth (see Design Tokens) |
 | `public/` | Static assets and fonts |
 | `e2e/` | Playwright specs |
 | `.storybook/` | Storybook config; stories sit next to their components |
-| `scripts/` | Scripts that CI, `package.json` or a scheduled job runs (`build-search-index.mjs`, `crosspost-*.js`, `notify-slack.js`, `check-broken-links.js`, `suggest-page-updates.js`, `sync-claude-config.mjs`), maintenance tools you run by hand (`sync-calendly.mjs`, `sync-github-projects.js`, `audit-orgs.js`, `validate-orgs.js`, `generate-project-mdx.js`) and `dedup-redirects.json`, which `next.config.ts` imports |
+| `scripts/` | Scripts that CI, `package.json` or a scheduled job runs (`build-search-index.mjs`, `crosspost-*.js`, `fresh-posts.js`, `bluesky-backlog.js`, `notify-slack.js`, `check-broken-links.js`, `suggest-page-updates.js`, `sync-claude-config.mjs`), maintenance tools you run by hand (`sync-calendly.mjs`, `sync-github-projects.js`, `audit-orgs.js`, `validate-orgs.js`, `generate-project-mdx.js`, `make-card-logo.mjs`) and `dedup-redirects.json`, which `next.config.ts` imports |
 | `scripts/migrations/` | One-off scripts from the Webflow/WordPress/Hugo move and the blob store migration. Kept for reference; don't run them, they rewrite content and blob storage |
 | `content/claude-config/` | Generated by `scripts/sync-claude-config.mjs` from Frances's local Claude Code setup for the `/uses` page. Not instructions for this repo; don't edit by hand |
 | `.claude/skills/` | Project skills, invoked as `/name` (see Custom Slash Commands) |
@@ -239,6 +270,14 @@ Rules for eggs, old and new:
 - Don't add em dashes to site copy (see `content/claude-config/memory/feedback_em_dash.md`).
 - Write the PR body with the headings in `.github/PULL_REQUEST_TEMPLATE.md` (agents opening PRs through the API don't get it filled in for them). Keep any attribution lines your instructions put first. Say what the diff can't: why, what visitors notice, what to look at. Don't list changed files or restate the code, and don't tick off checks CI already runs.
 - Every PR has before and after screenshots, including CI, test and docs PRs (show the output or rendered doc that changed).
+
+### Merging a PR 🔀
+
+The ruleset on `main` requires the branch to be up to date and the required checks to pass, but admins can bypass it, and agents merge with Frances's admin rights. A PR whose checks ran against an older `main` can then merge and turn `main` red when a rule added in the meantime fails on its files (PR #469 merged after #474 added the card-image post check). So agents never merge on a green check alone:
+- Run `npm run pr:ready -- <number>` (`scripts/pr-merge-check.js`) right before merging. It fails when the branch is behind `main`, or when any check the ruleset requires hasn't passed on the PR's latest commit
+- Behind? Merge `main` in (`gh api -X PUT repos/FrancesCoronel/francescoronel.com/pulls/<number>/update-branch`, or merge it locally and push), wait for the checks, run it again. Never merge with `--admin` or another bypass to skip it
+- A clean git merge can still break a post: two PRs that each add the same frontmatter key leave it twice, which fails the YAML parse. After merging `main` in by hand, read the frontmatter of any post both sides touched
+- Merge with the head SHA you checked (`gh api -X PUT .../pulls/<number>/merge -f merge_method=squash -f sha=<head sha>`), so a push in between makes the merge fail instead of slipping through
 
 ### Screenshots in PRs 🖼️
 
@@ -266,6 +305,9 @@ npm run start            # serve production build
 npm run lint             # eslint
 npm run typecheck        # tsc --noEmit
 npm run lint:md          # markdownlint on content/posts
+npm run deck:import      # turn a slide deck PDF into /talks/<slug> (see Slides)
+npm run card:logo -- <s> # brand logo card cover in public/images/card-logos/ (see Card Images)
+npm run pr:ready -- <n>  # is PR <n> up to date with main and green on its required checks? (see Merging a PR)
 npm run links:refresh    # cache preview cards for new bare URLs in posts (content/link-previews.json)
 npm run tokens           # regenerate the token variables in app/globals.css from design-tokens/tokens.json
 npm run docs:check       # README, AGENTS.md and CONTRIBUTING.md still match package.json and the file tree
@@ -296,7 +338,8 @@ npm run chromatic        # upload to Chromatic for visual regression
 3. **Commit** with `/commit`
 4. **Deploy** with `/deploy` (pushes to main → Vercel auto-deploys)
 5. **Cross-post** automatically fires via `.github/workflows/crosspost.yml` on push to main for newly added `content/posts/*.mdx` files → dev.to, a Bluesky post, and Buffer drafts for LinkedIn and Substack
-   - A Slack reminder lists the manual steps: review the Buffer drafts, republish flagship essays as a LinkedIn Newsletter issue, share on Reddit by hand
+   - A one-line Slack note links the new post
+   - Only posts dated in the last 14 days count as new (`scripts/fresh-posts.js`). Older posts imported into the archive skip dev.to, Buffer, Slack and the newsletter draft, and wait in a Bluesky queue instead: `.github/workflows/bluesky-backlog.yml` posts one a day (`scripts/bluesky-backlog.js`, posts added from its `BACKLOG_START` on, skipping any her Bluesky feed already links). Run a workflow by hand to share an older post anywhere else
 
 ### Cross-posting setup
 
@@ -318,9 +361,17 @@ Each platform is skipped when its secret isn't set, and one failing doesn't bloc
 - Attaches the post's `featuredImage` (as a full URL, title as alt text) when it has one; Substack posts go out as Notes, kept to 500 characters
 - Preview without posting (also prints the image URL): `node scripts/crosspost-social.js content/posts/<slug>.mdx --dry-run`
 
-**Slack reminder**
+**Slack note**
 - Secret: `SLACK_WEBHOOK_URL` (a Slack incoming webhook to the channel or DM you want)
-- Script: `scripts/notify-slack.js` — posts the new post's link and the manual sharing checklist
+- Script: `scripts/notify-slack.js` — posts one line with the new post's title and link
+
+### Contact Form
+
+`/contact` posts to `/api/contact` (`app/api/contact/route.ts`), which emails Frances through Resend with reply-to the sender. It reuses `RESEND_API_KEY`, `RESEND_FROM` and `INVITE_TO_EMAIL` from the invite form, and sends no auto-reply. Topics, validation and the pitch check live in `lib/contact.ts`, shared by the form and the route; the email is `lib/emails/contact.ts`.
+- **Topics**: a required "What's this about?" radio group. Speaking points at the invite form and coaching at `/mentoring`, and both still send. "Cofounder, project or referral" and "Guest post, link or sponsorship" show a note and turn Send off, and the route refuses them too (422). The note sits in an `aria-live` region so screen readers hear it when the topic changes
+- **Spam traps**: a hidden `website` honeypot, a 3-second fill time (the form waits out the rest before sending, so a fast typist is never dropped) and 3 sent messages per IP per 10 minutes (invalid messages and bot hits don't count). Bots get a normal success. Each hit logs one `contact_form_blocked` line with only its `reason` (`honeypot`, `too_fast`, `rate_limited`), so Vercel's logs can count them
+- **Likely pitches** (`isLikelyPitch()`: guest post or contribution, sponsored, link insert, link exchange, dofollow, or "article" within a few words of contribute, publish, feature, idea or suggestion) are never dropped. Their subject starts with `[Likely pitch]` for a Gmail filter. "Article" on its own doesn't flag a message
+- Email format is checked in the browser and on the server, since the form uses `noValidate`. Resend failures and missing env vars go to Sentry
 
 ### Newsletter
 
@@ -328,12 +379,14 @@ Resend is wired up with double opt-in. Signing up on the site (`POST /api/newsle
 - Opening the link must stay side-effect free: mail providers' link scanners prefetch every URL in an email, so a link that subscribed on open would sign people up without them clicking. `GET /api/newsletter/confirm` (in links sent before this change) only redirects to the page with the same token
 - The link carries a stateless signed token (`lib/newsletter-token.ts`: the email and a 7-day expiry, HMAC-SHA256). The key is `NEWSLETTER_CONFIRM_SECRET` when set, otherwise derived from `RESEND_API_KEY`, so no extra env var is required. Changing either one voids links already sent
 - The link uses the signup request's own origin, so preview deployments confirm against themselves
-- Requires `RESEND_API_KEY` and `RESEND_FROM` (signup returns 500 "Newsletter not configured" without them); `RESEND_SEGMENT_ID` and `NEWSLETTER_CONFIRM_SECRET` are optional
+- **Spam traps on signup**: a hidden `website` honeypot, a 2-second fill time from when the form loads (a missing one counts as too fast), 3 signups per IP per minute, and one confirmation email per address per 10 minutes (a failed send frees the address for a retry). Bots get a normal success; a repeat address is told to check spam. Each hit logs one `newsletter_signup_blocked` line with only its `reason` (`honeypot`, `too_fast`, `rate_limited`, `repeat_address`). The limits are kept in memory per server instance, so they are best-effort; a Vercel Firewall rule is the firm limit
+- Visitors see a generic error when Resend fails; Resend's message, and missing env vars, go to Sentry (Resend 5xx and network failures as errors, its 4xx as warnings, so visitors can't trip the error alerts)
+- Requires `RESEND_API_KEY` and `RESEND_FROM` (signup returns 500 without them); `RESEND_SEGMENT_ID` and `NEWSLETTER_CONFIRM_SECRET` are optional
 
 When a new post lands on main, `.github/workflows/newsletter-broadcast.yml` runs `scripts/newsletter-broadcast.js`, waits for the post to go live, and creates a **draft** broadcast in Resend (title, excerpt, featured image, link) — review and send it from the [Resend dashboard](https://resend.com/broadcasts)
 - Requires secrets: `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `RESEND_FROM` (a sender on a verified domain)
 
-`.github/workflows/newsletter-e2e.yml` checks the whole signup path every Monday: `e2e/newsletter-live.spec.ts` subscribes on the live site with a `delivered+e2e-<timestamp>@resend.dev` address, finds the confirmation email through the Resend API (`GET /emails`, then `GET /emails/{id}` for its HTML), checks no contact exists yet, opens the confirm link, checks the confirm page and that there's still no contact, presses "Yes, subscribe me" and checks the confirmed page, then polls until the contact is in the `RESEND_SEGMENT_ID` segment, and deletes it. The confirm route skips the Slack ping for `@resend.dev` addresses. `RESEND_API_KEY` there needs full access (it reads sent emails and contacts)
+`.github/workflows/newsletter-e2e.yml` checks the whole signup path every Monday: `e2e/newsletter-live.spec.ts` subscribes on the live site (waiting out the fill time) with a `delivered+e2e-<timestamp>@resend.dev` address, finds the confirmation email through the Resend API (`GET /emails`, then `GET /emails/{id}` for its HTML), checks no contact exists yet, opens the confirm link, checks the confirm page and that there's still no contact, presses "Yes, subscribe me" and checks the confirmed page, then polls until the contact is in the `RESEND_SEGMENT_ID` segment, and deletes it. The confirm route skips the Slack ping for `@resend.dev` addresses. `RESEND_API_KEY` there needs full access (it reads sent emails and contacts)
 - Run it by hand: Actions → **Newsletter signup (live)** → Run workflow (optionally with another site URL)
 - Locally: `NEWSLETTER_E2E_URL=https://www.francescoronel.com RESEND_API_KEY=... RESEND_SEGMENT_ID=... npx playwright test --config playwright.newsletter.config.ts`. Without `NEWSLETTER_E2E_URL` and `RESEND_API_KEY` it skips, and `npm run test:e2e` never runs it
 
@@ -440,7 +493,7 @@ Always use **medium-brown skin tone** (🏽, modifier U+1F3FD) for ANY emoji tha
 - Links: `text-horchata-600 hover:text-horchata-800` styling
 - Nav has active page detection via `usePathname()`
 - Testimonial cards truncate to 280 chars with "Read more" expand/collapse
-- Blog uses Pagefind for full-text search + client-side category filtering + pagination (18 per page)
+- Blog uses Pagefind for full-text search + client-side category filtering + pagination (18 per page). On `/posts` a sticky year row (`components/ui/year-scrubber.tsx`) jumps to the page and card where a year starts
 
 ## Section Header Format 🏷️
 

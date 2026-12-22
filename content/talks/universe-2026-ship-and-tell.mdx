@@ -1,0 +1,288 @@
+---
+title: "How a Shared AI Config Became Slack's Internal Tool Platform"
+date: "2026-10-28"
+event: "GitHub Universe 2026"
+location: "San Francisco"
+excerpt: "My first GitHub Universe talk, a 15 minute Ship & Tell on how a personal Claude Code config shared in a public channel grew into Slack's DevXP AI catalog."
+post: "github-universe-2026-ship-and-tell"
+video: "https://youtu.be/3Qyd9cIuULA"
+slides:
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/01-ZfebCcNcc2b0r1QFhL1hTjxW66Yc9G.webp"
+    text: |-
+      How a shared AI config became Slack's internal tool platform
+      Frances Coronel
+      Senior Software Engineer, Slack
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/02-etbdSKhsBkn8hiG1vWh6mU8F15F4Ej.webp"
+    text: |-
+      YOUR CLAUDE FOLDER 📁
+      You probably recognize this.
+      A typical Claude Code
+      setup, on one laptop.
+      It gets messy fast.
+      ~/.claude/├── CLAUDE.md instructions for every session ├── settings.json permissions, hooks, model ├── mcp.json MCP servers ├── skills/reusable workflows ├── agents/subagents ├── commands/slash commands ├── hooks/scripts that fire on every tool call ├── output-styles/how it talks back ├── plugins/from marketplaces ├── projects/*/memory/ what it remembers about you └── ...and a pile of caches
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/03-IlMqLBJwX8wYp8ihpTpAE3OUZMKCkl.webp"
+    text: |-
+      JULY 2021
+      GitHub Copilot technical preview.
+      Where I started: AI autocomplete.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/04-NmRe0ldWoaCrerOPmpobLgah6hZKQS.webp"
+    text: |-
+      2022 TO 2025 🔁
+      Cursor and ChatGPT.
+      For open source projects and at
+      work.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/05-DrhSYWRcnDkC8DuyA8WtzwgJ5lOGJa.webp"
+    text: |-
+      NOVEMBER 2025 🍳
+      Opus 4.5 came out.
+      And I started learning how to cook
+      with Claude Code.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/06-0Glq98fcdqaVf48E47Aa85Jx2ljQrW.webp"
+    text: |-
+      JANUARY 2026 🗂
+      My Claude Code config was a mess.
+      So I moved it into a git repo. I just
+      wanted it easier to share.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/07-mFDivqerfIFYC6VpFdyL0gPdoNxESH.webp"
+    text: |-
+      “Here’s what I use: [link]”
+      Posted in a public channel. No pitch.
+      No rollout plan. Just a link.
+      10 engineers forked it almost right away!
+      One setup can inspire a lot of people.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/08-yzByYzu2w8VoY70SqEbiL0h2guzp4C.webp"
+    text: |-
+      MARCH 13, 2026 🚀
+      DevXP AI Catalog: Frontdoor to AI tooling & usage at Slack
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/09-EmTznpfCFmtYq7cVRK4Ka5cpqFaoxD.webp"
+    text: |-
+      BY OCTOBER 📈
+      9 months later, it’s a full end to end platform!
+      310
+      agentic tools available
+      113
+      people contributing plugins
+      4M
+      MCP tool calls tracked
+      over last 4 months
+      Catalog registry and plugins repo, Oct 2026
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/10-sNZW2Hcs5Pg1OmFTNb1WF9CSF02FON.webp"
+    text: |-
+      QUICK INTRO
+      Hi, I’m Frances.
+      Boomeranged to Slack
+      rejoined in September 2023
+      Messaging → DevXP AI
+      product engineer until March 2026
+      Proposed our octopus mascot
+      then gave it some Halloween costumes
+      Dressed up Buddy too
+      our AI code reviewer, also bedazzled with Halloween costumes
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/11-eCzCPV10fklFHmOMIDZ6J6H805x2gt.webp"
+    text: |-
+      Hands up if
+      01
+      You’ve seen a teammate’s AI setup and thought: I want that.
+      02
+      You know where to find it.
+      03
+      You could install it right now.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/12-poiwsXoiTUx2dtRA2lKG5RXChcg7Wz.webp"
+    text: |-
+      It’s easy for knowledge to live in silos.
+      what I know
+      everyone else
+      everyone else
+      everyone else
+      a teammate
+      everyone else
+      everyone else
+      What exists?
+      a teammate
+      everyone else
+      everyone else
+      How do I get it?
+      a teammate
+      everyone else
+      everyone else
+      Who owns it?
+      everyone else
+      everyone else
+      everyone else
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/13-4xYR04hGtGp4Z8qnnEZFP3dfZZbYUe.webp"
+    text: |-
+      Every setup is built for one person’s work.
+      A catalog helps everyone find what fits theirs.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/14-KhZmzazedZj1LVkebnchABQhECYVHX.webp"
+    text: |-
+      DEMO 🔎
+      How do I get started as a new hire?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/15-ak5E5PiPLbWlNt6ZERdbBvB2UYGgQW.webp"
+    text: |-
+      DEMO 🔎
+      Where can I learn about a specific MCP server?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/16-9Wj1Aed9vvOY1MvhT3Wu4Rg5Rppca8.webp"
+    text: |-
+      DEMO 🔎
+      Who are the top users of each MCP server?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/17-bZA5BwcjG0piQi8CCWP2zCXWFExL4j.webp"
+    text: |-
+      DEMO 🔎
+      Which plugins/skills/MCP tools are the most popular?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/18-TOSJf90wu0FX7DQ45pcmV2GWavpEfs.webp"
+    text: |-
+      DEMO 🔎
+      What does usage look like across the company?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/19-iBmVLah7fUnrntwFeEYKGe9aUOmvVu.webp"
+    text: |-
+      DEMO 🔎
+      What does usage look like by team/role/level/etc?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/20-CU3tA9Ciz0vShArgxqSVpmGAlcCYzp.webp"
+    text: |-
+      DEMO 🔎
+      What does my own usage look like?
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/21-TvBvAwfXxZY7hE03pQ2CJtktYfZqAS.webp"
+    text: |-
+      UNDER THE HOOD 🔧
+      Each piece by itself is straightforward. But together, it's a platform.
+      Sources
+      Daily sync
+      The catalog
+      Our one rule: prefer a live source over a hand-maintained list.
+      Every agent
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/22-W95kzk1QMquqDQFSOJlo36gkJ8HDfW.webp"
+    text: |-
+      SOURCES OF TRUTH 🧭
+      Teams own their own entries.
+      Ownership Directory
+      our internal service catalog: MCP servers, agents
+      Plugins repo
+      Code repos
+      Auth
+      Claude Code plugins
+      skills, from Slack's main codebase and others
+      access control: who can use which MCP
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/23-Jjf4ttJCHJ6nbeeQhjcGHOajn0pYPe.webp"
+    text: |-
+      CATALOG GROWTH 🧩
+      60
+      MCP servers, built by 33 different teams.
+      All in one place, easy for agents to parse.
+      CATALOG ENTRIES, MONTH END
+      185
+      219
+      253
+      271
+      305
+      302
+      310
+      Aug
+      Sep
+      Oct
+      85
+      Mar
+      Apr
+      May
+      Jun
+      MCP servers, plugins, skills, agents. Catalog registry git history, Mar 31 to Oct 25 2026
+      Jul
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/24-wUeisV14asxoh4g1c4niD0Ja6AgfAD.webp"
+    text: |-
+      SYNC, EVERY MONDAY 🔄
+      It updates itself.
+      GitHub Actions
+      Sync PR
+      PR approver
+      Registry JSON
+      sync-all.yml runs every weekday
+      the Action opens it
+      a service account, approves after CI + AI review
+      checked into the repo as the fallback
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/25-pWfhDjPSZLEcXzptC4bkzp6ga5FcEX.webp"
+    text: |-
+      INTERMINGLING IN GITHUB 🛠
+      2 agents and 1 bot walk into a bar PR
+      Coding agent
+      creates and previews work
+      Review agent
+      our AI code reviewer
+      Service account
+      after CI and AI review pass and team bar clears
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/26-jRdYBO9JJo0ib77DG3UB51zNG4I5wr.webp"
+    text: |-
+      CLIENTS 🤖
+      Every agent reads from it.
+      Browser
+      the catalog site
+      Claude Code, Codex, Cursor
+      over MCP
+      Slackbot
+      Speck
+      Slack's built-in assistant
+      our coding agent, right in Slack
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/27-CCYa56kLj1qmN4Ukb30jvSfuumCugy.webp"
+    text: |-
+      SLACKBOT FOR THE WIN 🔌
+      Ask it without leaving Slack.
+      22
+      catalog tools Slackbot can call:
+      search, recommend for a task, install
+      steps, and your own usage
+      Ask in a DM. No tab switching.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/28-yJ0aKsU9URCsyv1XMXhBpjdHMvLf68.webp"
+    text: |-
+      MULTIPLAYER 👥
+      Speck answers in the channel, so everyone learns.
+      Speck, our internal coding agent,
+      calls the same catalog MCP: the right
+      server, the install command, and
+      where to get help.
+      The whole channel sees the answer. All that context is fed back into Speck.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/29-9ox1OT0EMYgGJ9kYoAAzXeeZB2POC0.webp"
+    text: |-
+      THE CULTURE PART WAS THE HARD PART 💜
+      What that framework grew.
+      6 → 60
+      1,005
+      people in a weekly AI huddle I ran for 9 months, before I was on the AI team
+      members in our public Claude Code channel Ask there, not in a DM
+      352
+      90%
+      people at in-person Tidepool Day, a day for showing what you build with AI in collaboration with Anthropic
+      actively share AI prompts and tips up 29 points since last survey
+      Huddle Jun 2025 to Mar 2026
+      · channel members per Slack, Oct 2026
+      · Tidepool Day Jul 22 2026
+      · employee survey May 2026
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/30-2RsjI9DnhMJ3EYFLbApVQpdsnAxSr2.webp"
+    text: |-
+      TRY THIS AT YOUR COMPANY ✅
+      Five recommendations
+      1
+      Publish what you have today.
+      2
+      Post it in a public channel.
+      3
+      Build one front door for every tool.
+      4
+      Measure it like a product.
+      5
+      Add in moments of delight.
+      Today, as it is. Don’t clean it up first.
+      Not a DM, MPDM or private channel. Say what it does for you.
+      Consolidation is incredibly powerful.
+      Data driven decision making, tight feedback loop, shared ownership model.
+      Tooling changes all the time. Have fun on this rollercoaster ride we’re all on.
+      Build in the open.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/31-xheUYWM0zcFzyPzIisRkRQEpsk9WC8.webp"
+    text: |-
+      LET’S KEEP TALKING 💬
+      Connect with me on LinkedIn or GitHub.
+      linkedin.com/in/francescoronel
+      github.com/FrancesCoronel
+      Building something like this? Tell me what got your team excited.
+  - image: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/universe-2026-ship-and-tell/32-KVwSkIvu832KGu3fsDp6yKBaxvNyVf.webp"
+    text: |-
+      How was this session?
+      We do actually read these. It's how Universe gets better every year. Scan to review.
+---

@@ -122,6 +122,20 @@ describe("mdxComponents.a", () => {
     }
   });
 
+  it("embeds naked Spotify episode and show links as the Spotify player", () => {
+    const cases: [string, string, string][] = [
+      ["episode", "6X7q1lqZ1jysvNVknSG8fe", "152"],
+      ["show", "7l8cX4bI4aLvWqIr4lqzXh", "352"],
+    ];
+    for (const [kind, id, height] of cases) {
+      const href = `https://open.spotify.com/${kind}/${id}`;
+      const out = html(<A href={href}>{href}</A>);
+      expect(out).toContain(`src="https://open.spotify.com/embed/${kind}/${id}"`);
+      expect(out).toContain(`title="Spotify ${kind} player"`);
+      expect(out).toContain(`height="${height}"`);
+    }
+  });
+
   it("wraps other naked links in a cached link preview, never fetching", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
@@ -233,6 +247,41 @@ describe("other MDX components", () => {
       "border-success",
     );
     expect(html(<Callout>note</Callout>)).toContain(">note</div>");
+  });
+
+  it("puts DeviceShots side by side in a labelled group", () => {
+    const DeviceShots = c.DeviceShots;
+    const out = html(
+      <DeviceShots label="Pricing page">
+        <p>desktop</p>
+        <p>phone</p>
+      </DeviceShots>,
+    );
+    expect(out).toContain('role="group"');
+    expect(out).toContain('aria-label="Pricing page"');
+    expect(out).toContain("grid-cols-[13fr_6fr]");
+    expect(out).toContain("<p>desktop</p><p>phone</p>");
+    // Same as Gallery: the full-size image in the zoom dialog stays uncropped
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
+  });
+
+  it("lays a Gallery out as a labelled two-column grid", () => {
+    const Gallery = c.Gallery;
+    const out = html(
+      <Gallery label="Job board pages">
+        <p>one</p>
+        <p>two</p>
+      </Gallery>,
+    );
+    expect(out).toContain('role="group"');
+    expect(out).toContain('aria-label="Job board pages"');
+    expect(out).toContain("sm:grid-cols-2");
+    expect(out).toContain("<p>one</p><p>two</p>");
+    // Tile crops apply only to the image inside the tile (.group), not to the
+    // full-size image in the zoom dialog, which sits beside the tile.
+    expect(out).toContain("[&amp;_.group_img]:object-cover");
+    expect(out).not.toMatch(/\[&amp;_img\]/);
   });
 
   it("renders styled headings h1-h4 and forwards props", () => {
