@@ -35,6 +35,7 @@ export function EscapeRoomCard({
             fill
             sizes="(min-width: 80rem) 280px, (min-width: 40rem) 45vw, 112px"
             className="object-cover"
+            style={room.photo.position ? { objectPosition: room.photo.position } : undefined}
           />
         ) : (
           <span aria-hidden="true" className={styles.emoji}>

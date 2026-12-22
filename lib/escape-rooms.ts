@@ -13,7 +13,12 @@ export interface EscapeRoom {
   emoji: string;
   note?: string;
   /** A team photo under /images/escape-rooms/, shown in place of the emoji. Alt text never names anyone but Frances */
-  photo?: { src: string; alt: string };
+  photo?: {
+    src: string;
+    alt: string;
+    /** CSS object-position for the square crop, to keep Frances in frame, e.g. "left" or "30% 50%" */
+    position?: string;
+  };
   /** Not an escape room (a game show, say): shown with a Bonus stamp, left out of the stats */
   bonus?: boolean;
 }
