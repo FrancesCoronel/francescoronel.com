@@ -15,10 +15,17 @@
  * Waits for the first page to go live, since the push lands before Vercel deploys.
  */
 
+const fs = require("fs");
 const path = require("path");
 const { SITE_URL } = require("./site-url");
 
-const KEY = "95e7d8bfd84f2f686e0ad5ca8354eb95";
+// The key is the name of the one hex .txt file in public/ (read from there, so it
+// isn't written out twice and secret scanners don't mistake it for an API key)
+const KEY_FILE = fs
+  .readdirSync(path.join(__dirname, "..", "public"))
+  .find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+if (!KEY_FILE) throw new Error("IndexNow key file missing from public/");
+const KEY = KEY_FILE.replace(/\.txt$/, "");
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const LIVE_TIMEOUT_MS = 10 * 60 * 1000;
 const LIVE_POLL_MS = 20 * 1000;
