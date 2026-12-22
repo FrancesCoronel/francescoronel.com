@@ -302,9 +302,10 @@ describe("every post", () => {
     ).toEqual([]);
   });
 
-  it("picks a card picture without text: a photo from the post (cardImage) or an emoji tile (cardEmoji)", () => {
+  it("picks a card picture without text: a photo from the post, a brand logo cover (cardImage) or an emoji tile (cardEmoji)", () => {
     // Cards show the featured image unless the post sets one of these (see Card Images in
-    // AGENTS.md). A generated title cover is all text, so it always needs one.
+    // AGENTS.md). A generated title cover is all text, so it always needs one. Logo covers
+    // in card-logos/ are shared by every post about that product, so they needn't be in the body.
     const hosted = (src: string) => src.startsWith("/images/") || /^https:\/\/[\w.]+\.public\.blob\.vercel-storage\.com\//.test(src);
     expect(
       failures(posts, ({ data, prose }) => {
@@ -316,7 +317,7 @@ describe("every post", () => {
           problems.push("featuredImage is a generated title cover; add cardImage (a photo from the post) or cardEmoji");
         if (cardImage) {
           if (!hosted(cardImage)) problems.push("cardImage must be on Vercel Blob or under /images/");
-          else if (!prose.includes(cardImage) && cardImage !== featured)
+          else if (!prose.includes(cardImage) && cardImage !== featured && !/\/card-logos\//.test(cardImage))
             problems.push("cardImage should be one of the post's own images");
         }
         return problems;
