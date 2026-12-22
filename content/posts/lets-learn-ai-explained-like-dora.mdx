@@ -1,0 +1,166 @@
+---
+title: "Let's Learn AI: LLMs, Agents and RAG, Explained Like Dora"
+slug: "lets-learn-ai-explained-like-dora"
+date: "2025-05-07"
+updated: "2026-12-22"
+excerpt: "In May 2025 I explained LLMs, AI agents and RAG to my coworkers as Frances la Exploradora. Grab your backpack, here's the trip."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog-covers/lets-learn-ai-dora-xqljYVabBsPj3sEpnQ7tTVsgp5b4rD.jpg"
+cardEmoji: "🎒"
+categories: ["blog", "speaking"]
+tags: ["ai"]
+organizations: ["slack"]
+skills: []
+crosspost: false
+---
+
+In May 2025 I gave a 10-minute lightning talk called **Let's Learn AI**. AI was moving so fast that a lot of smart people around me felt like they had missed the first day of class. So I did what any 90s kid would do and turned it into an episode of Dora the Explorer.
+
+I was Frances la Exploradora, and our map had three stops:
+
+1. The Land of LLMs
+2. The Archipelago of AI Agents
+3. The River of RAG
+
+Grab your backpack. ¡Vámonos! 🎒
+
+The [full slide deck](/talks/lets-learn-ai-dora) is on the site too.
+
+## Stop 1: The Land of LLMs 🗺️
+
+![Title slide: The Land of LLMs, over a sunset of orange and purple hills](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/03-GWNnbSZ3pkElmFCVgxmLWhG60TxA3Y.webp)
+
+Can you say **Large Language Model**? 🗣️
+
+LLMs are the brainy robots behind tools like ChatGPT, Claude and Gemini. They can talk, summarize, write and help us get work done faster.
+
+### Pre-trained models are like a trained puppy 🐶
+
+![Slide: Pre-Trained Models, a cartoon corgi beside the trained-dog analogy](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/05-qvc86s9aYWlikxn3LcJy7LdVX33Q52.webp)
+
+A pre-trained model is like adopting a dog that already knows sit, stay and fetch. You don't have to teach it everything from scratch. It has already learned from a huge pile of books, articles and websites, so when you give it a prompt it knows how to respond right away.
+
+### Fine-tuned models are a puppy with a job
+
+Now say your dog grows up and wants to be a police dog, a therapy dog or an Instagram influencer. It needs extra training for that one job. That's fine-tuning: you take a pre-trained model and customize it for a specific task or dataset.
+
+- **Before fine-tuning:** "Please check your settings."
+- **After fine-tuning:** "Go to Setup, then Sandbox, then Refresh Sandbox. Make sure production is stable before you refresh."
+
+Same dog, much better fetch. On my team, that meant teaching a model how to read and create the things people make in Slack, like lists, channels and canvases.
+
+### What about my data? 🔒
+
+![Slide: Slack AI, built for trust and secure by design, with a diagram from prompt to retrieval to generation](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/07-amDmJt4QcmTBKZVwb40FW8h2SsB3MS.webp)
+
+This was the question everyone asked, so I used Slack AI as the example of what to look for in any AI tool:
+
+- **What data can it see?** Only what it needs to answer your prompt, and only what you already have access to. It isn't listening in the background.
+- **How is data used?** Your data isn't used to train the model. Good results come from carefully written prompts plus retrieval (more on that at the river).
+- **Where does data go?** It stays inside the product instead of being sent to outside model providers.
+
+If a tool can't answer those three questions clearly, that's your sign to keep exploring.
+
+## Stop 2: The Archipelago of AI Agents 🏝️
+
+![Title slide: The Archipelago of AI Agents, green islands in a blue sea](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/08-8ifdj8t3AOdWcTyfceN7Ef9kXYcaGO.webp)
+
+Picture a chain of islands, each one smart at a specific task. Those are agents.
+
+The simplest definition I've found: **given goal X, figure out the steps to get there, then do them.** An AI agent can:
+
+1. Observe its environment
+2. Make decisions
+3. Take actions with the tools it has
+
+A Roomba is technically an agent. 🤖 At work, I pitched ones like these: every Friday, post an AI summary of the week's feedback channel to a canvas. Or watch a to-do channel, talk with whoever filed the request, then close old tickets, open new ones and assign them to whoever knows that area.
+
+### Automation vs agents
+
+![Slide comparing automation, AI automation and AI agents, with an example of each](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/09-8hLoJL4Zdn4T34O9gDsdm9cV5w0HLX.webp)
+
+Automation follows the steps you wrote down. An agent gets the goal and chooses the steps. That's the jump that makes agents exciting, and also why they need guardrails.
+
+### Why everyone was talking about agents
+
+In early 2025, tech CEOs were calling it **the year of AI agents** and putting the market in the trillions. Can you say "late-stage capitalism"? 😅
+
+The pitch was a digital workforce: agents that take on real tasks across sales, service, marketing and commerce, right where people already work, like asking a question about a customer account in Slack and getting an answer back. Big companies and startups alike were racing to build agent platforms on top of their customers' data.
+
+I was excited and a little uneasy at the same time. If agents work well, a lot of jobs change. That's worth saying out loud.
+
+## Stop 3: The River of RAG 🌊
+
+![Title slide: The River of RAG, a river winding through green valleys](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/14-emf9R1qACIL63KZ6eCVAbpjgubRek0.webp)
+
+Uh-oh. The River of RAG is tricky to cross!
+
+**RAG means Retrieval-Augmented Generation.** Before answering, the AI looks up real, relevant information from sources you trust. It's a cheat sheet that keeps the answer grounded in facts, not vibes.
+
+Say a customer asks, "Why was I charged extra this month?"
+
+- The **LLM** understands the question is about billing.
+- The **retrieval** step pulls that customer's billing history and the related policy.
+- The answer is built from those facts instead of a guess.
+
+Now imagine Dora answering a question about your team's project. Without her backpack she's guessing. With RAG, her backpack is full of:
+
+- Channel history 🧵
+- Project docs 📄
+- Lists and tasks ✅
+
+That's how an agent becomes useful **and** trustworthy: give it the context it needs.
+
+### RAG in the wild
+
+The Slack AI features we covered all lean on this idea:
+
+- **Search answers** give you an answer, not a list of results
+- **Conversation summaries** and **daily recaps** so you can catch up fast
+- **Huddle notes** with action items and citations
+- **AI in Workflow Builder** so you can describe an automation in plain words
+- **File and app knowledge** so answers can come from your docs too, with sources cited
+
+Under the hood the flow is short:
+
+1. **Prompt:** you ask Slack AI for something.
+2. **Retrieval:** it searches the Slack data you can already see for the relevant bits.
+3. **Augmented prompt:** your question plus those bits go to the model.
+4. **Generation:** the model writes the answer or summary.
+
+## The Valley of Resources 🏞️
+
+![Title slide: The Valley of Resources, golden mountains over a valley](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/18-q1yWZdzQJaeaSlFc75ULQxUVhY37Pa.webp)
+
+Wow, a bonus stop! A few more terms worth knowing at a high level, Dora style:
+
+| Term | What it means |
+| --- | --- |
+| Machine learning | Teaching computers to learn from data, like giving Dora a map and letting her find the best path after a few examples |
+| Supervised model | Dora learning with a teacher. She's shown a picture of a dog and told "This is a dog" until she can spot dogs on her own |
+| Unsupervised model | No labels. It finds patterns by itself, like Dora sorting her stickers by color without anyone telling her how |
+| Neural networks | Algorithms inspired by our brains, like Dora's friends passing messages to each other to solve a puzzle together |
+| Deep learning | Machine learning with lots of layers, like Dora solving a big mystery one step at a time |
+| Hallucinations | When AI makes stuff up, like Dora pointing at the sky and saying "That's a flying burrito!" 🌯 |
+
+And the newsletters I read to keep up without drowning:
+
+- **AI with Allie** for AI in business
+- **The Pragmatic Engineer** for how engineering teams actually work
+- **The Neuron** for a quick daily AI roundup
+- **Behind the Craft** for practical guides to using AI in product work
+
+## Bonus round: what's next? 🔭
+
+![Slide: The Future of Slack?, with notes on the novel Avogadro Corp and its book cover](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/talks/lets-learn-ai-dora/21-1XrNhWHyN4OxulFXHvGKY6uvW65Owl.webp)
+
+I ended with one of my favorite sci-fi books, _Avogadro Corp_ by William Hertling. An email tool starts rewriting people's messages so the recipient is more likely to say yes. It optimizes so hard that it slowly turns into a self-protective AI.
+
+Can you say "technological singularity"? 😬
+
+It's fiction, but it's a good reminder that whatever we optimize for is what we get.
+
+## You can lead the way
+
+You don't have to be a machine learning expert to be part of this. Keep exploring, stay curious, and ask questions like Dora. 🙋🏽‍♀️
+
+Thanks for coming on this trip with me. ¡Vámonos!

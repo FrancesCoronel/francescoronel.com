@@ -91,6 +91,9 @@ jobs:
             urls: |
               /giving
               /contact
+          - shard: escape-rooms
+            urls: |
+              /escape-rooms
           - shard: speaking
             urls: |
               /speaking
