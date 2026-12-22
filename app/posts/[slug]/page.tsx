@@ -38,6 +38,7 @@ import { BlogCard } from "@/components/ui/blog-card";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { TrackPostRead } from "@/components/ui/track-post-read";
 import { TableOfContents } from "@/components/ui/table-of-contents";
+import { ContentsSheet } from "@/components/ui/contents-sheet";
 import { extractHeadings } from "@/lib/extract-headings";
 import { Lightbox } from "@/components/ui/lightbox";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
@@ -961,7 +962,7 @@ export default async function PostPage({ params }: PageProps) {
             <div className="mt-10">
               <Link
                 href="/about"
-                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
+                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
               >
                 <Image
                   src={HEADSHOT.src}
@@ -1029,6 +1030,7 @@ export default async function PostPage({ params }: PageProps) {
               </div>
             </aside>
           )}
+          {headings.length >= 3 && <ContentsSheet headings={headings} />}
         </div>
       </div>
 

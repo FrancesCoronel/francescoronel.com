@@ -38,7 +38,7 @@ export default function CategoriesPage() {
               <Link
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className={`${cardClasses} group flex cursor-pointer items-center justify-between p-5 transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500`}
+                className={`${cardClasses} group flex cursor-pointer items-center justify-between p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500`}
               >
                 <div>
                   <h2 className="flex items-center gap-2 text-lg font-bold text-ink group-hover:text-brand">

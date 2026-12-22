@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero";
 import { CredentialsMarquee } from "@/components/sections/credentials-marquee";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
+import { testimonialsByTopic } from "@/lib/testimonials";
 import { AiWork } from "@/components/sections/ai-work";
 import { FeaturedProjects, FEATURED_PROJECTS } from "@/components/sections/featured-projects";
 import { BlogCard } from "@/components/ui/blog-card";
@@ -42,6 +43,7 @@ export default async function HomePage() {
   const yearsOfExperience = YEARS_OF_EXPERIENCE;
   const awardsCount = roundDown(getAwards().length);
   const testimonialsCount = roundDown(getTestimonials().length);
+  const aiTestimonials = testimonialsByTopic(getTestimonials(), "ai", 3);
   const experiences = getExperiences().filter((exp) => {
     const t = exp.title.toLowerCase();
     if (t.includes("mentor")) return false;
@@ -72,7 +74,7 @@ export default async function HomePage() {
       </div>
 
       {/* AI work: dark */}
-      <AiWork />
+      <AiWork testimonials={aiTestimonials} />
 
       {/* Featured Essays: light */}
       {featuredEssays.length > 0 && (
@@ -170,7 +172,7 @@ export default async function HomePage() {
               <Link
                 key={label}
                 href={href}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 hover:shadow-md sm:p-6 dark:hover:border-navy-500"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-4 transition-all hover:-translate-y-0.5 hover:border-horchata-400 shadow-card hover:shadow-card-hover sm:p-6 dark:hover:border-navy-500"
               >
                 <span className={`absolute inset-x-0 top-0 h-1 ${bar}`} aria-hidden="true" />
                 <span
