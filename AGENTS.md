@@ -103,8 +103,6 @@ The section stays hidden until there is at least one reply or share, even when t
 
 **Preview with sample replies:** add `?discussion=mock` to any post URL on a preview deployment or local build (`lib/discussion-mock.ts`). Production ignores it.
 
-**Preview the mentee portal with sample calls:** open `/mentoring/portal?portal=mock` on a preview deployment or local build (`lib/portal-mock.ts`). It shows a signed-in dashboard with made-up upcoming, past and cancelled calls, Gemini notes and prepaid credits. Production ignores it.
-
 ### Slides 🎞️
 
 Talk decks live at `/talks/<slug>`, one file each in `content/talks/<slug>.mdx` (`lib/talks.ts`). The player (`components/ui/slide-viewer.tsx`) shows one 16:9 slide at a time: buttons, arrow keys, a tap or a swipe to move, F or the Present button for full screen, and `#slide-N` in the URL for any slide. Under it, "All slides" lists every slide's picture and text, so search engines, Pagefind and screen readers get the words.
@@ -367,6 +365,7 @@ Each platform is skipped when its secret isn't set, and one failing doesn't bloc
 - **Calls**: `lib/mentee-sessions.ts` reads Cal.com's v2 bookings with `CAL_COM_API_KEY` and `attendeeEmail`, then checks the attendee again itself and keeps only bookings Frances hosts (her API key also sees calls she booked on other people's pages). Upcoming calls get the Meet link and cal.com's reschedule and cancel pages; times show in the time zone the mentee booked in
 - **Counts and prepaid calls**: the header shows how many calls they've booked (not cancelled) and, for anyone who bought a package through a Stripe payment link, how many prepaid calls are left (`lib/mentoring-credits.ts`). Calls bought come live from Stripe's Checkout Sessions, matched to the email without regard to case, with `STRIPE_READ_KEY`, a restricted key with only Checkout Sessions read access. Calls used are the prepaid Cal.com bookings (event types 995711 and 995648) that weren't cancelled. A new package link goes in `PACKAGE_LINKS`. Without the key, or when Stripe or Cal.com fails, the prepaid count is left out rather than shown wrong. Refunds aren't subtracted, and a package bought with a different email than the bookings won't match
 - **Gemini notes**: past calls show the Summary and Next steps of the matching "Notes by Gemini" doc from Frances's Drive (`lib/gemini-notes.ts`), never the transcript or details. The doc is found by owner, creation time and a name that starts with the Cal.com booking title. Needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_MEET_REFRESH_TOKEN`, an OAuth refresh token for Frances's account limited to the `drive.meet.readonly` scope (files Google Meet created, nothing else in Drive). Without them, calls show with no notes
+- **Preview with sample data:** open `/mentoring/portal?demo=1` on a preview deployment or local build to see the signed-in page with made-up calls, notes and prepaid credits (`lib/portal-mock.ts`), without signing in or calling any API. Production ignores it
 - The repo is public: tests use made-up mentees and notes, never real ones
 
 ### Newsletter

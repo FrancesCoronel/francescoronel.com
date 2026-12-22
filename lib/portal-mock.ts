@@ -1,103 +1,95 @@
 import type { GeminiNotes } from "./gemini-notes";
-import type { PackageCredits } from "./mentoring-credits";
 import type { MenteeSession } from "./mentee-sessions";
+import type { PackageCredits } from "./mentoring-credits";
+import { PREPAID_EVENT_TYPES } from "./mentoring-credits";
 
 /**
- * Sample data for previewing the signed-in mentee portal without a real
- * booking. Open /mentoring/portal?portal=mock on a preview deployment or local
- * build; production ignores it. Everyone and everything here is made up.
+ * Sample data for previewing the signed-in mentee portal without signing in.
+ * Open /mentoring/portal?demo=1 on a preview deployment or local build;
+ * production ignores it. Everyone and everything here is made up.
  */
 
-export const MOCK_PORTAL_EMAIL = "ana.mentee@example.com";
+export const MOCK_EMAIL = "ana.mentee@example.com";
 
 const DAY = 24 * 60 * 60 * 1000;
-const TIME_ZONE = "America/New_York";
 
-/** A call `days` from now (negative for past), at 4pm-ish so it reads like a real slot */
+function at(now: number, days: number, hourUtc: number): string {
+  const d = new Date(now + days * DAY);
+  d.setUTCHours(hourUtc, 0, 0, 0);
+  return d.toISOString();
+}
+
 function call(
   uid: string,
+  now: number,
   days: number,
-  minutes: number,
   status: MenteeSession["status"],
+  minutes: number,
   extra: Partial<MenteeSession> = {}
 ): MenteeSession {
-  const start = new Date(Date.now() + days * DAY);
-  start.setUTCHours(21, 0, 0, 0);
-  const end = new Date(start.getTime() + minutes * 60 * 1000);
+  const start = at(now, days, 17);
   const title = minutes === 60 ? "1-Hour Mentoring Call" : "30-Minute Mentoring Call";
   return {
-    uid: `mock-${uid}`,
+    uid,
     title,
     calTitle: `${title} — Frances Coronel <> Ana`,
-    start: start.toISOString(),
-    end: end.toISOString(),
+    start,
+    end: new Date(Date.parse(start) + minutes * 60_000).toISOString(),
     durationMinutes: minutes,
     status,
     meetingUrl: status === "upcoming" ? "https://meet.google.com/abc-defg-hij" : null,
     reason: null,
-    timeZone: TIME_ZONE,
-    eventTypeId: minutes === 60 ? 995711 : null,
+    timeZone: "America/New_York",
+    eventTypeId: minutes === 60 ? 995711 : 22726,
     ...extra,
   };
 }
 
-export function mockPortalData(): {
-  sessions: MenteeSession[];
-  notes: Map<string, GeminiNotes | null>;
-  credits: PackageCredits[];
-} {
-  const sessions = [
-    call("up1", 3, 60, "upcoming", {
-      reason: "I have a final-round interview for a senior role next week and want to practice the system design part.",
+/** Sample calls, dated around `now` so upcoming and past stay in the right lists */
+export function mockSessions(now = Date.now()): MenteeSession[] {
+  return [
+    call("demo-upcoming", now, 6, "upcoming", 60, {
+      reason: "Prep for my first on-call rotation and how to ask for help without feeling like a burden.",
     }),
-    call("up2", 12, 30, "pending", { reason: "Quick check-in on how the interview went." }),
-    call("past1", -9, 60, "past", {
-      reason: "Thinking about moving from IC to manager. How did you decide?",
+    call("demo-pending", now, 20, "pending", 30, { reason: "Quick check-in on my promo packet." }),
+    call("demo-past-1", now, -14, "past", 60, {
+      reason: "I just started as a junior engineer and want a plan for my first 90 days.",
     }),
-    call("past2", -40, 30, "past", { reason: "Resume review before I start applying." }),
-    call("past3", -75, 60, "past"),
-    call("cx1", -20, 30, "cancelled"),
+    call("demo-past-2", now, -45, "past", 30, {
+      reason: "Choosing between two offers: a startup and a big tech company.",
+      eventTypeId: 22726,
+    }),
+    call("demo-cancelled", now, -30, "cancelled", 30),
   ];
+}
 
-  const notes = new Map<string, GeminiNotes | null>([
-    [
-      "mock-past1",
-      {
-        summary: [
-          "Ana is weighing a move to engineering manager at her current company after four years as a senior engineer.",
-          "Frances shared how she tested the role first by leading a small project and running 1:1s for two interns.",
-          "They agreed the next step is a trial: lead the Q1 migration and see which parts feel energizing.",
-        ],
-        nextSteps: [
-          "Ana: ask her manager about leading the Q1 migration.",
-          "Ana: keep a weekly note on what felt good and what drained her.",
-          "Frances: send the list of manager books and the 1:1 template.",
-        ],
-      },
+export const MOCK_NOTES: Record<string, GeminiNotes> = {
+  "demo-past-1": {
+    summary: [
+      "Ana started three weeks ago on a payments team and feels slow compared to teammates.",
+      "Frances shared that most new hires take about six months to feel fully productive, and suggested measuring progress against her own week one.",
+      "They agreed on three goals: ship one small change a week, pair once a week, and keep a brag doc.",
     ],
-    [
-      "mock-past2",
-      {
-        summary: [
-          "Went through Ana's resume line by line. The impact was there but buried under task lists.",
-          "Rewrote the top three bullets to lead with outcomes and numbers.",
-        ],
-        nextSteps: ["Ana: rewrite the remaining bullets the same way and share the new draft."],
-      },
+    nextSteps: [
+      "Ana: start a brag doc and add one entry every Friday.",
+      "Ana: ask her manager for a 30/60/90 plan in their next 1:1.",
+      "Frances: send the onboarding checklist template.",
     ],
-    // Shows what a past call looks like when Gemini notes aren't found
-    ["mock-past3", null],
-  ]);
+  },
+  "demo-past-2": {
+    summary: [
+      "Ana compared a seed-stage startup offer with a big tech offer.",
+      "They talked through learning speed, mentorship, equity risk and visa needs.",
+    ],
+    nextSteps: ["Ana: ask both teams who her mentor would be.", "Ana: decide by Friday."],
+  },
+};
 
-  const credits: PackageCredits[] = [
-    {
-      length: "hour",
-      bought: 4,
-      used: 3,
-      left: 1,
-      bookUrl: "https://cal.com/francescoronel/mentoring-hour-prepaid",
-    },
-  ];
+export const MOCK_CREDITS: PackageCredits[] = [
+  { length: "hour", bought: 3, used: 2, left: 1, bookUrl: PREPAID_EVENT_TYPES[995711].bookUrl },
+];
 
-  return { sessions, notes, credits };
+/** Whether ?demo=1 may show sample data here: never in production */
+export function portalDemoAllowed(demo: unknown, env: Record<string, string | undefined> = process.env): boolean {
+  return demo === "1" && env.VERCEL_ENV !== "production";
 }

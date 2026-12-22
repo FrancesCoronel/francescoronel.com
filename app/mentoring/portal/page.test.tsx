@@ -155,3 +155,25 @@ describe("app/mentoring/portal/page", () => {
     expect(html).not.toContain("Cancelled calls");
   });
 });
+
+describe("demo mode", () => {
+  async function renderDemo() {
+    return renderToStaticMarkup(await MenteePortalPage({ searchParams: Promise.resolve({ demo: "1" }) }));
+  }
+
+  it("shows made-up calls, notes and credits without signing in or calling any API", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const html = await renderDemo();
+    expect(html).toContain("Demo with made-up data");
+    expect(html).toContain("ana.mentee@example.com");
+    expect(html).toContain("start a brag doc");
+    expect(html).toContain("Prepaid 1-hour calls left");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("is ignored in production", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await renderDemo()).toContain('action="/api/portal/sign-in"');
+  });
+});

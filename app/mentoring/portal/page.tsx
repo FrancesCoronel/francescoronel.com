@@ -7,7 +7,7 @@ import { PORTAL_COOKIE, portalKey, verifyPortalToken } from "@/lib/portal-auth";
 import { fetchMenteeSessions, type MenteeSession } from "@/lib/mentee-sessions";
 import { fetchGeminiNotes, type GeminiNotes } from "@/lib/gemini-notes";
 import { fetchCallsBought, packageCredits, type PackageCredits } from "@/lib/mentoring-credits";
-import { MOCK_PORTAL_EMAIL, mockPortalData } from "@/lib/portal-mock";
+import { MOCK_CREDITS, MOCK_EMAIL, MOCK_NOTES, mockSessions, portalDemoAllowed } from "@/lib/portal-mock";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -209,28 +209,57 @@ function CallCounts({ booked, upcoming, credits }: { booked: number; upcoming: n
   );
 }
 
-async function Dashboard({ email, mock = false }: { email: string; mock?: boolean }) {
+async function Dashboard({ email }: { email: string }) {
   let sessions: MenteeSession[] = [];
   let failed = false;
-  const sample = mock ? mockPortalData() : null;
-  const [sessionsResult, bought] = sample
-    ? [sample.sessions, null]
-    : await Promise.all([fetchMenteeSessions(email).catch(() => null), fetchCallsBought(email)]);
+  const [sessionsResult, bought] = await Promise.all([
+    fetchMenteeSessions(email).catch(() => null),
+    fetchCallsBought(email),
+  ]);
   if (sessionsResult) sessions = sessionsResult;
   else failed = true;
 
+  const past = sessions.filter((s) => s.status === "past").slice(0, NOTES_LIMIT);
+  const notes = new Map(await Promise.all(past.map(async (s) => [s.uid, await fetchGeminiNotes(s)] as const)));
+  // Prepaid credits need both Stripe and Cal.com, or "calls left" would be wrong
+  const credits = bought && !failed ? packageCredits(bought, sessions) : [];
+  return <DashboardView email={email} sessions={sessions} failed={failed} credits={credits} notes={notes} />;
+}
+
+/** Sample dashboard for /mentoring/portal?demo=1 on previews (lib/portal-mock.ts) */
+function DemoDashboard() {
+  return (
+    <DashboardView
+      email={MOCK_EMAIL}
+      sessions={mockSessions()}
+      failed={false}
+      credits={MOCK_CREDITS}
+      notes={new Map(Object.entries(MOCK_NOTES))}
+      demo
+    />
+  );
+}
+
+function DashboardView({
+  email,
+  sessions,
+  failed,
+  credits,
+  notes,
+  demo = false,
+}: {
+  email: string;
+  sessions: MenteeSession[];
+  failed: boolean;
+  credits: PackageCredits[];
+  notes: Map<string, GeminiNotes | null>;
+  demo?: boolean;
+}) {
   const upcoming = sessions
     .filter((s) => s.status === "upcoming" || s.status === "pending")
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const past = sessions.filter((s) => s.status === "past");
   const cancelled = sessions.filter((s) => s.status === "cancelled");
-  // Prepaid credits need both Stripe and Cal.com, or "calls left" would be wrong
-  const credits = sample ? sample.credits : bought && !failed ? packageCredits(bought, sessions) : [];
-
-  const withNotes = past.slice(0, NOTES_LIMIT);
-  const notes = sample
-    ? sample.notes
-    : new Map(await Promise.all(withNotes.map(async (s) => [s.uid, await fetchGeminiNotes(s)] as const)));
 
   return (
     <div data-pagefind-ignore="all">
@@ -252,9 +281,9 @@ async function Dashboard({ email, mock = false }: { email: string; mock?: boolea
           </>
         }
       >
-        {mock && (
-          <p role="status" className="mt-6 max-w-xl rounded-xl bg-warning-soft px-4 py-3 text-sm font-medium text-warning">
-            Preview with sample data. Nobody is signed in and none of these calls are real.
+        {demo && (
+          <p role="status" className="mt-4 max-w-xl rounded-xl bg-warning-soft px-4 py-3 text-sm font-medium text-warning">
+            Demo with made-up data. Only preview deployments show this.
           </p>
         )}
         <p className="mt-4 text-sm text-ink-muted">
@@ -324,13 +353,10 @@ async function Dashboard({ email, mock = false }: { email: string; mock?: boolea
 export default async function MenteePortalPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string | string[]; portal?: string | string[] }>;
+  searchParams: Promise<{ status?: string | string[]; demo?: string | string[] }>;
 }) {
-  const { status, portal } = await searchParams;
-  // Sample dashboard for previewing the page; production never serves it
-  if (portal === "mock" && process.env.VERCEL_ENV !== "production") {
-    return Dashboard({ email: MOCK_PORTAL_EMAIL, mock: true });
-  }
+  const { status, demo } = await searchParams;
+  if (portalDemoAllowed(demo)) return <DemoDashboard />;
   const email = await signedInEmail();
   if (email) return Dashboard({ email });
   return <SignIn status={typeof status === "string" ? status : undefined} />;
