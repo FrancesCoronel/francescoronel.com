@@ -1,0 +1,97 @@
+---
+title: "Leading WAVE: Building an Agentic Engineering Champions Program 🌊"
+slug: "leading-wave-agentic-engineering-champions-program"
+date: "2026-06-04"
+updated: "2026-12-22"
+excerpt: "How I set up WAVE, a champions program that helps engineers on Slack's biggest codebase shape the AI coding tools they use, one small pod at a time."
+featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/leading-wave-agentic-engineering-champions-program-F0uV06eOO7xpp6RoC309WMwTdFd5Po.jpg"
+cardEmoji: "🌊"
+categories: ["essays"]
+tags: ["ai", "mentoring", "developer-tips"]
+organizations: ["slack"]
+skills: []
+source: "nextjs"
+---
+
+In June 2026 I kicked off **WAVE**, the Webapp Agentic Vanguard of Engineers. 🌊 It's a champions program for engineers who work in Slack's webapp, and I run it as Program Lead and technical advisor from the Agentic SDLC team.
+
+The idea is simple. My team builds and rolls out AI tooling for engineers: code review agents, triage agents, agentic coding in the terminal, remote dev environments and a lot of MCP plumbing in between. We can build all of that, but we can't feel every pain point ourselves. Champions can. WAVE gives a group of engineers early access, a direct line to the people building the tools and a small, focused project to own.
+
+## Why start with the webapp 🐋
+
+The webapp is Slack's largest, oldest and most customer-facing codebase. Most of what people touch when they use Slack lives there, and a big share of the engineering org contributes to it.
+
+That's exactly why we started there. If agentic tooling works in the biggest, messiest, most-used codebase, it will work anywhere. And if it doesn't, the people who feel that first are the engineers in it every day.
+
+## Listen first 👂🏽
+
+Before the kickoff, I held a one-on-one onboarding huddle with every champion. Our vanguard is 22 engineers from across the company: product teams, platform, security, enterprise, growth, experimentation and more.
+
+The same six themes kept coming up:
+
+- **Visibility gaps.** Agents lack context. Feature toggles, config and state are invisible to them.
+- **Trust and verification.** How do we know the agent actually got it right?
+- **CLAUDE.md sprawl.** Agent guidance is scattered and inconsistent across the codebase.
+- **Skills and reuse.** Everyone rebuilds the same prompts and workflows from scratch.
+- **Measurement.** We can't always see adoption, cost or impact across AI tools.
+- **Early access.** People want to try new things sooner, before a broad rollout.
+
+Those themes became the program. Nothing on the kickoff agenda was invented in a planning doc; it came from the champions' own words.
+
+## Small pods, one owner each 🧩
+
+WAVE runs in pods. Each pod has one DRI who owns momentum and three to five members. We ask for two to four hours a week, and we expect everyone to take their summer vacation. 😎
+
+The first pods:
+
+- **Pull requests 🔀:** make agentic PR creation and review fast and trustworthy
+- **CLAUDE.md 📋:** turn scattered agent guidance into one coherent system
+- **Skills 🛠️:** build a shared, discoverable library of Claude skills
+- **Internal tools 🚀:** improve the internal tools that serve the webapp, starting with an easier way to give feedback on internal sites
+
+Anyone can propose a new pod. If a champion sees a gap, the program grows to cover it.
+
+## The feedback loop is the point 🔁
+
+Champions get first access to new tools and new models before the wider org. In return, we want honest reactions, and we promise those reactions turn into product changes instead of disappearing into a form.
+
+Here's my favorite example from the onboarding huddles. One champion told me debugging was painful because Claude couldn't see which feature toggles were turned on for a given user. We already had an internal MCP server that exposed exactly that data, but it wasn't on by default for webapp engineers. That one conversation started a push to make it default-enabled for everyone.
+
+One engineer's frustration, one huddle, one change that helps hundreds of people. That's the loop.
+
+## Async first 💬
+
+I didn't want WAVE to become another set of meetings on everyone's calendar, so it's lightweight on purpose:
+
+- **Pod channels** are the heartbeat of each pod.
+- **Biweekly async demo threads** let people show what they shipped and celebrate in public.
+- **Pod syncs** are run by the DRI, and advisors join to help unblock, not to micromanage.
+
+The first month had a simple timeline: kickoff, pick a pod and a DRI within a week, meet as a pod within two, and announce the pod within three. Every announcement used the same template (focus, members, goals, metrics and where to follow along), so anyone could follow every pod at a glance.
+
+## What champions get ✨
+
+Volunteer programs fail when they're just extra work, so I wanted WAVE to come with real recognition:
+
+- **Skill growth.** A reason and the time to go deep on agentic tooling.
+- **Swag and stickers.** Every vanguard deserves some loot.
+- **A LinkedIn recommendation from me.** A career asset they keep long after the program.
+
+## What I'd tell anyone starting one
+
+- **Talk to every champion one-on-one before the kickoff.** Those huddles gave us our roadmap and our best early win.
+- **Let the people closest to the pain pick the problems.** Pods built from their own words got buy-in on day one.
+- **Keep the ask small and the owner clear.** One DRI and a few hours a week beats a big committee.
+- **Close the loop out loud.** When feedback turns into a change, tell everyone. It's the best recruiting pitch the program has.
+
+## How the summer went 🌊
+
+WAVE ran as a summer cohort, from the June kickoff to wrap-ups at the end of August. Halfway through, I held a second round of one-on-ones with every champion to see what was working and what wasn't.
+
+One lesson came early. I cancelled a pod before it got going because its ideas were already on the backlog of the team building our coding agent. Pointing people at work already in motion beats building it twice.
+
+At the end of August, each pod's DRI posted a wrap-up to the whole engineering org: what they set out to do, what they shipped and what's next. That public wrap-up mattered as much as the work. It gave champions visible credit, and it showed everyone else that a few hours a week from the right people can change how a whole codebase works with agents.
+
+WAVE kept going into the fall with a new cohort focused on one problem: guidelines for reviewing AI-written pull requests. When every engineer can open many more PRs a day, review becomes the bottleneck, so that felt like the right next wave.
+
+Thank you for being our vanguard. Let's make some waves. 🌊
