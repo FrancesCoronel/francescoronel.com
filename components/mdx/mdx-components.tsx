@@ -253,6 +253,40 @@ function Gallery({
   );
 }
 
+/**
+ * Desktop and phone screenshots of the same page, side by side at the same
+ * height on every screen size. Alternate them, desktop first, each on its own
+ * line with a blank line between:
+ *
+ *   <DeviceShots label="Pricing page">
+ *
+ *   ![Alt text for desktop](/images/pricing-desktop.jpg)
+ *
+ *   ![Alt text for phone](/images/pricing-phone.jpg)
+ *
+ *   </DeviceShots>
+ *
+ * Every two images make a row. Desktop tiles are square and phone tiles 6:13,
+ * cropped from the top; tapping one opens the whole image.
+ */
+function DeviceShots({
+  children,
+  label,
+}: {
+  children: React.ReactNode;
+  label?: string;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="not-prose my-6 grid grid-cols-[13fr_6fr] gap-3 sm:gap-4 [&_.group]:my-0 [&_.group]:overflow-hidden [&_.group]:rounded-lg [&_.group]:border [&_.group]:border-line [&_.group_img]:h-full [&_.group_img]:w-full [&_.group_img]:rounded-none [&_.group_img]:object-cover [&_.group_img]:object-top [&>*]:my-0 [&>*:nth-child(odd)_.group]:aspect-square [&>*:nth-child(even)_.group]:aspect-[6/13] [&>.group:nth-child(odd)]:aspect-square [&>.group:nth-child(even)]:aspect-[6/13]"
+    >
+      {children}
+    </div>
+  );
+}
+
 function MdxParagraph({
   children,
   ...props
@@ -289,6 +323,7 @@ export const mdxComponents: MDXComponents = {
   a: MdxLink,
   p: MdxParagraph,
   Callout,
+  DeviceShots,
   Gallery,
   Image: MdxImage,
   Tweet: SafeTweet,
