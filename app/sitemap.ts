@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "", "/essays", "/about", "/posts", "/contact", "/speaking",
     "/mentoring", "/work", "/organizations",
     // /testimonials is left out on purpose: it is noindex
-    "/for-llms", "/uses", "/now", "/giving", "/talks", "/ideas",
+    "/for-llms", "/uses", "/now", "/giving", "/talks", "/escape-rooms", "/ideas",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
