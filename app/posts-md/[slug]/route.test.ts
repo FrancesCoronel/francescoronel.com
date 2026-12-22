@@ -41,9 +41,7 @@ describe("/posts/<slug>.md", () => {
     expect(res.headers.get("content-type")).toBe("text/plain; charset=utf-8");
   });
 
-  it("pre-renders every post except on previews", () => {
-    expect(generateStaticParams().length).toBeGreaterThan(500);
-    vi.stubEnv("VERCEL_ENV", "preview");
+  it("pre-renders nothing, so each file renders on first request", () => {
     expect(generateStaticParams()).toEqual([]);
   });
 });
