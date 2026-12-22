@@ -36,7 +36,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
     href: "/experience/senior-software-engineer-agentic-sdlc",
-    emoji: "🛣️",
+    image: "/images/blog/ai-model-gateway-litellm.jpeg",
+    imageAlt: "The LiteLLM logo in white on a blue background",
   },
   {
     kind: "Coding agent",
@@ -44,7 +45,8 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     description:
       "Features for Slack's coding agent: reply styles, PR descriptions that follow your repo's template, screenshots in replies and a What's New changelog.",
     href: "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
-    emoji: "🛠️",
+    image: "/images/blog/speck-slack-engineering.jpeg",
+    imageAlt: "The Speck pixel logo in a code window between a Slack channel and a pull request",
   },
   {
     kind: "Event",
