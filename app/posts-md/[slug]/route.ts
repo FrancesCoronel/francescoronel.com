@@ -1,4 +1,4 @@
-import { getPost, getPostSlugs } from "@/lib/content";
+import { getPost } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
 import { postToMarkdown } from "@/lib/post-markdown";
 
@@ -6,10 +6,11 @@ import { postToMarkdown } from "@/lib/post-markdown";
 export const dynamic = "force-static";
 export const dynamicParams = true;
 
-export function generateStaticParams() {
-  // Previews skip pre-rendering to save build minutes; each file renders on first request
-  if (process.env.VERCEL_ENV === "preview") return [];
-  return getPostSlugs().map((slug) => ({ slug }));
+// Rendered on first request and cached, never at build time: there is one
+// file per post (700+), few visitors ask for them, and pre-rendering them all
+// took about a third of the build's static page generation.
+export function generateStaticParams(): { slug: string }[] {
+  return [];
 }
 
 /** A post as plain Markdown, for agents that ask for Markdown instead of HTML */
