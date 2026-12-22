@@ -118,7 +118,7 @@ export default function ContactPage() {
               <Link
                 key={label}
                 href={href}
-                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
+                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
               >
                 <span className="text-3xl" aria-hidden="true">{icon}</span>
                 <div className="min-w-0">

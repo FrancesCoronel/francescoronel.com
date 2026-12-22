@@ -5,6 +5,7 @@ import { cardEmojiKey, cardEmojiSrc } from "./card-emoji";
 import { getAllPosts } from "./content";
 import { FEATURED_PROJECTS } from "@/components/sections/featured-projects";
 import { AI_WORK_ITEMS } from "@/components/sections/ai-work";
+import { WORK_AI_PROJECTS } from "@/app/work/work-content";
 
 describe("cardEmojiKey", () => {
   it("drops variation selectors and skin tones", () => {
@@ -29,8 +30,8 @@ describe("card emoji pictures", () => {
     expect(missing).toEqual([]);
   });
 
-  it("exist for every homepage card with an emoji", () => {
-    const emojis = [...FEATURED_PROJECTS, ...AI_WORK_ITEMS].flatMap((item) => (item.emoji ? [item.emoji] : []));
+  it("exist for every homepage and Work page card with an emoji", () => {
+    const emojis = [...FEATURED_PROJECTS, ...AI_WORK_ITEMS, ...WORK_AI_PROJECTS].flatMap((item) => (item.emoji ? [item.emoji] : []));
     expect(emojis.filter((e) => !exists(e))).toEqual([]);
   });
 });

@@ -93,7 +93,7 @@ export default async function TagPage({ params }: PageProps) {
                 <li key={role.slug}>
                   <Link
                     href={`/experience/${role.slug}`}
-                    className="block h-full rounded-2xl border border-line bg-surface-raised p-5 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
+                    className="block h-full rounded-2xl border border-line bg-surface-raised p-5 shadow-card transition-all hover:border-horchata-400 hover:shadow-card-hover dark:hover:border-navy-500"
                   >
                     <p className="font-bold text-navy-900 dark:text-horchata-100">{role.title}</p>
                     <p className="mt-1 text-sm text-navy-700 dark:text-horchata-300">{role.company}</p>
