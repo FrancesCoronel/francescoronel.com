@@ -25,6 +25,30 @@ describe("FeaturedProjects", () => {
     }
   });
 
+  it("takes its own heading, intro and section style, and can drop the side link", () => {
+    const html = renderToStaticMarkup(
+      <FeaturedProjects
+        label="Side Projects"
+        title="AI Projects 🧪"
+        headingId="ai-projects-heading"
+        description="What I build on my own time."
+        moreLink={null}
+        sectionClassName="custom-band"
+        items={FEATURED_PROJECTS.slice(0, 1)}
+      />,
+    );
+    expect(html).toContain('<section class="custom-band" aria-labelledby="ai-projects-heading">');
+    expect(html).toContain('id="ai-projects-heading"');
+    expect(html).toContain("AI Projects 🧪");
+    expect(html).toContain("What I build on my own time.");
+    expect(html).not.toContain("All projects →");
+  });
+
+  it("uses four columns on wide screens for four cards", () => {
+    const four = [...FEATURED_PROJECTS, { ...FEATURED_PROJECTS[0], href: "/posts/x" }];
+    expect(renderToStaticMarkup(<FeaturedProjects items={four} />)).toContain("lg:grid-cols-4");
+  });
+
   it("shows only AI projects", () => {
     expect(FEATURED_PROJECTS.map((p) => p.title)).toEqual(["Splitwise MCP", "Madrina", "francescoronel.com"]);
   });
