@@ -236,7 +236,7 @@ Rules for eggs, old and new:
 | `e2e/agent-indexing.spec.ts` | Every sitemap URL opens and isn't noindex, JSON-LD parses everywhere, llms.txt site links open, and the home, post and org pages have the structured data Google needs |
 | `scripts/check-images.js` | Every image posts and `content/*.json` show loads (run by `check-broken-links.yml`). Local files must also be real images, not saved web pages |
 | `e2e/page-weight.spec.ts` | Page weight budgets (JS, CSS, fonts, images, total) for key pages at phone size. Raise a budget in the same PR when a page has to grow |
-| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`: performance 0.85, everything else 1.0, split into parallel shards of up to 2 pages |
+| `lighthouserc.json` | Config for `npm run lighthouse` only (0.75 perf, 0.9 a11y, 0.85 best practices, 0.95 SEO). The real gate is `web-quality` in `pr.yml`, run over HTTP/2: on a simulated phone performance 0.9 and everything else 1.0, on desktop 1.0 in every category, split into parallel shards |
 
 ## Where Things Live 🗂️
 
