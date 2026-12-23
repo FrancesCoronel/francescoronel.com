@@ -145,7 +145,7 @@ jobs:
               /posts/i-think-im-becoming-a-cracked-engineer
               /posts/ai-engineer-conference-2026
               /tags/yearly-reflection
-    uses: FrancesCoronel/workflows/.github/workflows/web-quality.yml@claude/project-thread-jdtwq6
+    uses: FrancesCoronel/workflows/.github/workflows/web-quality.yml@v1
     with:
       lighthouse-preset: ${{ matrix.preset || 'mobile' }}
       http2: true
