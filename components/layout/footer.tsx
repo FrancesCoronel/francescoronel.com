@@ -107,6 +107,7 @@ const footerNav = [
       { href: "/feed", label: "RSS Feed" },
       { href: "/sitemap.xml", label: "Sitemap" },
       { href: "/uses", label: "What I Use" },
+      { href: "/privacy", label: "Privacy" },
     ],
   },
 ];
