@@ -17,7 +17,7 @@
  *
  * The script:
  *   1. Finds image files added under public/images/ since --base
- *   2. Keeps the ones referenced by a post in content/posts/
+ *   2. Keeps the ones referenced by a post in content/posts/ or a talk in content/talks/
  *   3. Uploads each to Blob through the site, keeping its folder
  *      (public/images/speaking/a.jpg -> speaking/a-<suffix>.jpg; images at the
  *      top of public/images/ go to static/), with GPS and other camera metadata
@@ -33,7 +33,8 @@ const { stripImageMetadata } = require("./strip-image-metadata");
 const { SITE_URL } = require("./site-url");
 
 const ROOT = path.resolve(__dirname, "..");
-const POSTS_DIR = path.join(ROOT, "content", "posts");
+// Posts, and talk decks (scripts/import-deck.mjs writes their slide pictures)
+const CONTENT_DIRS = [path.join(ROOT, "content", "posts"), path.join(ROOT, "content", "talks")];
 const IMAGE_EXT = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
 // The upload route takes PNG, JPEG, GIF and WebP up to 4 MB (Vercel's request
 // body limit is 4.5 MB)
@@ -64,10 +65,12 @@ function addedImages(base) {
 }
 
 function postFiles() {
-  return fs
-    .readdirSync(POSTS_DIR)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => path.join(POSTS_DIR, f));
+  return CONTENT_DIRS.filter((dir) => fs.existsSync(dir)).flatMap((dir) =>
+    fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith(".mdx"))
+      .map((f) => path.join(dir, f))
+  );
 }
 
 // "/images/speaking/a.jpeg" only when followed by a quote, ) or whitespace,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTestimonials } from "@/lib/content";
+import { testimonialsNewestFirst } from "@/lib/testimonials";
 import { TestimonialsListClient } from "@/components/ui/testimonials-list-client";
 import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
@@ -15,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function TestimonialsPage() {
-  const testimonials = getTestimonials();
+  const testimonials = testimonialsNewestFirst(getTestimonials());
 
   return (
     <>

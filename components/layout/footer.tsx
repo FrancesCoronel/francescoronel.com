@@ -91,6 +91,7 @@ const footerNav = [
     links: [
       { href: "/categories", label: "Categories" },
       { href: "/design-system", label: "Design System" },
+      { href: "/escape-rooms", label: "Escape Rooms" },
       { href: "/giving", label: "Giving" },
       { href: "/organizations", label: "Organizations" },
       { href: "/tags", label: "Tags" },
@@ -101,6 +102,7 @@ const footerNav = [
     heading: "Resources",
     links: [
       { href: "/for-llms", label: "For LLMs" },
+      { href: "/ideas", label: "Ideas" },
       { href: "/now", label: "Now" },
       { href: "/feed", label: "RSS Feed" },
       { href: "/sitemap.xml", label: "Sitemap" },

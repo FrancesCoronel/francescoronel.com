@@ -32,8 +32,9 @@ export const metadata: Metadata = {
   },
   other: {
     "llms.txt": "https://francescoronel.com/llms.txt",
-    // Add your Bing Webmaster Tools verification key here once obtained from https://www.bing.com/webmasters
-    // "msvalidate.01": "YOUR_BING_KEY",
+    // Bing Webmaster Tools ownership check (HTML meta tag method). Public by design; keep it
+    // or Bing drops the verification
+    "msvalidate.01": "9C3D9366DA5BF33A14ABDFAF0A81CED3",
   },
 };
 
@@ -58,7 +59,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* IndieWeb rel="me" for IndieLogin identity verification */}
         <link rel="me" href="https://github.com/FrancesCoronel" />

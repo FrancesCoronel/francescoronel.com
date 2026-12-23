@@ -61,9 +61,17 @@ jobs:
   security:
     uses: FrancesCoronel/workflows/.github/workflows/security.yml@v1
 
-  # Lighthouse 85+ performance and 100 accessibility, best practices and SEO
-  # on the key pages. /testimonials is left out: it is noindex on purpose, so
-  # its SEO score is always 66.
+  # Lighthouse on the key pages, on a simulated phone and on desktop:
+  # desktop must score 100 in every category, phone 90+ performance and 100
+  # in the rest. /testimonials is left out: it is noindex on purpose, so its
+  # SEO score is always 66.
+  #
+  # Phone performance can't be held at 100: Lighthouse's slow-phone
+  # simulation counts the ~140 KB of React and Next.js every page loads, and
+  # scores move 3-6 points between runs on shared runners. Pages score 90-98.
+  #
+  # http2: Lighthouse runs over HTTPS and HTTP/2 like Vercel serves the live
+  # site. Over plain localhost (HTTP/1.1) the phone scores were ~5 points lower.
   #
   # axe is off here: e2e/a11y.spec.ts runs it on the same pages in light and
   # dark mode, at desktop and phone sizes, in about a minute. Running it in
@@ -71,8 +79,9 @@ jobs:
   #
   # Split into parallel shards because one job checking every page took about
   # 16 minutes. Each shard builds the site itself (~1 min), then runs
-  # Lighthouse on at most 2 pages (~45s each), so the gate finishes in under
-  # 3 minutes. Add a new page to the shard with only one, or add a shard.
+  # Lighthouse on at most 2 phone pages (~45s each) or 5 desktop pages (~30s
+  # each), so the gate finishes in about 4 minutes. Add a new page to a shard
+  # with room in both lists.
   web-quality:
     name: web-quality (${{ matrix.shard }})
     needs: changes
@@ -91,6 +100,9 @@ jobs:
             urls: |
               /giving
               /contact
+          - shard: escape-rooms
+            urls: |
+              /escape-rooms
           - shard: speaking
             urls: |
               /speaking
@@ -110,11 +122,34 @@ jobs:
           - shard: taxonomy
             urls: |
               /categories/awards
+          - shard: desktop-home
+            preset: desktop
+            urls: |
+              /
+              /about
+              /giving
+              /contact
+              /escape-rooms
+          - shard: desktop-speaking
+            preset: desktop
+            urls: |
+              /speaking
+              /mentoring
+              /organizations
+              /organizations/slack
+              /categories/awards
+          - shard: desktop-posts
+            preset: desktop
+            urls: |
+              /posts
+              /posts/i-think-im-becoming-a-cracked-engineer
+              /posts/ai-engineer-conference-2026
+              /tags/yearly-reflection
     uses: FrancesCoronel/workflows/.github/workflows/web-quality.yml@v1
     with:
-      # Starts at 85: post, tag and speaking pages score 86-96 on CI runners today.
-      # Raise to the shared 0.9 once they clear it consistently.
-      performance-min: 0.85
+      lighthouse-preset: ${{ matrix.preset || 'mobile' }}
+      http2: true
+      performance-min: ${{ matrix.preset == 'desktop' && 1 || 0.9 }}
       a11y: false
       urls: ${{ matrix.urls }}
 

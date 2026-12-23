@@ -89,6 +89,15 @@ for (const award of awards) validRoutes.add(`/awards/${award.slug}`);
 for (const project of projects) validRoutes.add(`/projects/${project.slug}`);
 validRoutes.add("/projects");
 
+// Slide decks at /talks/<slug> (content/talks/<slug>.mdx)
+const talksDir = path.join(contentDir, "talks");
+validRoutes.add("/talks");
+if (fs.existsSync(talksDir)) {
+  for (const f of fs.readdirSync(talksDir)) {
+    if (f.endsWith(".mdx")) validRoutes.add(`/talks/${f.replace(".mdx", "")}`);
+  }
+}
+
 // Slugs from the pre-migration era that were intentionally dropped during
 // content consolidation. Links in old posts pointing to these will be skipped
 // rather than flagged as errors so they don't block CI.

@@ -176,6 +176,11 @@
   --radius-lg: 0.5rem; /* inputs, small chips */
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem; /* cards */
+
+  /* Shadows flip with the theme, so shadow-card needs no dark: pair. Graphite backgrounds
+     swallow soft shadows, so dark mode uses black at a higher opacity */
+  --shadow-card: var(--elevation-card); /* clickable cards at rest */
+  --shadow-card-hover: var(--elevation-card-hover); /* clickable cards on hover */
 }
 
 :root {
@@ -197,6 +202,9 @@
   --warning-soft: #f7ead2;
   --danger: var(--color-accent);
   --danger-soft: #f8e3e0;
+
+  --elevation-card: 0 1px 3px rgb(37 49 55 / 0.08), 0 6px 18px -4px rgb(37 49 55 / 0.18);
+  --elevation-card-hover: 0 2px 6px rgb(37 49 55 / 0.1), 0 16px 36px -8px rgb(37 49 55 / 0.28);
 
   /* Older names, kept for the prose styles */
   --background: var(--surface);
@@ -247,6 +255,9 @@
   --warning-soft: #45361a;
   --danger: var(--color-accent-light);
   --danger-soft: #2e1514;
+
+  --elevation-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 14px -2px rgb(0 0 0 / 0.6);
+  --elevation-card-hover: 0 2px 4px rgb(0 0 0 / 0.6), 0 14px 32px -6px rgb(0 0 0 / 0.8);
 }
 /* END GENERATED TOKENS */
 
@@ -432,15 +443,6 @@ input, textarea, select {
   }
 }
 
-@keyframes confetti-fade {
-  0%, 100% {
-    opacity: 0;
-  }
-  10%, 85% {
-    opacity: 1;
-  }
-}
-
 .confetti-piece {
   position: absolute;
   top: -5vh;
@@ -459,10 +461,6 @@ input, textarea, select {
   border: 1px solid #d91023;
 }
 
-.confetti-fade {
-  animation: confetti-fade 3.8s ease-in-out forwards;
-}
-
 /* Smooth scroll; anchor jumps stop below the sticky header instead of under it */
 html {
   scroll-behavior: smooth;
@@ -471,8 +469,7 @@ html {
 
 /* Respect the OS "reduce motion" setting: stop the marquee and jump-scroll instead of gliding */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .confetti-fade {
+  .animate-marquee {
     animation: none;
   }
   .confetti-piece {

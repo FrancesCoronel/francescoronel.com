@@ -13,15 +13,6 @@
   }
 }
 
-@keyframes fade {
-  0%, 100% {
-    opacity: 0;
-  }
-  10%, 85% {
-    opacity: 1;
-  }
-}
-
 .bubble {
   position: absolute;
   bottom: -3rem;
@@ -33,15 +24,8 @@
   will-change: transform, opacity;
 }
 
-.message {
-  animation: fade 3.6s ease-in-out forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bubble {
     display: none;
-  }
-  .message {
-    animation: none;
   }
 }

@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -49,7 +49,10 @@ jobs:
           NEW=$(git diff --name-status HEAD~1 HEAD -- 'content/posts/*.mdx' \
             | awk '$1 == "A" { print $2 }' \
             | tr '\n' ' ')
-          echo "files=$NEW" >> "$GITHUB_OUTPUT"
+          # Older posts imported into the archive aren't news: share only recent ones
+          FRESH=""
+          if [ -n "$NEW" ]; then FRESH=$(node scripts/fresh-posts.js $NEW); fi
+          echo "files=$FRESH" >> "$GITHUB_OUTPUT"
 
       # Each platform is skipped when its secret isn't set, and one failing doesn't block the others
 
@@ -95,7 +98,7 @@ jobs:
             node scripts/crosspost-social.js "$file"
           done
 
-      - name: Remind me in Slack about the manual steps
+      - name: Note the new post in Slack
         if: steps.new-posts.outputs.files != '' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'slack' || inputs.platform == 'all')
         continue-on-error: true
         env:

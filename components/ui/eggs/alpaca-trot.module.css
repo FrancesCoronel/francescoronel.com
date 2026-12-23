@@ -14,15 +14,6 @@
   }
 }
 
-@keyframes fade {
-  0%, 100% {
-    opacity: 0;
-  }
-  10%, 85% {
-    opacity: 1;
-  }
-}
-
 .runner {
   position: absolute;
   bottom: 1rem;
@@ -50,15 +41,8 @@
   font-size: 1.5rem;
 }
 
-.message {
-  animation: fade 4s ease-in-out forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .runner {
     display: none;
-  }
-  .message {
-    animation: none;
   }
 }

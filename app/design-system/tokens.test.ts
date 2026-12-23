@@ -26,7 +26,7 @@ describe("design tokens", () => {
     const end = globalsCss.indexOf(END_MARKER) + END_MARKER.length;
     const outside = globalsCss.slice(0, start) + globalsCss.slice(end);
     const tokenDeclaration =
-      /^\s*(--(?:color|font|text|radius|container)-[\w-]+|--(?:surface|ink|line|brand|on-brand|success|info|warning|danger|background|foreground)[\w-]*)\s*:/m;
+      /^\s*(--(?:color|font|text|radius|container|shadow|elevation)-[\w-]+|--(?:surface|ink|line|brand|on-brand|success|info|warning|danger|background|foreground)[\w-]*)\s*:/m;
     expect(outside.match(tokenDeclaration)?.[1]).toBeUndefined();
   });
 
@@ -45,6 +45,7 @@ describe("design tokens", () => {
     expect(css).toContain("--text-base--line-height: 2rem;");
     expect(css).toContain("--container-max: 1200px;");
     expect(css).toContain("--radius-2xl: 1rem;");
+    expect(css).toContain("--shadow-card: var(--elevation-card);");
   });
 
   it("maps token paths to CSS variable names", () => {

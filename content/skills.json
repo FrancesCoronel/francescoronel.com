@@ -1,5 +1,236 @@
 [
   {
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "MCP Servers",
+    "slug": "mcp-servers",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Model Gateways",
+    "slug": "model-gateways",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "LiteLLM",
+    "slug": "litellm",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Amazon Bedrock",
+    "slug": "amazon-bedrock",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Google Vertex AI",
+    "slug": "google-vertex-ai",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Claude Code",
+    "slug": "claude-code",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Agent Skills & Plugins",
+    "slug": "agent-skills-plugins",
+    "category": "ai-engineering",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "GitHub Actions",
+    "slug": "github-actions",
+    "category": "automation",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Temporal",
+    "slug": "temporal",
+    "category": "automation",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Slack Apps",
+    "slug": "slack-apps",
+    "category": "automation",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Slack Workflow Builder",
+    "slug": "slack-workflow-builder",
+    "category": "automation",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Google Workspace APIs",
+    "slug": "google-workspace-apis",
+    "category": "automation",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "TypeScript",
+    "slug": "typescript",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "React",
+    "slug": "react",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Node.js",
+    "slug": "nodejs",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Python",
+    "slug": "python",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "FastAPI",
+    "slug": "fastapi",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "PostgreSQL",
+    "slug": "postgresql",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Redis",
+    "slug": "redis",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "GraphQL",
+    "slug": "graphql",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Docker",
+    "slug": "docker",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Kubernetes",
+    "slug": "kubernetes",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Next.js",
+    "slug": "next",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Tailwind CSS",
+    "slug": "tailwind",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Storybook",
+    "slug": "storybook",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Design Systems",
+    "slug": "design-systems",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Web Accessibility",
+    "slug": "web-accessibility",
+    "category": "full-stack",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Technical Leadership",
+    "slug": "technical-leadership",
+    "category": "leadership",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Mentoring",
+    "slug": "mentoring",
+    "category": "leadership",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Public Speaking",
+    "slug": "public-speaking",
+    "category": "leadership",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Open Source",
+    "slug": "open-source",
+    "category": "leadership",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Community Building",
+    "slug": "community-building",
+    "category": "leadership",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
     "name": "Engineering Management",
     "slug": "engineering-management",
     "category": "",
@@ -9,13 +240,6 @@
   {
     "name": "Angular",
     "slug": "angular",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "React",
-    "slug": "react",
     "category": "",
     "icon": "",
     "proficiency": 0
@@ -49,13 +273,6 @@
     "proficiency": 0
   },
   {
-    "name": "Design Systems",
-    "slug": "design-systems",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
     "name": "Chrome Dev Tools",
     "slug": "chrome-dev-tools",
     "category": "",
@@ -77,13 +294,6 @@
     "proficiency": 0
   },
   {
-    "name": "TypeScript",
-    "slug": "typescript",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
     "name": "Real Estate Management",
     "slug": "real-estate-management",
     "category": "",
@@ -93,13 +303,6 @@
   {
     "name": "Interviewing",
     "slug": "interviewing",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Mentoring",
-    "slug": "mentoring",
     "category": "",
     "icon": "",
     "proficiency": 0
@@ -140,27 +343,6 @@
     "proficiency": 0
   },
   {
-    "name": "Next.js",
-    "slug": "next",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Node.js",
-    "slug": "nodejs",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Storybook",
-    "slug": "storybook",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
     "name": "MUI",
     "slug": "mui",
     "category": "",
@@ -177,13 +359,6 @@
   {
     "name": "Jira",
     "slug": "jira",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "GraphQL",
-    "slug": "graphql",
     "category": "",
     "icon": "",
     "proficiency": 0
@@ -231,13 +406,6 @@
     "proficiency": 0
   },
   {
-    "name": "Web Accessibility",
-    "slug": "web-accessibility",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
     "name": "Lead Generation",
     "slug": "lead-generation",
     "category": "",
@@ -247,13 +415,6 @@
   {
     "name": "Agile",
     "slug": "agile",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Public Speaking",
-    "slug": "public-speaking",
     "category": "",
     "icon": "",
     "proficiency": 0
@@ -273,27 +434,6 @@
     "proficiency": 0
   },
   {
-    "name": "Open Source",
-    "slug": "open-source",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Community Building",
-    "slug": "community-building",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
-    "name": "Tailwind CSS",
-    "slug": "tailwind",
-    "category": "",
-    "icon": "",
-    "proficiency": 0
-  },
-  {
     "name": "Vercel",
     "slug": "vercel",
     "category": "",
@@ -308,8 +448,29 @@
     "proficiency": 0
   },
   {
-    "name": "Python",
-    "slug": "python",
+    "name": "Hugo",
+    "slug": "hugo",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Express",
+    "slug": "express",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "MongoDB",
+    "slug": "mongodb",
+    "category": "",
+    "icon": "",
+    "proficiency": 0
+  },
+  {
+    "name": "Leap Motion",
+    "slug": "leap-motion",
     "category": "",
     "icon": "",
     "proficiency": 0

@@ -8,21 +8,201 @@
     "location": "Remote",
     "startDate": "2026-03-01T00:00:00.000Z",
     "endDate": null,
-    "description": "Part of the Agentic SDLC team within Slack DevXP, focused on transforming how software gets built by integrating AI agents across the entire software development lifecycle, from idea to production. Agentic SDLC → DevXP → Dev & Data → Slack → Salesforce.",
+    "description": "I'm a Senior Software Engineer on Slack's developer experience AI team. I build the AI infrastructure, MCP servers, agent workflows and full stack internal apps that help people across Slack build with AI agents.",
     "highlights": [
-      "Enabling engineers to work through powerful, semi-autonomous coding agents with tools to understand, iterate, test, and verify their work",
-      "Democratizing agentic development beyond engineering: empowering PMs, designers, TPMs, and all employees to automate work and build prototypes",
-      "Driving AI adoption and enablement across the organization, reducing the time from idea to working prototype",
-      "Led Tidepool Day, a full day of AI tooling with Anthropic for 350+ people at Salesforce Tower, run with 25 volunteers",
-      "Designing the UI/UX of how agents show up and work inside Slack",
-      "Working on the model gateway, token cost optimization, and new model rollouts",
-      "Establishing best practices, guardrails, and training for agentic development across web, mobile, and backend platforms",
-      "Collaborating closely with the DevXP AI enablement team"
+      "Started and lead Slack's internal AI tooling catalog: a site, MCP server and Slack app where employees find AI tools, set them up and see adoption",
+      "Took a self-hosted AI model gateway from design spec to production and moved 8 services off direct model provider calls",
+      "Core contributor to Speck, Slack's coding agent, and set it up in 12 team repos",
+      "Built an engineering blog publishing pipeline as the sole engineer: 11 agent skills plus Slack workflows that move a post from pitch to staged draft",
+      "Created a Google Workspace MCP server with its first 12 tools, which the team has since grown to about 130",
+      "Built shared GitHub Actions for running Claude Code in CI and checking PRs, replacing 21 copy-pasted workflows across 17 other repos",
+      "Cut always-on agent rules in the main codebase from 809 lines to 41, so coding agents start with leaner context",
+      "Led Tidepool Day, a full day of AI tooling with Anthropic for 350+ people at Salesforce Tower, run with 25 volunteers"
+    ],
+    "projects": [
+      {
+        "emoji": "🗂️",
+        "title": "AI Tooling Catalog",
+        "role": "Led",
+        "period": "Mar 2026 to now",
+        "summary": "One place where people at Slack find AI tools, learn to set them up and see adoption: a site, an MCP server so agents can query it, and a Slack app with weekly reports.",
+        "teammates": "Teammates built the original usage dashboard, tool-specific dashboards, a rebuilt cost view and a repackaged Python backend.",
+        "result": "The MCP server grew from 8 tools to 26, and skills indexed roughly doubled, from 196 to 386.",
+        "writeUp": "building-one-home-for-every-ai-tool-at-slack"
+      },
+      {
+        "emoji": "🚦",
+        "title": "AI Model Gateway",
+        "role": "Led",
+        "period": "Aug 2026 to now",
+        "summary": "A self-hosted gateway that sends the team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I wrote the design spec and took it from an empty repo to production.",
+        "teammates": "Teammates added auth and attribution work, streaming fixes, more providers and safer rollouts, and client teams onboarded their own services.",
+        "result": "8 services moved off direct provider calls.",
+        "writeUp": "routing-our-teams-ai-traffic-through-one-gateway"
+      },
+      {
+        "emoji": "🔌",
+        "title": "MCP Servers",
+        "role": "Creator",
+        "period": "Jan to Dec 2026",
+        "summary": "MCP servers give AI agents safe access to the tools and data people already use at work.",
+        "built": [
+          "Google Workspace MCP server: the repo, architecture, first 12 tools, per-user OAuth and CI, then tools for Forms, Calendar, Groups, Docs comments and Slides",
+          "Design tokens MCP server: 6 tools that gave coding agents design tokens and icons, retired once the design system team shipped replacements",
+          "Cut one common design tokens response from about 175 KB to about 3 KB, about 98% smaller"
+        ],
+        "teammates": "On Google Workspace, one teammate led production hardening and the launch and another added Drive, Gmail and Docs features. Another teammate moved the design tokens server to the official MCP SDK.",
+        "result": "The Google Workspace server started with 12 tools and the team has grown it to about 130."
+      },
+      {
+        "emoji": "⚙️",
+        "title": "Process Automation",
+        "role": "Led",
+        "period": "May to Dec 2026",
+        "summary": "Agents and workflows that take the waiting out of reviews, PR checks and support channels.",
+        "built": [
+          "A blog publishing pipeline, as the sole engineer: 11 agent skills and Slack workflows that move a post from pitch to staged draft",
+          "Shared GitHub Actions for running Claude Code in CI, plus checks for review status, PR description quality, PR size and Markdown lint, and workflows for stale PR cleanup and Dependabot auto-merge",
+          "AI triage agent for support channels: daily and weekly digests, a settings UI, stored feedback with a weekly sentiment report, error monitoring and low-confidence suppression"
+        ],
+        "teammates": "Editors, legal, comms and security own the review policies the blog skills follow. Teammates improved PR gating. A teammate created the triage agent and its first production version, and another took it over in August.",
+        "result": "11 agent skills shipped. The shared actions replaced 21 copy-pasted workflows and are used by 17 other repos.",
+        "writeUp": "automating-our-engineering-blog-pipeline-with-agent-skills"
+      },
+      {
+        "emoji": "🧱",
+        "title": "Developer Platform and PR Dashboard",
+        "role": "Led the redesign",
+        "period": "Aug to Dec 2026",
+        "summary": "A full stack refresh of the internal developer platform, so every page looks and works the same.",
+        "built": [
+          "One design system and shared layout for every page, with a ⌘K switcher",
+          "Accessibility tests in light and dark mode that check WCAG AA contrast",
+          "A per-user PR dashboard with filters, age badges and reviewer status, backed by one GraphQL query per load and a Redis cache"
+        ],
+        "teammates": "One teammate steered the design direction. Others added pages and a diff viewer.",
+        "result": "Two themes merged into one."
+      }
+    ],
+    "spotlights": [
+      {
+        "label": "Coding Agent",
+        "title": "Speck 🤖",
+        "paragraphs": [
+          "Speck is Slack's coding agent. You start a task with a message in a Slack channel, and Speck plans, writes, reviews and ships the change right there. The Speck leads built the agent, its harness and architecture, and wrote most of its changes.",
+          "I'm a core contributor, focused on making Speck nicer to use every day:"
+        ],
+        "bullets": [
+          "Reply style preferences and a redesigned settings page",
+          "PR descriptions that fill in a repo's own template",
+          "Screenshots in replies and PRs",
+          "Channel status signals and MCP connectors in settings",
+          "A What's New changelog and a first-time setup card",
+          "Onboarding pages, an adoption dashboard, a brand and emoji kit and a recurring talk series",
+          "Set up Speck in 12 team repos and helped shepherd Slack's public engineering blog post about it to publication"
+        ],
+        "link": {
+          "href": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "label": "Read Speck: We moved the agent, not the work"
+        }
+      },
+      {
+        "label": "Event",
+        "title": "Tidepool Day 🌊",
+        "paragraphs": [
+          "I led Tidepool Day, a full day of AI tooling with Anthropic at Salesforce Tower. With 25 volunteers, we put on keynotes, hands-on workshops and lightning talks for 350+ people in the room and on the livestream."
+        ],
+        "image": {
+          "src": "/images/blog/tidepool-day-2026.jpeg",
+          "alt": "Tidepool Day at Salesforce Tower"
+        },
+        "link": {
+          "href": "/posts/tidepool-day-2026",
+          "label": "Read about Tidepool Day"
+        }
+      }
+    ],
+    "stack": [
+      {
+        "group": "AI & Agents",
+        "items": [
+          "Claude Code",
+          "Agent skills and plugins",
+          "MCP SDK",
+          "LiteLLM",
+          "Amazon Bedrock",
+          "Google Vertex AI",
+          "Strands Agents SDK",
+          "Temporal"
+        ]
+      },
+      {
+        "group": "Frontend",
+        "items": [
+          "TypeScript",
+          "React",
+          "React Router",
+          "Vite",
+          "Tailwind CSS",
+          "Redux Toolkit",
+          "MUI",
+          "TanStack Query",
+          "Storybook",
+          "Playwright"
+        ]
+      },
+      {
+        "group": "Backend",
+        "items": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy",
+          "Node.js",
+          "Express",
+          "Go",
+          "GraphQL",
+          "OAuth 2.0"
+        ]
+      },
+      {
+        "group": "Data",
+        "items": [
+          "PostgreSQL",
+          "Redis",
+          "MySQL"
+        ]
+      },
+      {
+        "group": "Infrastructure",
+        "items": [
+          "Docker",
+          "Kubernetes",
+          "GitHub Actions",
+          "Buildkite",
+          "AWS",
+          "Prometheus",
+          "Grafana",
+          "OpenTelemetry"
+        ]
+      },
+      {
+        "group": "Slack & Workspace",
+        "items": [
+          "Slack Bolt",
+          "Block Kit",
+          "Workflow Builder",
+          "Lists and canvases",
+          "Google Workspace APIs"
+        ]
+      }
     ],
     "skills": [
+      "ai",
+      "python",
       "typescript",
       "react",
-      "ai"
+      "nodejs",
+      "graphql"
     ]
   },
   {

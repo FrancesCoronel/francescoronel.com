@@ -25,6 +25,8 @@ const movedPosts: [string, string][] = [
   ["im-obsessed-with-labs", "im-obsessed-with-labs-f3e5b"],
   // duplicate post merged in the 2026-12 Search Console audit
   ["ai-dev-tools-night-salesforce-tower", "bringing-builders-together-ai-dev-tools-night-at-salesforce-tower"],
+  // project page and its WordPress write-up merged 2026-12
+  ["techquerias-job-board", "techqueria-job-board"],
 ];
 
 function contentSecurityPolicy() {
@@ -38,9 +40,9 @@ function contentSecurityPolicy() {
     "img-src 'self' data: https:",
     "font-src 'self'",
     // API calls: Vercel Analytics/Speed Insights, Buttondown newsletter
-    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://formspree.io https://o188643.ingest.us.sentry.io`,
-    // Cal.com booking embed + YouTube/Instagram MDX embeds
-    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com`,
+    `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://o188643.ingest.us.sentry.io`,
+    // Cal.com booking embed + YouTube/Instagram/Spotify MDX embeds
+    `frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.instagram.com https://open.spotify.com`,
     "object-src 'none'",
     "base-uri 'self'",
   ].join("; ");
@@ -68,9 +70,12 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
   },
-  // Vercel previews skip the type check (about 4s of a ~25s build): the ci job
-  // runs `npm run typecheck` on every PR, and production builds still check.
-  typescript: { ignoreBuildErrors: process.env.VERCEL_ENV === "preview" },
+  // Vercel previews and GitHub Actions builds skip the type check (about 12s
+  // on a 4-core runner, in each of the ~10 jobs that build the site): the ci
+  // job runs `npm run typecheck` on every PR, and production builds still check.
+  typescript: {
+    ignoreBuildErrors: process.env.VERCEL_ENV === "preview" || process.env.GITHUB_ACTIONS === "true",
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
@@ -286,8 +291,9 @@ const nextConfig: NextConfig = {
       { source: "/categories/philanthrophy", destination: "/categories/community", permanent: true },
 
       // ── Tag consolidation redirects ────────────────────────
-      // canonical: latinx-in-tech
-      { source: "/tags/latina-in-tech", destination: "/tags/latinx-in-tech", permanent: true },
+      // canonical: latinos-in-tech (renamed from latinx-in-tech 2026-11)
+      { source: "/tags/latinx-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/latina-in-tech", destination: "/tags/latinos-in-tech", permanent: true },
       // webflow hash-slug duplicates
       { source: "/tags/mentoring-087f7", destination: "/tags/mentoring", permanent: true },
       { source: "/tags/design-systems-c4aed", destination: "/tags/design-systems", permanent: true },
@@ -295,8 +301,8 @@ const nextConfig: NextConfig = {
       { source: "/tags/ai-agents", destination: "/tags/ai", permanent: true },
       { source: "/tags/developer-productivity", destination: "/tags/developer-tips", permanent: true },
       { source: "/tags/yearly-reflection", destination: "/tags/personal-life", permanent: true },
-      { source: "/tags/job-board", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/employee-resource-group", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/job-board", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/employee-resource-group", destination: "/tags/latinos-in-tech", permanent: true },
       { source: "/tags/customer-acquisition", destination: "/tags/growth-engineering", permanent: true },
       // dropped tags that repeated a category go to that category
       { source: "/tags/event-recap", destination: "/categories/events", permanent: true },
@@ -305,15 +311,17 @@ const nextConfig: NextConfig = {
       { source: "/tags/community", destination: "/categories/community", permanent: true },
       { source: "/tags/podcast", destination: "/categories/podcast", permanent: true },
       { source: "/tags/latest-updates", destination: "/posts", permanent: true },
+      // one-off tags
+      { source: "/tags/mobile", destination: "/tags/software-engineering", permanent: true },
       // empty Webflow tags that were still published when Webflow was retired
       { source: "/tags/webinars", destination: "/categories/events", permanent: true },
       { source: "/tags/linkedin-audio", destination: "/categories/events", permanent: true },
       { source: "/tags/company-retreat", destination: "/categories/events", permanent: true },
       { source: "/tags/nonprofit", destination: "/categories/community", permanent: true },
       { source: "/tags/elementary-school", destination: "/categories/community", permanent: true },
-      { source: "/tags/latinas", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/latinx-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
-      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinx-in-tech", permanent: true },
+      { source: "/tags/latinas", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/latinx-heritage-month", destination: "/tags/latinos-in-tech", permanent: true },
+      { source: "/tags/hispanic-heritage-month", destination: "/tags/latinos-in-tech", permanent: true },
       { source: "/tags/first-generation", destination: "/tags/diversity-and-inclusion", permanent: true },
       { source: "/tags/remote-work", destination: "/tags/career-advice", permanent: true },
       { source: "/tags/layoffs", destination: "/tags/career-advice", permanent: true },
@@ -390,6 +398,18 @@ const nextConfig: NextConfig = {
       { source: "/tags/fvcproductions", destination: "/about", permanent: true },
 
       // ── WordPress upload/admin paths ──────────────────────
+      // PDFs that posts offered for download, restored under /files/ (must come before the catch-all below)
+      { source: "/wp-content/uploads/2018/09/HorizonsOne-ProgramOverview.pdf", destination: "/files/horizons-one-program-overview.pdf", permanent: true },
+      { source: "/wp-content/uploads/2018/09/Horizons_Immersive.pdf", destination: "/files/horizons-immersive.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms-Presenter-Notes.pdf", destination: "/files/web-forms-talk-presenter-notes.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/10/The-Unsuspecting-Beauty-Complexity-of-Web-Forms.pdf", destination: "/files/web-forms-talk-slides.pdf", permanent: true },
+      { source: "/wp-content/uploads/2020/11/Frances-CEN-Bootcamp-Certificate.pdf", destination: "/files/cen-leadership-bootcamp-certificate.pdf", permanent: true },
+      { source: "/wp-content/uploads/2021/11/2021-01-21-Asana-Learning-Talk.pdf", destination: "/files/2021-01-21-asana-learning-talk.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/11/2020-09-24-Conexion-y-Cultura-con-Asana.pdf", destination: "/files/2020-09-24-conexion-y-cultura-con-asana.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-07-16-Acceptance-Letter-Aspen.pdf", destination: "/files/2021-07-16-aspen-acceptance-letter.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/2021-09-18-Aspen-Institute-Executive-Leadership-Seminar_-Screenplay-for-_Antigone_.pdf", destination: "/files/2021-09-18-aspen-seminar-antigone-screenplay.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Fuego-ERG-Best-Practices.pdf", destination: "/files/fuego-erg-best-practices.pdf", permanent: true },
+      { source: "/wp-content/uploads/2022/12/Overview-of-Techqueria-for-Signifyd-_-Frances-Coronel.pdf", destination: "/files/techqueria-overview-for-signifyd.pdf", permanent: true },
       // Old WordPress file paths — redirect to home so they don't 404 and bleed crawl budget
       {
         source: "/wp-content/:path*",
@@ -606,6 +626,8 @@ const nextConfig: NextConfig = {
       // ── Missing organization redirects ───────────────────
       { source: "/organizations/apprenticeships-me", destination: "/posts/apprenticeships-me", permanent: true },
       { source: "/organizations/onramp", destination: "/mentoring", permanent: true },
+      // Old post-booking page; cal.com can only redirect there on a Team plan
+      { source: "/mentoring/thank-you", destination: "/mentoring", permanent: true },
       // orgs that were on Webflow but have no page here
       { source: "/organizations/wellfound", destination: "/organizations", permanent: true },
       { source: "/organizations/chenmed", destination: "/organizations", permanent: true },

@@ -30,12 +30,15 @@ import { sanitizeMdxContent } from "@/lib/sanitize-mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { buildMetadata, HEADSHOT, siteConfig } from "@/lib/metadata";
 import { postMarkdownPath } from "@/lib/post-markdown";
+import { ButtonLink } from "@/components/ui/button";
+import { getTalksForPost } from "@/lib/talks";
 import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/components/layout/json-ld";
 import { PrevNextNav } from "@/components/ui/prev-next-nav";
 import { BlogCard } from "@/components/ui/blog-card";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { TrackPostRead } from "@/components/ui/track-post-read";
 import { TableOfContents } from "@/components/ui/table-of-contents";
+import { ContentsSheet } from "@/components/ui/contents-sheet";
 import { extractHeadings } from "@/lib/extract-headings";
 import { Lightbox } from "@/components/ui/lightbox";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
@@ -318,7 +321,7 @@ export default async function PostPage({ params }: PageProps) {
                   <p className="text-xs font-bold uppercase tracking-widest text-horchata-600 dark:text-horchata-500">
                     Overview
                   </p>
-                  <p className="mt-3 text-base leading-relaxed text-navy-700 dark:text-horchata-200">
+                  <p className="mt-3 break-words text-base leading-relaxed text-navy-700 dark:text-horchata-200">
                     {post.excerpt}
                   </p>
                 </div>
@@ -745,6 +748,7 @@ export default async function PostPage({ params }: PageProps) {
       .slice(0, 3);
   }
 
+  const talks = getTalksForPost(post.slug);
   let imgSrc = post.featuredImage ?? null;
   if (imgSrc?.startsWith("//")) imgSrc = `https:${imgSrc}`;
 
@@ -805,9 +809,18 @@ export default async function PostPage({ params }: PageProps) {
                 {post.title}
               </h1>
               {post.excerpt && (
-                <p className="mt-4 text-base leading-relaxed text-navy-600 dark:text-horchata-300">
+                <p className="mt-4 break-words text-base leading-relaxed text-navy-600 dark:text-horchata-300">
                   {post.excerpt}
                 </p>
+              )}
+              {talks.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {talks.map((t) => (
+                    <ButtonLink key={t.slug} href={`/talks/${t.slug}`} variant="secondary" size="sm">
+                      🎞️ View the slides{talks.length > 1 ? `: ${t.title}` : ""}
+                    </ButtonLink>
+                  ))}
+                </div>
               )}
               {post.categories.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -840,6 +853,7 @@ export default async function PostPage({ params }: PageProps) {
                   alt=""
                   width={800}
                   height={450}
+                  sizes="(min-width: 848px) 800px, calc(100vw - 48px)"
                   className="mx-auto mb-10 rounded-xl"
                   priority
                   fetchPriority="high"
@@ -949,7 +963,7 @@ export default async function PostPage({ params }: PageProps) {
             <div className="mt-10">
               <Link
                 href="/about"
-                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
+                className="group flex flex-col gap-4 rounded-2xl border-2 border-horchata-300 bg-horchata-50 p-6 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-600 dark:bg-navy-800 dark:hover:border-horchata-500 sm:flex-row sm:items-center sm:gap-6"
               >
                 <Image
                   src={HEADSHOT.src}
@@ -1017,6 +1031,7 @@ export default async function PostPage({ params }: PageProps) {
               </div>
             </aside>
           )}
+          {headings.length >= 3 && <ContentsSheet headings={headings} />}
         </div>
       </div>
 

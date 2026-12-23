@@ -1,17 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import type { PhotoViewerImage } from "./photo-viewer";
 
-interface LightboxImage {
-  src: string;
-  alt: string;
-}
+// The viewer loads on the first tap on a photo, not with every post
+const PhotoViewer = dynamic(() => import("./photo-viewer"), { ssr: false });
 
 interface LightboxState {
-  images: LightboxImage[];
+  images: PhotoViewerImage[];
   index: number;
-  /** Shown at full size, pannable, instead of fitted to the screen */
-  zoomed: boolean;
 }
 
 /**
@@ -35,7 +33,7 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
       (el) => !el.closest("a") // skip linked images that should navigate
     );
     const images = imgs.map((el) => ({ src: viewerSrc(el), alt: el.alt || "" }));
-    setLb({ images, index: imgs.indexOf(clicked), zoomed: false });
+    setLb({ images, index: imgs.indexOf(clicked) });
   }, []);
 
   // Event delegation — one listener on the container
@@ -77,26 +75,6 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
   }, [open]);
 
   const close = useCallback(() => setLb(null), []);
-  const prev = useCallback(() => setLb((s) => s && { ...s, zoomed: false, index: (s.index - 1 + s.images.length) % s.images.length }), []);
-  const next = useCallback(() => setLb((s) => s && { ...s, zoomed: false, index: (s.index + 1) % s.images.length }), []);
-  const toggleZoom = useCallback(() => setLb((s) => s && { ...s, zoomed: !s.zoomed }), []);
-
-  useEffect(() => {
-    if (!lb) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", handler);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
-    };
-  }, [lb, close, prev, next]);
-
-  const current = lb ? lb.images[lb.index] : null;
 
   return (
     <>
@@ -104,92 +82,7 @@ export function Lightbox({ children, className }: { children: React.ReactNode; c
         {children}
       </div>
 
-      {lb && current && (
-        <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm"
-          onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-        >
-          {/* Image: fitted to the screen, or full size and pannable once zoomed.
-              The scroll area has its own layer so the controls stay put while panning. */}
-          <div className="absolute inset-0 flex overflow-auto overscroll-contain">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={current.src}
-              alt={current.alt}
-              className={
-                lb.zoomed
-                  ? "m-auto max-w-none shrink-0 cursor-zoom-out rounded-lg shadow-2xl"
-                  : "m-auto max-h-[90vh] max-w-[90vw] cursor-zoom-in rounded-lg object-contain shadow-2xl"
-              }
-              data-track={lb.zoomed ? "Zoom out photo" : "Zoom in photo"}
-              onClick={(e) => { e.stopPropagation(); toggleZoom(); }}
-            />
-          </div>
-
-          {/* Zoom toggle */}
-          <button
-            onClick={(e) => { e.stopPropagation(); toggleZoom(); }}
-            className="absolute top-4 right-16 flex h-10 items-center justify-center gap-1.5 rounded-full bg-black/60 px-4 text-sm font-medium text-white transition-colors hover:bg-black/80"
-            aria-pressed={lb.zoomed}
-          >
-            {lb.zoomed ? "Fit to screen" : "Full size"}
-          </button>
-
-          {/* Close */}
-          <button
-            onClick={close}
-            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
-            aria-label="Close"
-          >
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
-
-          {/* Prev */}
-          {lb.images.length > 1 && (
-            <button
-              onClick={(e) => { e.stopPropagation(); prev(); }}
-              className="absolute left-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25"
-              aria-label="Previous image"
-            >
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-          )}
-
-          {/* Next */}
-          {lb.images.length > 1 && (
-            <button
-              onClick={(e) => { e.stopPropagation(); next(); }}
-              className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25"
-              aria-label="Next image"
-            >
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
-          )}
-
-          {/* Counter */}
-          {lb.images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-4 py-1.5 text-sm text-white">
-              {lb.index + 1} / {lb.images.length}
-            </div>
-          )}
-
-          {/* Alt caption */}
-          {current.alt && !lb.zoomed && (
-            <div className="absolute bottom-12 left-1/2 -translate-x-1/2 max-w-md text-center text-sm text-white/70">
-              {current.alt}
-            </div>
-          )}
-        </div>
-      )}
+      {lb && <PhotoViewer images={lb.images} index={lb.index} onClose={close} />}
     </>
   );
 }

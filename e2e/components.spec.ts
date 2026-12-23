@@ -162,7 +162,7 @@ test("newsletter — signing up sends the email and asks to confirm", async ({ p
 
   await expect(page.getByText("Almost there! Check your inbox to confirm.")).toBeVisible();
   await expect(page.locator("#newsletter-email-dark")).toHaveCount(0);
-  expect(sent).toEqual({ email: "reader@example.com" });
+  expect(sent).toMatchObject({ email: "reader@example.com", website: "" });
 });
 
 test("newsletter — shows the error the server sends back", async ({ page }) => {

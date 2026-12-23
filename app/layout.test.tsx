@@ -20,7 +20,10 @@ describe("RootLayout", () => {
     expect(metadata.icons).toEqual({ icon: "/icon.png", apple: "/apple-icon.png" });
     expect(metadata.alternates).toEqual({ types: { "application/rss+xml": "/feed" } });
     expect(metadata.verification).toEqual({ google: "google-token" });
-    expect(metadata.other).toEqual({ "llms.txt": "https://francescoronel.com/llms.txt" });
+    expect(metadata.other).toEqual({
+      "llms.txt": "https://francescoronel.com/llms.txt",
+      "msvalidate.01": "9C3D9366DA5BF33A14ABDFAF0A81CED3",
+    });
   });
 
   it("renders the document shell around the page content", async () => {
@@ -32,7 +35,8 @@ describe("RootLayout", () => {
       </RootLayout>,
     );
 
-    expect(html).toMatch(/^<html lang="en">/);
+    // data-scroll-behavior lets Next turn off smooth scroll while it moves to the top of a new page
+    expect(html).toMatch(/^<html lang="en" data-scroll-behavior="smooth">/);
     expect(html).toContain('<link rel="me" href="https://github.com/FrancesCoronel"/>');
     expect(html).toContain('<link rel="me" href="https://bsky.app/profile/francescoronel.bsky.social"/>');
     for (const weight of ["medium", "bold", "heavy"]) {

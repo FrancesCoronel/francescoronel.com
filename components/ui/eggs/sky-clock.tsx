@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { trackEvent } from "@/lib/analytics";
 import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
-import { ConcordScene } from "./concord-scene";
 import { scene, season, skyTone } from "./concord-sky";
+import { EggClose } from "./egg-close";
+import motion from "./egg-motion.module.css";
 import { EggStatus } from "./egg-status";
 import styles from "./sky-clock.module.css";
+import { useEggDismiss } from "./use-egg-dismiss";
+
+// The drawn scene is the biggest part of the egg: load it on the first tap
+const ConcordScene = dynamic(() => import("./concord-scene").then((m) => m.ConcordScene), { ssr: false });
 
 const HIDE_MS = 4500;
 
@@ -48,7 +54,8 @@ export function skyPosition(hours: number) {
 /**
  * Easter egg on the "right now" time chip: pressing it shows a little sky with
  * the sun or moon where it is for Frances right now, and her time next to the
- * visitor's. The sky is decorative; a polite status line has both times.
+ * visitor's. The sky is decorative; a polite status line has both times. The
+ * card slides away by itself, or sooner on Escape, the ✕ or a tap elsewhere.
  */
 export function SkyClock({
   children,
@@ -65,12 +72,13 @@ export function SkyClock({
   className?: string;
 }) {
   const [shownAt, setShownAt] = useState<Date | null>(null);
-
-  useEffect(() => {
-    if (!shownAt) return;
-    const timer = window.setTimeout(() => setShownAt(null), HIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [shownAt]);
+  const button = useRef<HTMLButtonElement>(null);
+  const { leaving, close, stay } = useEggDismiss({
+    open: shownAt !== null,
+    onClose: () => setShownAt(null),
+    hideAfterMs: HIDE_MS,
+    trigger: button,
+  });
 
   const sky = shownAt && skyPosition(hoursIn(shownAt, HOME_TIME_ZONE));
   const when = shownAt && season(monthIn(shownAt, HOME_TIME_ZONE));
@@ -81,12 +89,17 @@ export function SkyClock({
   return (
     <>
       <button
+        ref={button}
         type="button"
         aria-label={label}
         className={className}
         onClick={() => {
-          // Repeat taps while it's up keep the same card and timer.
-          if (shownAt) return;
+          // Repeat taps while it's up keep the same card and timer, or bring
+          // it back if it was on its way out.
+          if (shownAt) {
+            stay();
+            return;
+          }
           trackEvent("easter_egg", { name: "sky_clock", trigger });
           setShownAt(new Date());
         }}
@@ -98,9 +111,12 @@ export function SkyClock({
       </EggStatus>
       {sky && (
         <span
-          className={`${styles.card} pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface-raised pb-4 shadow-lg`}
+          className={`${styles.card} ${leaving ? motion.sink : ""} fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-64 max-w-[calc(100vw-2rem)] flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface-raised pb-4 shadow-lg`}
           data-testid="sky-clock"
+          data-egg-popup=""
+          onClick={close}
         >
+          <EggClose label="Close the sky" close={close} className="top-2 right-2 z-10" />
           {view && (
             <span aria-hidden="true" className={styles.sky} data-tone={sky.tone} data-season={when}>
               <ConcordScene
