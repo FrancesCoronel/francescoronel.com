@@ -1,15 +1,18 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { trackEvent } from "@/lib/analytics";
 import { HOME_TIME_ZONE, SUNRISE_HOUR, SUNSET_HOUR, isDaytime } from "@/lib/right-now";
-import { ConcordScene } from "./concord-scene";
 import { scene, season, skyTone } from "./concord-sky";
 import { EggClose } from "./egg-close";
 import motion from "./egg-motion.module.css";
 import { EggStatus } from "./egg-status";
 import styles from "./sky-clock.module.css";
 import { useEggDismiss } from "./use-egg-dismiss";
+
+// The drawn scene is the biggest part of the egg: load it on the first tap
+const ConcordScene = dynamic(() => import("./concord-scene").then((m) => m.ConcordScene), { ssr: false });
 
 const HIDE_MS = 4500;
 
