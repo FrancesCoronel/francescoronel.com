@@ -6,12 +6,18 @@
 // The doc itself is linked only when Frances already shared it with that
 // attendee (or with anyone who has the link), so nobody lands on "Request access".
 //
-// Access is an OAuth refresh token for Frances's Google account limited to the
-// drive.meet.readonly scope, which can read only files Google Meet created, not
-// the rest of her Drive. Env: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
-// GOOGLE_MEET_REFRESH_TOKEN. Without them the portal shows no notes.
+// Access is a Google Cloud service account that Frances shared her "Meet
+// Recordings" Drive folder with, read-only. It can open only what is shared with
+// it, never the rest of her Drive. (Her account's Advanced Protection blocks
+// unverified OAuth apps from Drive, so a refresh token isn't an option.)
+// Env: GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_KEY (the key's PEM
+// private_key; "\n" escapes are fine) and GOOGLE_NOTES_OWNER (Frances's Google
+// email: only docs she owns count). Without them the portal shows no notes.
+
+import { createSign } from "node:crypto";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const SCOPE = "https://www.googleapis.com/auth/drive.readonly";
 const DRIVE_FILES = "https://www.googleapis.com/drive/v3/files";
 
 export interface GeminiNotes {
@@ -36,15 +42,34 @@ export function sharedWith(permissions: DrivePermission[] | undefined, email: st
 }
 
 interface NotesConfig {
-  clientId: string;
-  clientSecret: string;
-  refreshToken: string;
+  clientEmail: string;
+  privateKey: string;
+  owner: string;
 }
 
 export function notesConfig(env: Record<string, string | undefined> = process.env): NotesConfig | null {
-  const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_MEET_REFRESH_TOKEN } = env;
-  if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !GOOGLE_MEET_REFRESH_TOKEN) return null;
-  return { clientId: GOOGLE_CLIENT_ID, clientSecret: GOOGLE_CLIENT_SECRET, refreshToken: GOOGLE_MEET_REFRESH_TOKEN };
+  const { GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_KEY, GOOGLE_NOTES_OWNER } = env;
+  if (!GOOGLE_SERVICE_ACCOUNT_EMAIL || !GOOGLE_SERVICE_ACCOUNT_KEY || !GOOGLE_NOTES_OWNER) return null;
+  return {
+    clientEmail: GOOGLE_SERVICE_ACCOUNT_EMAIL.trim(),
+    privateKey: GOOGLE_SERVICE_ACCOUNT_KEY.replace(/\\n/g, "\n"),
+    owner: GOOGLE_NOTES_OWNER.trim(),
+  };
+}
+
+function base64url(value: string | Buffer): string {
+  return Buffer.from(value).toString("base64url");
+}
+
+/** A signed JWT the service account trades for an access token (RFC 7523) */
+export function serviceAccountAssertion(config: NotesConfig, now = Date.now()): string {
+  const iat = Math.floor(now / 1000);
+  const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claims = base64url(
+    JSON.stringify({ iss: config.clientEmail, scope: SCOPE, aud: TOKEN_URL, iat, exp: iat + 3600 })
+  );
+  const signature = createSign("RSA-SHA256").update(`${header}.${claims}`).sign(config.privateKey);
+  return `${header}.${claims}.${base64url(signature)}`;
 }
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
@@ -55,10 +80,8 @@ async function accessToken(config: NotesConfig): Promise<string> {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      client_id: config.clientId,
-      client_secret: config.clientSecret,
-      refresh_token: config.refreshToken,
-      grant_type: "refresh_token",
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: serviceAccountAssertion(config),
     }),
     cache: "no-store",
   });
@@ -74,17 +97,17 @@ function quote(value: string): string {
 }
 
 /**
- * The Drive search for a call's notes doc: Frances's own Gemini docs created
+ * The Drive search for a call's notes doc: Gemini docs Frances owns, created
  * around the call. The title is matched afterwards, since Drive's `contains`
  * matches word prefixes and booking titles hold characters like "<>".
  */
-export function notesQuery(start: string, end: string): string {
+export function notesQuery(start: string, end: string, owner: string): string {
   const after = new Date(Date.parse(start) - 60 * 60_000).toISOString();
   const before = new Date(Date.parse(end) + 12 * 60 * 60_000).toISOString();
   return [
     `name contains 'Notes by Gemini'`,
     `mimeType = 'application/vnd.google-apps.document'`,
-    `'me' in owners`,
+    `${quote(owner)} in owners`,
     `trashed = false`,
     `createdTime >= ${quote(after)}`,
     `createdTime <= ${quote(before)}`,
@@ -147,7 +170,7 @@ export async function fetchGeminiNotes(
     const headers = { Authorization: `Bearer ${token}` };
 
     const search = new URL(DRIVE_FILES);
-    search.searchParams.set("q", notesQuery(session.start, session.end));
+    search.searchParams.set("q", notesQuery(session.start, session.end, config.owner));
     search.searchParams.set("fields", "files(id,name,permissions(type,emailAddress))");
     search.searchParams.set("orderBy", "createdTime");
     search.searchParams.set("pageSize", "20");
