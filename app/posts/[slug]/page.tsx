@@ -853,6 +853,7 @@ export default async function PostPage({ params }: PageProps) {
                   alt=""
                   width={800}
                   height={450}
+                  sizes="(min-width: 848px) 800px, calc(100vw - 48px)"
                   className="mx-auto mb-10 rounded-xl"
                   priority
                   fetchPriority="high"
