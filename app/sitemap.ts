@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/mentoring", "/work", "/organizations",
     // /testimonials and /mentoring/sessions are left out on purpose: they are noindex
     "/for-llms", "/uses", "/now", "/giving", "/talks", "/escape-rooms", "/ideas",
-    "/categories", "/tags", "/design-system",
+    "/categories", "/tags", "/design-system", "/privacy",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     ...(listsPosts[path] ? { lastModified: listsPosts[path] } : {}),
