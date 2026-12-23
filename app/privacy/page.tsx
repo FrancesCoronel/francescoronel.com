@@ -56,7 +56,7 @@ const sections: { emoji: string; title: string; items: React.ReactNode[] }[] = [
     emoji: "📝",
     title: "Google data",
     items: [
-      "The portal reads the Gemini notes Google Meet saves to my own Google Drive after our calls. It can only open the one folder where Google Meet saves them, which I share with it read-only, nothing else in my Drive, and it never touches your Google account.",
+      "The portal reads the Gemini notes Google Meet saves to my own Google Drive after our calls. It can only open the mentoring call notes I share with it, read-only, nothing else in my Drive, and it never touches your Google account.",
       "It shows each call's summary and next steps only to the person who booked that call. It never stores, sells or shares this data, and never uses it for ads or to train AI models.",
       <>
         Use of information received from Google APIs follows the{" "}

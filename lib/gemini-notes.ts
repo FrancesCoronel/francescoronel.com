@@ -6,9 +6,11 @@
 // The doc itself is linked only when Frances already shared it with that
 // attendee (or with anyone who has the link), so nobody lands on "Request access".
 //
-// Access is a Google Cloud service account that Frances shared her "Meet
-// Recordings" Drive folder with, read-only. It can open only what is shared with
-// it, never the rest of her Drive. (Her account's Advanced Protection blocks
+// Access is a Google Cloud service account that can open only what Frances
+// shares with it, never the rest of her Drive. An Apps Script on her account
+// ("Share mentoring notes with portal") shares each "Mentoring Call ... Notes by
+// Gemini" doc with it, read-only, every hour; Meet saves each call's notes in a
+// folder of its own, so there is no single folder to share. (Her account's Advanced Protection blocks
 // unverified OAuth apps from Drive, so a refresh token isn't an option.)
 // Env: GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_KEY (the key's PEM
 // private_key; "\n" escapes are fine) and GOOGLE_NOTES_OWNER (Frances's Google
