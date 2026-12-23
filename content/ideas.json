@@ -72,6 +72,15 @@
     "blurb": "Turn a slide deck into a blog post or story, so a talk keeps living after the conference."
   },
   {
+    "slug": "shows-made-for-you",
+    "kind": "startup",
+    "title": "Shows made just for you",
+    "year": 2026,
+    "emoji": "📺",
+    "topics": ["ai", "fun"],
+    "blurb": "Real-time AI-generated shows built from your ad profile, streaming on your favorite platform like Netflix. Every episode is made to entertain one person: you."
+  },
+  {
     "slug": "personal-sites-for-experts",
     "kind": "startup",
     "title": "Personal sites for experts",
