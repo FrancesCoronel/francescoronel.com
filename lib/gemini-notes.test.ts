@@ -102,6 +102,18 @@ describe("notesConfig", () => {
       owner: "frances@example.com",
     });
     expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_EMAIL: "a", GOOGLE_SERVICE_ACCOUNT_KEY: "b" })).toBeNull();
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "pem", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
+  });
+
+  it("takes the key and email from a pasted JSON key file", () => {
+    const file = JSON.stringify({ client_email: "n@p.iam.gserviceaccount.com", private_key: "-----BEGIN-----\nk\n" });
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: ` ${file}`, GOOGLE_NOTES_OWNER: "f@example.com" })).toEqual({
+      clientEmail: "n@p.iam.gserviceaccount.com",
+      privateKey: "-----BEGIN-----\nk\n",
+      owner: "f@example.com",
+    });
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "{not json", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "{}", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
   });
 });
 

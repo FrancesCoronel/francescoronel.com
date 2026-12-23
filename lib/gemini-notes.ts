@@ -48,13 +48,22 @@ interface NotesConfig {
 }
 
 export function notesConfig(env: Record<string, string | undefined> = process.env): NotesConfig | null {
-  const { GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_KEY, GOOGLE_NOTES_OWNER } = env;
-  if (!GOOGLE_SERVICE_ACCOUNT_EMAIL || !GOOGLE_SERVICE_ACCOUNT_KEY || !GOOGLE_NOTES_OWNER) return null;
-  return {
-    clientEmail: GOOGLE_SERVICE_ACCOUNT_EMAIL.trim(),
-    privateKey: GOOGLE_SERVICE_ACCOUNT_KEY.replace(/\\n/g, "\n"),
-    owner: GOOGLE_NOTES_OWNER.trim(),
-  };
+  const { GOOGLE_SERVICE_ACCOUNT_KEY, GOOGLE_NOTES_OWNER } = env;
+  if (!GOOGLE_SERVICE_ACCOUNT_KEY || !GOOGLE_NOTES_OWNER) return null;
+  let email = env.GOOGLE_SERVICE_ACCOUNT_EMAIL ?? "";
+  let key = GOOGLE_SERVICE_ACCOUNT_KEY;
+  // The whole key file pasted as is: take the key and email out of it
+  if (key.trim().startsWith("{")) {
+    try {
+      const file = JSON.parse(key);
+      key = file.private_key ?? "";
+      email ||= file.client_email ?? "";
+    } catch {
+      return null;
+    }
+  }
+  if (!email.trim() || !key) return null;
+  return { clientEmail: email.trim(), privateKey: key.replace(/\\n/g, "\n"), owner: GOOGLE_NOTES_OWNER.trim() };
 }
 
 function base64url(value: string | Buffer): string {
