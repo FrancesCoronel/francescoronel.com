@@ -80,7 +80,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
       try {
         const pf = await import(
           // @ts-expect-error — Pagefind is generated at build time
-          /* webpackIgnore: true */ "/pagefind/pagefind.js"
+          /* webpackIgnore: true */ /* @vite-ignore */ "/pagefind/pagefind.js"
         );
         await pf.init();
         setPagefind(pf);
