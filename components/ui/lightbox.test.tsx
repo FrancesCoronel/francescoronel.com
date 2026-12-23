@@ -2,7 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { trackEvent } from "@/lib/analytics";
 import { Lightbox } from "./lightbox";
 import { ZoomableImage } from "./zoomable-image";
@@ -28,6 +28,15 @@ function viewerImage() {
 }
 
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
+
+// The viewer loads on the first tap (next/dynamic). Open it once up front so
+// every test below gets it right away, as a visitor does from their second tap on.
+beforeAll(async () => {
+  render(<Gallery />);
+  fireEvent.click(screen.getByAltText("First photo"));
+  await screen.findByRole("dialog", { name: "Image viewer" });
+  cleanup();
+});
 
 afterEach(() => {
   cleanup();
