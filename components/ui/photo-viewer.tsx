@@ -133,7 +133,6 @@ export default function PhotoViewer({
   }, [lb, close, prev, next]);
 
   const current = lb.images[lb.index];
-  if (!current) return null;
 
   return (
         <div
