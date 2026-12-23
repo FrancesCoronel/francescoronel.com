@@ -15,7 +15,13 @@ const AI_CRAWLERS = [
   "Amazonbot",
   "Applebot-Extended",
   "Google-Extended",
+  "DuckAssistBot",
 ];
+
+// A crawler that matches a named group ignores the "*" group, so every group repeats it.
+// Old WordPress upload paths no longer exist and only waste crawl budget.
+// Never block /_next/static/: Google needs the CSS, JS and fonts there to render pages.
+const DISALLOW = ["/wp-content/", "/wp-includes/", "/wp-admin/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -23,11 +29,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Block old WordPress upload paths — these no longer exist and waste crawl budget.
-        // Never block /_next/static/: Google needs the CSS, JS and fonts there to render pages.
-        disallow: ["/wp-content/", "/wp-includes/", "/wp-admin/"],
+        disallow: DISALLOW,
       },
-      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
+      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/", disallow: DISALLOW })),
     ],
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
   };

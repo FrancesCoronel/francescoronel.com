@@ -26,6 +26,17 @@ describe("sitemap", () => {
     expect(byUrl.get(`${base}/about`)).toMatchObject({ priority: 0.8, changeFrequency: "weekly" });
     expect(byUrl.has(`${base}/now`)).toBe(true);
     expect(byUrl.has(`${base}/ideas`)).toBe(true);
+    for (const path of ["/categories", "/tags", "/design-system"]) {
+      expect(byUrl.has(`${base}${path}`)).toBe(true);
+    }
+    expect(byUrl.has(`${base}/mentoring/sessions`)).toBe(false);
+  });
+
+  it("dates static pages by their newest post, never by the build time", () => {
+    const newest = Math.max(...getAllPosts().map((p) => new Date(p.updated ?? p.date).getTime()));
+    expect(byUrl.get(base)?.lastModified).toEqual(new Date(newest));
+    expect(byUrl.get(`${base}/posts`)?.lastModified).toEqual(new Date(newest));
+    expect(byUrl.get(`${base}/about`)).not.toHaveProperty("lastModified");
   });
 
   it("lists every post, ranking projects above blog posts", () => {
@@ -59,7 +70,7 @@ describe("sitemap", () => {
     for (const [url, priority] of expected) {
       expect(byUrl.get(url as string)?.priority).toBe(priority);
     }
-    expect(entries).toHaveLength(16 + getAllPosts().length + getAllTalks().length + expected.length);
+    expect(entries).toHaveLength(19 + getAllPosts().length + getAllTalks().length + expected.length);
   });
 
   it("leaves out pages that redirect or would be empty", () => {
