@@ -11,21 +11,25 @@ on:
         description: "Number of days to look back"
         default: "90"
 
+# Runs wait in line, so two pushes can't both find no open issue and each
+# create one. Without queue: max, a third push would cancel the waiting run.
 concurrency:
-  group: suggest-updates-${{ github.ref }}
-  cancel-in-progress: true
+  group: suggest-updates
+  queue: max
 
 jobs:
   suggest:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
       issues: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          # The branch's latest commit, not the one that triggered the run, so
+          # a run that waited in the queue can't post an outdated report
+          ref: ${{ github.ref }}
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
@@ -38,16 +42,8 @@ jobs:
         run: |
           node scripts/suggest-page-updates.js --days "$DAYS"
 
-      - name: Create issue with suggestions
-        if: hashFiles('page-update-suggestions.md') != ''
+      - name: Create or update the suggestions issue
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          REPORT=$(cat page-update-suggestions.md)
-          # Only create issue if there are actual suggestions
-          if echo "$REPORT" | grep -q "##"; then
-            gh issue create \
-              --title "📋 Page update suggestions ($(date +%Y-%m-%d))" \
-              --body "$REPORT" \
-              --label "content,automated"
-          fi
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/suggestions-issue.js page-update-suggestions.md
