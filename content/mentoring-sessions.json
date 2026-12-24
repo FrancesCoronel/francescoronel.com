@@ -5,7 +5,7 @@
       "start": "2015-05-22",
       "end": "2026-11-30"
     },
-    "totalSessions": 589,
+    "totalSessions": 595,
     "byYear": {
       "2015": 1,
       "2016": 34,
@@ -17,19 +17,19 @@
       "2022": 37,
       "2023": 78,
       "2024": 38,
-      "2025": 41,
-      "2026": 13
+      "2025": 46,
+      "2026": 14
     },
     "byType": {
       "chat-15": 72,
       "chat-30": 317,
       "chat-long": 14,
       "interview": 61,
-      "mentoring": 125
+      "mentoring": 131
     },
-    "totalMinutes": 19792,
-    "totalHours": 329.9,
-    "uniqueMentees": 366,
+    "totalMinutes": 19972,
+    "totalHours": 332.9,
+    "uniqueMentees": 367,
     "totalRevenue": 6925.7
   },
   "sessions": [
@@ -91,6 +91,14 @@
       "cost": 52
     },
     {
+      "date": "2026-02-24",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
+      "durationMinutes": 30
+    },
+    {
       "date": "2026-02-16",
       "name": "Lora R.",
       "type": "chat-30",
@@ -139,6 +147,46 @@
       "type": "mentoring",
       "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2025-12-11",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2025-12-08",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2025-11-17",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2025-11-12",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2025-11-12",
+      "name": "Slack Mentee",
+      "type": "mentoring",
+      "eventTypeName": "Slack Mentorship Session",
+      "source": "slack",
       "durationMinutes": 30
     },
     {
