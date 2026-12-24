@@ -38,16 +38,30 @@ jobs:
         run: |
           node scripts/suggest-page-updates.js --days "$DAYS"
 
-      - name: Create issue with suggestions
+      # One open issue at a time: refresh the newest open report and close any
+      # others, so a run of post merges doesn't pile up copies.
+      - name: Create or update the suggestions issue
         if: hashFiles('page-update-suggestions.md') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          REPORT=$(cat page-update-suggestions.md)
-          # Only create issue if there are actual suggestions
-          if echo "$REPORT" | grep -q "##"; then
-            gh issue create \
-              --title "📋 Page update suggestions ($(date +%Y-%m-%d))" \
-              --body "$REPORT" \
-              --label "content,automated"
+          # Only report if there are actual suggestions
+          grep -q "^## " page-update-suggestions.md || exit 0
+
+          title="📋 Page update suggestions ($(date +%Y-%m-%d))"
+          open=$(gh issue list --state open --label automated --limit 100 \
+            --json number,title,author \
+            --jq '[.[] | select(.author.is_bot and (.title | startswith("📋 Page update suggestions"))) | .number] | sort | reverse | .[]')
+          current=$(head -n 1 <<< "$open")
+
+          if [ -z "$current" ]; then
+            gh issue create --title "$title" \
+              --body-file page-update-suggestions.md --label "content,automated"
+            exit 0
           fi
+
+          gh issue edit "$current" --title "$title" --body-file page-update-suggestions.md
+          for old in $(tail -n +2 <<< "$open"); do
+            gh issue close "$old" --reason "not planned" --comment "Replaced by #$current."
+          done
