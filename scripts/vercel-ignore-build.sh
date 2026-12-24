@@ -41,7 +41,7 @@ fi
 # scripts/dedup-redirects.json), next.config.ts, package.json and the lockfile.
 # Only ROOT-level .md/.txt count as docs, so posts in content/ still get previews.
 NON_UI_REGEX='^(\.github/|\.claude/|\.storybook/|\.vale/|\.vscode/|\.husky/|docs/|tests?/|__tests__/|e2e/)'
-NON_UI_REGEX+='|^[^/]+\.(md|txt)$|(^|/)(README|CHANGELOG|LICENSE|CLAUDE|AGENTS|BACKLOG)(\.md)?$'
+NON_UI_REGEX+='|^[^/]+\.(md|txt)$|(^|/)(README|CHANGELOG|LICENSE|CLAUDE|AGENTS)(\.md)?$'
 NON_UI_REGEX+='|^(\.editorconfig|\.gitignore|\.gitleaks\.toml|\.nvmrc|\.markdownlint\.json|\.pa11yci\.json|\.vale\.ini|\.env\.local\.example|lighthouserc\.json|lychee\.toml|eslint\.config\.mjs|vitest\.config\.ts|playwright(\.[a-z]+)?\.config\.ts|\.eslintrc.*|\.prettierrc.*)$'
 NON_UI_REGEX+='|(\.test|\.spec|\.stories)\.(ts|tsx|js|mjs)$'
 
