@@ -1,39 +1,86 @@
 {
   "_meta": {
-    "source": "Calendly export",
+    "source": "Booking exports and calendar history",
     "dateRange": {
       "start": "2015-05-22",
-      "end": "2026-02-26"
+      "end": "2026-11-30"
     },
-    "totalSessions": 561,
+    "totalSessions": 589,
     "byYear": {
       "2015": 1,
       "2016": 34,
-      "2017": 13,
-      "2018": 57,
-      "2019": 117,
-      "2020": 92,
-      "2021": 62,
-      "2022": 38,
-      "2023": 61,
+      "2017": 9,
+      "2018": 55,
+      "2019": 115,
+      "2020": 101,
+      "2021": 67,
+      "2022": 37,
+      "2023": 78,
       "2024": 38,
       "2025": 41,
-      "2026": 7
+      "2026": 13
     },
     "byType": {
-      "chat-15": 321,
-      "chat-30": 99,
-      "chat-long": 7,
-      "community": 9,
-      "interview": 52,
-      "mentoring": 96
+      "chat-15": 72,
+      "chat-30": 317,
+      "chat-long": 14,
+      "interview": 61,
+      "mentoring": 125
     },
-    "totalMinutes": 15642,
-    "totalHours": 260.7,
-    "uniqueMentees": 401,
-    "totalRevenue": 6935.7
+    "totalMinutes": 19792,
+    "totalHours": 329.9,
+    "uniqueMentees": 366,
+    "totalRevenue": 6925.7
   },
   "sessions": [
+    {
+      "date": "2026-11-30",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Hiring Manager Interview Workout with Frances: Growth Mindset",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2026-06-29",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Hiring Manager Interview Workout with Frances: Communication",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2026-06-24",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Hiring Manager Interview Workout with Frances: Giving/Receiving Feedback",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2026-06-22",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Mock Hiring Manager Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2026-04-06",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Seeds Development Session with Frances",
+      "source": "formation",
+      "durationMinutes": 45
+    },
+    {
+      "date": "2026-03-23",
+      "name": "Leland Client",
+      "type": "chat-30",
+      "eventTypeName": "Leland Coaching Session",
+      "source": "leland",
+      "durationMinutes": 30
+    },
     {
       "date": "2026-02-26",
       "name": "Formation Client",
@@ -56,7 +103,7 @@
       "date": "2026-02-13",
       "name": "Diego S.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Diego Sigaran",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 30
     },
@@ -82,7 +129,7 @@
       "date": "2026-01-07",
       "name": "Keith T.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Keith Tugcu",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 30
     },
@@ -90,7 +137,7 @@
       "date": "2026-01-06",
       "name": "Enea X.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Enea Xharja",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 30
     },
@@ -197,7 +244,7 @@
       "date": "2025-06-07",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -223,7 +270,7 @@
       "date": "2025-05-13",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -258,7 +305,7 @@
       "date": "2025-04-08",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -272,10 +319,10 @@
       "cost": 65
     },
     {
-      "date": "2025-03-31",
+      "date": "2025-04-01",
       "name": "Anwana N.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Anwana Ntofon",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 30
     },
@@ -283,9 +330,9 @@
       "date": "2025-02-21",
       "name": "Lilly B.",
       "type": "mentoring",
-      "eventTypeName": "Lilly Beede <> Frances Coronel | GNC Mentoring Session",
+      "eventTypeName": "GNC Mentoring Session",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 45
     },
     {
       "date": "2025-02-21",
@@ -309,7 +356,7 @@
       "date": "2025-02-18",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -326,7 +373,7 @@
       "date": "2025-02-17",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -334,7 +381,7 @@
       "date": "2025-02-15",
       "name": "Sunny",
       "type": "mentoring",
-      "eventTypeName": "1-Hour Mentoring Call \u2014 Frances Coronel <> Sunny",
+      "eventTypeName": "1-Hour Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 60
     },
@@ -405,9 +452,9 @@
       "date": "2025-01-20",
       "name": "Daisy",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Daisy",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 60
     },
     {
       "date": "2025-01-19",
@@ -431,7 +478,7 @@
       "date": "2025-01-15",
       "name": "Kateri G.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Kateri Gutierrez",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
       "durationMinutes": 30
     },
@@ -475,9 +522,9 @@
       "date": "2024-11-11",
       "name": "Lilly B.",
       "type": "mentoring",
-      "eventTypeName": "Lilly Beede <> Frances Coronel | GNC Mentoring Session",
+      "eventTypeName": "GNC Mentoring Session",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 45
     },
     {
       "date": "2024-11-04",
@@ -492,25 +539,25 @@
       "date": "2024-10-21",
       "name": "Karen Z.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Karen Zapata",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 35
     },
     {
       "date": "2024-10-18",
       "name": "Karen Z.",
       "type": "mentoring",
-      "eventTypeName": "30-Minute Mentoring Call \u2014 Frances Coronel <> Karen Zapata",
+      "eventTypeName": "30-Minute Mentoring Call",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 35
     },
     {
       "date": "2024-10-08",
       "name": "Lilly B.",
       "type": "mentoring",
-      "eventTypeName": "Lilly Beede <> Frances Coronel | GNC Mentoring Session",
+      "eventTypeName": "GNC Mentoring Session",
       "source": "cal.com",
-      "durationMinutes": 30
+      "durationMinutes": 45
     },
     {
       "date": "2024-09-17",
@@ -1117,6 +1164,62 @@
       "cost": 30
     },
     {
+      "date": "2023-05-11",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2023-05-09",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Technical Behavioral Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2023-05-09",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Technical Behavioral Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2023-04-11",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Technical Behavioral Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2023-04-11",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Technical Behavioral Studio with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2023-04-08",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Technical Behavioral Studio with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
+      "date": "2023-04-08",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Technical Behavioral Studio with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
       "date": "2023-04-07",
       "name": "Hua Szu Yang",
       "type": "chat-30",
@@ -1124,10 +1227,34 @@
       "durationMinutes": 30
     },
     {
+      "date": "2023-04-06",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2023-04-04",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Technical Behavioral Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
       "date": "2023-03-31",
       "name": "Hua Szu Y.",
       "type": "mentoring",
       "eventTypeName": "Mentoring for Black & Latinx Women Software Engineers",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2023-03-30",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
       "durationMinutes": 30
     },
     {
@@ -1146,6 +1273,14 @@
       "cost": 30
     },
     {
+      "date": "2023-03-25",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Technical Behavioral Studio with Frances",
+      "source": "formation",
+      "durationMinutes": 60
+    },
+    {
       "date": "2023-03-24",
       "name": "Hayley M.",
       "type": "mentoring",
@@ -1160,11 +1295,27 @@
       "durationMinutes": 30
     },
     {
+      "date": "2023-03-23",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2023-03-21",
       "name": "Evelyn R.",
       "type": "mentoring",
       "eventTypeName": "Mentoring for Black & Latinx Women Software Engineers",
       "durationMinutes": 30
+    },
+    {
+      "date": "2023-03-21",
+      "name": "Formation Client",
+      "type": "mentoring",
+      "eventTypeName": "Technical Behavioral Studio with Frances",
+      "source": "formation",
+      "durationMinutes": 60
     },
     {
       "date": "2023-03-20",
@@ -1179,6 +1330,14 @@
       "type": "mentoring",
       "eventTypeName": "Mentoring for Black & Latinx Women Software Engineers",
       "durationMinutes": 30
+    },
+    {
+      "date": "2023-03-17",
+      "name": "Formation Client",
+      "type": "interview",
+      "eventTypeName": "Technical Behavioral Interview with Frances",
+      "source": "formation",
+      "durationMinutes": 60
     },
     {
       "date": "2023-03-16",
@@ -1202,10 +1361,26 @@
       "durationMinutes": 30
     },
     {
+      "date": "2023-03-09",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2023-03-06",
       "name": "Thelma B.",
       "type": "mentoring",
       "eventTypeName": "Mentoring for Black & Latinx Women Software Engineers",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2023-03-02",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
       "durationMinutes": 30
     },
     {
@@ -1234,6 +1409,14 @@
       "name": "Glenda Z.",
       "type": "mentoring",
       "eventTypeName": "Mentoring for Black & Latinx Women Software Engineers",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2023-02-24",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
       "durationMinutes": 30
     },
     {
@@ -1469,13 +1652,6 @@
       "type": "chat-30",
       "eventTypeName": "30-Minute Chat \ud83d\udc4b\ud83c\udffd",
       "durationMinutes": 30
-    },
-    {
-      "date": "2022-03-30",
-      "name": "Melissa B.",
-      "type": "chat-long",
-      "eventTypeName": "45-Minute Chat",
-      "durationMinutes": 45
     },
     {
       "date": "2022-02-24",
@@ -1735,6 +1911,14 @@
       "cost": 30
     },
     {
+      "date": "2021-07-30",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2021-07-29",
       "name": "Jassmin F.",
       "type": "chat-30",
@@ -1757,6 +1941,14 @@
       "durationMinutes": 30
     },
     {
+      "date": "2021-07-23",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2021-07-22",
       "name": "Andrew C.",
       "type": "chat-30",
@@ -1771,10 +1963,27 @@
       "durationMinutes": 30
     },
     {
-      "date": "2021-07-14",
-      "name": "Diana S.",
-      "type": "chat-30",
-      "eventTypeName": "30-Min Chat",
+      "date": "2021-07-16",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2021-07-13",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2021-07-09",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
       "durationMinutes": 30
     },
     {
@@ -1928,13 +2137,6 @@
       "durationMinutes": 30
     },
     {
-      "date": "2021-02-18",
-      "name": "Tomi O.",
-      "type": "chat-30",
-      "eventTypeName": "[Use Sparingly] High Priority 30-Min Chat",
-      "durationMinutes": 30
-    },
-    {
       "date": "2021-02-17",
       "name": "Peter R.",
       "type": "chat-30",
@@ -1960,6 +2162,14 @@
       "name": "Gema R.",
       "type": "chat-30",
       "eventTypeName": "30-Min Chat",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2021-01-26",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
       "durationMinutes": 30
     },
     {
@@ -1999,6 +2209,30 @@
       "durationMinutes": 30
     },
     {
+      "date": "2021-01-05",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2020-12-29",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2020-12-22",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2020-12-15",
       "name": "Carina C.",
       "type": "chat-15",
@@ -2011,6 +2245,14 @@
       "type": "chat-15",
       "eventTypeName": "15-Min Chat",
       "durationMinutes": 15
+    },
+    {
+      "date": "2020-12-10",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
     },
     {
       "date": "2020-11-19",
@@ -2032,6 +2274,14 @@
       "type": "chat-15",
       "eventTypeName": "15-Min Chat",
       "durationMinutes": 15
+    },
+    {
+      "date": "2020-11-06",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
     },
     {
       "date": "2020-10-26",
@@ -2179,12 +2429,44 @@
       "durationMinutes": 15
     },
     {
+      "date": "2020-07-23",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
       "date": "2020-07-15",
       "name": "Yasir A.",
       "type": "chat-15",
       "eventTypeName": "15-Min Call ($10)",
       "durationMinutes": 15,
       "cost": 10
+    },
+    {
+      "date": "2020-07-15",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2020-07-09",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
+    },
+    {
+      "date": "2020-07-02",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
     },
     {
       "date": "2020-06-30",
@@ -2213,6 +2495,14 @@
       "type": "chat-15",
       "eventTypeName": "15-Min Chat",
       "durationMinutes": 15
+    },
+    {
+      "date": "2020-06-25",
+      "name": "Springboard Student",
+      "type": "mentoring",
+      "eventTypeName": "Springboard Weekly Session",
+      "source": "springboard",
+      "durationMinutes": 30
     },
     {
       "date": "2020-06-23",
@@ -2427,457 +2717,457 @@
     {
       "date": "2020-03-26",
       "name": "Anusha S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-25",
       "name": "Carolina C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-25",
       "name": "Matheus M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-24",
       "name": "Diana P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-18",
       "name": "Jessica L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-16",
       "name": "Beth M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-12",
       "name": "Andrea M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-10",
       "name": "Abraham G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-03-09",
       "name": "Andrea F.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-28",
       "name": "Carlos M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-24",
       "name": "Chloe P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-21",
       "name": "Shashi J.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-21",
       "name": "Narubi M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-20",
       "name": "Carlos M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-18",
       "name": "Brian T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-17",
       "name": "Andrea C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-13",
       "name": "Javier D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-11",
       "name": "Martin V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-10",
       "name": "Maritza A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-10",
       "name": "Gerry F.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-02-06",
       "name": "Michael U.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60
     },
     {
       "date": "2020-01-29",
       "name": "Darlene S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-28",
       "name": "Edward B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-24",
       "name": "Josh T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-22",
       "name": "Michael U.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-21",
       "name": "Sal R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-17",
       "name": "Pablo M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-16",
       "name": "Abel Q.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-10",
       "name": "Francisco C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-09",
       "name": "Felipe V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-08",
       "name": "Allie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2020-01-03",
       "name": "Francisco C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-12-16",
       "name": "Lisa S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-12-11",
       "name": "Jazmin M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-12-10",
       "name": "Erika N.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-25",
       "name": "Yurena G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-25",
       "name": "Andrei C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-25",
       "name": "Jazmin M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-19",
       "name": "Vianni B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-18",
       "name": "Emily B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-14",
       "name": "Amy W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-13",
       "name": "Amanda V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-13",
       "name": "Samantha C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-12",
       "name": "Jewels S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-11-11",
       "name": "Michael U.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-31",
       "name": "Nnenna (CORO) O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-31",
       "name": "Nigel R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-31",
       "name": "Carolina O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-29",
       "name": "Whitney C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-29",
       "name": "Katy M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-28",
       "name": "Krystal F.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-24",
       "name": "Jessica R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-21",
       "name": "Dolimer R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-18",
       "name": "Abel Q.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-17",
       "name": "Sofia V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-17",
       "name": "Ilder B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-16",
       "name": "Joann A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-16",
       "name": "Bianca M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-15",
       "name": "Trish G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-14",
       "name": "Steven K.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-11",
       "name": "Franco S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-01",
       "name": "Luis L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-01",
       "name": "Melody M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-10-01",
       "name": "Celeste R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-30",
       "name": "Fernando Augusto L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-26",
@@ -2889,93 +3179,93 @@
     {
       "date": "2019-09-26",
       "name": "Ana P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-24",
       "name": "Hanna C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-23",
       "name": "Michelle C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-20",
       "name": "Jennifer P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-19",
       "name": "Carlo G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-18",
       "name": "Swati K.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-16",
       "name": "Antonio A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-12",
       "name": "Mayra U.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-12",
       "name": "Juliet R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-11",
       "name": "Annelise H.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-06",
       "name": "Susie G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-05",
       "name": "Maria Antonia H.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-04",
       "name": "Erin D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-09-04",
@@ -2987,44 +3277,44 @@
     {
       "date": "2019-09-03",
       "name": "Bob S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60
     },
     {
       "date": "2019-09-02",
       "name": "Ellie M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-29",
       "name": "Sonja O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-29",
       "name": "Marcela S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-23",
       "name": "Jacob M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-22",
       "name": "Dennis C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-20",
@@ -3043,9 +3333,9 @@
     {
       "date": "2019-08-13",
       "name": "Gabriela R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-08-09",
@@ -3057,184 +3347,184 @@
     {
       "date": "2019-07-31",
       "name": "Marciana D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-31",
       "name": "Molly S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-30",
       "name": "Ramu A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-30",
       "name": "Catherine A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-25",
       "name": "Gabriela R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-24",
       "name": "Marliz C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-24",
       "name": "Jewels S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-18",
       "name": "Faith C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-17",
       "name": "Keila G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-17",
       "name": "Valerie S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-17",
       "name": "Luis C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-16",
       "name": "Jamie W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-16",
       "name": "Coral S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-15",
       "name": "Napiya N.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-15",
       "name": "Gabrielle C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-12",
       "name": "Debi P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-10",
       "name": "Faith C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-10",
       "name": "Cara L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-09",
       "name": "Vanessa A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-08",
       "name": "Elena A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-02",
       "name": "Marisabel J.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-02",
       "name": "Luis C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-07-01",
       "name": "Kelley S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-28",
       "name": "Gabrielle C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-27",
       "name": "Cecili R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-24",
       "name": "Michell B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-24",
@@ -3246,394 +3536,380 @@
     {
       "date": "2019-06-19",
       "name": "Joan W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-17",
       "name": "Madison M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-17",
       "name": "Ryan C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60
     },
     {
       "date": "2019-06-13",
       "name": "Jasmine V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-13",
       "name": "Sashko S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-11",
       "name": "Achidi S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-11",
       "name": "Janet L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-06-10",
       "name": "Michelle C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-05-24",
       "name": "Christina O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-05-22",
       "name": "Lauren C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-05-15",
       "name": "Cecilia C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-05-08",
       "name": "Irma M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-05-03",
       "name": "Felipe V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60
     },
     {
       "date": "2019-04-26",
       "name": "Pauly Q.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-26",
       "name": "Dale D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-25",
       "name": "Erika C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-22",
       "name": "Zane S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-18",
       "name": "Mari Z.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-11",
       "name": "Amber S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2019-04-09",
-      "name": "Rubi V.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-08",
       "name": "Paul D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-04-02",
       "name": "Enrique N.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-28",
       "name": "Roya L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-25",
       "name": "Cherri H.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-20",
       "name": "Matthew M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-13",
       "name": "Tigran S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-11",
       "name": "Stephen L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-03-06",
       "name": "Mari Z.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2019-02-21",
-      "name": "Erika C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-01-22",
       "name": "Timothy P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-01-18",
       "name": "SImran A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2019-01-16",
       "name": "Adriana F.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-16",
       "name": "Jasmine A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-14",
       "name": "Ivy T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-14",
       "name": "Larissa S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-09",
       "name": "Anna G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-08",
       "name": "Carly G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-11-07",
       "name": "Brian M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-10-19",
       "name": "Abel R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-10-11",
       "name": "Jasmine A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-10-10",
       "name": "Annelise T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-10-08",
       "name": "Abel",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-10-01",
       "name": "Kanjamad B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-26",
       "name": "Prateek K.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-20",
       "name": "Homum A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-12",
       "name": "Javier L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-12",
       "name": "Shruti R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-11",
       "name": "Puneet S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-10",
       "name": "Olof J.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-07",
       "name": "Mariela P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-06",
       "name": "Gordon W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-05",
       "name": "Laura H.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-09-05",
       "name": "Rishabh J.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-08-30",
       "name": "Meghan M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-08-20",
       "name": "Mia P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-08-20",
       "name": "Kanad B.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-08-08",
@@ -3643,336 +3919,294 @@
       "durationMinutes": 15
     },
     {
-      "date": "2018-08-07",
-      "name": "Michael T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
       "date": "2018-07-18",
       "name": "Traci G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-07-08",
       "name": "Amy H.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-07-07",
       "name": "Tessa",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-07-07",
       "name": "Jannine C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-07-05",
       "name": "Alan L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-05-22",
       "name": "Joydeep G.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-05-21",
       "name": "Alex R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-05-01",
       "name": "Valeria O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-04-23",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-04-20",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60,
       "cost": 25
     },
     {
       "date": "2018-04-17",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60,
       "cost": 25
     },
     {
       "date": "2018-04-10",
       "name": "Adrienne U.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-04-10",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-04-09",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-04-06",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60,
       "cost": 25
     },
     {
       "date": "2018-04-06",
       "name": "Molly",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-04-05",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-long",
+      "eventTypeName": "60-Minute Chat",
+      "durationMinutes": 60,
       "cost": 25
     },
     {
       "date": "2018-03-27",
       "name": "Vanessa A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-03-23",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-03-20",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-03-17",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-03-16",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-03-15",
       "name": "PJ C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-03-09",
       "name": "Angela J.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-03-09",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-03-05",
       "name": "Melhjingoy D.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2018-02-16",
       "name": "Adilene C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2018-02-09",
-      "name": "Erika C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-02-08",
       "name": "Allison C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-02-06",
       "name": "Crshonda W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2018-01-24",
       "name": "Adil M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-07-10",
       "name": "Jenise A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-05-31",
       "name": "Kelaiya P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2017-05-30",
       "name": "Eric O.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-05-23",
       "name": "Kelaiya P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
-    },
-    {
-      "date": "2017-05-14",
-      "name": "Akua W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
     },
     {
       "date": "2017-04-27",
       "name": "Emily S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2017-04-26",
-      "name": "Alex A.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2017-04-19",
-      "name": "Allison L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
-    },
-    {
-      "date": "2017-04-17",
-      "name": "Gabe K.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-02-10",
       "name": "Hang S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-02-10",
       "name": "Theresa S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2017-01-19",
       "name": "Kelaiya P.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2017-01-01",
       "name": "Eunji S.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-10-25",
@@ -3991,39 +4225,39 @@
     {
       "date": "2016-08-26",
       "name": "Samuel L.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-06-05",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-06-05",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-06-03",
       "name": "Wen T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-06-01",
       "name": "Wen T.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-05-31",
@@ -4043,95 +4277,95 @@
     {
       "date": "2016-05-16",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-05-07",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-24",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-23",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-21",
       "name": "Rachel M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-21",
       "name": "Leslie K.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-20",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-17",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-17",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-16",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-14",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-13",
       "name": "Angel R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-09",
@@ -4143,31 +4377,31 @@
     {
       "date": "2016-04-08",
       "name": "Adrian W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-07",
       "name": "Lavie R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-04-06",
       "name": "Adrian W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-05",
       "name": "Adrian W.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-04-04",
@@ -4179,47 +4413,47 @@
     {
       "date": "2016-04-03",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-03-29",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-03-28",
       "name": "Pak C.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15,
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30,
       "cost": 25
     },
     {
       "date": "2016-02-19",
       "name": "Liz E.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-02-10",
       "name": "Angel R.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-01-24",
       "name": "Thomas M.",
-      "type": "chat-15",
-      "eventTypeName": "15-Min Chat",
-      "durationMinutes": 15
+      "type": "chat-30",
+      "eventTypeName": "30-Minute Chat",
+      "durationMinutes": 30
     },
     {
       "date": "2016-01-23",

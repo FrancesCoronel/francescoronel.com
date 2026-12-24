@@ -41,6 +41,7 @@ const SOURCE_LABELS: Record<string, string> = {
   formation: "Formation",
   calendly: "Calendly",
   leland: "Leland",
+  springboard: "Springboard",
 };
 
 const SOURCE_TONES: Record<string, BadgeTone> = {
@@ -48,6 +49,7 @@ const SOURCE_TONES: Record<string, BadgeTone> = {
   formation: "info",
   calendly: "neutral",
   leland: "warning",
+  springboard: "neutral",
 };
 
 const SOURCE_LOGOS: Record<string, string> = {
@@ -55,6 +57,7 @@ const SOURCE_LOGOS: Record<string, string> = {
   calendly:  "/images/organizations/calendly.png",
   leland:    "/images/organizations/leland.svg",
   "cal.com": "/images/organizations/cal-com.png",
+  springboard: "/images/organizations/springboard.png",
 };
 
 function SourceLogo({ source }: { source: string }) {
@@ -236,6 +239,7 @@ export function SessionsTable() {
           <option value="formation">Formation</option>
           <option value="cal.com">cal.com</option>
           <option value="leland">Leland</option>
+          <option value="springboard">Springboard</option>
         </select>
 
         <span className="ml-auto self-center text-sm text-navy-600 dark:text-white/60">
