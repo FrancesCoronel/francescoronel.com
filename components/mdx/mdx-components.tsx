@@ -35,6 +35,7 @@ function normalizeUrl(url: string): string {
 function MdxImage({
   src,
   alt,
+  title,
   ...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) {
   if (!src || typeof src !== "string") return null;
@@ -42,25 +43,21 @@ function MdxImage({
   const normalized = normalizeUrl(src);
 
   // Use next/image only for hosts we've configured
-  if (canOptimize(normalized)) {
-    return (
-      <ZoomableImage src={normalized} alt={alt || ""} className="my-6 block">
-        <Image
-          src={normalized}
-          alt={alt || ""}
-          width={800}
-          height={450}
-          sizes="(max-width: 768px) 100vw, 800px"
-          className="rounded-lg"
-          {...(props as Record<string, unknown>)}
-        />
-      </ZoomableImage>
-    );
-  }
-
-  // Regular img tag for everything else (external hosts, local paths, etc.)
-  /* eslint-disable @next/next/no-img-element */
-  return (
+  const image = canOptimize(normalized) ? (
+    <ZoomableImage src={normalized} alt={alt || ""} className="my-6 block">
+      <Image
+        src={normalized}
+        alt={alt || ""}
+        width={800}
+        height={450}
+        sizes="(max-width: 768px) 100vw, 800px"
+        className="rounded-lg"
+        {...(props as Record<string, unknown>)}
+      />
+    </ZoomableImage>
+  ) : (
+    // Regular img tag for everything else (external hosts, local paths, etc.)
+    /* eslint-disable @next/next/no-img-element */
     <ZoomableImage src={normalized} alt={alt || ""} className="my-6 block">
       <img
         src={normalized}
@@ -69,6 +66,18 @@ function MdxImage({
         loading="lazy"
       />
     </ZoomableImage>
+  );
+
+  // A Markdown title (![alt](src "Caption")) becomes a visible caption.
+  // Alt text describes the image for screen readers; the caption adds context for everyone.
+  if (!title) return image;
+  return (
+    <figure className="my-6">
+      {image}
+      <figcaption className="-mt-3 text-center text-sm text-ink-muted">
+        {title}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -298,6 +307,16 @@ function MdxParagraph({
   // (children are unrendered React elements at this point, not rendered HTML).
   const child =
     Array.isArray(children) && children.length === 1 ? children[0] : children;
+  // A captioned image renders a <figure>, which is also invalid inside <p>.
+  if (
+    child &&
+    typeof child === "object" &&
+    "type" in child &&
+    child.type === MdxImage &&
+    child.props?.title
+  ) {
+    return <div {...props}>{children}</div>;
+  }
   if (
     child &&
     typeof child === "object" &&
