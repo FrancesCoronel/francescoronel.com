@@ -31,24 +31,6 @@
     "siteName": "ABC7 San Francisco"
   },
   "https://about.att.com/csr/home/blog/2015/01/latina_talent_iskey.html": null,
-  "https://anchor.fm/tech-queens/episodes/Episode-10--Michell-Brito-e5l5le/a-ap26pk": {
-    "title": "Episode 10. Michell Brito by Tech Queens",
-    "description": "In this episode, I'm talking with Michell Brito — a software engineering intern at Adobe.\nReferences and links can be found on the website at techqueenspod.com/episode-10",
-    "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode400/329678/329678-1569799765965-4cc0fbb253286.jpg",
-    "siteName": "Spotify for Creators"
-  },
-  "https://anchor.fm/tech-queens/episodes/Episode-8--Pia-Zaragoza-e42bj2/a-afeeau": {
-    "title": "Episode 8. Pia Zaragoza by Tech Queens",
-    "description": "In this episode, I'm talking with Pia Zaragoza who is a Senior UX Researcher at a large financial institution.\nReferences and links can be found on the website here at techqueenspod.com/episode-8",
-    "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode400/329678/329678-1558074252298-e0b35e15962f1.jpg",
-    "siteName": "Spotify for Creators"
-  },
-  "https://anchor.fm/tech-queens/episodes/Episode-9--Napiya-Nubuya-e4u32v/a-akmqhq": {
-    "title": "Episode 9. Napiya Nubuya by Tech Queens",
-    "description": "In this episode, I'm talking with Napiya Nubuya — IT professional, founder, diversity advocate and all around IT girl.\n\nReferences and links can be found on the website here at techqueenspod.com/episode-9",
-    "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode400/329678/329678-1565584528654-eac34229e2cdd.jpg",
-    "siteName": "Spotify for Creators"
-  },
   "https://andy-butnariu.deviantart.com/": {
     "title": "Andy-Butnariu on DeviantArt",
     "description": "Andy-Butnariu is an artist on DeviantArt. Videogame artist based in the UK I do a little bit of everything, mostly weird characters and creatures. Tell me what you think about my art, I'm always open to improve myself and my craft ! · Artworks: 170 · Followers: 1214 · Likes: 4578",
@@ -755,6 +737,54 @@
     "siteName": "Slack"
   },
   "https://slack.com/features/workflow-automation": null,
+  "https://slack.com/intl/de-de/contact-sales": {
+    "title": "Vertrieb kontaktieren",
+    "description": "Unser Team beantwortet gerne alle Fragen rund um den Vertrieb. Bitte das Formular ausfüllen und wir werden uns so schnell wie möglich melden.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/en-gb/contact-sales": {
+    "title": "Contact sales",
+    "description": "Our team are happy to answer your sales questions. Fill in the form and we’ll be in touch as soon as possible.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/en-in/contact-sales": {
+    "title": "Contact sales",
+    "description": "Our team are happy to answer your sales questions. Fill in the form and we’ll be in touch as soon as possible.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/es-es/contact-sales": {
+    "title": "Contactar con Ventas",
+    "description": "Nuestro equipo estará encantado de responder a tus preguntas. Rellena el formulario y nos pondremos en contacto contigo lo antes posible.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/es-la/contact-sales": {
+    "title": "Contactar con Ventas",
+    "description": "Nuestro equipo estará encantado de responder a tus preguntas sobre ventas. Rellena el formulario y nos comunicaremos contigo lo antes posible.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/fr-fr/contact-sales": {
+    "title": "Contacter notre équipe",
+    "description": "Notre équipe sera ravie de répondre à vos questions d’ordre commercial. Remplissez le formulaire et nous vous contacterons dès que possible.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/ja-jp/contact-sales": {
+    "title": "営業担当者に問い合わせる",
+    "description": "Slack の導入や購入についてなど、Slack の営業担当者にお気軽にご相談ください。以下のフォームからお問い合わせいただければ、できるだけ早急に折り返しご連絡いたします。",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
+  "https://slack.com/intl/pt-br/contact-sales": {
+    "title": "Falar com vendas",
+    "description": "Nossa equipe está animada para responder às suas perguntas sobre vendas. Preencha o formulário e entraremos em contato o mais breve possível.",
+    "image": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+    "siteName": "Slack"
+  },
   "https://slack.com/newsroom": {
     "title": "News",
     "description": "Slack is where work flows. It",
@@ -897,7 +927,12 @@
     "image": "https://pbs.twimg.com/profile_images/1213327151677751296/jclM_YMy_400x400.jpg",
     "siteName": "X (formerly Twitter)"
   },
-  "https://uploads-ssl.webflow.com/63b0b035359373d0cc473202/63b28f485808d340dc5b365b_PXL_20220726_200634774": null,
+  "https://videopress.com/v/x84xKnTu?resizeToParent=true&cover=true&posterUrl=https%3A%2F%2Fvideos.files.wordpress.com%2Fx84xKnTu%2Fvideo-and-perosn_mp4.scrubthumb-1.jpg&preloadContent=metadata&useAverageColor=true": {
+    "title": "Pluralsight 2020 Presentation",
+    "description": "",
+    "image": null,
+    "siteName": "videopress.com"
+  },
   "https://vimeo.com/279042639": null,
   "https://wall2.sli.do/event/sepz4fwr": {
     "title": "Home | Slido - Audience Interaction Made Easy",

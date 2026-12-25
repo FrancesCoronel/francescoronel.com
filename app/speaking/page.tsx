@@ -6,6 +6,7 @@ import { SpeakingListClient } from "@/components/ui/speaking-list-client";
 import { OrgLogo } from "@/components/ui/org-logo";
 import { UpcomingEvents } from "@/components/ui/upcoming-events";
 import { buildMetadata, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { AlpacaTrot } from "@/components/ui/eggs/alpaca-trot";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -13,6 +14,7 @@ import { PressSection } from "@/components/sections/press-section";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { VideoEmbed } from "@/components/ui/video-embed";
 import { InviteForm } from "@/components/ui/invite-form";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 import {
@@ -26,14 +28,16 @@ import {
   pastJudging,
   proofOrgSlugs,
   speakingOffers,
+  talkEvents,
 } from "@/lib/speaking";
+import { TalkEventsJsonLd } from "@/components/layout/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Speaking",
   description:
     "Frances Coronel has spoken at 100+ events, from GitHub Universe to Dreamforce, on building with AI agents, developer productivity and Latinas in tech.",
   path: "/speaking",
-  ogImage: "/images/og/speaking.jpg",
+  ogImage: false, // opengraph-image.tsx renders the share card
 });
 
 const upcomingEvents: { org: string; talk: string; date: string; url: string; description: string; links?: { label: string; url: string }[] }[] = [];
@@ -41,14 +45,14 @@ const upcomingEvents: { org: string; talk: string; date: string; url: string; de
 const featuredTalks = [
   { org: "GitHub Universe", orgSlug: "github", talk: "How a Shared AI Config Became Slack's Internal Tool Platform", postSlug: "github-universe-2026-ship-and-tell", image: "/images/speaking/github-universe-2026.jpeg", topics: ["AI", "Developer Productivity"] },
 { org: "Dreamforce", orgSlug: "dreamforce", talk: "Exploring AI Agents in Slack", postSlug: "speaking-at-dreamforce-exploring-ai-agents-in-slack", image: "/images/speaking/dreamforce.jpg", topics: ["AI", "Slack"] },
-  { org: "Ripple", orgSlug: "ripple", talk: "Mujeres Fuertes: Honoring Latina Leadership in Tech", postSlug: "mujeres-fuertes-honoring-latina-leadership-in-tech-at-ripples-fireside-chat", image: "", topics: ["Latinx Leadership", "Diversity"] },
+  { org: "Ripple", orgSlug: "ripple", talk: "Mujeres Fuertes: Honoring Latina Leadership in Tech", postSlug: "mujeres-fuertes-honoring-latina-leadership-in-tech-at-ripples-fireside-chat", image: "", topics: ["Latina Leadership", "Diversity"] },
   { org: "Doximity", orgSlug: "doximity", talk: "Women of Color in Engineering Fireside Chat", postSlug: "reflections-on-my-fireside-chat-with-doximity-women-of-color-in-engineering", image: "", topics: ["Diversity", "Women in Engineering"] },
   { org: "Techqueria", orgSlug: "techqueria", talk: "Community & Career Growth at Salesforce Tower", postSlug: "celebrating-community-and-career-growth-with-techqueria-at-salesforce-tower", image: "", topics: ["Community", "Career Growth"] },
   { org: "Pluralsight", orgSlug: "pluralsight", talk: "The Unsuspecting Beauty & Complexity of Web Forms", postSlug: "the-unsuspecting-beauty-complexity-of-web-forms", image: "/images/speaking/pluralsight.png", topics: ["TypeScript", "Web Dev"] },
-  { org: "Unidos US", orgSlug: "unidos-us", talk: "Latinas in Tech: Breaking the Digital Ceiling", postSlug: "latinas-in-tech", image: "/images/speaking/unidos-us.jpg", topics: ["Latinx in Tech", "Diversity"] },
+  { org: "Unidos US", orgSlug: "unidos-us", talk: "Latinas in Tech: Breaking the Digital Ceiling", postSlug: "latinas-in-tech", image: "/images/speaking/unidos-us.jpg", topics: ["Latinos in Tech", "Diversity"] },
   { org: "Asana", orgSlug: "asana", talk: "Real Talk: Diversity in Tech", postSlug: "real-talk-finding-your-voice-in-tech", image: "/images/speaking/asana.png", topics: ["Diversity", "Career"] },
   { org: "Stanford University", orgSlug: "stanford-university", talk: "Future of Work", postSlug: "", image: "", topics: ["Future of Work"] },
-  { org: "LTX Fest", orgSlug: "ltx-fest", talk: "Latinx Level Up, LIT Rising Stars", postSlug: "ltx-fest", image: "/images/speaking/ltx-fest.png", topics: ["Latinx in Tech", "Career"] },
+  { org: "LTX Fest", orgSlug: "ltx-fest", talk: "Latinx Level Up, LIT Rising Stars", postSlug: "ltx-fest", image: "/images/speaking/ltx-fest.png", topics: ["Latinos in Tech", "Career"] },
   { org: "Coro Northern California", orgSlug: "coro-northern-california", talk: "Women in Leadership Alumni Panel", postSlug: "coro-women-in-leadership-alumnae-panel", image: "/images/speaking/coro.jpg", topics: ["Women in Leadership", "Diversity"] },
   { org: "CodeNewbie", orgSlug: "codenewbie", talk: "What are Progressive Web Apps?", postSlug: "codenewbie-podcast-what-are-progressive-web-apps", image: "/images/speaking/codenewbie.png", topics: ["PWA", "Web Dev"] },
   { org: "Tech Intersections", orgSlug: "tech-intersections", talk: "Leveling Up on LinkedIn for Software Engineers", postSlug: "leveling-up-on-linkedin-for-software-engineers", image: "", topics: ["LinkedIn", "Career"] },
@@ -75,6 +79,8 @@ export default function SpeakingPage() {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
 
@@ -100,21 +106,31 @@ export default function SpeakingPage() {
 
   return (
     <>
+      <TalkEventsJsonLd events={talkEvents} />
       {/* Hero */}
       <PageHeader
         label="Events"
-        heading="Speaking 🎤"
+        heading={
+          <>
+            Speaking <AlpacaTrot />
+          </>
+        }
         description="I give talks and join panels about building with AI agents, bringing AI into how a whole company works, and growing as a Latina in tech. Find me at developer conferences, with engineering teams and on podcasts. 🎙️"
         aside={
-          <Image
-            src="/images/assets/speaking-microphone.png"
-            alt="3D microphone illustration"
-            width={400}
-            height={400}
-            className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
-            priority
-            fetchPriority="high"
-          />
+          <AlpacaTrot
+            trigger="speaking_image"
+            className="block rounded-2xl transition-transform hover:-rotate-3 active:scale-95 motion-reduce:transition-none"
+          >
+            <Image
+              src="/images/assets/speaking-microphone.png"
+              alt="3D microphone illustration"
+              width={400}
+              height={400}
+              className="h-auto w-[200px] object-contain drop-shadow-lg sm:w-[260px] md:w-[360px]"
+              priority
+              fetchPriority="high"
+            />
+          </AlpacaTrot>
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
@@ -142,11 +158,9 @@ export default function SpeakingPage() {
             Developer conferences first, then engineering teams, podcasts and community events. Tell me about yours and I&apos;ll reply within a week.
           </p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {speakingOffers.map((offer, i) => (
-              <li key={offer.id} className={i === 0 ? "sm:col-span-2" : undefined}>
-                <Card
-                  className={`flex h-full flex-col gap-3 p-6 ${i === 0 ? "border-horchata-400 dark:border-accent-light/60" : ""}`}
-                >
+            {speakingOffers.map((offer, i) => {
+              const text = (
+                <>
                   <div className="flex items-start justify-between gap-3">
                     <span className={i === 0 ? "text-5xl" : "text-3xl"} aria-hidden="true">
                       {offer.emoji}
@@ -158,9 +172,32 @@ export default function SpeakingPage() {
                   </p>
                   <h3 className={`font-bold text-ink ${i === 0 ? "text-2xl" : "text-lg"}`}>{offer.title}</h3>
                   <p className="text-sm text-ink-muted">{offer.description}</p>
-                </Card>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={offer.id} className={i === 0 ? "sm:col-span-2" : undefined}>
+                  <Card
+                    className={`flex h-full flex-col gap-3 p-6 ${i === 0 ? "border-horchata-400 dark:border-accent-light/60" : ""}`}
+                  >
+                    {offer.video ? (
+                      // The talk's recording sits beside its pitch on wide screens, above it on phones
+                      <div className="flex flex-col-reverse gap-6 lg:grid lg:grid-cols-2 lg:items-center">
+                        <div className="flex flex-col gap-3">{text}</div>
+                        <VideoEmbed
+                          youtubeId={offer.video.youtubeId}
+                          title={offer.video.title}
+                          poster={offer.video.poster}
+                          posterAlt={offer.video.posterAlt}
+                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 90vw, 100vw"
+                        />
+                      </div>
+                    ) : (
+                      text
+                    )}
+                  </Card>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-base font-medium text-ink">
@@ -295,7 +332,7 @@ export default function SpeakingPage() {
                 <Link
                   key={talk.org + talk.talk}
                   href={href}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 hover:shadow-lg dark:hover:border-navy-500"
+                  className="group cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface-raised transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   <div className="flex items-start gap-4 p-5">
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-horchata-50 dark:bg-navy-700">
@@ -337,7 +374,7 @@ export default function SpeakingPage() {
               <li key={role.event}>
                 <Link
                   href={`/posts/${role.postSlug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 transition-colors hover:border-horchata-400 dark:hover:border-navy-500"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface-raised p-5 shadow-card transition-all hover:border-horchata-400 hover:shadow-card-hover dark:hover:border-navy-500"
                 >
                   <span className="text-xs font-medium text-ink-muted">{role.years}</span>
                   <span className="mt-0.5 text-sm font-bold text-ink group-hover:text-horchata-700 dark:group-hover:text-horchata-300">

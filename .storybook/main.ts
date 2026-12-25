@@ -35,7 +35,7 @@ const config: StorybookConfig = {
     config.plugins = config.plugins || [];
     config.plugins.push(tailwindcss());
 
-    // Stub out Pagefind dynamic import so SearchModal doesn't crash in Storybook.
+    // Stub out Pagefind dynamic import so the search overlay doesn't crash in Storybook.
     // Vite's import-analysis plugin rejects imports from /public before resolveId
     // can redirect them, so we rewrite the import specifier during transform instead.
     const pagefindStub = path.resolve(__dirname, "mocks/pagefind.ts");
@@ -48,7 +48,7 @@ const config: StorybookConfig = {
         }
       },
       transform(code: string, id: string) {
-        if (id.includes("search-modal") && code.includes("pagefind/pagefind.js")) {
+        if (id.includes("search-overlay") && code.includes("pagefind/pagefind.js")) {
           return code.replace(
             /import\([\s\S]*?["']\/pagefind\/pagefind\.js["'][\s\S]*?\)/,
             'import("virtual:pagefind-stub")'

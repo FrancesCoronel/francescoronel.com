@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { BlogCard } from "./blog-card";
 import type { Category } from "@/lib/types";
 import { PaginationNav } from "./pagination-nav";
 import { trackEvent } from "@/lib/analytics";
+import { YearScrubber, countYears, postYear } from "./year-scrubber";
 
 interface PostSummary {
   slug: string;
@@ -13,6 +14,8 @@ interface PostSummary {
   date: string;
   readingTime: string;
   featuredImage: string;
+  cardEmoji?: string;
+  cardImage?: string;
   categories: string[];
 }
 
@@ -47,10 +50,39 @@ export function BlogListClient({
     page * POSTS_PER_PAGE
   );
 
+  const years = useMemo(() => countYears(filtered), [filtered]);
+  const [jumpedYear, setJumpedYear] = useState<string | null>(null);
+  const activeYear = jumpedYear ?? (paginated[0] ? postYear(paginated[0].date) : null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  // A new object on every tap, so tapping the year already shown still scrolls
+  const [jump, setJump] = useState<{ card: number } | null>(null);
+
+  function goToPage(p: number) {
+    setJumpedYear(null);
+    setPage(p);
+  }
+
+  function handleYearJump(year: string) {
+    // Always found: the chips come from these same posts
+    const index = filtered.findIndex((p) => postYear(p.date) === year);
+    setJumpedYear(year);
+    setPage(Math.floor(index / POSTS_PER_PAGE) + 1);
+    setJump({ card: index % POSTS_PER_PAGE });
+  }
+
+  // After a year jump renders, bring that year's first card to the top,
+  // below the sticky nav and year row
+  useEffect(() => {
+    if (!jump) return;
+    // The card exists: the jump set the page that holds it in the same render
+    const card = gridRef.current!.children[jump.card];
+    window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 128 });
+  }, [jump]);
+
   function handleCategoryClick(slug: string) {
     if (activeCategory !== slug) trackEvent("filter_posts", { category: slug });
     setActiveCategory(activeCategory === slug ? null : slug);
-    setPage(1);
+    goToPage(1);
   }
 
   return (
@@ -61,7 +93,7 @@ export function BlogListClient({
           <button
             onClick={() => {
               setActiveCategory(null);
-              setPage(1);
+              goToPage(1);
             }}
             className={`inline-flex cursor-pointer items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               !activeCategory
@@ -98,15 +130,17 @@ export function BlogListClient({
         {activeCategory && ` in "${activeCategory}"`}
       </p>
 
+      <YearScrubber years={years} activeYear={activeYear} onJump={handleYearJump} />
+
       {/* Blog Grid */}
       <h2 className="sr-only">Posts</h2>
-      <div className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div ref={gridRef} className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {paginated.map((post) => (
           <BlogCard key={post.slug} post={post as never} categoryImages={categoryImages} basePath="/posts" />
         ))}
       </div>
 
-      <PaginationNav page={page} totalPages={totalPages} onPage={setPage} />
+      <PaginationNav page={page} totalPages={totalPages} onPage={goToPage} />
 
       {/* Empty state */}
       {paginated.length === 0 && (
@@ -117,7 +151,7 @@ export function BlogListClient({
           <button
             onClick={() => {
               setActiveCategory(null);
-              setPage(1);
+              goToPage(1);
             }}
             className="mt-4 text-sm font-medium text-horchata-800 hover:text-horchata-700 dark:text-horchata-400"
           >

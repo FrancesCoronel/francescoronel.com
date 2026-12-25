@@ -1,0 +1,101 @@
+/*
+ * Card layout lives here, not in Tailwind classes, so it loads only on
+ * /escape-rooms and stays out of the shared stylesheet's size budget
+ * (e2e/page-weight.spec.ts). Colors are the semantic token variables, so
+ * they flip with dark mode on their own.
+ */
+.card {
+  list-style: none;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  box-shadow: 0 8px 20px rgb(37 49 55 / 0.18);
+  transform: rotate(var(--tilt-phone));
+}
+
+:global(.dark) .card {
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.5);
+}
+
+.even {
+  --tilt-phone: -0.5deg;
+  --tilt: -2deg;
+}
+
+.odd {
+  --tilt-phone: 0.5deg;
+  --tilt: 1.5deg;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1;
+  width: 6rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2.25rem;
+}
+
+.emoji {
+  transform: translateY(-0.75rem);
+}
+
+.stamp {
+  position: absolute;
+  right: -0.25rem;
+  bottom: 0.25rem;
+  transform: rotate(-6deg);
+  border: 2px solid var(--color-brand);
+  background: color-mix(in oklab, var(--color-surface-raised) 90%, transparent);
+  padding: 0 0.25rem;
+  line-height: 1.25;
+}
+
+.text {
+  min-width: 0;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 25rem) {
+  .poster {
+    width: 7rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.75rem 0.75rem 1rem;
+    transform: rotate(var(--tilt));
+  }
+
+  .poster {
+    width: 100%;
+    font-size: 4.5rem;
+  }
+
+  .emoji {
+    transform: none;
+  }
+
+  .stamp {
+    right: 0.75rem;
+    top: 1rem;
+    bottom: auto;
+    transform: rotate(-12deg);
+    border-width: 3px;
+    padding: 0 0.5rem;
+  }
+
+  .text {
+    padding-block: 0.75rem 0;
+  }
+}

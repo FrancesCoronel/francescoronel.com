@@ -16,13 +16,16 @@ import {
 } from "@/lib/content";
 import skills from "@/content/skills.json";
 import mentoringData from "@/content/mentoring-sessions.json";
-import { buildMetadata, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
+import { blogPostStat, roundDown } from "@/lib/stats";
+import { SKILL_GROUPS } from "@/lib/skill-groups";
+import { buildMetadata, pageOgImage, HEADSHOT, YEARS_OF_EXPERIENCE } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { BioSection } from "@/components/sections/bio-section";
 import { Timeline } from "@/components/ui/timeline";
 import { TimelineSection } from "@/components/sections/timeline-section";
 import { LanguagesSection } from "@/components/sections/languages-section";
 import { MemojiSection } from "@/components/sections/memoji-section";
+import { LifeSection } from "@/components/sections/life-section";
 import { SkillIcon, getSkillUrl, getSkillEmoji, hasSkillIcon } from "@/components/ui/skill-icon";
 import { AwardsSection } from "@/components/sections/awards-section";
 import { PressSection } from "@/components/sections/press-section";
@@ -32,13 +35,16 @@ import { ConnectCTA } from "@/components/sections/connect-cta";
 import { buttonClasses } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SectionJumpNav } from "@/components/ui/section-jump-nav";
+import { ProfilePageJsonLd } from "@/components/layout/json-ld";
+
+const ABOUT_DESCRIPTION =
+  "Frances Coronel is a product engineer turned developer experience AI engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Proud Peruvian-American.";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
-  description:
-    "Frances Coronel is a Senior Software Engineer on Slack's Agentic SDLC team, writing and speaking about how companies adopt agentic AI. Former engineering manager and proud Peruvian-American. 👩🏽‍💻",
+  description: `${ABOUT_DESCRIPTION} 👩🏽‍💻`,
   path: "/about",
-  ogImage: "/images/og/about.jpg",
+  ogImage: pageOgImage("/images/og/about.jpg"),
 });
 
 const awardBlogPosts: Record<string, string> = {
@@ -56,6 +62,37 @@ const awardBlogPosts: Record<string, string> = {
   "best-device-privacy-hack-kent-hack-enough": "kent-hack-enough",
   "treehacks-dropbox-social-impact": "treehacks",
 };
+
+/** Shareable outcomes from the Agentic SDLC role (gateway, catalog and PR numbers Frances cleared for public use). */
+const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
+const AI_OUTCOMES = [
+  { stat: "350+", label: "People at Tidepool Day", sublabel: "A full day of AI tooling I led", icon: "🌊" },
+  { stat: "98%", label: "Team AI traffic on the gateway", sublabel: "Up from 5.5% in eight weeks", icon: "🚦" },
+  { stat: "99.98%", label: "Gateway success rate", sublabel: "Against a 99.95% target", icon: "✅" },
+  { stat: "25→1", label: "Repos touched per model rollout", sublabel: "Now a single config change", icon: "🔁" },
+  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "Plus 60 MCP servers from 33 teams", icon: "🗂️" },
+  { stat: "19x", label: "More merged PRs in 2026 than 2025", sublabel: "Across 70+ repos, up from 4", icon: "🚀" },
+];
+
+type Stat = { stat: string; label: string; sublabel: string; icon: string; href: string };
+
+function StatCard({ stat, label, sublabel, icon, href }: Stat) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:hover:border-navy-500"
+    >
+      <span className="text-3xl" aria-hidden="true">{icon}</span>
+      <div className="min-w-0">
+        <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
+          {stat}
+        </p>
+        <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
+        <p className="mt-1 text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
+      </div>
+    </Link>
+  );
+}
 
 const bioVariants = [
   {
@@ -186,9 +223,7 @@ const bioVariants = [
 export default function AboutPage() {
   const experiences = getExperiences();
   const education = getEducation();
-  const roundDown = (n: number) => n >= 1000 ? Math.floor(n / 1000) * 1000 : n >= 100 ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10;
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);
-  const allPostsCount = roundDown(getAllBlogPosts().length);
   const speakingCount = roundDown(getBlogPostsByCategory("speaking").length);
   const pressPosts = getBlogPostsByCategory("press");
   const { categoryImages } = getCategoryMaps();
@@ -245,11 +280,12 @@ export default function AboutPage() {
 
   return (
     <>
+      <ProfilePageJsonLd description={ABOUT_DESCRIPTION} />
       {/* Hero */}
       <PageHeader
         label="Engineer, Writer & Speaker"
         heading="About 👩🏽‍💻"
-        description={`I'm Frances Coronel, a Senior Software Engineer on Slack's Agentic SDLC team with ${YEARS_OF_EXPERIENCE}+ years in industry. I help engineers and everyone else build with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
+        description={`I'm Frances Coronel, a product engineer turned developer experience AI engineer with ${YEARS_OF_EXPERIENCE}+ years in industry. On Slack's Agentic SDLC team, I build the AI tooling, MCP servers and agent workflows that help engineers and everyone else work with AI agents, and I write and speak about what that takes. I care deeply about making technical leadership more accessible, especially for Latinas and underrepresented people in tech.`}
         aside={
           <div className="h-56 w-56 overflow-hidden rounded-full bg-horchata-100 ring-4 ring-horchata-200 dark:bg-navy-700 dark:ring-navy-600 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Image
@@ -283,6 +319,7 @@ export default function AboutPage() {
           { id: "bio", label: "Bio" },
           { id: "experience", label: "Experience" },
           { id: "education", label: "Education" },
+          { id: "life", label: "Life" },
           { id: "awards", label: "Awards" },
           { id: "skills", label: "Skills" },
           { id: "testimonials", label: "Testimonials" },
@@ -330,6 +367,9 @@ export default function AboutPage() {
       {/* Languages */}
       <LanguagesSection />
 
+      {/* Photos with Andrew (same light band as Languages) */}
+      <LifeSection />
+
       {/* Memoji */}
       <MemojiSection />
 
@@ -350,26 +390,37 @@ export default function AboutPage() {
           <h2 className="mt-1 text-lg font-bold text-navy-900 dark:text-horchata-100 sm:text-2xl">
             Skills &amp; Technologies 🛠️
           </h2>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {skills.map((skill) => {
-              // Skills are tags: link to the tag page when one exists
-              const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
-              const emoji = getSkillEmoji(skill.slug);
-              const isInternal = url?.startsWith("/");
-              const inner = (
-                <>
-                  <SkillIcon slug={skill.slug} size={18} />
-                  {emoji && !hasSkillIcon(skill.slug) && (
-                    <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
-                  )}
-                  {skill.name}
-                </>
-              );
-              const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
-              if (!url) return <span key={skill.slug} className={cls + " cursor-default"}>{inner}</span>;
-              if (isInternal) return <Link key={skill.slug} href={url} className={cls}>{inner}</Link>;
-              return <a key={skill.slug} href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
-            })}
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.category}>
+                <h3 className="text-base font-bold text-navy-900 dark:text-horchata-100">
+                  {group.title}
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {skills.filter((skill) => skill.category === group.category).map((skill) => {
+                    // Skills are tags: link to the tag page when one exists
+                    const url = getTagHref(skill.slug) ?? getSkillUrl(skill.slug);
+                    const emoji = getSkillEmoji(skill.slug);
+                    const isInternal = url?.startsWith("/");
+                    const inner = (
+                      <>
+                        <SkillIcon slug={skill.slug} size={18} />
+                        {emoji && !hasSkillIcon(skill.slug) && (
+                          <span className="text-base leading-none" aria-hidden="true">{emoji}</span>
+                        )}
+                        {skill.name}
+                      </>
+                    );
+                    const cls = "inline-flex items-center gap-2 rounded-full border border-horchata-200 bg-white px-4 py-2 text-sm font-medium text-navy-700 transition-colors hover:border-horchata-400 hover:bg-horchata-50 dark:border-navy-700 dark:bg-navy-800 dark:text-horchata-200 dark:hover:border-navy-500 dark:hover:bg-navy-700 dark:hover:text-white";
+                    let pill;
+                    if (!url) pill = <span className={cls + " cursor-default"}>{inner}</span>;
+                    else if (isInternal) pill = <Link href={url} className={cls}>{inner}</Link>;
+                    else pill = <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
+                    return <li key={skill.slug}>{pill}</li>;
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -388,30 +439,20 @@ export default function AboutPage() {
           <div className="mb-10 text-center">
             <SectionHeader label="By the Numbers" title="Impact at a Glance 📊" />
           </div>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-ink-muted">AI work outcomes</h3>
+          <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {AI_OUTCOMES.map((item) => <StatCard key={item.label} {...item} href={AGENTIC_ROLE_HREF} />)}
+          </div>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-ink-muted">Community and career</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { stat: `${allPostsCount}+`, label: "Blog posts", sublabel: "published since 2013", icon: "✍🏽", href: "/posts" },
-              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "at conferences since 2015", icon: "🎤", href: "/speaking" },
-              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "full-time in industry", icon: "💼", href: "#experience" },
-              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "from organizations & publications", icon: "🏆", href: "/awards" },
-              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "from teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
+              { stat: blogPostStat(), label: "Blog posts", sublabel: "Published since 2013", icon: "✍🏽", href: "/posts" },
+              { stat: `${speakingCount}+`, label: "Speaking events", sublabel: "At conferences since 2015", icon: "🎤", href: "/speaking" },
+              { stat: `${yearsOfExperience}+`, label: "Years of experience", sublabel: "Full-time in industry", icon: "💼", href: "#experience" },
+              { stat: `${awardsCount}+`, label: "Awards & recognition", sublabel: "From organizations & publications", icon: "🏆", href: "/awards" },
+              { stat: `${testimonialsCount}+`, label: "Testimonials", sublabel: "From teammates, mentees & leaders", icon: "⭐", href: "/testimonials" },
               { stat: `${mentoringSessionCount}+`, label: "Coaching sessions", sublabel: "1:1 with engineers since 2015", icon: "💬", href: "/mentoring" },
-            ].map(({ stat, label, sublabel, icon, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised px-6 py-5 transition-all hover:border-horchata-400 hover:shadow-md dark:hover:border-navy-500"
-              >
-                <span className="text-3xl" aria-hidden="true">{icon}</span>
-                <div className="min-w-0">
-                  <p className="text-3xl font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100 dark:group-hover:text-horchata-400">
-                    {stat}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-navy-700 dark:text-white/80">{label}</p>
-                  <p className="text-xs text-navy-600 dark:text-white/60">{sublabel}</p>
-                </div>
-              </Link>
-            ))}
+            ].map((item) => <StatCard key={item.label} {...item} />)}
           </div>
         </div>
       </section>

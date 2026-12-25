@@ -2,8 +2,9 @@
 title: "View LinkedIn Profiles Without Logging In"
 slug: "view-linkedin-profiles-without-logging-in"
 date: "2016-02-06"
-excerpt: ""
+excerpt: "You want to view someone on LinkedIn but you don't have a profile and have no desire to create an account."
 featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d8bb2849320c_10PHLUS.png"
+cardEmoji: "🕵🏽"
 categories: ["portfolio"]
 tags: ["code-insights"]
 organizations: []
@@ -16,7 +17,7 @@ You want to view someone on LinkedIn but you don't have a profile and have no de
 ## The Problem
 
 You want to view someone on [LinkedIn](https://linkedin.com/in/fvcproductions) but you don’t have a profile and have no desire to create an account.*Or* you want to view a profile but without the person knowing and you’re definitely not willing to spend all that cash on the premium upgrade which would allow you to do that (it’s $25+/month!!!). 💸 💸 💸Either way, LinkedIn wants you to sign in and will have an annoying popup that looks like the following:
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d885b2493211_38oabN0.png)
+![LinkedIn sign up popup blocking a profile](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d885b2493211_38oabN0.png)
 
 ## The Solution
 
@@ -25,16 +26,16 @@ Let’s get rid of this of this annoying popup and continue browsing profiles wi
 >
 Step 1. [Download StyleBot as a Chrome extension](https://chrome.google.com/webstore/detail/stylebot/oiaejidbmkiecgbjeifoejpgmdaleoha?hl=en)
 
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d86cdc49320e_aYFu75E.jpeg)
+![Stylebot page in the Chrome Web Store](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d86cdc49320e_aYFu75E.jpeg)
 
 ### Step 2. Add a new style
 
 Click on the Stylebot extension and select Options.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d81ea749320d_yVoibzs.png)
+![Stylebot extension menu with Options highlighted](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d81ea749320d_yVoibzs.png)
 Select the Add a new style... button.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d84532493210_so4wcql.png)
+![Stylebot options page with the Add a new style button](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d84532493210_so4wcql.png)
 Enter LinkedIn.com as the URL and the following CSS code.
-> Don’t forget to hit Save!![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d842df49320f_0XB0v4k.png)
+> Don’t forget to hit Save!![Stylebot style for linkedin.com with CSS that hides ads and modals](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d842df49320f_0XB0v4k.png)
 ```css
 ad {
   display: none;
@@ -59,7 +60,7 @@ body.advocate-modal-visible {
 
 ### Step 3. That’s it! 😁
 
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d8bb2849320c_10PHLUS.png)> No more ads or popups!
+![LinkedIn profile of Bill Gates viewed without the sign up popup](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f0e85d8d8bb2849320c_10PHLUS.png)> No more ads or popups!
 Note in the screenshot above that I have the Stylebot extension enabled and am browsing in Incognito. This way, I can still be logged into LinkedIn but whenever I need to, I can also discretely view profiles without letting the other person know.
 
 #### Troubleshooting

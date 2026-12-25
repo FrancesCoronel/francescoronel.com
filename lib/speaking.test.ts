@@ -43,6 +43,7 @@ describe("lib/speaking", () => {
     expect(kit).toContain(SPEAKER_BIO);
     expect(kit).toContain(`Headshot: https://example.com${SPEAKER_HEADSHOT.src}`);
     for (const offer of speakingOffers.filter((o) => o.kind !== "Judging")) expect(kit).toContain(offer.title);
+    expect(kit).toContain("Watch the recording: https://youtu.be/3Qyd9cIuULA");
     expect(kit).not.toContain("Hackathon judge");
     expect(kit).not.toMatch(/\u2014/);
   });

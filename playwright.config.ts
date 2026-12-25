@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Runs against the live site with its own config (playwright.newsletter.config.ts)
-const LIVE_ONLY = ["**/newsletter-live.spec.ts"];
+// Run against the live site with their own configs (playwright.newsletter.config.ts,
+// playwright.mentoring.config.ts)
+const LIVE_ONLY = ["**/newsletter-live.spec.ts", "**/mentoring-sessions-live.spec.ts"];
 
 export default defineConfig({
   testDir: "./e2e",
@@ -19,6 +20,11 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   outputDir: "test-results",
+  // Visual baselines carry no OS suffix: they're always made in CI's Docker image
+  snapshotPathTemplate: "{testDir}/{testFileName}-snapshots/{arg}-{projectName}{ext}",
+  expect: {
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" },
+  },
   projects: [
     {
       name: "chromium",

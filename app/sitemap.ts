@@ -1,21 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getCategories, getTags, getPostsByTag, getExperiences, getEducation, getOrganizations } from "@/lib/content";
 import { siteConfig } from "@/lib/metadata";
+import { getAllTalks } from "@/lib/talks";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
-
-  const staticPages = [
-    "", "/essays", "/about", "/posts", "/contact", "/speaking",
-    "/mentoring", "/work", "/organizations",
-    // /testimonials is left out on purpose: it is noindex
-    "/for-llms", "/uses", "/now", "/giving",
-  ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1.0 : 0.8,
-  }));
 
   const allPosts = getAllPosts();
 
@@ -26,6 +15,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const d = new Date(p.updated ?? p.date);
       return !latest || d > latest ? d : latest;
     }, undefined);
+
+  // Pages that list posts change when a post does; the rest have no real date, and a
+  // lastmod that moves on every build teaches Google and Bing to ignore it.
+  const newestPost = latestDate(allPosts);
+  const essays = latestDate(allPosts.filter((p) => p.categories.includes("essays")));
+  const listsPosts: Record<string, Date | undefined> = {
+    "": newestPost, "/posts": newestPost, "/essays": essays,
+    "/categories": newestPost, "/tags": newestPost,
+  };
+
+  const staticPages = [
+    "", "/essays", "/about", "/posts", "/contact", "/speaking",
+    "/mentoring", "/work", "/organizations",
+    // /testimonials and /mentoring/sessions are left out on purpose: they are noindex
+    "/for-llms", "/uses", "/now", "/giving", "/talks", "/escape-rooms", "/ideas",
+    "/categories", "/tags", "/design-system", "/privacy",
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    ...(listsPosts[path] ? { lastModified: listsPosts[path] } : {}),
+    changeFrequency: "weekly" as const,
+    priority: path === "" ? 1.0 : 0.8,
+  }));
 
   const posts = allPosts.map((post) => ({
     url: `${baseUrl}/posts/${post.slug}`,
@@ -49,6 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
+  const talks = getAllTalks().map((talk) => ({
+    url: `${baseUrl}/talks/${talk.slug}`,
+    lastModified: new Date(talk.date),
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
   const experiences = getExperiences().map((exp) => ({
     url: `${baseUrl}/experience/${exp.slug}`,
     changeFrequency: "yearly" as const,
@@ -70,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...posts,
+    ...talks,
     ...categories,
     ...tags,
     ...experiences,

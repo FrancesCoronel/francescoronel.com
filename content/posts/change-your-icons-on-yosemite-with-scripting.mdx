@@ -2,7 +2,7 @@
 title: "Change Your Icons On Yosemite With Scripting"
 slug: "change-your-icons-on-yosemite-with-scripting"
 date: "2015-03-29"
-excerpt: ""
+excerpt: "So maybe you got tired of Yosemite's icons. That's cool. Even without apps like the once legendary CandyBar or LiteIcon, you can still change all your icons."
 featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d83b124930bf_7lkPqpY.jpeg"
 categories: ["blog"]
 tags: ["code-insights"]
@@ -28,7 +28,7 @@ So maybe you got tired of Yosemite’s icons. That’s cool. Even without apps l
 ## Step 1 - Get Your Icons
 
 [DeviantArt](https://www.deviantart.com/) is my go-to place for icons sets, but you can also try [IconArchive](https://www.iconarchive.com/) for a broader range of options. If you like the app icons I show in these pictures, then you’re welcome to download them from my Dropbox.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8fea54930c6_QPrT3gu.png)![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8030b4930c8_XaOj8YT.png)
+![Mac Launchpad with custom app icons](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8fea54930c6_QPrT3gu.png)![Launchpad "Other" folder with custom icons](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8030b4930c8_XaOj8YT.png)
 
 [Here is a ZIP file of the icons and commands used in this tutorial.](https://github.com/fvcproductions/customize-icons)
 
@@ -60,7 +60,7 @@ Dir.chdir(File.dirname(__FILE__)) do
  puts %Q(Finished!)
 
 endNow here comes the tricky part. This command relies on a JSON file that is named icon-data.json and a UNIX Executable File called setfileicon.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d85b884930c7_PNmxKYF.png)![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d85feb4930c9_P3Nxvya.png)
+![Finder window of icon folders and .icns files](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d85b884930c7_PNmxKYF.png)![Finder window showing the set_icons folder with setfileicon and icon_data.json](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d85feb4930c9_P3Nxvya.png)
 These files are both included in a folder called set_icon in the [ZIP file](https://github.com/fvcproductions/customize-icons) provided in **Step 1**.The icon-data.json file looks something like this:\{
 
   "1Password 5.app": "1Password 5",
@@ -70,7 +70,7 @@ These files are both included in a folder called set_icon in the [ZIP file](http
   "Amphetamine.app": "Amphetamine"
 
 \}It is formatted with the name of the app first in quotes followed by a semi-colon and then the name of the icns file. Edit this icon-data.json file to include your own apps or create it yourself using your favorite text-editor. Here is how the JSON file for the Utilities looks like.
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8b80f4930c5_6SoRdyq.png)
+![Text editor with icon_data.json mapping app names to icon files](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28eff85d8d8b80f4930c5_6SoRdyq.png)
 It is case-sensitive, so make sure to type everything correctly to suit what the app is called and what you named the corresponding icns file.
 > When you are editing this file to add on your own apps, make sure there’s not a comma on the last line or there will be an error.
 Now, using Terminal, type in the following: defaults write com.apple.finder AppleShowAllFiles YES. Once you press Enter, this command will show all the hidden files on your Mac. Don’t mess with any of these hidden files. The reason Apple hides them is so that the user has less of a chance of messing things up.

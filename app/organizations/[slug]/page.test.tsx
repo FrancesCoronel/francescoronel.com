@@ -47,7 +47,7 @@ describe("app/organizations/[slug]/page", () => {
     it("uses the org description and logo", async () => {
       const org = content.getOrganizationBySlug("slack")!;
       const meta = await generateMetadata(params("slack"));
-      expect(meta.title).toBe(org.name);
+      expect(meta.title).toBe(`${org.name} | Organizations`);
       expect(meta.description).toBe(org.description);
       expect(meta.alternates?.canonical).toBe("https://francescoronel.com/organizations/slack");
       expect(meta.openGraph?.images).toEqual([expect.objectContaining({ url: org.logo })]);
