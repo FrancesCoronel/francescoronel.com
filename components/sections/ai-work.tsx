@@ -22,24 +22,6 @@ export type AiWorkItem = {
 
 export const AI_WORK_ITEMS: AiWorkItem[] = [
   {
-    kind: "Build",
-    title: "AI tooling catalog",
-    description:
-      "The front door to AI tooling at Slack: a site, MCP server and Slack app where people find MCP servers, plugins, skills and agents, learn to set them up and see adoption.",
-    href: "/posts/github-universe-2026-ship-and-tell",
-    image: "/images/speaking/github-universe-2026-config-slide.jpeg",
-    imageAlt: 'Frances on stage at GitHub Universe 2026 next to a slide that reads "My Claude Code config was a mess."',
-  },
-  {
-    kind: "Infrastructure",
-    title: "AI model gateway",
-    description:
-      "A self-hosted gateway that sends my team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I took it from design spec to production.",
-    href: "/experience/senior-software-engineer-agentic-sdlc",
-    image: "/images/blog/ai-model-gateway-litellm.jpeg",
-    imageAlt: "The LiteLLM logo in white on a blue background",
-  },
-  {
     kind: "Coding agent",
     title: "Speck",
     description:
@@ -49,10 +31,27 @@ export const AI_WORK_ITEMS: AiWorkItem[] = [
     imageAlt: "The Speck pixel logo in a code window between a Slack channel and a pull request",
   },
   {
+    kind: "Build",
+    title: "AI tooling catalog",
+    description:
+      "The front door to AI tooling at Slack: a site, MCP server and Slack app where people find MCP servers, plugins, skills and agents, learn to set them up and see adoption.",
+    href: "/posts/building-one-home-for-every-ai-tool-at-slack",
+    image: "/images/speaking/github-universe-2026-config-slide.jpeg",
+    imageAlt: 'Frances on stage at GitHub Universe 2026 next to a slide that reads "My Claude Code config was a mess."',
+  },
+  {
+    kind: "Program",
+    title: "WAVE",
+    description:
+      "A champions program I lead for engineers on Slack's biggest codebase. They try new AI coding tools first, and their feedback shapes what we build.",
+    href: "/posts/leading-wave-agentic-engineering-champions-program",
+    emoji: "🌊",
+  },
+  {
     kind: "Event",
     title: "Tidepool Day",
     description:
-      "I led a full day of keynotes and lightning talks on AI tooling for 350+ people at Salesforce Tower.",
+      "I led a full day of keynotes, workshops and lightning talks on AI tooling for 350+ people at Salesforce Tower.",
     href: "/posts/tidepool-day-2026",
     image: "/images/blog/tidepool-day-2026.jpeg",
     imageAlt: "Tidepool Day at Salesforce Tower",
@@ -77,8 +76,8 @@ export function AiWork({
           <div>
             <SectionHeader id="ai-work-heading" label="AI Work" title="Building With AI Agents 🤖" />
             <p className="mt-3 max-w-2xl text-ink-muted">
-              I build the AI infrastructure, MCP servers and agent workflows behind how Slack builds
-              software.
+              I build AI tools and features for people at Slack, and run the programs that help them
+              get started.
             </p>
           </div>
           <Link
@@ -88,7 +87,7 @@ export function AiWork({
             Talks &amp; events →
           </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : ""}`}>
           {items.map((item) => (
             <Card as={Link} key={item.href} href={item.href} interactive className="group flex flex-col overflow-hidden">
               <div className="relative aspect-[16/9] w-full bg-surface-muted">

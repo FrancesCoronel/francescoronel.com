@@ -16,7 +16,14 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 
 - AI Is Fertilizer. Now We Have to Learn to Prune.: https://francescoronel.com/posts/ai-is-fertilizer-learn-to-prune
 - I think I'm becoming a "cracked" engineer: https://francescoronel.com/posts/i-think-im-becoming-a-cracked-engineer
-- How Claude Helped Me Navigate a Travel Nightmare: https://francescoronel.com/posts/how-claude-helped-me-navigate-a-travel-nightmare
+- Leading WAVE, an agentic engineering champions program at Slack: https://francescoronel.com/posts/leading-wave-agentic-engineering-champions-program
+- I Cleared My Weekend To-Do List by Voice While Doing Chores: https://francescoronel.com/posts/i-cleared-my-weekend-to-do-list-by-voice-while-doing-chores
+
+## Case Studies
+
+- Building One Home for Every AI Tool at Slack: https://francescoronel.com/posts/building-one-home-for-every-ai-tool-at-slack
+- Automating Our Engineering Blog Pipeline With Agent Skills: https://francescoronel.com/posts/automating-our-engineering-blog-pipeline-with-agent-skills
+- Routing Our Team's AI Traffic Through One Gateway: https://francescoronel.com/posts/routing-our-teams-ai-traffic-through-one-gateway
 
 <!-- recent-writing -->
 

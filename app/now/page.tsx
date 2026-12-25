@@ -17,6 +17,84 @@ export const metadata: Metadata = buildMetadata({
 
 const entries = [
   {
+    date: "December 2026",
+    id: "december-2026",
+    sections: [
+      {
+        emoji: "💼",
+        label: "Work",
+        items: [
+          <>
+            Building features for <strong>Speck</strong>, Slack&apos;s coding agent, and
+            helping more people at Slack work with AI agents.
+          </>,
+          <>
+            Growing the{" "}
+            <Link
+              href="/posts/building-one-home-for-every-ai-tool-at-slack"
+              className="underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:decoration-navy-500 dark:hover:text-horchata-400"
+            >
+              AI tooling catalog
+            </Link>{" "}
+            I shared on stage at GitHub Universe in October.
+          </>,
+        ],
+      },
+      {
+        emoji: "✍🏽",
+        label: "Writing",
+        items: [
+          <>
+            Published three case studies on how I build AI tools at work. They&apos;re all on the{" "}
+            <Link
+              href="/work"
+              className="underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:decoration-navy-500 dark:hover:text-horchata-400"
+            >
+              Work page
+            </Link>
+            .
+          </>,
+        ],
+      },
+      {
+        emoji: "🎙️",
+        label: "Exploring",
+        items: [
+          <>
+            Using AI by <strong>voice</strong>. I{" "}
+            <Link
+              href="/posts/i-cleared-my-weekend-to-do-list-by-voice-while-doing-chores"
+              className="underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:decoration-navy-500 dark:hover:text-horchata-400"
+            >
+              cleared a weekend to-do list
+            </Link>{" "}
+            out loud while doing laundry, and I think real-time voice is the future.
+          </>,
+          <>
+            Built{" "}
+            <Link
+              href="/posts/madrina-career-coach-for-women-engineers"
+              className="underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:decoration-navy-500 dark:hover:text-horchata-400"
+            >
+              Madrina
+            </Link>
+            , a career coach in Slack for women engineers, at a Women in AI hackathon.
+          </>,
+        ],
+      },
+      {
+        emoji: "🌱",
+        label: "Personal",
+        items: [
+          <>
+            Still growing two <strong>navel orange trees</strong> <OrangeTree /> and working
+            toward my <strong>PADI Divemaster</strong> <ScubaBubbles />.
+          </>,
+        ],
+      },
+    ],
+  },
+  {
     date: "October 2026",
     id: "october-2026",
     sections: [
@@ -71,7 +149,7 @@ const entries = [
         items: [
           <>
             Learning to grow two <strong>Washington navel orange trees</strong>{" "}
-            <OrangeTree /> with Andrew. Still working on that green thumb.
+            🍊 with Andrew. Still working on that green thumb.
           </>,
           <>
             Spending most of my free time with Andrew and my corgis{" "}
@@ -80,7 +158,7 @@ const entries = [
           </>,
           <>
             Still working toward my <strong>PADI Divemaster</strong>{" "}
-            <ScubaBubbles />, with the
+            🤿, with the
             instructor development course (IDC) on deck for next year.
           </>,
         ],

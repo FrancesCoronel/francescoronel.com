@@ -35,7 +35,7 @@ export default async function HomePage() {
   const FEATURED_ESSAYS = [
     "ai-is-fertilizer-learn-to-prune",
     "i-think-im-becoming-a-cracked-engineer",
-    "how-claude-helped-me-navigate-a-travel-nightmare",
+    "i-cleared-my-weekend-to-do-list-by-voice-while-doing-chores",
   ];
   const featuredEssays = FEATURED_ESSAYS.map((slug) => allPosts.find((p) => p.slug === slug)).filter(Boolean) as typeof allPosts;
   const mentoringSessionCount = roundDown((mentoringData as { _meta: { totalSessions: number } })._meta.totalSessions);

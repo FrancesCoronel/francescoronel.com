@@ -21,8 +21,8 @@ describe("AiWork", () => {
     for (const { href } of AI_WORK_ITEMS) expect(posts.has(href) || roles.has(href) || external.has(href)).toBe(true);
   });
 
-  it("leads with the catalog, the gateway and Speck", () => {
-    expect(AI_WORK_ITEMS.slice(0, 3).map((i) => i.title)).toEqual(["AI tooling catalog", "AI model gateway", "Speck"]);
+  it("leads with Speck, the catalog and WAVE", () => {
+    expect(AI_WORK_ITEMS.slice(0, 3).map((i) => i.title)).toEqual(["Speck", "AI tooling catalog", "WAVE"]);
   });
 
   it("uses the section class it is given", () => {

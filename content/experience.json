@@ -8,16 +8,17 @@
     "location": "Remote",
     "startDate": "2026-03-01T00:00:00.000Z",
     "endDate": null,
-    "description": "I'm a Senior Software Engineer on Slack's developer experience AI team. I build the AI infrastructure, MCP servers, agent workflows and full stack internal apps that help people across Slack build with AI agents.",
+    "description": "I'm a Senior Software Engineer on Slack's developer experience AI team. I build AI tools, features and agent workflows that people across Slack use to work with AI agents, and I run the programs and events that help them get started.",
     "highlights": [
       "Started and lead Slack's internal AI tooling catalog: a site, MCP server and Slack app where employees find AI tools, set them up and see adoption",
-      "Took a self-hosted AI model gateway from design spec to production and moved 8 services off direct model provider calls",
       "Core contributor to Speck, Slack's coding agent, and set it up in 12 team repos",
+      "Lead WAVE, a champions program where 22 engineers get early access to AI coding tools and shape what gets built",
+      "Led Tidepool Day, a full day of AI tooling with Anthropic for 350+ people at Salesforce Tower, run with 25 volunteers",
       "Built an engineering blog publishing pipeline as the sole engineer: 11 agent skills plus Slack workflows that move a post from pitch to staged draft",
       "Created a Google Workspace MCP server with its first 12 tools, which the team has since grown to about 130",
       "Built shared GitHub Actions for running Claude Code in CI and checking PRs, replacing 21 copy-pasted workflows across 17 other repos",
       "Cut always-on agent rules in the main codebase from 809 lines to 41, so coding agents start with leaner context",
-      "Led Tidepool Day, a full day of AI tooling with Anthropic for 350+ people at Salesforce Tower, run with 25 volunteers"
+      "Took a self-hosted AI model gateway from design spec to production and moved 8 services off direct model provider calls"
     ],
     "projects": [
       {
@@ -29,16 +30,6 @@
         "teammates": "Teammates built the original usage dashboard, tool-specific dashboards, a rebuilt cost view and a repackaged Python backend.",
         "result": "The MCP server grew from 8 tools to 26, and skills indexed roughly doubled, from 196 to 386.",
         "writeUp": "building-one-home-for-every-ai-tool-at-slack"
-      },
-      {
-        "emoji": "🚦",
-        "title": "AI Model Gateway",
-        "role": "Led",
-        "period": "Aug 2026 to now",
-        "summary": "A self-hosted gateway that sends the team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I wrote the design spec and took it from an empty repo to production.",
-        "teammates": "Teammates added auth and attribution work, streaming fixes, more providers and safer rollouts, and client teams onboarded their own services.",
-        "result": "8 services moved off direct provider calls.",
-        "writeUp": "routing-our-teams-ai-traffic-through-one-gateway"
       },
       {
         "emoji": "🔌",
@@ -82,6 +73,16 @@
         ],
         "teammates": "One teammate steered the design direction. Others added pages and a diff viewer.",
         "result": "Two themes merged into one."
+      },
+      {
+        "emoji": "🚦",
+        "title": "AI Model Gateway",
+        "role": "Led",
+        "period": "Aug 2026 to now",
+        "summary": "A self-hosted gateway that sends the team's AI model traffic through one place for auth, model access, rate limits and spend tracking. I wrote the design spec and took it from an empty repo to production.",
+        "teammates": "Teammates added auth and attribution work, streaming fixes, more providers and safer rollouts, and client teams onboarded their own services.",
+        "result": "8 services moved off direct provider calls.",
+        "writeUp": "routing-our-teams-ai-traffic-through-one-gateway"
       }
     ],
     "spotlights": [
