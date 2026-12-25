@@ -22,6 +22,7 @@ She is a proud Peruvian-American and a corgi mom to Luna and Sueño.
 ## Case Studies
 
 - Building One Home for Every AI Tool at Slack: https://francescoronel.com/posts/building-one-home-for-every-ai-tool-at-slack
+- How Slack Rebuilt Notifications: https://francescoronel.com/posts/how-slack-rebuilt-notifications
 - Automating Our Engineering Blog Pipeline With Agent Skills: https://francescoronel.com/posts/automating-our-engineering-blog-pipeline-with-agent-skills
 - Routing Our Team's AI Traffic Through One Gateway: https://francescoronel.com/posts/routing-our-teams-ai-traffic-through-one-gateway
 

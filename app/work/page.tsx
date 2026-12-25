@@ -110,7 +110,7 @@ export default async function ProjectsPage() {
         <section className={`border-t pt-16 md:pt-20 ${DARK_BAND}`} aria-labelledby="case-studies-heading">
           <div className="mx-auto max-w-[var(--container-max)] px-6">
             <SectionHeader id="case-studies-heading" label="Case Studies" title="How I Built It 🔍" />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-8 grid gap-5 sm:grid-cols-2 ${caseStudies.length === 4 ? "" : "lg:grid-cols-3"}`}>
               {caseStudies.map((post) => (
                 <BlogCard key={post.slug} post={post} basePath="/posts" categoryImages={categoryImages} hideCategories={["portfolio"]} />
               ))}

@@ -7,8 +7,9 @@ import { FEATURED_PROJECTS, type FeaturedProject } from "@/components/sections/f
  */
 export const CASE_STUDY_SLUGS = [
   "building-one-home-for-every-ai-tool-at-slack",
-  "routing-our-teams-ai-traffic-through-one-gateway",
+  "how-slack-rebuilt-notifications",
   "automating-our-engineering-blog-pipeline-with-agent-skills",
+  "routing-our-teams-ai-traffic-through-one-gateway",
 ];
 
 const splitwiseMcp = FEATURED_PROJECTS.find((p) => p.projectSlug === "splitwise-mcp")!;

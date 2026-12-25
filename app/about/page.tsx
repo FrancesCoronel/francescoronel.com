@@ -63,11 +63,11 @@ const awardBlogPosts: Record<string, string> = {
   "treehacks-dropbox-social-impact": "treehacks",
 };
 
-/** Shareable outcomes from the Agentic SDLC role (numbers already public in the case studies, the WAVE post and content/experience.json). */
+/** Shareable outcomes from the Agentic SDLC role (numbers already public in the case studies, the GitHub Universe recap, the WAVE post and content/experience.json). */
 const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
 const AI_OUTCOMES = [
   { stat: "350+", label: "People at Tidepool Day", sublabel: "A full day of AI tooling I led", icon: "🌊" },
-  { stat: "386", label: "AI skills in the catalog I lead", sublabel: "Up from 196, plus 60 MCP servers", icon: "🗂️" },
+  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "Up from 85, plus 60 MCP servers", icon: "🗂️" },
   { stat: "22", label: "Engineers in WAVE", sublabel: "The AI champions program I run", icon: "🧑🏽‍💻" },
   { stat: "12", label: "Team repos set up with Speck", sublabel: "Slack's coding agent", icon: "🤖" },
   { stat: "98%", label: "Team AI traffic on the gateway", sublabel: "Up from 5.5% in eight weeks", icon: "🚦" },
