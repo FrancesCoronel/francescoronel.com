@@ -23,6 +23,15 @@ export interface FeaturedProject {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
+    kind: "Voice",
+    title: "Alta Vista Park Guide",
+    description:
+      "A guide to a botanical garden that you talk to while you walk. I built it in one hour with voice mode, at the park itself.",
+    href: "/posts/alta-vista-park-guide",
+    emoji: "🏞️",
+    projectSlug: "alta-vista-park-guide",
+  },
+  {
     kind: "Open source",
     title: "Splitwise MCP",
     description:
@@ -38,15 +47,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "A career coach in Slack for women software engineers, built in about two hours at a Women in AI hackathon.",
     href: "/posts/madrina-career-coach-for-women-engineers",
     emoji: "🦉",
-  },
-  {
-    kind: "Open source",
-    title: "francescoronel.com",
-    description:
-      "This site, which I change by prompting Claude. It also serves llms.txt and every post as Markdown, so AI agents can read it too.",
-    href: "/posts/francescoronel-com",
-    emoji: "🌐",
-    projectSlug: "francescoronel-com",
   },
 ];
 

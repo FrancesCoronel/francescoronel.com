@@ -71,6 +71,16 @@ const entries = [
             out loud while doing laundry, and I think real-time voice is the future.
           </>,
           <>
+            Built a{" "}
+            <Link
+              href="/posts/alta-vista-park-guide"
+              className="underline decoration-horchata-300 underline-offset-2 transition-colors hover:text-horchata-700 dark:decoration-navy-500 dark:hover:text-horchata-400"
+            >
+              voice guide to a botanical garden
+            </Link>{" "}
+            in one hour, by talking to voice mode while I was at the park.
+          </>,
+          <>
             Built{" "}
             <Link
               href="/posts/madrina-career-coach-for-women-engineers"
