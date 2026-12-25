@@ -48,6 +48,9 @@ describe("app/about/page", () => {
     expect(html).toContain('id="awards"');
     expect(html).toContain("Impact at a Glance 📊");
     expect(html).toContain('href="#experience"');
+    expect(html).toContain("AI work outcomes");
+    expect(html).toContain('href="/experience/senior-software-engineer-agentic-sdlc"');
+    expect(html).toContain("product engineer turned developer experience AI engineer");
     // Experiences of type "project" are not part of the timeline
     const projectExp = content.getExperiences().find((e) => e.type === "project");
     if (projectExp) expect(html).not.toContain(`href="/experience/${projectExp.slug}"`);
@@ -57,8 +60,9 @@ describe("app/about/page", () => {
 
   it("links skills to their tag page, else an internal or external link, else a plain chip", () => {
     const hasTagPage = (slug: string) => content.getTagHref(slug) !== null;
-    const tagged = skills.find((s) => hasTagPage(s.slug))!;
-    const untagged = skills.filter((s) => !hasTagPage(s.slug));
+    const shown = skills.filter((s) => s.category);
+    const tagged = shown.find((s) => hasTagPage(s.slug))!;
+    const untagged = shown.filter((s) => !hasTagPage(s.slug));
     const external = untagged.find((s) => actualGetSkillUrl(s.slug)?.startsWith("http"))!;
     const internal = untagged.find((s) => s !== external)!;
     const plain = untagged.find((s) => s !== internal && s !== external)!;
@@ -75,6 +79,21 @@ describe("app/about/page", () => {
     const chip = html.slice(html.indexOf("cursor-default"));
     expect(chip.slice(0, chip.indexOf("inline-flex"))).toContain(`${plain.name.replace(/&/g, "&amp;")}</span>`);
     expect(html.match(/cursor-default/g)).toHaveLength(1);
+  });
+
+  it("groups skills under their headings and leaves uncategorized skills off the page", () => {
+    const html = render();
+    const section = html.slice(html.indexOf("Skills &amp; Technologies"));
+    const headings = ["AI Engineering", "Automation &amp; Integrations", "Full Stack", "Leadership"];
+    const positions = headings.map((h) => section.indexOf(h));
+    expect(positions.every((p) => p >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    const aiGroup = section.slice(positions[0], positions[1]);
+    expect(aiGroup).toContain("MCP Servers");
+    expect(aiGroup).toContain("Claude Code");
+    for (const skill of skills.filter((s) => !s.category)) {
+      expect(section).not.toContain(`>${skill.name.replace(/&/g, "&amp;")}<`);
+    }
   });
 
   it("links education to organizations only when the institution is known", () => {

@@ -48,7 +48,7 @@ describe("app/categories/[slug]/page", () => {
     it("uses a fallback description and the category image", async () => {
       withoutDescription("speaking");
       const meta = await generateMetadata(params("speaking"));
-      expect(meta.title).toBe("Speaking");
+      expect(meta.title).toBe("Speaking | Categories");
       expect(meta.description).toBe("Blog posts in the Speaking category.");
       expect(meta.alternates?.canonical).toBe("https://francescoronel.com/categories/speaking");
       const image = content.getCategoryBySlug("speaking")!.image;

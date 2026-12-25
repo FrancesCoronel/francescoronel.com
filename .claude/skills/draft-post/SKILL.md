@@ -47,7 +47,9 @@ Turn an artifact URL, notes, outline or transcript into a complete, publish-read
    ---
    ```
 
-   Optional fields: `crosspost: false` skips dev.to and Buffer; `social: "..."` sets custom intro text for the Buffer drafts. Leave `updated` out of a new post.
+   Optional fields: `crosspost: false` skips dev.to and Buffer; `<network>: false` skips one Buffer network, e.g. `linkedin: false` for a post Frances already shared on LinkedIn (the Substack draft still goes out); `social: "..."` sets custom intro text for the Buffer drafts. Leave `updated` out of a new post.
+
+   Check whether Frances has already posted about this topic on LinkedIn (ask her, or search her LinkedIn posts if a connector can), and set `linkedin: false` if so.
 8. **Remind Frances** to add a `featuredImage` (upload to Vercel Blob first with the snippet in AGENTS.md "Image Hosting", or commit it under `public/images/<folder>/` and let the upload-post-images workflow move it).
 
 ## Site rules

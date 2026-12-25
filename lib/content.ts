@@ -17,6 +17,8 @@ import type {
   Post,
 } from "./types";
 import { formatSlugLabel } from "./utils";
+import { discussionLinks } from "./discussion";
+import { testimonialLogo } from "./testimonials";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const BLOG_DIR = path.join(CONTENT_DIR, "posts");
@@ -26,6 +28,25 @@ const BLOG_DIR = path.join(CONTENT_DIR, "posts");
 // YAML parses unquoted dates (updated: 2026-10-10) as Date objects; normalize to YYYY-MM-DD
 function toIsoDate(value: string | Date): string {
   return value instanceof Date ? value.toISOString().slice(0, 10) : String(value);
+}
+
+/**
+ * A short plain-text summary from a post body, for posts without an excerpt.
+ * Images and bare URLs are dropped and links keep only their text, so the
+ * summary never holds a long unbreakable URL.
+ */
+export function deriveExcerpt(content: string): string {
+  return content
+    .replace(/^---[\s\S]*?---\n/, "")
+    .replace(/^#{1,6} .*$/gm, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, (_, text: string) => (/^https?:\/\//.test(text) ? " " : text))
+    .replace(/<\/?[a-zA-Z][^>]*>/g, " ")
+    .replace(/(?:https?:\/\/|www\.)\S+/g, " ")
+    .replace(/[#*`>_[\]()!|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
 }
 
 export function getBlogSlugs(): string[] {
@@ -65,14 +86,17 @@ export function getBlogPost(slug: string, { includeDrafts = false } = {}): Post 
     title: frontmatter.title,
     date: frontmatter.date,
     ...(frontmatter.updated ? { updated: toIsoDate(frontmatter.updated) } : {}),
-    excerpt: frontmatter.excerpt || content.replace(/^---[\s\S]*?---\n/, "").replace(/[#*`>_[\]()!|]/g, "").replace(/\s+/g, " ").trim().slice(0, 160) || "",
+    excerpt: frontmatter.excerpt || deriveExcerpt(content),
     featuredImage: frontmatter.featuredImage || frontmatter.logo || "",
+    ...(frontmatter.cardEmoji ? { cardEmoji: String(frontmatter.cardEmoji) } : {}),
+    ...(frontmatter.cardImage ? { cardImage: String(frontmatter.cardImage) } : {}),
     categories: frontmatter.categories || [],
     tags: frontmatter.tags || [],
     organizations: frontmatter.organizations || [],
     skills: frontmatter.skills || [],
     externalUrl: frontmatter.externalUrl,
     source: frontmatter.source,
+    ...discussionLinks(frontmatter),
     readingTime: stats.text,
     content,
     postType: isProject ? "project" : "post",
@@ -137,8 +161,26 @@ function loadJSON<T>(filename: string): T[] {
   }
 }
 
+/** Testimonials with logos filled in, per loaded file, so callers share one array like other loaders */
+const _testimonialsWithLogos = new WeakMap<Testimonial[], Testimonial[]>();
+
 export function getTestimonials(): Testimonial[] {
-  return loadJSON<Testimonial>("testimonials.json");
+  const raw = loadJSON<Testimonial>("testimonials.json");
+  const cached = _testimonialsWithLogos.get(raw);
+  if (cached) return cached;
+  const orgLogos = new Map(
+    getOrganizations()
+      .filter((o) => o.logo)
+      .map((o) => [o.name.toLowerCase(), o.logo] as const),
+  );
+  const publicDir = path.join(process.cwd(), "public");
+  const fileExists = (publicPath: string) => fs.existsSync(path.join(publicDir, publicPath));
+  const withLogos = raw.map((t) => {
+    const logo = testimonialLogo(t.organization, orgLogos, fileExists);
+    return logo ? { ...t, logo } : t;
+  });
+  _testimonialsWithLogos.set(raw, withLogos);
+  return withLogos;
 }
 
 export function getOrganizations(): Organization[] {
@@ -322,6 +364,7 @@ function projectToPost(project: Project): Post {
     date: project.startDate,
     excerpt: project.description || project.tagline,
     featuredImage: project.logo || "",
+    ...(project.emoji && !project.logo ? { cardEmoji: project.emoji } : {}),
     categories: [project.category],
     tags: project.skills,
     organizations: project.organization ? [project.organization] : [],

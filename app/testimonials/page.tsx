@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTestimonials } from "@/lib/content";
+import { testimonialsNewestFirst } from "@/lib/testimonials";
 import { TestimonialsListClient } from "@/components/ui/testimonials-list-client";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, pageOgImage } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 
@@ -10,12 +11,12 @@ export const metadata: Metadata = buildMetadata({
   description:
     "All the sweet things folks have had to say about their experience working with Frances Coronel.",
   path: "/testimonials",
-  ogImage: "/images/og/mentoring.jpg",
+  ogImage: pageOgImage("/images/og/mentoring.jpg"),
   robots: { index: false, follow: false },
 });
 
 export default function TestimonialsPage() {
-  const testimonials = getTestimonials();
+  const testimonials = testimonialsNewestFirst(getTestimonials());
 
   return (
     <>

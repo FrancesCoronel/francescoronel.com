@@ -39,6 +39,8 @@ export default function PortfolioPage() {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
 
@@ -59,6 +61,8 @@ export default function PortfolioPage() {
             height={256}
             className="h-48 w-48 object-contain drop-shadow-lg md:h-56 md:w-56"
             aria-hidden="true"
+            priority
+            fetchPriority="high"
           />
         }
       />
@@ -87,7 +91,7 @@ export default function PortfolioPage() {
               <Link
                 key={project.slug}
                 href={`/posts/${project.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow hover:shadow-lg"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised transition-shadow shadow-card hover:shadow-card-hover"
               >
                 {/* Featured image */}
                 <div

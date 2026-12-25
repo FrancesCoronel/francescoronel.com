@@ -1,26 +1,48 @@
 import Image from "next/image";
+import { HolaGreeting } from "@/components/ui/eggs/hola-greeting";
 import { HEADSHOT } from "@/lib/metadata";
+import { EggButton } from "@/components/ui/egg-button";
+import { EmojiCard } from "@/components/ui/eggs/emoji-card";
+import type { Egg } from "@/lib/eggs";
+import { RightNow } from "@/components/ui/right-now";
 import { ActionCards } from "./action-cards";
+import { ButtonLink } from "@/components/ui/button";
+import { inviteHref } from "@/lib/speaking";
 
-const descriptors = [
-  { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻" },
-  { text: "Writer & Speaker on AI Adoption", emoji: "🎤" },
-  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭" },
-  { text: "Proud Peruvian-American", emoji: "🇵🇪" },
-  { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉" },
+type Descriptor = {
+  text: string;
+  emoji: string;
+  /** Makes the emoji a button that starts an Easter egg. */
+  egg?: { egg: Egg; trigger: string; label: string };
+  /** The emoji's Unicode name, shown with its code points when the emoji is pressed (unless it starts an egg). */
+  name: string;
+};
+
+const EGG_BUTTON = "inline-block rounded transition-transform hover:scale-125 active:scale-95 motion-reduce:transition-none";
+
+const descriptors: Descriptor[] = [
+  { text: "Senior Software Engineer, Agentic SDLC @ Slack", emoji: "👩🏽‍💻", name: "Woman technologist: medium skin tone" },
+  { text: "Writer & Speaker on AI Adoption", emoji: "🎤", name: "Microphone" },
+  { text: "Product Engineer Turned AI DevXP Engineer", emoji: "🧭", name: "Compass" },
+  { text: "Proud Peruvian-American", emoji: "🇵🇪", name: "Flag: Peru", egg: { egg: "peru", trigger: "hero_flag", label: "Celebrate Peru" } },
+  { text: "Latinos 40 Under 40, SF/Silicon Valley", emoji: "🌉", name: "Bridge at night" },
 ];
 
 /** Keeps the emoji on the same line as the last word, so it never wraps alone. */
-function withTrailingEmoji(text: string, emoji: string) {
+function withTrailingEmoji({ text, emoji, egg, name }: Descriptor) {
   const i = text.lastIndexOf(" ");
   return (
     <>
       {text.slice(0, i + 1)}
       <span className="whitespace-nowrap">
         {text.slice(i + 1)}{" "}
-        <span className="inline-block" aria-hidden="true">
-          {emoji}
-        </span>
+        {egg ? (
+          <EggButton {...egg} className={EGG_BUTTON}>
+            {emoji}
+          </EggButton>
+        ) : (
+          <EmojiCard emoji={emoji} name={name} />
+        )}
       </span>
     </>
   );
@@ -38,7 +60,7 @@ export function Hero() {
           {/* Text content */}
           <div className="w-full flex-1 text-left">
             <h1 className="text-2xl font-black leading-[1.1] tracking-tight text-navy-900 dark:text-horchata-100 sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
-              Hi, I&apos;m <span className="whitespace-nowrap">Frances! 👋🏽</span>
+              <HolaGreeting />
             </h1>
 
             <p className="mt-4 text-lg font-semibold leading-snug text-navy-800 dark:text-horchata-200 md:text-xl lg:text-2xl">
@@ -51,6 +73,14 @@ export function Hero() {
               </span>
             </p>
 
+            {/* Phones: the booking and invite links sit below the photo and cards, so bring them up here */}
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row md:hidden">
+              <ButtonLink href="/mentoring#book">Book a call</ButtonLink>
+              <ButtonLink href={inviteHref("home_hero")} variant="secondary">
+                Invite me to speak
+              </ButtonLink>
+            </div>
+
             {/* Emoji descriptors */}
             <div className="mt-6 flex flex-col gap-2">
               {descriptors.map((d) => (
@@ -58,10 +88,12 @@ export function Hero() {
                   key={d.text}
                   className="text-sm text-navy-600 dark:text-white/70 md:text-base lg:text-lg"
                 >
-                  {withTrailingEmoji(d.text, d.emoji)}
+                  {withTrailingEmoji(d)}
                 </p>
               ))}
             </div>
+
+            <RightNow compact className="mt-6" />
           </div>
 
           {/* Circular profile photo + Memoji overlay */}
@@ -81,8 +113,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* CTA Cards */}
-        <div className="mt-12">
+        {/* CTA Cards: phones get the same two links as buttons under the tagline */}
+        <div className="mt-12 hidden md:block">
           <ActionCards />
         </div>
       </div>

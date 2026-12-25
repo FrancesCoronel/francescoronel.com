@@ -13,8 +13,9 @@ Reproduce the CI `web-quality` gate locally and summarize the results.
 `.github/workflows/pr.yml` runs the shared `web-quality.yml` on the URLs listed there. Read that file for the current list and thresholds. Today it is:
 
 - Zero axe-core violations (WCAG 2 AA)
-- Lighthouse performance 0.85 or higher (`performance-min`)
-- Lighthouse accessibility, best practices and SEO 1.0 (100)
+- Lighthouse on a simulated phone: performance 0.9 or higher (`performance-min`), accessibility, best practices and SEO 1.0 (100)
+- Lighthouse on desktop (`lighthouse-preset: desktop`): 1.0 (100) in every category
+- CI runs Lighthouse over HTTPS and HTTP/2 (`http2: true`), like Vercel. Plain `http://localhost:3000` is HTTP/1.1 and scores phones about 5 points lower, so expect local phone scores a little under CI
 
 `lighthouserc.json` (`npm run lighthouse`) uses looser thresholds and fewer URLs, so passing it doesn't mean CI passes. Judge results against `pr.yml`.
 
@@ -26,6 +27,8 @@ Reproduce the CI `web-quality` gate locally and summarize the results.
    ```bash
    npx lighthouse http://localhost:3000/posts --output json --output-path .lighthouseci/posts.json --chrome-flags='--headless=new' --only-categories=performance,accessibility,best-practices,seo
    ```
+
+   Run it again with `--preset=desktop` for the desktop gate.
 
 3. Run axe on the same URLs:
 

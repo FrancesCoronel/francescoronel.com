@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import PostPage, { generateMetadata, generateStaticParams } from "./page";
 import * as content from "@/lib/content";
 import { getRepoData, type RepoData } from "@/lib/github";
+import { getTalksForPost } from "@/lib/talks";
 import type { Organization, Post } from "@/lib/types";
 import nailedItEpisodes from "@/content/nailed-it-episodes.json";
 import nailedItContestants from "@/content/nailed-it-contestants.json";
@@ -28,6 +29,10 @@ vi.mock("@/content/nailed-it-episodes.json", async (importOriginal) => {
   };
 });
 
+vi.mock("@/lib/talks", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/talks")>();
+  return { ...actual, getTalksForPost: vi.fn(actual.getTalksForPost) };
+});
 vi.mock("@/lib/content", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/content")>();
   return {
@@ -102,6 +107,19 @@ describe("app/posts/[slug]/page", () => {
     expect(newest[0].date >= newest[19].date).toBe(true);
   });
 
+  it("links a talk's write-up to its slides", async () => {
+    const html = await render("typescript-101");
+    expect(html).toContain('href="/talks/typescript-101"');
+    expect(html).toContain("View the slides");
+    servePost(basePost);
+    expect(await render("synthetic-post")).not.toContain("View the slides");
+    const deck = (slug: string, title: string) => ({ slug, title, date: "2020-01-01", excerpt: "", slides: [] });
+    vi.mocked(getTalksForPost).mockReturnValueOnce([deck("one", "Deck One"), deck("two", "Deck Two")]);
+    const two = await render("synthetic-post");
+    expect(two).toContain("View the slides: Deck One");
+    expect(two).toContain('href="/talks/two"');
+  });
+
   it("ends event recaps with an invite and other posts with the follow CTA", async () => {
     servePost({ ...basePost, slug: "synthetic-event", categories: ["events"] });
     expect(await render("synthetic-event")).toContain("Want Me at Your Event?");
@@ -121,39 +139,23 @@ describe("app/posts/[slug]/page", () => {
       expect(await generateMetadata(params("nope"))).toEqual({});
     });
 
-    it("uses the project logo as the og image", async () => {
+    it("leaves the og image to opengraph-image.tsx for a project", async () => {
       const meta = await generateMetadata(params("slack-lists-files-column"));
       expect(meta.alternates?.canonical).toBe("https://francescoronel.com/posts/slack-lists-files-column");
       expect(meta.openGraph).toEqual(expect.objectContaining({ type: "website" }));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "/images/organizations/slack.png" }),
-      ]);
+      expect(meta.openGraph).not.toHaveProperty("images");
+      expect(meta.twitter).not.toHaveProperty("images");
     });
 
-    it("falls back to the default image for a project without a logo", async () => {
-      const meta = await generateMetadata(params("wordpress-website"));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
-      ]);
-    });
-
-    it("builds article metadata with the featured image for a blog post", async () => {
+    it("builds article metadata and leaves the og image to opengraph-image.tsx for a blog post", async () => {
       const post = content.getPost("reflecting-on-2025-looking-ahead-to-2026")!;
       const meta = await generateMetadata(params(post.slug));
       expect(meta.title).toBe(post.title);
       expect(meta.openGraph).toEqual(
         expect.objectContaining({ type: "article", publishedTime: post.date }),
       );
-      expect(meta.openGraph?.images).toEqual([expect.objectContaining({ url: post.featuredImage })]);
-    });
-
-    it("uses the default image for a blog post without a featured image", async () => {
-      const post = content.getPost("techquerias-job-board")!;
-      vi.mocked(content.getPost).mockReturnValueOnce({ ...post, featuredImage: "" });
-      const meta = await generateMetadata(params(post.slug));
-      expect(meta.openGraph?.images).toEqual([
-        expect.objectContaining({ url: "https://francescoronel.com/images/og/home.jpg" }),
-      ]);
+      expect(meta.openGraph).not.toHaveProperty("images");
+      expect(meta.twitter).not.toHaveProperty("images");
     });
   });
 

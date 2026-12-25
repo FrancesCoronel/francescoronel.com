@@ -15,12 +15,6 @@ interface ActionCardsProps {
 
 const defaultCards: CtaCard[] = [
   {
-    label: "Essays",
-    description: "How companies adopt agentic AI, for everyone",
-    href: "/essays",
-    image: "/images/assets/newsletter-cta.webp",
-  },
-  {
     label: "Speaking",
     description: "Invite me to speak",
     href: inviteHref("home"),
@@ -32,12 +26,6 @@ const defaultCards: CtaCard[] = [
     href: "/mentoring",
     image: "/images/assets/mentoring-cta.webp",
   },
-  {
-    label: "Newsletter",
-    description: "Get new essays and talks in your inbox",
-    href: "/#newsletter",
-    image: "/images/assets/heart-chat-bubble.webp",
-  },
 ];
 
 export function ActionCards({ cards = defaultCards }: ActionCardsProps) {
@@ -47,7 +35,7 @@ export function ActionCards({ cards = defaultCards }: ActionCardsProps) {
         <Link
           key={cta.label}
           href={cta.href}
-          className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface-raised px-4 py-4 text-center transition-all hover:border-horchata-400 hover:shadow-md sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5 sm:text-left dark:hover:border-navy-500"
+          className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface-raised px-4 py-4 text-center transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5 sm:text-left dark:hover:border-navy-500"
         >
           <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center sm:h-24 sm:w-24">
             <Image

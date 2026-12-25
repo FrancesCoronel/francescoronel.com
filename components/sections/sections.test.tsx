@@ -10,6 +10,7 @@ import { ConnectCTA } from "./connect-cta";
 import { CredentialsMarquee } from "./credentials-marquee";
 import { Hero } from "./hero";
 import { LanguagesSection } from "./languages-section";
+import { LIFE_PHOTOS, LifeSection } from "./life-section";
 import { MemojiSection } from "./memoji-section";
 import { NewsletterCTA } from "./newsletter-cta";
 import { OrganizationsPreview } from "./organizations-preview";
@@ -20,10 +21,10 @@ import { TimelineSection } from "./timeline-section";
 afterEach(cleanup);
 
 describe("ActionCards", () => {
-  it("renders the four default cards linking to the main pages", () => {
+  it("renders the speaking and coaching cards, since essays and the newsletter have their own sections", () => {
     render(<ActionCards />);
     const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/essays", "/speaking?ref=home#invite", "/mentoring", "/#newsletter"]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/speaking?ref=home#invite", "/mentoring"]);
     expect(screen.queryByText("Book a 1:1 session with me")).not.toBeInTheDocument();
   });
 
@@ -156,10 +157,13 @@ describe("ConnectCTA", () => {
 describe("CredentialsMarquee", () => {
   it("renders the credential links twice for a seamless loop", () => {
     render(<CredentialsMarquee />);
-    const slack = screen.getAllByRole("link", { name: "Agentic SDLC @ Slack" });
-    expect(slack).toHaveLength(2);
-    expect(slack[0]).toHaveAttribute("href", "/experience/senior-software-engineer-agentic-sdlc");
-    expect(screen.getAllByRole("link")).toHaveLength(16);
+    const speaker = screen.getAllByRole("link", { name: "GitHub Universe Speaker" });
+    expect(speaker).toHaveLength(2);
+    expect(speaker[0]).toHaveAttribute("href", "/speaking");
+    expect(screen.getAllByRole("link")).toHaveLength(12);
+    // The hero already says these, so the marquee doesn't repeat them
+    expect(screen.queryByRole("link", { name: "Agentic SDLC @ Slack" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Peruvian-American" })).not.toBeInTheDocument();
   });
 });
 
@@ -172,7 +176,10 @@ describe("Hero", () => {
       screen.getByText((_, el) => el?.tagName === "P" && el.textContent?.startsWith("Proud Peruvian-American") === true),
     ).toBeInTheDocument();
     expect(screen.getByAltText("Frances Coronel")).toBeInTheDocument();
+    // 2 action cards (desktop) plus the phone-only Book a call and Invite me buttons
     expect(screen.getAllByRole("link")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Book a call" })).toHaveAttribute("href", "/mentoring#book");
+    expect(screen.getByRole("link", { name: "Invite me to speak" })).toHaveAttribute("href", "/speaking?ref=home_hero#invite");
   });
 });
 
@@ -188,6 +195,31 @@ describe("LanguagesSection", () => {
     expect(screen.getByText("French")).toBeInTheDocument();
     expect(screen.getByText("Basic")).toBeInTheDocument();
     expect(screen.queryByText("English")).toBeNull();
+  });
+});
+
+describe("LifeSection", () => {
+  it("renders every photo of Frances and Andrew with a caption, in a scrollable list keyboard users can reach", () => {
+    render(<LifeSection />);
+    const list = screen.getByRole("list", { name: "Photos of Frances and Andrew" });
+    expect(list).toHaveAttribute("tabindex", "0");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(LIFE_PHOTOS.length);
+    expect(screen.getByText("Pride with Luna 🏳️‍🌈")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Andrew & Me ❤️" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Andrew" })).toHaveAttribute("href", "https://andrewtrodriguez.com/");
+  });
+
+  it("only sets an object position when a photo has a focus point", () => {
+    render(
+      <LifeSection
+        photos={[
+          { src: "/a.jpg", alt: "A", caption: "A", width: 10, height: 10, focus: "10% 20%" },
+          { src: "/b.jpg", alt: "B", caption: "B", width: 10, height: 10 },
+        ]}
+      />,
+    );
+    expect(screen.getByAltText("A")).toHaveStyle({ objectPosition: "10% 20%" });
+    expect(screen.getByAltText("B").getAttribute("style") ?? "").not.toContain("object-position");
   });
 });
 
@@ -341,6 +373,12 @@ describe("PressSection", () => {
     expect(screen.getByRole("heading", { name: /In the Press/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View all 30 →" })).toHaveAttribute("href", "/categories/press");
     expect(screen.getByRole("link", { name: "Featured Somewhere" })).toHaveAttribute("href", "/posts/featured-somewhere");
+  });
+
+  it("leaves the Press category off the cards but keeps the others", () => {
+    render(<PressSection posts={[{ ...post, categories: ["press", "podcast"] }]} total={1} />);
+    expect(screen.queryByText("Press", { selector: "span" })).not.toBeInTheDocument();
+    expect(screen.getByText("Podcast", { selector: "span" })).toBeInTheDocument();
   });
 
   it("renders without a section when bare", () => {

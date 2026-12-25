@@ -7,12 +7,13 @@ export default function NotFound() {
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
       <TrackNotFound />
       <Image
-        src="/images/assets/memoji-thinking.png"
-        alt=""
-        width={120}
-        height={120}
-        className="mb-4 h-24 w-24 object-contain"
-        aria-hidden="true"
+        src="/images/eggs/pups-sploot.webp"
+        alt="Luna and Sueño, Frances's two corgis, lying flat on the floor"
+        width={640}
+        height={355}
+        sizes="224px"
+        priority
+        className="mt-6 mb-4 h-auto w-56"
       />
       <h1 className="text-6xl font-bold text-navy-900 dark:text-horchata-100">
         404

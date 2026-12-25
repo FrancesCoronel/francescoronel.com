@@ -1,0 +1,48 @@
+name: Ping IndexNow
+
+# Tells Bing and the other IndexNow engines which pages changed, so new and
+# edited posts reach Bing, DuckDuckGo, Copilot and ChatGPT search within hours.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/posts/**/*.mdx"
+      - "content/talks/**/*.mdx"
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Space-separated post files or site paths, e.g. content/posts/my-post.mdx /about"
+        required: true
+
+jobs:
+  indexnow:
+    name: Ping IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Submit changed pages
+        env:
+          MANUAL_PAGES: ${{ inputs.pages }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$MANUAL_PAGES" ]; then
+            node scripts/indexnow.js $MANUAL_PAGES
+            exit 0
+          fi
+          # Every post or talk added, edited, renamed or deleted in this push, plus
+          # the pages that list them
+          CHANGED=$(git diff --name-only "$BEFORE" HEAD -- 'content/posts/*.mdx' 'content/talks/*.mdx' 2>/dev/null \
+            || git diff --name-only HEAD~1 HEAD -- 'content/posts/*.mdx' 'content/talks/*.mdx')
+          node scripts/indexnow.js $CHANGED / /posts

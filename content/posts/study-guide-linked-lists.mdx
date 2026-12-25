@@ -2,8 +2,9 @@
 title: "Study Guide - Linked Lists"
 slug: "study-guide-linked-lists"
 date: "2014-11-10"
-excerpt: ""
+excerpt: "A study guide for simple linked lists in Java, from my CSC251 linked lists exam: properties, algorithms, and linked lists vs arrays."
 featuredImage: "https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f052091f177ec729125_fi0RL37-1.jpeg"
+cardEmoji: "🔗"
 categories: ["portfolio"]
 tags: ["code-insights"]
 organizations: []
@@ -19,10 +20,10 @@ A study guide for simple linked lists in Java.
 
 ## Index
 
-- [Linked Lists Exam](/blog/study-guide-linked-lists#linked-lists-exam)
-- [Index](/blog/study-guide-linked-lists#index)-   [Linked Lists vs Arrays](/blog/study-guide-linked-lists#linked-lists-vs-arrays)
-- [Linked Lists Properties](/blog/study-guide-linked-lists#linked-lists-properties)-
-- [Linked Lists Algorithms](/blog/study-guide-linked-lists#linked-lists-algorithms)
+- [Linked Lists Exam](/posts/study-guide-linked-lists#linked-lists-exam)
+- [Index](/posts/study-guide-linked-lists#index)-   [Linked Lists vs Arrays](/posts/study-guide-linked-lists#linked-lists-vs-arrays)
+- [Linked Lists Properties](/posts/study-guide-linked-lists#linked-lists-properties)-
+- [Linked Lists Algorithms](/posts/study-guide-linked-lists#linked-lists-algorithms)
 
 ### Linked Lists vs Arrays
 
@@ -99,7 +100,7 @@ link = initialLink; //reference to next node in list\
 - connect new node to front of list
 - -
 - make original head refer to **new** head of linked list
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f052091f128d272913b_474px-CPT-LinkedLists-addingnode.svg.png)> Diagram showing how a node is inserted after an existing nodeInserting node before existing node cannot be done directly - instead you have to keep track of the previous node and insert a node after that
+![Diagram of inserting newNode 37 between nodes 12 and 99 in a linked list](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f052091f128d272913b_474px-CPT-LinkedLists-addingnode.svg.png)> Diagram showing how a node is inserted after an existing nodeInserting node before existing node cannot be done directly - instead you have to keep track of the previous node and insert a node after that
 - *adding anywhere but front*\
 
 previous.link);
@@ -117,7 +118,7 @@ prev = prev.link;\
 
 - -   pseudocode  directing head to node right next to it (head.link) so that original head is removed
 - *removing node anywhere*
-![](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f052091f1214b72913c_380px-CPT-LinkedLists-deletingnode.svg.png)> Removing node after given node - to find and remove a particular node, you still have to keep track of the previous element
+![Diagram of removing node 99 from a linked list by pointing node 12 at node 37](https://gzqhczl3ehdy3foa.public.blob.vercel-storage.com/blog/63b28f052091f1214b72913c_380px-CPT-LinkedLists-deletingnode.svg.png)> Removing node after given node - to find and remove a particular node, you still have to keep track of the previous element
 - *traverse through list*\
 
 while (pointer != null) \{\

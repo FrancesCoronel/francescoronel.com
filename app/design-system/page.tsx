@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { ConnectCTA } from "@/components/sections/connect-cta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { paletteSwatches } from "@/lib/design-tokens";
 
 export const metadata: Metadata = buildMetadata({
   title: "Design System",
@@ -11,53 +12,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/design-system",
 });
 
-// Keep in sync with @theme in app/globals.css
-const navyColors = [
-  { name: "navy-50", hex: "#f1f4f5" },
-  { name: "navy-100", hex: "#e1e7ea" },
-  { name: "navy-200", hex: "#c3d0d5" },
-  { name: "navy-300", hex: "#9db3bb" },
-  { name: "navy-400", hex: "#7897a1" },
-  { name: "navy-500", hex: "#557880" },
-  { name: "navy-600", hex: "#415c63" },
-  { name: "navy-700", hex: "#344a50" },
-  { name: "navy-800", hex: "#2b3e43" },
-  { name: "navy-900", hex: "#253137" },
-  { name: "navy-950", hex: "#182126" },
-];
-
-const horchatColors = [
-  { name: "horchata-50", hex: "#f9f5f3" },
-  { name: "horchata-100", hex: "#f0ebe9" },
-  { name: "horchata-200", hex: "#e8e1de" },
-  { name: "horchata-300", hex: "#e1d7d3" },
-  { name: "horchata-400", hex: "#dacec8" },
-  { name: "horchata-500", hex: "#c7b8b1" },
-  { name: "horchata-600", hex: "#b8352d" },
-  { name: "horchata-700", hex: "#9e2b25" },
-  { name: "horchata-800", hex: "#7a1e1a" },
-  { name: "horchata-900", hex: "#591512" },
-  { name: "horchata-950", hex: "#38090a" },
-];
-
-// Dark mode remaps these steps to graphite (keep in sync with .dark in app/globals.css)
-const darkModeColors = [
-  { name: "navy-300", hex: "#8a8f98" },
-  { name: "navy-400", hex: "#6b7079" },
-  { name: "navy-500", hex: "#4b4f56" },
-  { name: "navy-600", hex: "#34373c" },
-  { name: "navy-700", hex: "#26282c" },
-  { name: "navy-800", hex: "#18191c" },
-  { name: "navy-900", hex: "#0f1012" },
-  { name: "navy-950", hex: "#08090a" },
-  { name: "horchata-100", hex: "#f4f5f6" },
-  { name: "horchata-200", hex: "#e2e4e7" },
-  { name: "horchata-300", hex: "#b8bcc3" },
-  { name: "horchata-400", hex: "#c9cdd3" },
-  { name: "horchata-500", hex: "#9a9fa8" },
-  { name: "accent-light", hex: "#e5534b" },
-  { name: "brand-fill", hex: "#c2362e" },
-];
+// Swatches come straight from design-tokens/tokens.json, the same file that
+// generates the color variables in app/globals.css, so the two can't drift
+const { navy: navyColors, horchata: horchatColors, dark: darkModeColors } = paletteSwatches();
 
 // Semantic colors flip with the theme, so each swatch is drawn with the live token
 const semanticColors = [
@@ -537,7 +494,7 @@ export default function DesignSystemPage() {
             </div>
 
             {/* Hover Card */}
-            <div className="group cursor-pointer rounded-2xl border border-horchata-200 bg-white p-6 transition-all hover:border-horchata-400 hover:shadow-lg dark:border-navy-700 dark:bg-navy-800 dark:hover:border-navy-500">
+            <div className="group cursor-pointer rounded-2xl border border-horchata-200 bg-white p-6 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800 dark:hover:border-navy-500">
               <h3 className="text-lg font-bold text-navy-900 group-hover:text-horchata-700 dark:text-horchata-100">
                 Interactive Card
               </h3>
@@ -580,13 +537,13 @@ export default function DesignSystemPage() {
               <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-sm</p>
               <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Subtle elevation</p>
             </div>
-            <div className="rounded-xl bg-white p-6 shadow-md dark:bg-navy-800">
-              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-md</p>
-              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Default card shadow</p>
+            <div className="rounded-xl bg-white p-6 shadow-card dark:bg-navy-800">
+              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-card</p>
+              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Clickable cards at rest (token, flips with the theme)</p>
             </div>
-            <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-navy-800">
-              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-lg</p>
-              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Hover state shadow</p>
+            <div className="rounded-xl bg-white p-6 shadow-card-hover dark:bg-navy-800">
+              <p className="font-medium text-navy-900 dark:text-horchata-100">shadow-card-hover</p>
+              <p className="mt-1 text-sm text-navy-600 dark:text-horchata-400">Clickable cards on hover</p>
             </div>
           </div>
         </div>

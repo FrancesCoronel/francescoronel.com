@@ -195,7 +195,7 @@ describe("content loaders with a fixture content directory", () => {
     const post = content.getBlogPost("beta");
     expect(post).toMatchObject({
       slug: "beta",
-      excerpt: "A heading Some bold text with code and a linkhttps://x.y.",
+      excerpt: "Some bold text with code and a link.",
       featuredImage: "/images/beta-logo.png",
       categories: [],
       tags: [],
@@ -218,6 +218,21 @@ describe("content loaders with a fixture content directory", () => {
     expect(content.getBlogPost("alpha")?.updated).toBe("2024-04-01");
     expect(content.getBlogPost("gamma")?.updated).toBe("2020-02-02");
     expect(content.getBlogPost("beta")).not.toHaveProperty("updated");
+  });
+
+  it("keeps URLs and images out of a derived excerpt, so it can wrap", () => {
+    const body = [
+      "In this episode, I talk with Pia.",
+      "",
+      "## Recording",
+      "",
+      "🌐 [https://www.linkedin.com/in/someone/](https://www.linkedin.com/in/someone/)",
+      "",
+      "![A portrait](https://example.com/p.jpg) Read [her post](https://example.com/post) at www.example.com/x or https://example.com/y.",
+      '<iframe src="https://example.com/embed"></iframe> 1 < 2',
+    ].join("\n");
+    expect(content.deriveExcerpt(body)).toBe("In this episode, I talk with Pia. 🌐 Read her post at or 1 < 2");
+    expect(content.deriveExcerpt("x".repeat(200))).toHaveLength(160);
   });
 
   it("falls back to empty excerpt and image when there is nothing to use", () => {

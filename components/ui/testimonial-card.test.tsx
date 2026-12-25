@@ -13,6 +13,7 @@ const base: Testimonial = {
   role: "Engineer",
   organization: "Slack",
   quote: "Frances is great.",
+  topics: ["teamwork"],
   image: "",
   featured: false,
 };
@@ -34,5 +35,26 @@ describe("TestimonialCard", () => {
   it("omits the organization when missing", () => {
     render(<TestimonialCard testimonial={{ ...base, organization: "" }} />);
     expect(screen.getByText("Engineer")).toBeInTheDocument();
+  });
+
+  it("shows the organization's logo as decoration", () => {
+    const { container } = render(
+      <TestimonialCard testimonial={{ ...base, logo: "/images/organizations/slack.png" }} />,
+    );
+    const img = container.querySelector("img");
+    expect(img).not.toBeNull();
+    expect(img).toHaveAttribute("alt", "");
+  });
+
+  it("shows the organization's first letter when it has no logo", () => {
+    const { container } = render(<TestimonialCard testimonial={{ ...base, organization: "Karl" }} />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("K")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shows no logo for freelance or missing organizations", () => {
+    const { container } = render(<TestimonialCard testimonial={{ ...base, organization: "Self-Employed" }} />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.queryByText("S")).toBeNull();
   });
 });

@@ -46,7 +46,7 @@ export function UpcomingEvents({ events }: UpcomingEventsProps) {
                   href={event.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col rounded-2xl border border-horchata-300 bg-white p-5 transition-all hover:border-horchata-500 hover:shadow-lg dark:border-navy-600 dark:bg-navy-800 dark:hover:border-navy-500"
+                  className="group flex flex-col rounded-2xl border border-horchata-300 bg-white p-5 transition-all hover:border-horchata-500 shadow-card hover:shadow-card-hover dark:border-navy-600 dark:bg-navy-800 dark:hover:border-navy-500"
                 >
                   <div className="flex items-center gap-2">
                     <Badge tone="success" size="md" weight="medium">
@@ -106,7 +106,7 @@ export function UpcomingEvents({ events }: UpcomingEventsProps) {
                   href={event.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col rounded-2xl border border-horchata-200 bg-white/60 p-5 transition-all hover:border-horchata-400 hover:shadow-md dark:border-navy-700 dark:bg-navy-800/60"
+                  className="group flex flex-col rounded-2xl border border-horchata-200 bg-white/60 p-5 transition-all hover:border-horchata-400 shadow-card hover:shadow-card-hover dark:border-navy-700 dark:bg-navy-800/60"
                 >
                   <div className="flex items-center gap-2">
                     <span className="rounded-full bg-horchata-100 px-2.5 py-0.5 text-xs font-medium text-horchata-700 dark:bg-navy-700 dark:text-horchata-400">

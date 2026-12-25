@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = getCategoryBySlug(slug);
   if (!category) return {};
   return buildMetadata({
-    title: category.name,
+    title: `${category.name} | Categories`,
     description: category.description || `Blog posts in the ${category.name} category.`,
     path: `/categories/${slug}`,
     ogImage: category.image || undefined,
@@ -41,6 +41,8 @@ export default async function CategoryPage({ params }: PageProps) {
     date: p.date,
     readingTime: p.readingTime,
     featuredImage: p.featuredImage,
+    cardEmoji: p.cardEmoji,
+    cardImage: p.cardImage,
     categories: p.categories,
   }));
 
