@@ -26,6 +26,7 @@ describe("content/mentoring-sessions.json", () => {
     expect(_meta.totalSessions).toBe(sessions.length);
     expect(_meta.totalMinutes).toBe(minutes);
     expect(_meta.totalHours).toBe(Math.round(minutes / 6) / 10);
+    // Rows with no name ("Formation Client") count as one person per source, so the site shows this as "N+"
     expect(_meta.uniqueMentees).toBe(new Set(sessions.map((s) => s.name.toLowerCase())).size);
     expect(_meta.byYear).toEqual(countBy(sessions.map((s) => s.date.slice(0, 4))));
     expect(_meta.byType).toEqual(countBy(sessions.map((s) => s.type)));

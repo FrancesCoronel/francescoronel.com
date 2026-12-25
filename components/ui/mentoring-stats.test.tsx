@@ -17,7 +17,7 @@ describe("MentoringStats", () => {
   it("shows the totals from the mentoring data", () => {
     render(<MentoringStats />);
     expect(statValue("Total sessions")).toBe(String(meta.totalSessions));
-    expect(statValue("Unique mentees")).toBe(String(meta.uniqueMentees));
+    expect(statValue("Unique mentees")).toBe(`${meta.uniqueMentees}+`);
     expect(statValue("Years of mentoring")).toBe(String(Object.keys(meta.byYear).length));
     expect(statValue("Hours logged")).toBe(`${Math.round(meta.totalMinutes / 60)}h`);
   });

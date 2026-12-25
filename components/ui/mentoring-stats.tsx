@@ -22,7 +22,7 @@ export function MentoringStats({ totalSessions = _meta.totalSessions }: Mentorin
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
       {[
         { emoji: "💬", value: `${totalSessions}`, label: "Total sessions" },
-        { emoji: "👩🏽‍💻", value: `${_meta.uniqueMentees}`, label: "Unique mentees" },
+        { emoji: "👩🏽‍💻", value: `${_meta.uniqueMentees}+`, label: "Unique mentees" },
         { emoji: "📅", value: `${YEARS_COUNT}`, label: "Years of mentoring" },
         { emoji: "⏱️", value: `${HOURS_LOGGED}h`, label: "Hours logged" },
       ].map(({ emoji, value, label }) => (
