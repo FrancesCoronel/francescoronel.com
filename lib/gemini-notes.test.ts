@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchGeminiNotes, notesConfig, notesQuery, parseGeminiNotes, sharedWith } from "./gemini-notes";
+import { generateKeyPairSync, createVerify } from "node:crypto";
+import {
+  fetchGeminiNotes,
+  notesConfig,
+  notesQuery,
+  parseGeminiNotes,
+  serviceAccountAssertion,
+  sharedWith,
+} from "./gemini-notes";
 
 // Shaped like Google's Markdown export of a "Notes by Gemini" doc, with made-up content
 const DOC = `# **✍️ Quick notes**
@@ -43,7 +51,9 @@ Practice with [agents](https://example.com/x) \\- not LeetCode.
 Transcript text that must never show.
 `;
 
-const CONFIG = { clientId: "id", clientSecret: "secret", refreshToken: "refresh" };
+const KEYS = generateKeyPairSync("rsa", { modulusLength: 2048 });
+const PRIVATE_KEY = KEYS.privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+const CONFIG = { clientEmail: "notes@demo.iam.gserviceaccount.com", privateKey: PRIVATE_KEY, owner: "frances@example.com" };
 const SESSION = {
   calTitle: "30-Minute Mentoring Call — Frances Coronel <> Ana Test",
   start: "2026-12-05T00:00:00.000Z",
@@ -79,19 +89,58 @@ describe("parseGeminiNotes", () => {
 });
 
 describe("notesConfig", () => {
-  it("needs all three Google settings", () => {
+  it("needs all three Google settings and turns escaped newlines in the key into real ones", () => {
     expect(
-      notesConfig({ GOOGLE_CLIENT_ID: "a", GOOGLE_CLIENT_SECRET: "b", GOOGLE_MEET_REFRESH_TOKEN: "c" })
-    ).toEqual({ clientId: "a", clientSecret: "b", refreshToken: "c" });
-    expect(notesConfig({ GOOGLE_CLIENT_ID: "a", GOOGLE_CLIENT_SECRET: "b" })).toBeNull();
+      notesConfig({
+        GOOGLE_SERVICE_ACCOUNT_EMAIL: " a@b.iam.gserviceaccount.com ",
+        GOOGLE_SERVICE_ACCOUNT_KEY: "-----BEGIN-----\\nabc\\n-----END-----",
+        GOOGLE_NOTES_OWNER: "frances@example.com",
+      })
+    ).toEqual({
+      clientEmail: "a@b.iam.gserviceaccount.com",
+      privateKey: "-----BEGIN-----\nabc\n-----END-----",
+      owner: "frances@example.com",
+    });
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_EMAIL: "a", GOOGLE_SERVICE_ACCOUNT_KEY: "b" })).toBeNull();
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "pem", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
+  });
+
+  it("takes the key and email from a pasted JSON key file", () => {
+    const file = JSON.stringify({ client_email: "n@p.iam.gserviceaccount.com", private_key: "-----BEGIN-----\nk\n" });
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: ` ${file}`, GOOGLE_NOTES_OWNER: "f@example.com" })).toEqual({
+      clientEmail: "n@p.iam.gserviceaccount.com",
+      privateKey: "-----BEGIN-----\nk\n",
+      owner: "f@example.com",
+    });
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "{not json", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
+    expect(notesConfig({ GOOGLE_SERVICE_ACCOUNT_KEY: "{}", GOOGLE_NOTES_OWNER: "f@example.com" })).toBeNull();
+  });
+});
+
+describe("serviceAccountAssertion", () => {
+  it("is a JWT for the read-only Drive scope, signed with the service account's key", () => {
+    const jwt = serviceAccountAssertion(CONFIG, Date.UTC(2026, 11, 23));
+    const [header, claims, signature] = jwt.split(".");
+    expect(JSON.parse(Buffer.from(header, "base64url").toString())).toEqual({ alg: "RS256", typ: "JWT" });
+    expect(JSON.parse(Buffer.from(claims, "base64url").toString())).toEqual({
+      iss: CONFIG.clientEmail,
+      scope: "https://www.googleapis.com/auth/drive.readonly",
+      aud: "https://oauth2.googleapis.com/token",
+      iat: 1797984000,
+      exp: 1797987600,
+    });
+    const valid = createVerify("RSA-SHA256")
+      .update(`${header}.${claims}`)
+      .verify(KEYS.publicKey, Buffer.from(signature, "base64url"));
+    expect(valid).toBe(true);
   });
 });
 
 describe("notesQuery", () => {
-  it("looks only at Frances's own Gemini docs created around the call", () => {
-    const q = notesQuery(SESSION.start, SESSION.end);
+  it("looks only at Gemini docs Frances owns, created around the call", () => {
+    const q = notesQuery(SESSION.start, SESSION.end, "frances@example.com");
     expect(q).toContain("name contains 'Notes by Gemini'");
-    expect(q).toContain("'me' in owners");
+    expect(q).toContain("'frances@example.com' in owners");
     expect(q).toContain("createdTime >= '2026-12-04T23:00:00.000Z'");
     expect(q).toContain("createdTime <= '2026-12-05T12:30:00.000Z'");
   });

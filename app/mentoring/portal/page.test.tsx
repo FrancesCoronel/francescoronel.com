@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { generateKeyPairSync } from "node:crypto";
 import { createPortalToken, portalKey } from "@/lib/portal-auth";
 
 const cookieValue = vi.hoisted(() => ({ current: undefined as string | undefined }));
@@ -10,6 +11,9 @@ vi.mock("next/headers", () => ({
 import MenteePortalPage, { metadata } from "./page";
 
 const EMAIL = "ana@example.com";
+const TEST_KEY = generateKeyPairSync("rsa", { modulusLength: 2048 })
+  .privateKey.export({ type: "pkcs8", format: "pem" })
+  .toString();
 const TITLE = "1-Hour Mentoring Call — Frances Coronel <> Ana Test";
 const GEMINI_DOC = "### Summary\n\nWe planned the job search.\n\n### Next steps\n\n- Ana: update the resume.\n";
 
@@ -87,9 +91,9 @@ describe("app/mentoring/portal/page", () => {
   });
 
   it("lists upcoming and past calls with Gemini notes for a signed-in mentee", async () => {
-    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
-    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
-    vi.stubEnv("GOOGLE_MEET_REFRESH_TOKEN", "refresh");
+    vi.stubEnv("GOOGLE_SERVICE_ACCOUNT_EMAIL", "notes@demo.iam.gserviceaccount.com");
+    vi.stubEnv("GOOGLE_SERVICE_ACCOUNT_KEY", TEST_KEY);
+    vi.stubEnv("GOOGLE_NOTES_OWNER", "frances@example.com");
     cookieValue.current = createPortalToken(EMAIL, "session", portalKey()!);
     stubApis([
       booking("future", "2099-01-05T16:00:00Z"),
