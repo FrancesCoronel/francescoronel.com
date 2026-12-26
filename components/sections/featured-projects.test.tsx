@@ -50,7 +50,7 @@ describe("FeaturedProjects", () => {
   });
 
   it("shows only AI projects", () => {
-    expect(FEATURED_PROJECTS.map((p) => p.title)).toEqual(["Splitwise MCP", "Madrina", "francescoronel.com"]);
+    expect(FEATURED_PROJECTS.map((p) => p.title)).toEqual(["Alta Vista Park Guide", "Splitwise MCP", "Madrina"]);
   });
 
   it("applies a cover position only when one is set", () => {
