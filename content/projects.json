@@ -1953,6 +1953,28 @@
     "emoji": "💡"
   },
   {
+    "title": "Alta Vista Park Guide",
+    "slug": "alta-vista-park-guide",
+    "tagline": "Voice guide to Alta Vista Botanical Gardens, built at the park in one hour",
+    "logo": "",
+    "emoji": "🏞️",
+    "url": "https://alta-vista-park-guide.netlify.app",
+    "startDate": "2026-12-23T00:00:00.000Z",
+    "endDate": null,
+    "category": "side-project",
+    "status": "active",
+    "description": "A voice guide to Alta Vista Botanical Gardens. I built it in one hour while walking my corgi there, by talking to Claude in voice mode. Claude wrote the code. I decided what it should do, tested it on foot and asked for the fixes. It's a fan project, not an official guide.",
+    "highlights": [
+      "Open it on your phone, share your location and talk to the guide while it calls out turns",
+      "Live conversation runs on OpenAI's GPT-Live over WebRTC, with the Realtime API as a fallback",
+      "The app works out the route and gives the model the exact directions to say, so it isn't guessing turns",
+      "Map of the whole park with restrooms and exits, plus gardens to walk to next and check off",
+      "Works without the conversation too, and you can take a pretend walk from anywhere",
+      "Your location stays on your phone unless you use the voice guide"
+    ],
+    "skills": []
+  },
+  {
     "title": "Splitwise MCP",
     "slug": "splitwise-mcp",
     "tagline": "Remote MCP server that lets Claude read my Splitwise balances, groups and expenses",

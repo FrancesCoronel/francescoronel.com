@@ -63,7 +63,8 @@ test("outbound links are logged", async ({ page }) => {
 });
 
 test("reading a post to the end logs it once", async ({ page }) => {
-  await page.goto("/posts");
+  // Every essay is an article. The newest item on /posts can be a project page, which doesn't count as a read
+  await page.goto("/essays");
   await page.locator("a[href^='/posts/']").first().click();
   await page.waitForURL(/\/posts\/.+/);
   const path = new URL(page.url()).pathname;

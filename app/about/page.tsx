@@ -63,14 +63,14 @@ const awardBlogPosts: Record<string, string> = {
   "treehacks-dropbox-social-impact": "treehacks",
 };
 
-/** Shareable outcomes from the Agentic SDLC role (gateway, catalog and PR numbers Frances cleared for public use). */
+/** Shareable outcomes from the Agentic SDLC role (numbers already public in the case studies, the GitHub Universe recap, the WAVE post and content/experience.json). */
 const AGENTIC_ROLE_HREF = "/experience/senior-software-engineer-agentic-sdlc";
 const AI_OUTCOMES = [
   { stat: "350+", label: "People at Tidepool Day", sublabel: "A full day of AI tooling I led", icon: "🌊" },
+  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "Up from 85, plus 60 MCP servers", icon: "🗂️" },
+  { stat: "22", label: "Engineers in WAVE", sublabel: "The AI champions program I run", icon: "🧑🏽‍💻" },
+  { stat: "12", label: "Team repos set up with Speck", sublabel: "Slack's coding agent", icon: "🤖" },
   { stat: "98%", label: "Team AI traffic on the gateway", sublabel: "Up from 5.5% in eight weeks", icon: "🚦" },
-  { stat: "99.98%", label: "Gateway success rate", sublabel: "Against a 99.95% target", icon: "✅" },
-  { stat: "25→1", label: "Repos touched per model rollout", sublabel: "Now a single config change", icon: "🔁" },
-  { stat: "310", label: "AI tools in the catalog I lead", sublabel: "Plus 60 MCP servers from 33 teams", icon: "🗂️" },
   { stat: "19x", label: "More merged PRs in 2026 than 2025", sublabel: "Across 70+ repos, up from 4", icon: "🚀" },
 ];
 
@@ -133,10 +133,10 @@ const bioVariants = [
           I&apos;m currently on Slack&apos;s Agentic SDLC team, bringing AI agents into
           every step of how software gets built, from idea to production. I help engineers
           work through semi-autonomous coding agents, and I help PMs, designers, and everyone
-          else confidently use those same tools alongside them. I also work on how agents show
-          up in Slack and on the infrastructure underneath, like our model gateway, token costs,
-          and new model rollouts. I led Tidepool Day, a full day
-          of AI tooling with Anthropic for 350+ people, and I spoke about AI at
+          else confidently use those same tools alongside them. I build features for Speck,
+          Slack&apos;s coding agent, and lead the catalog where people at Slack find AI tools
+          and learn to use them. I also run WAVE, a champions program for engineers. I led
+          Tidepool Day, a full day of AI tooling with Anthropic for 350+ people, and I spoke about AI at
           GitHub Universe. Before that, I led a team as an Engineering Manager on Slack Lists.
         </p>
         <p>
@@ -170,10 +170,10 @@ const bioVariants = [
           She currently works on Slack&apos;s Agentic SDLC team, bringing AI agents into
           every step of how software gets built, from idea to production. She helps engineers
           work through semi-autonomous coding agents, and helps PMs, designers, and everyone
-          else confidently use those same tools alongside them. She also works on how agents
-          show up in Slack and on the infrastructure underneath, like the model gateway, token
-          costs, and new model rollouts. She led Tidepool Day, a full
-          day of AI tooling with Anthropic for 350+ people, and spoke about AI at GitHub
+          else confidently use those same tools alongside them. She builds features for
+          Speck, Slack&apos;s coding agent, and leads the catalog where people at Slack find AI
+          tools and learn to use them. She also runs WAVE, a champions program for engineers.
+          She led Tidepool Day, a full day of AI tooling with Anthropic for 350+ people, and spoke about AI at GitHub
           Universe. Before that, she led a team as an Engineering Manager on Slack Lists.
         </p>
         <p>

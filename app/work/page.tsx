@@ -5,7 +5,7 @@ import { getBlogPost, getBlogPostsByCategory, getCategoryMaps, getProjects } fro
 import { buildMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConnectCTA } from "@/components/sections/connect-cta";
-import { AiWork } from "@/components/sections/ai-work";
+import { AiWork, AI_WORK_ITEMS } from "@/components/sections/ai-work";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { CASE_STUDY_SLUGS, WORK_AI_PROJECTS } from "./work-content";
 import { NewsletterCTA } from "@/components/sections/newsletter-cta";
@@ -110,7 +110,7 @@ export default async function ProjectsPage() {
         <section className={`border-t pt-16 md:pt-20 ${DARK_BAND}`} aria-labelledby="case-studies-heading">
           <div className="mx-auto max-w-[var(--container-max)] px-6">
             <SectionHeader id="case-studies-heading" label="Case Studies" title="How I Built It 🔍" />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-8 grid gap-5 sm:grid-cols-2 ${caseStudies.length === 4 ? "" : "lg:grid-cols-3"}`}>
               {caseStudies.map((post) => (
                 <BlogCard key={post.slug} post={post} basePath="/posts" categoryImages={categoryImages} hideCategories={["portfolio"]} />
               ))}
@@ -129,7 +129,11 @@ export default async function ProjectsPage() {
         sectionClassName={`${caseStudies.length > 0 ? "border-b" : "border-y"} py-16 md:py-20 ${DARK_BAND}`}
       />
 
-      <AiWork sectionClassName="py-16 md:py-20" />
+      {/* Leaves out work that already has a case study above */}
+      <AiWork
+        items={AI_WORK_ITEMS.filter((item) => !caseStudies.some((p) => item.href === `/posts/${p.slug}`))}
+        sectionClassName="py-16 md:py-20"
+      />
 
       {/* Featured projects grid */}
       <section className={`border-y py-16 md:py-20 ${DARK_BAND}`}>

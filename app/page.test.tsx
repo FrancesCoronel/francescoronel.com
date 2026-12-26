@@ -104,7 +104,7 @@ describe("app/page (home)", () => {
     const html = await render();
     expect(html).toContain("Featured AI Projects ⭐");
     expect(html).toContain('href="/posts/madrina-career-coach-for-women-engineers"');
-    expect(html).toContain('href="/posts/francescoronel-com"');
+    expect(html).toContain('href="/posts/alta-vista-park-guide"');
     // Archived projects never show on the homepage, even when picked
     expect(html).not.toContain('href="/posts/splitwise-mcp"');
     expect(html).not.toContain("hire-me");
