@@ -26,14 +26,14 @@ describe("mdxComponents.img", () => {
       <Img
         src="https://cdn.prod.website-files.com/a.png"
         alt="Cover"
-        title="Caption"
+        loading="eager"
       />,
     );
     expect(out).toContain('aria-label="Zoom: Cover"');
     expect(out).toContain(
       "/_next/image?url=https%3A%2F%2Fcdn.prod.website-files.com%2Fa.png",
     );
-    expect(out).toContain('title="Caption"');
+    expect(out).toContain('loading="eager"');
     expect(out).toContain('class="rounded-lg"');
   });
 
@@ -53,6 +53,47 @@ describe("mdxComponents.img", () => {
     expect(out).toContain('alt=""');
     expect(out).toContain('aria-label="Zoom: "');
     expect(out).not.toContain("_next/image");
+  });
+
+  it("renders a Markdown title as a visible caption", () => {
+    const out = html(
+      <Img
+        src="https://cdn.prod.website-files.com/a.png"
+        alt="Two corgis on turf"
+        title="Luna and Sueño"
+      />,
+    );
+    expect(out).toContain("<figure");
+    expect(out).toContain("<figcaption");
+    expect(out).toContain("Luna and Sueño</figcaption>");
+    expect(out).toContain('alt="Two corgis on turf"');
+    expect(out).not.toContain('title="Luna and Sueño"');
+  });
+
+  it("keeps a captioned image out of a <p> so the HTML stays valid", () => {
+    const out = html(
+      <P>
+        <Img src="//example.com/pic.gif" alt="x" title="Caption" />
+      </P>,
+    );
+    expect(out.startsWith("<div")).toBe(true);
+    expect(out).not.toContain("<p");
+    expect(out).toContain("<figure");
+  });
+
+  it("keeps uncaptioned images inside the paragraph", () => {
+    const out = html(
+      <P>
+        <Img src="//example.com/pic.gif" alt="x" />
+      </P>,
+    );
+    expect(out.startsWith("<p")).toBe(true);
+  });
+
+  it("leaves images without a title unwrapped", () => {
+    expect(html(<Img src="//example.com/pic.gif" alt="x" />)).not.toContain(
+      "<figure",
+    );
   });
 
   it("is also exposed as the Image MDX component", () => {
@@ -130,7 +171,9 @@ describe("mdxComponents.a", () => {
     for (const [kind, id, height] of cases) {
       const href = `https://open.spotify.com/${kind}/${id}`;
       const out = html(<A href={href}>{href}</A>);
-      expect(out).toContain(`src="https://open.spotify.com/embed/${kind}/${id}"`);
+      expect(out).toContain(
+        `src="https://open.spotify.com/embed/${kind}/${id}"`,
+      );
       expect(out).toContain(`title="Spotify ${kind} player"`);
       expect(out).toContain(`height="${height}"`);
     }
