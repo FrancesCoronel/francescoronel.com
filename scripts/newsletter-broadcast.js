@@ -54,17 +54,17 @@ function escapeHtml(str = "") {
 
 function buildHtml({ title, excerpt, featuredImage, url }) {
   const image = featuredImage
-    ? `<img src="${escapeHtml(featuredImage)}" alt="" width="560" style="width:100%;max-width:560px;height:auto;border-radius:12px;margin:0 0 24px;" />`
+    ? `<img src="${escapeHtml(featuredImage)}" alt="Cover image for ${escapeHtml(title)}" width="560" style="width:100%;max-width:560px;height:auto;border-radius:12px;margin:0 0 24px;" />`
     : "";
   return `<!doctype html>
 <html>
   <body style="margin:0;padding:0;background:#f9f5f3;font-family:Helvetica,Arial,sans-serif;color:#253137;">
     <div style="max-width:560px;margin:0 auto;padding:32px 24px;">
-      <p style="margin:0 0 8px;font-size:12px;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;color:#ca2e55;">New post</p>
+      <p style="margin:0 0 8px;font-size:12px;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;color:#9e2b25;">New post</p>
       <h1 style="margin:0 0 24px;font-size:26px;line-height:1.3;">${escapeHtml(title)}</h1>
       ${image}
       <p style="margin:0 0 24px;font-size:16px;line-height:1.6;">${escapeHtml(excerpt)}</p>
-      <a href="${escapeHtml(url)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#ca2e55;color:#ffffff;text-decoration:none;font-weight:bold;">Read the full post</a>
+      <a href="${escapeHtml(url)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#9e2b25;color:#ffffff;text-decoration:none;font-weight:bold;">Read the full post</a>
       <p style="margin:40px 0 0;font-size:12px;color:#6b7a80;">
         You're getting this because you subscribed at francescoronel.com.
         <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#6b7a80;">Unsubscribe</a>
